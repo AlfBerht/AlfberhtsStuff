@@ -2,6 +2,8 @@
 
 An interactive map of the AlfBerht's Stuff plugins for Unreal Engine: Core, Save System, Travel System, Menu System and Demo.
 
+The map describes version 1.0 of the plugins.
+
 **Open the map:** [English](https://alfberht.github.io/AlfberhtsStuff/en/index.html) · [Russian](https://alfberht.github.io/AlfberhtsStuff/index.html)
 
 ## What you can do
