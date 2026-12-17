@@ -194,7 +194,7 @@
 <ol class="steps">
 <li id="st-roots"><b>Gameplay maps.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: add the folder with your gameplay maps<span data-if="view=tp"> (in the template it's <code>/Game/ThirdPerson/Maps</code>)</span><span data-if="view=fp"> (in the template it's <code>/Game/FirstPerson/Maps</code>)</span>. Subfolders are included. Don't put the main menu map there.
 <details class="simply"><summary>If you put it simply</summary><p>The plugins save only "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps, levels of the Demo.</p></details></li>
-<li id="st-levelinfo"><b>Map names.</b> Duplicate <code>DT_AlfBerht_Core_LevelInfo</code> into your project folder, delete the demo rows and add a row for each gameplay map: the map and the name the player sees. Set the copy in <b>Core &gt; Levels &gt; Level Info Table</b>.
+<li id="st-levelinfo"><b>Map names.</b> On the first Play the editor copies <code>DT_AlfBerht_Core_LevelInfo</code> to <code>/Game/AlfBerhtsStuff/Data</code> and sets the copy in <b>Core &gt; Levels &gt; Level Info Table</b>. <span class="pill chk">to verify</span> Open the copy, delete the demo rows and add a row for each gameplay map: the map and the name the player sees. To make the copy before Play, press <b>Copy to Project</b> next to the setting.
 <span class="result">Without a row the map is shown by its file name, and the editor warns you before Play.</span></li>
 <li id="st-mainmenu"><b>Main menu.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>. Set it as the Editor Startup Map too, if you like.</li>
 <li id="st-registry"><b>Map IDs.</b> Press <b>Play</b> once on a gameplay map, or choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
@@ -238,7 +238,7 @@
 <li id="st-side-fp" data-if="menu=yes,view=fp"><b>Camera side.</b> The Invert Camera row of the Game tab works through a Spring Arm. A first person character usually has none, so the row changes nothing there.</li>
 <li id="st-sound" data-if="menu=yes"><b>Sound classes.</b> In <b>Menu System &gt; Sounds</b> press <b>Use Plugin Sound Classes</b>. It makes the sound classes of the plugin the project default ones, so the volume sliders reach every sound of the game.
 <span class="result">Project Settings &gt; Audio: Default Sound Class is <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class is <code>SC_AlfBerht_Core_Music</code>.</span></li>
-<li id="st-music" data-if="menu=yes"><b>Music (optional).</b> Duplicate <code>DT_AlfBerht_Menu_LevelMusic</code> into your project, replace the demo rows with your maps and set it in <b>Menu System &gt; Music &gt; Level Music Table</b>. See <a href="#menu-music">Music</a>.</li>
+<li id="st-music" data-if="menu=yes"><b>Music (optional).</b> The Level Music Table moves to <code>/Game/AlfBerhtsStuff/Data</code> by itself, like the Level Info Table. <span class="pill chk">to verify</span> Replace the demo rows in the copy with your maps. See <a href="#menu-music">Music</a>.</li>
 </ol>
 
 <h2 id="install-code" data-if="code=cpp">6. C++</h2>
@@ -302,7 +302,7 @@
 <tr id="core-mainmenulevel"><td>Main Menu Level</td><td>The main menu map, opened by Return to Main Menu. Empty: <code>L_AlfBerht_Core_MainMenu</code>, an empty map that opens the main menu screen of the systems in the project. Set your own map here if you want a main menu with a scene behind it. It must stay outside the Gameplay Maps Root Paths: the main menu has nothing to save.</td><td class="def">Empty</td></tr>
 <tr><td>Main Menu Player Controller Class</td><td>The controller of the main menu map. It must have <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Empty: the controller of the Menu System when it's in the project, otherwise <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Empty</td></tr>
 <tr><td>Gameplay Maps Root Paths</td><td>Folders with your gameplay maps, subfolders included. Only these maps are saved, get a LevelID and appear in the registries. Set it in every project.</td><td class="def">Empty</td></tr>
-<tr><td>Level Info Table</td><td>The names of the maps the player sees: in the save slots, in the teleport menu. See <a href="#core-levelinfo">Level Info Table</a>. Empty: every map is shown by its file name.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
+<tr><td>Level Info Table</td><td>The names of the maps the player sees: in the save slots, in the teleport menu. See <a href="#core-levelinfo">Level Info Table</a>. While it points into the plugin, the editor copies it to <code>/Game/AlfBerhtsStuff/Data</code> before Play and sets the copy here. <span class="pill chk">to verify</span> Empty: every map is shown by its file name.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
 <tr class="grp"><td colspan="3">Input</td></tr>
 <tr><td>Input Devices</td><td>Which devices the menus and the prompts react to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. The plugin then doesn't add its Mapping Contexts for the device that is off. The contexts of your game are not touched.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
 <tr><td>Gameplay Input Mode</td><td>How the game takes input while no plugin menu is open. The plugin returns to it every time its menus close, and it can't read it from your game, so set it to what your game uses. Game Only: everything goes to the game, usual for first and third person. Game and UI: the mouse can also click widgets of a HUD, usual for top-down and strategy.</td><td class="def">Game Only</td></tr>
@@ -317,6 +317,8 @@
 <tr><td>Charge Duration</td><td>Seconds a Charge key is held before the action happens, while the ring around its icon fills. One value for all actions. Menu System only.</td><td class="def">1</td></tr>
 <tr><td>Gameplay Mapping Contexts</td><td>The keyboard and mouse contexts of your game. The plugin adds them while the game is played and takes them away while a menu is open. The Key Bindings screen and the key hints read the keys of your actions from them. Only your contexts: each system adds its own.</td><td class="def">Empty</td></tr>
 <tr><td>Gameplay Gamepad Mapping Contexts</td><td>The gamepad contexts of your game. Added together with the ones above when the gamepad is allowed.</td><td class="def">Empty</td></tr>
+<tr class="grp"><td colspan="3">Style</td></tr>
+<tr><td>Rich Text Style Table</td><td>The fonts of the menus of every system. See <a href="#core-richtext">Rich Text Styles</a>. <span class="pill chk">to verify</span></td><td class="def">DT_AlfBerht_Core_RichTextStyles</td></tr>
 <tr class="grp"><td colspan="3">Level Start Fade</td></tr>
 <tr><td>Level Start Fade</td><td>The fade of New Game, Continue and Load: the screen with the menus fades out to a color, the map opens, the new map fades in. The music has its own times. Teleports and Transitions have their own fade. The fields are described in <a href="#core-fade">Fade</a>.</td><td class="def">see Fade</td></tr>
 <tr class="grp"><td colspan="3">Advanced</td></tr>
@@ -342,12 +344,13 @@
 </tbody></table></div>
 
 <h2 id="core-tables">Tables and assets</h2>
-<p>Which assets to duplicate into your project and which to leave as they are. The rule is simple: never edit an asset inside a plugin folder. An update of the plugin replaces it, and your changes are gone. Duplicate it into your project, change the copy and set the copy in the settings.</p>
+<p>Which assets to copy into your project and which to leave as they are. The rule: don't edit an asset inside a plugin folder, because an update of the plugin replaces it. Press <b>Copy to Project</b> next to the setting instead, and change the copy. See <a href="#update">Updates and your own copies</a>.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Core / Data / DataTables</td><td><b>Duplicate.</b> It holds the demo maps. Make your own and set it in Level Info Table.</td></tr>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Core / Data / DataTables</td><td><b>Moves to your project by itself</b> before Play. Then delete the demo rows in the copy and add your maps. <span class="pill chk">to verify</span></td></tr>
 <tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Core / Data / DataTables</td><td>Duplicate only to change icons or add keys.</td></tr>
+<tr><td>DT_AlfBerht_Core_RichTextStyles</td><td>Core / Data / DataTables</td><td>Copy to Project to change the fonts. See <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
 <tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Core / Data / DataTables</td><td>Duplicate only to give your own actors icons in the viewport.</td></tr>
 <tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>moved to /Game/AlfBerhtsStuff/Generated</td><td><b>Don't touch.</b> Filled by the editor.</td></tr>
 <tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Core / Input / MappingContexts</td><td>Duplicate only to change the menu keys.</td></tr>
@@ -393,6 +396,11 @@
 
 <h3 id="core-keyicons">Key Icon Table</h3>
 <p>Row structure <code>RichImageRow</code>. A row is named after the key: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Gamepad buttons need two rows, with <code>PS_</code> and <code>XB_</code> in front of the key name, for example <code>PS_Gamepad_FaceButton_Bottom</code>. The rows <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> and <code>XB_Gamepad</code> are the column headers of the Key Bindings screen. The editor lists the keys of your Mapping Contexts that have no icon before Play.</p>
+
+<h3 id="core-richtext">Rich Text Styles</h3>
+<p><code>DT_AlfBerht_Core_RichTextStyles</code>, row structure <code>RichTextStyleRow</code>. The font of the plugin menus is set here once, for all of them: the row <b>Default</b> with Font Family <code>Font_AlfBerht_Core_AryaBold_Face</code>, size 24. <span class="pill chk">to verify</span></p>
+<p>To use your own fonts, press <b>Copy to Project</b> next to <b>Core &gt; Style &gt; Rich Text Style Table</b> and change the copy: the font, its size, spacing or outline. Every <code>AlfBerht Core Rich Text Block</code> in the menus follows the table of this setting.</p>
+<p>A text with a look of its own: turn on <b>Keep Own Text Style Set</b> on its <code>AlfBerht Core Rich Text Block</code>, and it keeps the table set in the widget. The same block in your own widgets follows the setting too.</p>
 
 <h3 id="core-editoricons">Editor Icon Table</h3>
 <p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and pick the row in its <b>Icon</b>. The icons exist only in the editor.</p>
@@ -748,7 +756,7 @@
 <tr><td>Pause Menu Music Delay</td><td>Seconds in the pause menu before its music starts. Going to Load or Settings and back doesn't restart it.</td><td class="def">3</td></tr>
 <tr><td>Pause Menu Music Fade In Duration</td><td>Seconds it takes to fade in.</td><td class="def">2</td></tr>
 <tr><td>Pause Menu Music Fade Out Duration</td><td>Seconds it takes to fade out when the pause menu closes. 0: stops at once.</td><td class="def">0</td></tr>
-<tr><td>Level Music Table</td><td>The music of every gameplay map. See <a href="#menu-music">Music</a>.</td><td class="def">DT_AlfBerht_Menu_LevelMusic</td></tr>
+<tr><td>Level Music Table</td><td>The music of every gameplay map. See <a href="#menu-music">Music</a>. While it points into the plugin, the editor copies it to <code>/Game/AlfBerhtsStuff/Data</code> before Play and sets the copy here. <span class="pill chk">to verify</span></td><td class="def">DT_AlfBerht_Menu_LevelMusic</td></tr>
 <tr><td>Level Music Pause Duration</td><td>Seconds the level music takes to go silent when the pause menu opens. Then it holds and continues from the same place.</td><td class="def">0.05</td></tr>
 <tr><td>Level Music Resume Duration</td><td>Seconds it takes to come back when the pause menu closes.</td><td class="def">2</td></tr>
 <tr><td>Level Music Volume In Menus</td><td>Its volume while a menu that keeps it playing is open, such as the teleport menu.</td><td class="def">100</td></tr>
@@ -770,6 +778,8 @@
 <tr><td>Loading Screen</td><td>The look of the loading screen. See <a href="#menu-loading">Loading screen</a>. Empty: no loading screen, the screen keeps the fade color.</td><td class="def">DA_AlfBerht_Menu_LoadingScreen</td></tr>
 <tr><td>Loading Screen Show After</td><td>Seconds of loading before it appears. A short loading shows only the fade color.</td><td class="def">1</td></tr>
 <tr><td>Loading Screen Minimum Display Time</td><td>Once shown, it stays at least this long.</td><td class="def">1.5</td></tr>
+<tr class="grp"><td colspan="3">Credits</td></tr>
+<tr><td>Credits</td><td>The credits screen of the main menu. See <a href="#menu-credits">Credits</a>. Empty: the credits screen is empty. <span class="pill chk">to verify</span></td><td class="def">DA_AlfBerht_Menu_Credits</td></tr>
 <tr class="grp"><td colspan="3">Settings Menu</td></tr>
 <tr><td>Custom Settings</td><td>The settings of your game. See <a href="#menu-custom">Your own settings</a>. Empty: only the settings of the plugin.</td><td class="def">Empty</td></tr>
 <tr><td>Key Bindings Table</td><td>The actions of the Menu System on the Key Bindings screen (Pause), after those of your game and the Travel System.</td><td class="def">DT_AlfBerht_Menu_KeyBindings</td></tr>
@@ -784,7 +794,7 @@
 <tr><td>HDR Calibration Logo</td><td>The image of the HDR calibration screen: a white logo on a transparent background, square, about 1024×1024. Only its alpha is used.</td><td class="def">T_AlfBerht_Menu_Logo_1024</td></tr>
 <tr><td>Preview Frame Source</td><td>Last Manual Save: the main menu preview shows the frame of the last manual save, the pause menu shows the game. Default Frame Only: both always show the Default Preview Frame, and saves take no frame.</td><td class="def">Last Manual Save</td></tr>
 <tr><td>Default Preview Frame</td><td>The frame of the preview before the first manual save. See <a href="#menu-preview">Preview frame</a>.</td><td class="def">DA_AlfBerht_Menu_DefaultPreviewFrame</td></tr>
-<tr><td>Default Preview Frame Folder</td><td>Where the camera writes a new default frame. Editor only.</td><td class="def">Menu System / Data / DataAssets</td></tr>
+<tr><td>Default Preview Frame Folder</td><td>Where the camera writes a new default frame. Editor only. <span class="pill chk">to verify</span></td><td class="def">/Game/AlfBerhtsStuff/PreviewFrames</td></tr>
 <tr class="grp"><td colspan="3">Scene Blur</td></tr>
 <tr><td>Blur Strength</td><td>How much the world behind a menu is blurred. 0: not blurred.</td><td class="def">5</td></tr>
 <tr><td>Fade Time</td><td>Seconds the blur takes to appear and go. 0: at once.</td><td class="def">0</td></tr>
@@ -803,10 +813,10 @@
 <div class="tw"><table class="filterable">
 <thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Duplicate.</b> It holds the demo maps. Make your own and set it in Level Music Table.</td></tr>
+<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Moves to your project by itself</b> before Play. Then replace the demo rows in the copy. <span class="pill chk">to verify</span></td></tr>
 <tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Duplicate to use your colors.</td></tr>
 <tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Duplicate to use your images and tips. The demo tips are about cubes.</td></tr>
-<tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td><b>Duplicate.</b> These are the credits of the plugins, not of your game.</td></tr>
+<tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td><b>Copy to Project</b> next to Menu System &gt; Credits, and write the credits of your game. These are the credits of the plugins. <span class="pill chk">to verify</span></td></tr>
 <tr><td>DA_AlfBerht_Menu_PlaylistMainMenu, PlaylistPause, PlaylistLevel01, PlaylistLevel02</td><td>Audio / Playlists</td><td>Make your own playlists. Ours are examples.</td></tr>
 <tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Duplicate to change sounds or add events of your game.</td></tr>
 <tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Use as it is.</td></tr>
@@ -817,7 +827,7 @@
 <div class="box todo"><span class="t">To confirm before publishing</span>How to replace the main menu background and the backgrounds of slots: which widget or setting points to the BG_ assets.</div>
 
 <h3 id="menu-style">UI Style</h3>
-<p>An <code>AlfBerht Core UI Style</code> asset. Change a color here, and the menus of every system follow, the save slots and the teleport menu included. Widgets keep their own opacity, so semi-transparent panels stay semi-transparent. Fonts and text sizes are not part of the style. <a class="maplink" data-n="45"></a></p>
+<p>An <code>AlfBerht Core UI Style</code> asset. Change a color here, and the menus of every system follow, the save slots and the teleport menu included. Widgets keep their own opacity, so semi-transparent panels stay semi-transparent. Fonts are not part of the style: they come from the <a href="#core-richtext">Rich Text Styles</a> table. <a class="maplink" data-n="45"></a></p>
 <div class="tw"><table>
 <thead><tr><th>Field</th><th>What it is</th></tr></thead>
 <tbody>
@@ -825,6 +835,8 @@
 <tr><td>Custom Colors</td><td>Colors of your own, each with a name. Your widget reads one with <b>Get Style Custom Color</b> and the same name. In the plugin style there's one called "DeeperHa!". It's just a playful example name, no hidden meaning.</td></tr>
 </tbody></table></div>
 <p>A widget with <b>Override Style Colors</b> on keeps its own colors.</p>
+
+<div class="box tip"><span class="t">Tables first, widgets for the special cases</span>Colors and fonts are set in one place for every menu: colors in the UI Style, fonts in the <a href="#core-richtext">Rich Text Styles</a> table. When one widget needs something unique, give it to that widget (for colors, with <b>Override Style Colors</b> on).</div>
 
 <h3 id="menu-music">Music</h3>
 <p>A playlist is an <code>AlfBerht Menu Music Playlist</code> asset. <a class="maplink" data-n="36"></a></p>
@@ -909,11 +921,11 @@
 <h3 id="menu-credits">Credits</h3>
 <p>An <code>AlfBerht Menu Credits</code> asset: a list of Sections from top to bottom. A section has a Heading, Names (one per line) and a Note. Fill Right Heading, Right Names and Right Note to get two columns side by side. Space After is the gap before the next section. <a class="maplink" data-n="34"></a></p>
 <div class="box warn"><span class="t">Third-party sounds</span>The menu sounds of the plugin come from third-party libraries, and the credits of the plugin list them. If you keep these sounds in your game, check what their licenses ask of you.</div>
-<div class="box todo"><span class="t">To confirm before publishing</span>Where the credits asset is set: which widget or setting points to DA_AlfBerht_Menu_Credits.</div>
+<p>Set the asset in <b>Menu System &gt; Credits</b>. Your own credits widget reads it with the node <b>Get Credits</b>. <span class="pill chk">to verify</span></p>
 
 <h3 id="menu-preview">Preview frame</h3>
 <p>The settings menu shows a live preview of the picture. In the pause menu that's the game itself. In the main menu there's no game, so the preview shows a saved frame: the frame of the last manual save, or the default frame until the first one.</p>
-<p>To take your own default frame, place <code>BP_AlfBerht_Menu_DefaultPreviewCamera</code> on a map, aim it and press <b>Capture Default Preview Frame</b> in its Details. It writes the frame and sets it in the settings. Pawns and characters are always kept out of it; add other actors to <b>Hidden Actors</b>. <a class="maplink" data-n="67"></a></p>
+<p>To take your own default frame, place <code>BP_AlfBerht_Menu_DefaultPreviewCamera</code> on a map, aim it and press <b>Capture Default Preview Frame</b> in its Details. It writes the frame to <code>/Game/AlfBerhtsStuff/PreviewFrames</code> (Default Preview Frame Folder) and sets it in the settings. <span class="pill chk">to verify</span> Pawns and characters are always kept out of it; add other actors to <b>Hidden Actors</b>. <a class="maplink" data-n="67"></a></p>
 <div class="tw"><table>
 <thead><tr><th>Field of the camera</th><th>What it does</th><th>Default</th></tr></thead>
 <tbody>
@@ -948,6 +960,7 @@
 <tr><td>Get Custom Setting Value, Is Custom Setting On</td><td>Read a setting of yours.</td></tr>
 <tr><td>On Custom Setting Changed</td><td>React when the player changes it.</td></tr>
 <tr><td>Play Menu Sound</td><td>Play a row of the Menu Sound Table.</td></tr>
+<tr><td>Get Credits</td><td>The credits asset of the settings. <span class="pill chk">to verify</span></td></tr>
 <tr><td>Get Style Color, Get Style Custom Color</td><td>Colors of the UI Style for your widgets.</td></tr>
 </tbody></table></div>
 </section>
@@ -987,7 +1000,44 @@
 <li>Move or rename an asset a setting points to, and the setting follows it.</li>
 <li>The registries live in <code>/Game/AlfBerhtsStuff/Generated</code> of your project, so a plugin update doesn't replace them.</li>
 <li>The game applies some settings to the whole engine (quality, anti-aliasing, VSync, frame rate). After Play in Editor the editor gets its own values back.</li>
+<li>Saving an asset inside a plugin folder shows a warning: the change will be lost on an update. <span class="pill chk">to verify</span></li>
+<li>A <b>Copy to Project</b> button appears next to every setting that points to a DataTable or Data Asset of a plugin. <span class="pill chk">to verify</span></li>
 </ul>
+</section>
+
+<section class="page" id="update" data-title="Updates and your own copies">
+<h1>Updates and your own copies</h1>
+<p class="lead">An update of a plugin replaces everything inside its folder. So everything you set up lives in your project, and the plugins only point to it.</p>
+<div class="box todo"><span class="t">To confirm before publishing</span>The places marked <span class="pill chk">to verify</span> describe changes that are not checked in the editor yet.</div>
+<h2 id="update-rule">The rule</h2>
+<p>Don't change assets inside the plugin folders. Copy them into your project, change the copies and set the copies in the settings. Then an update brings new features and leaves your setup alone.</p>
+<details class="simply"><summary>If you put it simply</summary><p>The plugin folder is a rented flat: the owner can redo it any time. Your things are safe only in your own home, <code>/Game</code>.</p></details>
+
+<h2 id="update-copy">Copy to Project</h2>
+<p>In <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> every setting that points to a DataTable or a Data Asset of a plugin (Mapping Contexts included) has a <b>Copy to Project</b> button at the end of its row. <span class="pill chk">to verify</span></p>
+<ul>
+<li>It copies the asset to <code>/Game/AlfBerhtsStuff/Data</code>, saves the copy and sets it in the row. Nothing is overwritten: if the name is taken, the copy gets a number.</li>
+<li>Ctrl+Z puts the plugin asset back.</li>
+<li>When the row already points to an asset of your project, the button is hidden.</li>
+<li>Classes, materials and Sound Classes have no button: a copy of them changes nothing. Make a child class instead.</li>
+</ul>
+
+<h2 id="update-auto">What moves by itself</h2>
+<div class="tw"><table>
+<thead><tr><th>Asset</th><th>Where to</th><th>When</th></tr></thead>
+<tbody>
+<tr><td>Level Registry, Teleport Registry, Transition Registry</td><td><code>/Game/AlfBerhtsStuff/Generated</code></td><td>On the first rebuild</td></tr>
+<tr><td>Level Info Table, Level Music Table <span class="pill chk">to verify</span></td><td><code>/Game/AlfBerhtsStuff/Data</code></td><td>Before Play or on Tools &gt; Rebuild AlfBerht's Stuff Registries, while they point into the plugin</td></tr>
+<tr><td>Default preview frame <span class="pill chk">to verify</span></td><td><code>/Game/AlfBerhtsStuff/PreviewFrames</code></td><td>When you capture it</td></tr>
+</tbody></table></div>
+<p>A moved table is copied with all its rows, once. The table in the plugin stays as it is.</p>
+
+<h2 id="update-warn">Warning on save</h2>
+<p>Save an asset inside a plugin folder, and the editor warns you that the change will be lost on an update. Once per asset per session. <span class="pill chk">to verify</span></p>
+<p>If you really work inside the plugins, press <b>Don't Warn in This Project</b> in the warning, or turn off <b>Editor Preferences &gt; Plugins &gt; AlfBerht's Stuff &gt; Warn When Saving Plugin Assets</b>. It is stored only on your machine.</p>
+
+<h2 id="update-widgets">Fonts and colors</h2>
+<p>Colors come from the <a href="#menu-style">UI Style</a>, fonts from the <a href="#core-richtext">Rich Text Style Table</a>. Copy them to your project, and the menus of every system follow your copies. Something unique for one widget goes into a child of that widget, in your project.</p>
 </section>
 
 <section class="page" id="remove" data-title="Removing a plugin">
@@ -1042,7 +1092,7 @@
 <details class="issue"><summary>A map is shown by its file name instead of its name</summary>
 <p>It has no row in the Level Info Table. Add one, in your own copy of the table.</p></details>
 <details class="issue"><summary>My changes to a plugin table disappeared after an update</summary>
-<p>An update replaces everything inside the plugin folders. Duplicate the asset into your project, make your changes there and set the copy in the settings. See <a href="#core-tables">Tables and assets</a>.</p></details>
+<p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and change the copy. See <a href="#update">Updates and your own copies</a>.</p></details>
 <details class="issue"><summary>Before Play: a component is missing on the controller or the pawn</summary>
 <p>Add the component the message names. See <a href="#install-controller">Player Controller and Pawn</a>.</p></details>
 
@@ -1086,7 +1136,7 @@
 <li><b>Background videos:</b> MP4 (H.264) plays on Windows; other platforms support other formats.</li>
 <li><b>Output device</b> selection works on Windows.</li>
 <li><b>Gamepad model on PC</b> can't be told apart: the engine reports every gamepad as an Xbox one.</li>
-<li><b>Fonts and text sizes</b> are not part of the UI Style. Change them in the widgets.</li>
+<li><b>Fonts</b> are not part of the UI Style. The font of the menus is set in one place, the <a href="#core-richtext">Rich Text Styles</a> table.</li>
 </ul>
 <footer>© 2026 AlfBerht. All rights reserved.</footer>
 </section>

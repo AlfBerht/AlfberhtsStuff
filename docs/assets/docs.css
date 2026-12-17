@@ -153,3 +153,4 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
   #top .brand span{display:none}
 }
 @media print{#top,#nav,.pager,.filter{display:none} #wrap{display:block} section.page{display:block}}
+.pill.chk{background:#d29922;color:var(--bg)}
