@@ -6,6 +6,8 @@ The map describes version 1.0 of the plugins.
 
 **Open the map:** [English](https://alfberht.github.io/AlfberhtsStuff/en/index.html) · [Russian](https://alfberht.github.io/AlfberhtsStuff/index.html)
 
+**Read the documentation:** [English](https://alfberht.github.io/AlfberhtsStuff/docs/) · [Russian](https://alfberht.github.io/AlfberhtsStuff/docs/ru/)
+
 ## What you can do
 
 - See how the systems depend on each other. An arrow goes from the one that uses to the one that is used.
@@ -19,6 +21,7 @@ This is an overview of what the plugins do and how they are built. It is not cod
 
 - `index.html`: the map in Russian.
 - `en/index.html`: the map in English.
+- `docs/`: the documentation in English, `docs/ru/` in Russian. Styles, scripts and fonts are in `docs/assets/`.
 
 Each page is one file. The map data, the graph libraries and the fonts are all inside it. Nothing is loaded from other sites.
 

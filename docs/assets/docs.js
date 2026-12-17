@@ -1,0 +1,167 @@
+// AlfBerht's Stuff documentation: page switching, navigation, search, table filters, installation wizard.
+// Works from GitHub Pages and from a double-clicked file: nothing is fetched, everything is read from this page.
+(() => {
+  const RU = document.documentElement.lang === 'ru';
+  const T = RU ? {
+    filter: 'Фильтр по таблице', rows: n => `строк: ${n}`, none: 'Ничего не нашлось.', copy: 'Копировать', copied: 'Скопировано',
+    done: 'Готово', map: 'На схеме', prev: 'Назад', next: 'Дальше', reset: 'Сбросить отметки'
+  } : {
+    filter: 'Filter this table', rows: n => `${n} rows`, none: 'Nothing found.', copy: 'Copy', copied: 'Copied',
+    done: 'Done', map: 'On the map', prev: 'Previous', next: 'Next', reset: 'Clear the checkmarks'
+  };
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const pages = $$('section.page');
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-|-$/g, '');
+
+  // Ids for headings that have none, so every heading can be linked.
+  pages.forEach(p => $$('h2,h3,h4', p).forEach((h, i) => {
+    if (!h.id) h.id = `${p.id}-${slug(h.textContent) || i}`;
+    const a = document.createElement('a'); a.className = 'anchor'; a.href = '#' + h.id; a.textContent = '#';
+    a.setAttribute('aria-hidden', 'true'); h.append(a);
+  }));
+
+  // Links to the dependency map.
+  const MAP = document.body.dataset.map;
+  $$('a[data-map-root]').forEach(a => { a.href = MAP; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('a.maplink').forEach(a => { a.href = `${MAP}#n-${a.dataset.n}`; a.target = '_blank'; a.rel = 'noopener'; if (!a.textContent.trim()) a.textContent = T.map; });
+
+  // Navigation, built from the sections.
+  const nav = $('#nav');
+  let group = null;
+  pages.forEach(p => {
+    if (p.dataset.group && p.dataset.group !== group) {
+      group = p.dataset.group;
+      nav.insertAdjacentHTML('beforeend', `<div class="grp">${group}</div>`);
+    }
+    const a = document.createElement('a');
+    a.href = '#' + p.id; a.dataset.page = p.id;
+    const title = p.dataset.title || $('h1', p).textContent;
+    if (p.dataset.sys) { a.style.setProperty('--c', `var(--${p.dataset.sys})`); a.innerHTML = `<i class="dot"></i>`; }
+    a.append(title);
+    nav.append(a);
+    const subs = $$(':scope > h2', p);
+    if (subs.length) {
+      const d = document.createElement('div'); d.className = 'sub';
+      subs.forEach(h => { const s = document.createElement('a'); s.href = '#' + h.id; s.textContent = h.firstChild.textContent; d.append(s); });
+      nav.append(d);
+    }
+  });
+
+  // Previous / next at the end of every section.
+  pages.forEach((p, i) => {
+    const link = (q, cls, label) => q ? `<a class="${cls}" href="#${q.id}"><small>${label}</small>${q.dataset.title || $('h1', q).textContent}</a>` : '';
+    p.insertAdjacentHTML('beforeend', `<nav class="pager">${link(pages[i - 1], 'prev', T.prev)}${link(pages[i + 1], 'next', T.next)}</nav>`);
+  });
+
+  // One section at a time. The hash names a section or any element inside one.
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    let el = id && document.getElementById(id);
+    if (!el && id) el = document.getElementById(id.split('-')[0]); // a heading missing in this language: its section
+    const page = (el && el.closest('section.page')) || pages[0];
+    pages.forEach(p => p.classList.toggle('on', p === page));
+    $$('#nav > a').forEach(a => a.classList.toggle('on', a.dataset.page === page.id));
+    document.title = `${page.dataset.title || $('h1', page).textContent} · AlfBerht's Stuff`;
+    document.body.classList.remove('navOpen');
+    if (el && el !== page) { const d = el.closest('details'); if (d) d.open = true; el.scrollIntoView(); }
+    else window.scrollTo(0, 0);
+    const other = $('#lang'); if (other) other.href = other.dataset.base + location.hash;
+  }
+  addEventListener('hashchange', route);
+  $('#menuBtn').onclick = () => document.body.classList.toggle('navOpen');
+
+  // Table filters.
+  $$('table.filterable').forEach(t => {
+    const box = document.createElement('div'); box.className = 'filter';
+    box.innerHTML = `<input type="search" placeholder="${T.filter}" aria-label="${T.filter}"><small></small>`;
+    t.closest('.tw').before(box);
+    const [inp, info] = [$('input', box), $('small', box)];
+    inp.oninput = () => {
+      const words = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0, lastGroup = null, groupHit = false;
+      const rows = $$('tbody tr', t);
+      rows.forEach(r => {
+        if (r.classList.contains('grp')) { if (lastGroup) lastGroup.hidden = !groupHit && words.length > 0; lastGroup = r; groupHit = false; return; }
+        const hit = words.every(w => r.textContent.toLowerCase().includes(w));
+        r.hidden = !hit; if (hit) { shown++; groupHit = true; }
+      });
+      if (lastGroup) lastGroup.hidden = !groupHit && words.length > 0;
+      info.textContent = words.length ? T.rows(shown) : '';
+    };
+  });
+
+  // Copy buttons on code blocks.
+  $$('pre').forEach(pre => {
+    const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = T.copy;
+    b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText)
+      .then(() => { b.textContent = T.copied; setTimeout(() => b.textContent = T.copy, 1500); });
+    pre.append(b);
+  });
+
+  // Installation wizard: the choices hide the steps that do not apply; checkmarks are kept in this browser.
+  const choice = JSON.parse(store('abs-install') || '{}');
+  const opts = $$('.wizard .opt');
+  function applyWizard() {
+    opts.forEach(o => o.setAttribute('aria-pressed', String((choice[o.dataset.k] ?? o.closest('.q').dataset.def) === o.dataset.v)));
+    $$('[data-if]').forEach(el => {
+      const ok = el.dataset.if.split(',').every(c => {
+        const [k, vs] = c.split('='); const v = choice[k] ?? $(`.wizard .q[data-k="${k}"]`)?.dataset.def;
+        return vs.split('|').includes(v);
+      });
+      el.classList.toggle('hide', !ok); if (el.tagName !== 'LI') el.hidden = !ok;
+    });
+    $$('#nav .sub a').forEach(a => { const t = document.getElementById(a.hash.slice(1)); a.hidden = !!(t && t.hidden); });
+  }
+  $$('.wizard .q').forEach(q => $$('.opt', q).forEach(o => o.dataset.k = q.dataset.k));
+  opts.forEach(o => o.onclick = () => { choice[o.dataset.k] = o.dataset.v; store('abs-install', JSON.stringify(choice)); applyWizard(); });
+  applyWizard();
+  const ticks = JSON.parse(store('abs-ticks') || '{}');
+  $$('ol.steps > li[id]').forEach(li => {
+    const l = document.createElement('label'); l.className = 'check';
+    l.innerHTML = `<input type="checkbox"> ${T.done}`;
+    const c = $('input', l); c.checked = !!ticks[li.id]; li.classList.toggle('done', c.checked);
+    c.onchange = () => { ticks[li.id] = c.checked; li.classList.toggle('done', c.checked); store('abs-ticks', JSON.stringify(ticks)); };
+    li.prepend(l);
+  });
+  $$('button.reset').forEach(b => { b.textContent = T.reset; b.onclick = () => { store('abs-ticks', '{}'); $$('ol.steps .check input').forEach(c => { c.checked = false; c.closest('li').classList.remove('done'); }); }; });
+
+  // Search over headings, table rows, questions of the troubleshooting section and boxes.
+  const index = [];
+  pages.forEach(p => {
+    const where = p.dataset.title || $('h1', p).textContent;
+    $$('h2,h3,h4', p).forEach(h => index.push({ t: h.firstChild.textContent, w: where, id: h.id, x: '' }));
+    $$('tbody tr:not(.grp)', p).forEach((r, i) => {
+      const first = r.cells[0]?.textContent.trim(); if (!first) return;
+      if (!r.id) r.id = `${p.id}-row-${i}`;
+      const head = r.closest('.tw')?.previousElementSibling;
+      index.push({ t: first, w: where, id: r.id, x: r.textContent.slice(first.length, first.length + 160) });
+    });
+    $$('details.issue > summary', p).forEach((s, i) => { const d = s.parentElement; if (!d.id) d.id = `${p.id}-issue-${i}`; index.push({ t: s.textContent, w: where, id: d.id, x: d.textContent.slice(s.textContent.length, 200) }); });
+  });
+  const q = $('#q'), hits = $('#hits'); let sel = -1;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  q.oninput = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); sel = -1;
+    if (!words.length) { hits.style.display = 'none'; return; }
+    const found = index.map(e => {
+      const t = e.t.toLowerCase(), all = (e.t + ' ' + e.x + ' ' + e.w).toLowerCase();
+      if (!words.every(w => all.includes(w))) return null;
+      return { e, s: words.every(w => t.includes(w)) ? (t.startsWith(words[0]) ? 0 : 1) : 2 };
+    }).filter(Boolean).sort((a, b) => a.s - b.s).slice(0, 40);
+    hits.innerHTML = found.length ? found.map(f => `<a href="#${f.e.id}">${esc(f.e.t)}<small>${esc(f.e.w)}${f.e.x ? ' · ' + esc(f.e.x.trim().slice(0, 90)) : ''}</small></a>`).join('') : `<p>${T.none}</p>`;
+    hits.style.display = 'block';
+  };
+  q.onkeydown = e => {
+    const items = $$('a', hits);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, Math.min(items.length - 1, sel + (e.key === 'ArrowDown' ? 1 : -1))); items.forEach((a, i) => a.classList.toggle('on', i === sel)); items[sel]?.scrollIntoView({ block: 'nearest' }); }
+    if (e.key === 'Enter' && items.length) { location.hash = items[Math.max(sel, 0)].getAttribute('href'); hits.style.display = 'none'; q.blur(); }
+    if (e.key === 'Escape') { hits.style.display = 'none'; q.blur(); }
+  };
+  hits.onclick = e => { if (e.target.closest('a')) hits.style.display = 'none'; };
+  document.addEventListener('click', e => { if (!e.target.closest('#search')) hits.style.display = 'none'; });
+  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+
+  route();
+})();
