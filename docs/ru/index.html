@@ -194,7 +194,7 @@
 <ol class="steps">
 <li id="st-roots"><b>Игровые карты.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: добавьте папку с игровыми картами<span data-if="view=tp"> (в шаблоне это <code>/Game/ThirdPerson/Maps</code>)</span><span data-if="view=fp"> (в шаблоне это <code>/Game/FirstPerson/Maps</code>)</span>. Подпапки учитываются. Карту главного меню туда не кладите.
 <details class="simply"><summary>Если совсем просто</summary><p>Плагины сохраняют только «настоящие» игровые карты. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт, уровней Demo.</p></details></li>
-<li id="st-levelinfo"><b>Имена карт.</b> При первом Play редактор скопирует <code>DT_AlfBerht_Core_LevelInfo</code> в <code>/Game/AlfBerhtsStuff/Data</code> и поставит копию в <b>Core &gt; Levels &gt; Level Info Table</b>. <span class="pill chk">проверить</span> Откройте копию, удалите строки демо и добавьте строку для каждой игровой карты: карта и имя, которое видит игрок. Чтобы сделать копию до Play, нажмите <b>Copy to Project</b> рядом с настройкой.
+<li id="st-levelinfo"><b>Имена карт.</b> При первом Play редактор скопирует <code>DT_AlfBerht_Core_LevelInfo</code> в <code>/Game/AlfBerhtsStuff/Data</code> и поставит копию в <b>Core &gt; Levels &gt; Level Info Table</b>. Откройте копию, удалите строки демо и добавьте строку для каждой игровой карты: карта и имя, которое видит игрок. Чтобы сделать копию до Play, нажмите <b>Copy to Project</b> рядом с настройкой.
 <span class="result">Без строки карта показывается по имени файла, и редактор предупреждает об этом перед Play.</span></li>
 <li id="st-mainmenu"><b>Главное меню.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>. По желанию поставьте её и в Editor Startup Map.</li>
 <li id="st-registry"><b>ID карт.</b> Один раз нажмите <b>Play</b> на игровой карте или выберите <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
@@ -238,7 +238,7 @@
 <li id="st-side-fp" data-if="menu=yes,view=fp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game работает через Spring Arm. У персонажа от первого лица его обычно нет, поэтому там эта строка ничего не меняет.</li>
 <li id="st-sound" data-if="menu=yes"><b>Классы звука.</b> В <b>Menu System &gt; Sounds</b> нажмите <b>Use Plugin Sound Classes</b>. Классы звука плагина станут классами проекта по умолчанию, и ползунки громкости дотянутся до каждого звука игры.
 <span class="result">Project Settings &gt; Audio: Default Sound Class — <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class — <code>SC_AlfBerht_Core_Music</code>.</span></li>
-<li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. <span class="pill chk">проверить</span> Замените в копии строки демо своими картами. Подробнее — <a href="#menu-music">Музыка</a>.</li>
+<li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. Замените в копии строки демо своими картами. Подробнее — <a href="#menu-music">Музыка</a>.</li>
 </ol>
 
 <h2 id="install-code" data-if="code=cpp">6. C++</h2>
@@ -302,14 +302,16 @@
 <tr id="core-mainmenulevel"><td>Main Menu Level</td><td>Карта главного меню, её открывает Return to Main Menu. Пусто: <code>L_AlfBerht_Core_MainMenu</code> — пустая карта, которая открывает экран главного меню систем проекта. Поставьте свою карту, если хотите главное меню со сценой позади. Она должна быть вне Gameplay Maps Root Paths: в главном меню нечего сохранять.</td><td class="def">Пусто</td></tr>
 <tr><td>Main Menu Player Controller Class</td><td>Контроллер карты главного меню. В нём должен быть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Пусто: контроллер Menu System, если она есть в проекте, иначе <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Пусто</td></tr>
 <tr><td>Gameplay Maps Root Paths</td><td>Папки с вашими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задайте в каждом проекте.</td><td class="def">Пусто</td></tr>
-<tr><td>Level Info Table</td><td>Имена карт, которые видит игрок: в слотах сохранений, в меню телепортов. Подробнее — <a href="#core-levelinfo">Level Info Table</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. <span class="pill chk">проверить</span> Пусто: каждая карта показывается по имени файла.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
+<tr><td>Level Info Table</td><td>Имена карт, которые видит игрок: в слотах сохранений, в меню телепортов. Подробнее — <a href="#core-levelinfo">Level Info Table</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. Пусто: каждая карта показывается по имени файла.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
 <tr class="grp"><td colspan="3">Input</td></tr>
 <tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет свои Mapping Contexts. Контексты вашей игры он не трогает.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
 <tr><td>Gameplay Input Mode</td><td>Как игра принимает ввод, пока меню плагина закрыто. Плагин возвращается к нему каждый раз, когда его меню закрываются, а прочитать его из вашей игры не может — поставьте то, что использует игра. Game Only: всё идёт в игру, обычно для первого и третьего лица. Game and UI: мышь ещё и нажимает виджеты HUD, обычно для вида сверху и стратегий.</td><td class="def">Game Only</td></tr>
 <tr><td>Menu Mouse Mode</td><td>Курсор в меню. Auto: виден, только пока используется мышь. Always: виден всегда, кроме игры на геймпаде. Disabled: никогда не виден, мышь в меню ничего не делает.</td><td class="def">Auto</td></tr>
 <tr><td>Mouse Move Threshold</td><td>Сколько пикселей должна пройти мышь, чтобы забрать меню у клавиатуры или геймпада.</td><td class="def">2</td></tr>
-<tr><td>Global Mapping Context</td><td>Клавиши клавиатуры для команд меню всех систем: пауза, движение по меню, подтверждение, назад. Чтобы поменять их, продублируйте <code>IMC_AlfBerht_Core_Global</code> в свой проект и укажите копию здесь.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
+<tr><td>Global Mapping Context</td><td>Клавиши клавиатуры для команд меню всех систем, например открытия паузы. Чтобы поменять их, продублируйте <code>IMC_AlfBerht_Core_Global</code> в свой проект и укажите копию здесь.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
 <tr><td>Global Gamepad Mapping Context</td><td>То же для геймпада: чтобы поменять, продублируйте <code>IMC_AlfBerht_Core_GlobalGamepad</code>.</td><td class="def">IMC_AlfBerht_Core_GlobalGamepad</td></tr>
+<tr id="core-menuimc"><td>Menu Mapping Context</td><td>Клавиши клавиатуры и мыши для движения по меню плагинов: вверх, вниз, подтвердить, назад. Добавляется, пока открыто меню плагина. Подсказки клавиш в меню показывают его клавиши. Чтобы поменять их, нажмите <b>Copy to Project</b> и измените копию. <span class="pill chk">проверить</span></td><td class="def">IMC_AlfBerht_Core_Menu</td></tr>
+<tr><td>Menu Gamepad Mapping Context</td><td>То же для геймпада. <span class="pill chk">проверить</span></td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
 <tr><td>Key Icon Table</td><td>Иконки клавиш в подсказках и на экране Key Bindings. Подробнее — <a href="#core-keyicons">Key Icon Table</a>. Клавиша без иконки показывается по имени, и игрок не может выбрать её на экране Key Bindings. Работает только с Menu System.</td><td class="def">DT_AlfBerht_Core_InputKeyIcons</td></tr>
 <tr><td>Gamepad Icon Style</td><td>Иконки PlayStation или Xbox. Auto выбирает по платформе. На PC движок считает любой геймпад геймпадом Xbox, поэтому там Auto берёт Fallback Gamepad Icon Style. Игрок тоже может выбрать иконки в настройках.</td><td class="def">Auto</td></tr>
 <tr><td>Fallback Gamepad Icon Style</td><td>Иконки, которые Auto берёт на PC и на всех платформах, кроме PlayStation и Xbox.</td><td class="def">PlayStation</td></tr>
@@ -348,12 +350,13 @@
 <div class="tw"><table class="filterable">
 <thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
 <tbody>
-<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Core / Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом удалите в копии строки демо и добавьте свои карты. <span class="pill chk">проверить</span></td></tr>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Core / Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом удалите в копии строки демо и добавьте свои карты.</td></tr>
 <tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Core / Data / DataTables</td><td>Дублировать, только чтобы поменять иконки или добавить клавиши.</td></tr>
 <tr><td>DT_AlfBerht_Core_RichTextStyles</td><td>Core / Data / DataTables</td><td>Copy to Project, чтобы поменять шрифты. Подробнее — <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
 <tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Core / Data / DataTables</td><td>Дублировать, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
 <tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
 <tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Core / Input / MappingContexts</td><td>Дублировать, только чтобы поменять клавиши меню.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Core / Input / MappingContexts</td><td><b>Copy to Project</b> рядом с Core &gt; Input &gt; Menu Mapping Context, чтобы поменять клавиши движения по меню.</td></tr>
 <tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Core / Blueprints, Core / UI</td><td>Делать наследника, только чтобы поменять поведение или вид.</td></tr>
 <tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Core / Audio / Classes</td><td>Использовать как есть. Давайте своим звукам эти классы.</td></tr>
 </tbody></table></div>
@@ -436,6 +439,7 @@
 <tr><td>Get Level Display Name</td><td>Имя карты для игрока из Level Info Table.</td></tr>
 <tr><td>Play Menu Sound</td><td>Проигрывает строку Menu Sound Table (Menu System). Строка выбирается из списка.</td></tr>
 <tr><td>Get Style Color, Get Style Custom Color</td><td>Цвет из UI Style для ваших виджетов.</td></tr>
+<tr><td>Get Menu Mapping Context</td><td>Контекст движения по меню из настроек. С Gamepad — контекст геймпада. <span class="pill chk">проверить</span></td></tr>
 <tr><td>Is Gameplay Map, Is Player Pawn</td><td>Игровая ли это карта; пешка ли это игрока.</td></tr>
 <tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
 <tr><td>AlfBerht Core Editor Icon</td><td>Иконка вашего актёра во вьюпорте.</td></tr>
@@ -613,6 +617,10 @@
 <tr><td>Fade</td><td>Затемнение при перемещении от этого телепорта. См. <a href="#core-fade">Fade</a>.</td><td class="def">см. Fade</td></tr>
 </tbody></table></div>
 
+<h3 id="travel-menu">Своё меню телепортов</h3>
+<p>Продублируйте <code>WB_AlfBerht_Travel_TeleportMenu</code> в свой проект, измените копию и укажите её в <b>Travel System &gt; Screens &gt; Teleport Menu Class</b>. Teleport открывает её нодой <b>Create Teleport Menu</b> и сообщает, из какого телепорта её открыли, поэтому меню отметит его в списке. <a class="maplink" data-n="98"></a> <span class="pill chk">проверить</span></p>
+<p>Меню, сделанному с нуля, нужен интерфейс <code>AlfBerht Travel Teleport Menu</code> в Class Settings &gt; Interfaces. В его событии <b>Set Current Teleport</b> сохраните Teleport ID: оно приходит до Construct. В копии меню плагина интерфейс уже есть.</p>
+
 <h2 id="travel-transition">Переход</h2>
 <p><code>BP_AlfBerht_Travel_Transition</code>. Его коробка — Entry, его точка прибытия — Exit. <a class="maplink" data-n="92"></a></p>
 <div class="tw"><table>
@@ -644,6 +652,8 @@
 <tr><td>Interaction Gamepad Mapping Context</td><td>То же для геймпада.</td><td class="def">IMC_AlfBerht_Travel_InteractionGamepad</td></tr>
 <tr><td>Interaction Prompt Table</td><td>Тексты подсказок. Подробнее — <a href="#travel-prompts">Подсказки</a>. Обязательна, как только на картах есть телепорты или переходы.</td><td class="def">DT_AlfBerht_Travel_InteractionPrompts</td></tr>
 <tr><td>Key Bindings Table</td><td>Действия Travel System на экране Key Bindings, после действий вашей игры. Пусто: Interact нет на этом экране, и он всегда использует клавиши своего Mapping Context.</td><td class="def">DT_AlfBerht_Travel_KeyBindings</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr><td>Teleport Menu Class</td><td>Меню телепортов, которое открывает Teleport. Чтобы поменять его, продублируйте <code>WB_AlfBerht_Travel_TeleportMenu</code> в свой проект и укажите копию здесь. Подробнее — <a href="#travel-menu">Своё меню телепортов</a>. Пусто: Play не запустится. <span class="pill chk">проверить</span></td><td class="def">WB_AlfBerht_Travel_TeleportMenu</td></tr>
 <tr class="grp"><td colspan="3">Advanced</td></tr>
 <tr><td>Teleport Registry Table</td><td>Все телепорты всех игровых карт. Заполняется редактором и переезжает в <code>/Game/AlfBerhtsStuff/Generated</code>, как Level Registry.</td><td class="def">создаётся сама</td></tr>
 <tr><td>Transition Registry Table</td><td>То же для переходов.</td><td class="def">создаётся сама</td></tr>
@@ -687,6 +697,8 @@
 <tr><td>Discover Teleport</td><td>Сделать телепорт известным без визита, например после квеста. Есть и вариант со ссылкой — для телепорта на другой карте.</td></tr>
 <tr><td>Is Teleport Discovered</td><td>Знает ли его игрок.</td></tr>
 <tr><td>Are Interaction Prompts Shown</td><td>Включил ли игрок подсказки.</td></tr>
+<tr><td>Create Teleport Menu</td><td>У Teleport: создаёт меню из Teleport Menu Class для игрока и сообщает ему этот телепорт. Не открывает его. <span class="pill chk">проверить</span></td></tr>
+<tr><td>Set Current Teleport</td><td>Событие интерфейса <code>AlfBerht Travel Teleport Menu</code>: телепорт, из которого открыли меню. <span class="pill chk">проверить</span></td></tr>
 </tbody></table></div>
 </section>
 
@@ -742,6 +754,7 @@
 <tbody>
 <tr class="grp"><td colspan="3">Style</td></tr>
 <tr><td>UI Style</td><td>Цвета меню всех систем. Подробнее — <a href="#menu-style">UI Style</a>. Пусто: каждый виджет остаётся со своими цветами.</td><td class="def">DA_AlfBerht_Menu_UIStyle</td></tr>
+<tr><td>Teleport Entry Background</td><td>Фон записей меню телепортов Travel System. Подробнее — <a href="#core-backgrounds">Backgrounds</a>. Пусто: у каждой записи остаётся фон, заданный в ней самой. <span class="pill chk">проверить</span></td><td class="def">BG_AlfBerht_Menu_TeleportEntry</td></tr>
 <tr class="grp"><td colspan="3">Music</td></tr>
 <tr><td>Main Menu Playlist</td><td>Музыка главного меню. Начинается заново при открытии главного меню и играет дальше через Load, Settings и титры.</td><td class="def">DA_AlfBerht_Menu_PlaylistMainMenu</td></tr>
 <tr><td>Main Menu Music Delay</td><td>Секунды до её начала.</td><td class="def">0</td></tr>
@@ -755,7 +768,7 @@
 <tr><td>Pause Menu Music Delay</td><td>Секунды в паузе до начала её музыки. Переход в Load или Settings и обратно её не перезапускает.</td><td class="def">3</td></tr>
 <tr><td>Pause Menu Music Fade In Duration</td><td>Сколько секунд она нарастает.</td><td class="def">2</td></tr>
 <tr><td>Pause Menu Music Fade Out Duration</td><td>Сколько секунд она затихает, когда пауза закрывается. 0: останавливается сразу.</td><td class="def">0</td></tr>
-<tr><td>Level Music Table</td><td>Музыка каждой игровой карты. Подробнее — <a href="#menu-music">Музыка</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. <span class="pill chk">проверить</span></td><td class="def">DT_AlfBerht_Menu_LevelMusic</td></tr>
+<tr><td>Level Music Table</td><td>Музыка каждой игровой карты. Подробнее — <a href="#menu-music">Музыка</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда.</td><td class="def">DT_AlfBerht_Menu_LevelMusic</td></tr>
 <tr><td>Level Music Pause Duration</td><td>Сколько секунд музыка уровня затихает, когда открывается пауза. Потом она стоит и продолжается с того же места.</td><td class="def">0.05</td></tr>
 <tr><td>Level Music Resume Duration</td><td>Сколько секунд она возвращается, когда пауза закрывается.</td><td class="def">2</td></tr>
 <tr><td>Level Music Volume In Menus</td><td>Её громкость, пока открыто меню, при котором она продолжает играть, например меню телепортов.</td><td class="def">100</td></tr>
@@ -779,6 +792,9 @@
 <tr><td>Loading Screen Minimum Display Time</td><td>Появившись, он держится не меньше этого времени.</td><td class="def">1.5</td></tr>
 <tr class="grp"><td colspan="3">Credits</td></tr>
 <tr><td>Credits</td><td>Экран титров главного меню. Подробнее — <a href="#menu-credits">Титры</a>. Пусто: экран титров пустой. <span class="pill chk">проверить</span></td><td class="def">DA_AlfBerht_Menu_Credits</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr id="menu-screens"><td>Settings Screen Class</td><td>Экран настроек, который открывается из главного меню и из паузы. Чтобы поменять его, продублируйте <code>WB_AlfBerht_Menu_Settings</code> в свой проект и укажите копию здесь. <span class="pill chk">проверить</span></td><td class="def">WB_AlfBerht_Menu_Settings</td></tr>
+<tr><td>Credits Screen Class</td><td>Экран титров главного меню. Чтобы поменять его, продублируйте <code>WB_AlfBerht_Menu_Credits</code> и укажите копию здесь. Содержимое задаётся в Credits, а не в экране. <span class="pill chk">проверить</span></td><td class="def">WB_AlfBerht_Menu_Credits</td></tr>
 <tr class="grp"><td colspan="3">Settings Menu</td></tr>
 <tr><td>Custom Settings</td><td>Настройки вашей игры. Подробнее — <a href="#menu-custom">Ваши собственные настройки</a>. Пусто: только настройки плагина.</td><td class="def">Пусто</td></tr>
 <tr><td>Key Bindings Table</td><td>Действия Menu System на экране Key Bindings (Pause), после действий вашей игры и Travel System.</td><td class="def">DT_AlfBerht_Menu_KeyBindings</td></tr>
@@ -812,7 +828,7 @@
 <div class="tw"><table class="filterable">
 <thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
 <tbody>
-<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом замените в копии строки демо. <span class="pill chk">проверить</span></td></tr>
+<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом замените в копии строки демо.</td></tr>
 <tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои цвета.</td></tr>
 <tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои картинки и советы. Советы демо — про кубы.</td></tr>
 <tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td><b>Copy to Project</b> рядом с Menu System &gt; Credits — и напишите титры своей игры. Это титры плагинов. <span class="pill chk">проверить</span></td></tr>
@@ -820,7 +836,7 @@
 <tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Дублировать, чтобы поменять звуки или добавить события своей игры.</td></tr>
 <tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Использовать как есть.</td></tr>
 <tr><td>DA_AlfBerht_Menu_DefaultPreviewFrame</td><td>Data / DataAssets</td><td>Снимите свой кадр камерой превью.</td></tr>
-<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Фоны главного меню, слотов сохранений и записей телепортов. Дублировать, чтобы поставить свою картинку или видео. Подробнее — <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
+<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Фоны главного меню, слотов сохранений и записей телепортов. Дублировать, чтобы поставить свою картинку или видео. Записи телепортов берут фон из <b>Style &gt; Teleport Entry Background</b>. Подробнее — <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
 <tr><td>Ассет Custom Settings</td><td>—</td><td>Создайте свой. Подробнее — <a href="#menu-custom">Ваши собственные настройки</a>.</td></tr>
 </tbody></table></div>
 <div class="box todo"><span class="t">Уточнить до публикации</span>Как заменить фон главного меню и фоны слотов: какой виджет или настройка указывает на ассеты BG_.</div>
@@ -920,7 +936,7 @@
 <h3 id="menu-credits">Титры</h3>
 <p>Ассет <code>AlfBerht Menu Credits</code>: список Sections сверху вниз. У секции есть Heading, Names (по одному на строку) и Note. Заполните Right Heading, Right Names и Right Note, чтобы получить две колонки рядом. Space After — отступ до следующей секции. <a class="maplink" data-n="34"></a></p>
 <div class="box warn"><span class="t">Сторонние звуки</span>Звуки меню плагина взяты из сторонних библиотек, и титры плагина их упоминают. Если оставляете эти звуки в своей игре, проверьте, чего требуют их лицензии.</div>
-<p>Ассет задаётся в <b>Menu System &gt; Credits</b>. Ваш собственный виджет титров читает его нодой <b>Get Credits</b>. <span class="pill chk">проверить</span></p>
+<p>Ассет задаётся в <b>Menu System &gt; Credits</b>. Экран титров читает его нодой <b>Get Credits</b>. Чтобы поменять сам экран, продублируйте <code>WB_AlfBerht_Menu_Credits</code> и укажите копию в <b>Screens &gt; Credits Screen Class</b>. <span class="pill chk">проверить</span></p>
 
 <h3 id="menu-preview">Кадр превью</h3>
 <p>Меню настроек показывает живое превью картинки. В паузе это сама игра. В главном меню игры нет, поэтому превью показывает сохранённый кадр: кадр последнего ручного сохранения или кадр по умолчанию до первого сохранения.</p>
@@ -936,6 +952,7 @@
 <p>Если сохранённый кадр выглядит отзеркаленным, включите <b>Mirror Saved Frame Horizontally</b> или <b>Vertically</b> в <code>BP_AlfBerht_Menu_SettingsPreview</code> (в его наследнике в вашем проекте, указанном в Settings Preview Class).</p>
 
 <h2 id="menu-keys">Клавиши меню</h2>
+<p>Клавиши движения по меню (вверх, вниз, подтвердить, назад) задаются в <a href="#core-menuimc">Core &gt; Input &gt; Menu Mapping Context</a>. Клавиши ниже заданы внутри экранов: чтобы поменять их, измените свою копию экрана. <span class="pill chk">проверить</span></p>
 <div class="tw"><table>
 <thead><tr><th>Действие</th><th>Клавиатура</th><th>Геймпад</th></tr></thead>
 <tbody>
@@ -961,6 +978,7 @@
 <tr><td>Play Menu Sound</td><td>Проиграть строку Menu Sound Table.</td></tr>
 <tr><td>Get Credits</td><td>Ассет титров из настроек. <span class="pill chk">проверить</span></td></tr>
 <tr><td>Get Style Color, Get Style Custom Color</td><td>Цвета UI Style для ваших виджетов.</td></tr>
+<tr><td>Get Settings Screen Class, Get Credits Screen Class</td><td>Экраны из настроек, чтобы открывать их из своих меню. <span class="pill chk">проверить</span></td></tr>
 </tbody></table></div>
 </section>
 
@@ -999,21 +1017,23 @@
 <li>Перенесите или переименуйте ассет, на который указывает настройка, — настройка последует за ним.</li>
 <li>Реестры живут в <code>/Game/AlfBerhtsStuff/Generated</code> вашего проекта, поэтому обновление плагина их не заменит.</li>
 <li>Часть настроек игра применяет ко всему движку (качество, сглаживание, VSync, частота кадров). После Play in Editor редактор получает свои значения обратно.</li>
-<li>При сохранении ассета внутри папки плагина появляется предупреждение: изменение пропадёт при обновлении. <span class="pill chk">проверить</span></li>
-<li>У каждой настройки, которая указывает на DataTable или Data Asset плагина, есть кнопка <b>Copy to Project</b>. <span class="pill chk">проверить</span></li>
+<li>При сохранении ассета внутри папки плагина появляется предупреждение: изменение пропадёт при обновлении.</li>
+<li>У каждой настройки, которая указывает на DataTable или Data Asset плагина, есть кнопка <b>Copy to Project</b>.</li>
+<li>Level Info Table и Level Music Table переезжают в <code>/Game/AlfBerhtsStuff/Data</code>, пока указывают в плагин.</li>
+<li>Когда плагин сам меняет настройку, он записывает в <code>DefaultGame.ini</code> только её.</li>
 </ul>
 </section>
 
 <section class="page" id="update" data-title="Обновления и свои копии">
 <h1>Обновления и свои копии</h1>
 <p class="lead">Обновление плагина заменяет всё внутри его папки. Поэтому всё, что вы настроили, живёт в вашем проекте, а плагины только на это указывают.</p>
-<div class="box todo"><span class="t">Уточнить до публикации</span>Места с пометкой <span class="pill chk">проверить</span> описывают изменения, которые ещё не проверены в редакторе.</div>
+<div class="box todo"><span class="t">Уточнить до публикации</span>Места с пометкой <span class="pill chk">проверить</span> ещё не проверены в редакторе.</div>
 <h2 id="update-rule">Правило</h2>
 <p>Не меняйте ассеты внутри папок плагинов. Копируйте их в свой проект, меняйте копии и указывайте копии в настройках. Тогда обновление принесёт новое и не тронет вашу настройку.</p>
 <details class="simply"><summary>Если совсем просто</summary><p>Папка плагина — съёмная квартира: хозяин может переделать её в любой момент. Ваши вещи в безопасности только у вас дома, в <code>/Game</code>.</p></details>
 
 <h2 id="update-copy">Copy to Project</h2>
-<p>В <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> у каждой настройки, которая указывает на DataTable или Data Asset плагина (включая Mapping Contexts), в конце строки есть кнопка <b>Copy to Project</b>. <span class="pill chk">проверить</span></p>
+<p>В <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> у каждой настройки, которая указывает на DataTable или Data Asset плагина (включая Mapping Contexts), в конце строки есть кнопка <b>Copy to Project</b>.</p>
 <ul>
 <li>Она копирует ассет в <code>/Game/AlfBerhtsStuff/Data</code>, сохраняет копию и ставит её в строку. Ничего не перезаписывается: если имя занято, копия получает номер.</li>
 <li>Ctrl+Z возвращает ассет плагина.</li>
@@ -1026,17 +1046,31 @@
 <thead><tr><th>Ассет</th><th>Куда</th><th>Когда</th></tr></thead>
 <tbody>
 <tr><td>Level Registry, Teleport Registry, Transition Registry</td><td><code>/Game/AlfBerhtsStuff/Generated</code></td><td>При первой пересборке</td></tr>
-<tr><td>Level Info Table, Level Music Table <span class="pill chk">проверить</span></td><td><code>/Game/AlfBerhtsStuff/Data</code></td><td>Перед Play или по Tools &gt; Rebuild AlfBerht's Stuff Registries, пока они указывают в плагин</td></tr>
+<tr><td>Level Info Table, Level Music Table</td><td><code>/Game/AlfBerhtsStuff/Data</code></td><td>Перед Play или по Tools &gt; Rebuild AlfBerht's Stuff Registries, пока они указывают в плагин</td></tr>
 <tr><td>Кадр превью по умолчанию <span class="pill chk">проверить</span></td><td><code>/Game/AlfBerhtsStuff/PreviewFrames</code></td><td>Когда вы его снимаете</td></tr>
 </tbody></table></div>
 <p>Таблица переезжает один раз и со всеми строками. Таблица в плагине остаётся как есть.</p>
 
 <h2 id="update-warn">Предупреждение при сохранении</h2>
-<p>Сохраните ассет внутри папки плагина — редактор предупредит, что изменение пропадёт при обновлении. Один раз на ассет за сессию. <span class="pill chk">проверить</span></p>
+<p>Сохраните ассет внутри папки плагина — редактор предупредит, что изменение пропадёт при обновлении. Один раз на ассет за сессию.</p>
 <p>Если вы правда работаете внутри плагинов, нажмите в предупреждении <b>Don't Warn in This Project</b> или выключите <b>Editor Preferences &gt; Plugins &gt; AlfBerht's Stuff &gt; Warn When Saving Plugin Assets</b>. Это хранится только на вашем компьютере.</p>
 
-<h2 id="update-widgets">Шрифты и цвета</h2>
-<p>Цвета берутся из <a href="#menu-style">UI Style</a>, шрифты — из <a href="#core-richtext">Rich Text Style Table</a>. Скопируйте их в проект, и меню всех систем последуют за вашими копиями. Что-то особое для одного виджета делается в наследнике этого виджета, в вашем проекте.</p>
+<h2 id="update-widgets">Шрифты, цвета и экраны</h2>
+<p>Цвета берутся из <a href="#menu-style">UI Style</a>, шрифты — из <a href="#core-richtext">Rich Text Style Table</a>. Скопируйте их в проект, и меню всех систем последуют за вашими копиями.</p>
+<p>Что-то особое для одного экрана делается в своей копии этого экрана. Продублируйте экран в свой проект, измените его и укажите копию в его настройке:</p>
+<div class="tw"><table>
+<thead><tr><th>Экран</th><th>Настройка</th></tr></thead>
+<tbody>
+<tr><td>Главное меню, пауза, сохранение, загрузка</td><td><a href="#save-settings">Save System &gt; Screens</a></td></tr>
+<tr><td>Настройки, титры</td><td><a href="#menu-screens">Menu System &gt; Screens</a> <span class="pill chk">проверить</span></td></tr>
+<tr><td>Меню телепортов</td><td><a href="#travel-menu">Travel System &gt; Screens</a> <span class="pill chk">проверить</span></td></tr>
+<tr><td>Диалог</td><td><a href="#core-settings">Core &gt; Advanced &gt; Modal Dialog Class</a></td></tr>
+</tbody></table></div>
+<p>Дочерний Blueprint экрана меняет его логику и Class Defaults, но не разметку: дерево виджетов родителя в наследнике не меняется. Для внешнего вида нужна копия.</p>
+<p>Клавиши движения по меню: <b>Copy to Project</b> рядом с <a href="#core-menuimc">Core &gt; Input &gt; Menu Mapping Context</a>. <span class="pill chk">проверить</span></p>
+
+<h2 id="update-ini">Ваши настройки в DefaultGame.ini</h2>
+<p>Настройки плагинов хранятся в <code>Config/DefaultGame.ini</code> вашего проекта. Туда записываются только настройки, которые изменили вы или плагин. Остальные берут значение по умолчанию из плагина, поэтому новое значение по умолчанию приходит вместе с обновлением.</p>
 </section>
 
 <section class="page" id="remove" data-title="Удаление плагина">
@@ -1114,6 +1148,9 @@
 <p>Игрок у него ещё не был. Включите <b>Discovered At Start</b> или вызовите <b>Discover Teleport</b>. Если вы только что его поставили, сохраните карту.</p></details>
 <details class="issue"><summary>Игрок приземляется обратно в переход и уезжает снова</summary>
 <p>Точка прибытия внутри зоны перехода без взаимодействия. Проверка перед Play об этом сообщает: вынесите точку прибытия из зоны.</p></details>
+
+<details class="issue"><summary>Меню телепортов не отмечает телепорт, из которого его открыли</summary>
+<p>У вашего меню нет интерфейса <code>AlfBerht Travel Teleport Menu</code>, и Output Log об этом предупреждает. Добавьте его в Class Settings &gt; Interfaces и обработайте <b>Set Current Teleport</b>. Подробнее — <a href="#travel-menu">Своё меню телепортов</a>. <span class="pill chk">проверить</span></p></details>
 
 <h2 id="trouble-sound">Звук и картинка</h2>
 <details class="issue"><summary>Ползунок громкости не меняет какой-то звук</summary>
