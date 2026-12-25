@@ -1,0 +1,196 @@
+/* AlfBerht's Stuff documentation. Near-black background, as on the AlfBerht Patreon page; accents are the frame colors of the map.
+   Pill-like controls share one corner radius (--round) so they all have the same shape. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0a; --inset:#000000; --panel:#111111; --panel2:#181818; --chip:#1e1e1e;
+  --line:#2c2c2c; --ink:#f2f5f5; --body:#d6dada; --soft:#8c9393;
+  --accent:#c3a6f0; --glow:#c3a6f08c; --todo:#d29922; --round:6px;
+  --core:#F28B82; --save:#A6D8B4; --travel:#EEE8C8; --menu:#8FC7D6; --demo:#C9D1D1; --lite:#E8A9CF;
+  --sys:var(--accent);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+/* --top-h is the height of the top bar, set by docs.js: on a narrow screen the bar takes several rows. */
+html{--top-h:57px;scroll-padding-top:calc(var(--top-h) + 27px)}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink);font-weight:600;line-height:1.2}
+h1{text-shadow:0 0 14px color-mix(in srgb,var(--sys) 45%,transparent)}
+/* Main numbered parts of a section. The Roman number lives in data-num, so the text of the heading stays clean for the menu and the search. */
+h2[data-num]::before{content:attr(data-num) ". "}
+/* Links use a pastel version of the section color: half of it mixed with white. */
+a{color:color-mix(in srgb,var(--sys) 50%,#ffffff);text-underline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,kbd{font-family:var(--mono);font-size:.86em}
+/* Long names and paths break only where docs.js put a break point (after "/" and "_"); mid-word only as a last resort. */
+code{background:var(--chip);padding:.1em .4em;border-radius:6px;color:var(--ink);overflow-wrap:break-word}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.05em .45em;color:var(--ink)}
+pre{position:relative;background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font:13.5px/1.5 var(--mono)}
+pre code{background:none;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Top bar */
+#top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 20px;background:var(--inset);border-bottom:1px solid var(--panel2)}
+#top .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+#top .brand b{font:600 20px "Space Grotesk",Inter,sans-serif}
+#top .brand span{color:var(--soft);font-size:13px}
+#menuBtn{display:none;border:1px solid var(--line);background:var(--panel);border-radius:8px;height:36px;padding:0 12px}
+#search{position:relative;margin-left:auto;width:min(380px,100%)}
+#q{width:100%;height:38px;border-radius:var(--round);border:1px solid var(--line);padding:0 16px;background:var(--bg);color:var(--ink);font-size:15px}
+#q:focus{border-color:var(--accent);outline:none}
+#hits{position:absolute;top:44px;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;max-height:65vh;overflow:auto;display:none;box-shadow:0 12px 40px #0008}
+#hits a{display:block;padding:8px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+/* The mouse and the arrow keys move the same mark, so there is never a second one: see the search in docs.js. */
+#hits a.on{background:var(--panel2)}
+#hits small{display:block;color:var(--soft);font-size:12px}
+#hits p{margin:0;padding:12px 14px;color:var(--soft)}
+/* Light pill buttons, like the buttons on Patreon */
+.topLink{white-space:nowrap;border:1px solid var(--ink);background:var(--ink);border-radius:var(--round);height:36px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;color:var(--bg);font-size:14px;font-weight:600}
+
+/* Layout */
+#wrap{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:calc(100vh - var(--top-h))}
+#nav{position:sticky;top:var(--top-h);height:calc(100vh - var(--top-h));overflow:auto;background:var(--inset);border-right:1px solid var(--panel2);padding:16px 10px 40px}
+#nav a{display:block;padding:5px 12px;border-radius:8px;text-decoration:none;color:var(--body);font-size:14.5px;border-left:3px solid transparent}
+#nav a.on{background:var(--panel);color:var(--ink);border-left-color:var(--c,var(--accent))}
+#nav .grp{margin:18px 12px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+#nav .sub{margin:2px 0 6px 12px;display:none}
+#nav .sub a{font-size:13.5px;padding:3px 12px;color:var(--soft)}
+#nav a.on + .sub{display:block}
+#nav i.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+main{padding:28px clamp(18px,4vw,56px) 80px;max-width:1080px}
+
+/* Sections: one is shown at a time */
+section.page{display:none}
+section.page.on{display:block}
+section.page > h1{font-size:clamp(30px,4vw,42px);margin:4px 0 12px}
+.lead{font-size:18px;color:var(--ink);margin:6px 0 22px}
+section.page h2{font-size:26px;margin:44px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+section.page h3{font-size:19px;margin:30px 0 8px}
+section.page h4{font-size:16px;margin:22px 0 6px}
+/* A dot in the system color, like the dots of the side menu. Centered on the first line, so a wrapped title keeps it in place. */
+section.page[data-sys] > h1{position:relative;padding-left:28px;color:var(--sys)}
+section.page[data-sys] > h1::before{content:"";position:absolute;left:0;top:calc(.6em - 7px);width:14px;height:14px;border-radius:50%;background:var(--sys)}
+section[data-sys=core]{--sys:var(--core)} section[data-sys=save]{--sys:var(--save)}
+section[data-sys=travel]{--sys:var(--travel)} section[data-sys=menu]{--sys:var(--menu)} section[data-sys=demo]{--sys:var(--demo)} section[data-sys=lite]{--sys:var(--lite)}
+.anchor{opacity:0;margin-left:8px;text-decoration:none;color:var(--soft);font-weight:400}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+
+/* Boxes */
+.box{position:relative;background:var(--panel);border:1px solid color-mix(in srgb,var(--c,var(--line)) 50%,transparent);border-radius:12px;padding:12px 16px 12px 20px;margin:16px 0}
+.box::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--c,var(--line));box-shadow:0 0 8px var(--c,transparent)}
+.box > :first-child{margin-top:0} .box > :last-child{margin-bottom:0}
+.box .t{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
+/* Hints take the color of their section: the system color in a plugin section, the accent in the general ones. */
+.note,.warn,.tip{--c:var(--sys)} .todo{--c:var(--todo)}
+details.simply{background:var(--panel);border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:10px;margin:14px 0;padding:0 16px}
+/* The focus ring goes around the whole block, not as a square around the summary line. */
+details.simply > summary:focus-visible{outline:none}
+details.simply:has(> summary:focus-visible){outline:2px solid var(--sys);outline-offset:2px}
+details.simply > summary{cursor:pointer;padding:10px 0;color:var(--sys);font-weight:600;list-style:none}
+details.simply > summary::before{content:"+ ";font-family:var(--mono)}
+details.simply[open] > summary::before{content:"\2212 "}
+details.simply[open]{padding-bottom:12px}
+details.simply > summary::-webkit-details-marker{display:none}
+.maplink{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:var(--round);padding:1px 10px;text-decoration:none;color:var(--soft);vertical-align:2px;margin-left:6px;white-space:nowrap}
+.maplink::before{content:"";width:8px;height:8px;border-radius:2px;border:1.5px solid var(--sys)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{position:relative;display:block;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c,var(--line));border-radius:12px;padding:14px 16px 60px;text-decoration:none;color:var(--body)}
+/* Only the first <b> is the card title; a <b> inside the text stays inline. */
+.card > b:first-child{display:block;color:var(--ink);font:600 17px "Space Grotesk",Inter,sans-serif;margin-bottom:4px}
+.card b{color:var(--ink)}
+/* The plugin line is pinned to the bottom with room for two lines, so it starts at the same height in every card of a row. */
+.card small{position:absolute;left:16px;right:16px;bottom:12px;height:36px;font-size:13px;line-height:18px;color:var(--soft)}
+/* One card with a note next to it, for what stands apart from the plugins (Demo Content, Lite). */
+.duo{display:grid;grid-template-columns:minmax(230px,1fr) 3fr;gap:20px;align-items:center;margin:14px 0}
+.duo p{margin:8px 0}
+/* Fixed font, height and line box: otherwise a pill takes the font of the heading or table cell it sits in and changes shape. */
+.pill{display:inline-flex;align-items:center;height:20px;padding:0 8px;font:600 12px/1 Inter,system-ui,sans-serif;border-radius:var(--round);background:var(--chip);color:var(--ink);vertical-align:middle;letter-spacing:0;text-shadow:none}
+/* Marks and pressed buttons: a see-through tint with a bright outline instead of a solid fill. */
+.pill.full,.pill.chk{background:color-mix(in srgb,var(--c) 7%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--c)}
+.pill.full{--c:var(--sys)} .pill.chk{--c:var(--todo)}
+
+/* Tables */
+.tw{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--ink);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:#ffffff05}
+td:first-child{color:var(--ink);font-weight:500}
+td.def,td.c{white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--soft)}
+table.cmp td:not(:first-child),table.cmp th:not(:first-child){text-align:center;white-space:nowrap}
+.star{color:var(--sys);letter-spacing:2px}
+.no{color:var(--soft)}
+.filter{display:flex;align-items:center;gap:10px;margin:14px 0 -4px}
+.filter input{width:min(320px,100%);height:34px;border-radius:var(--round);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:14px}
+.filter small{color:var(--soft)}
+tr.grp td{background:var(--panel)!important;color:var(--sys);font-weight:600;font-family:"Space Grotesk",Inter,sans-serif}
+
+/* Installation wizard */
+.wizard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0}
+.wizard .q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.wizard .q > span{min-width:150px;color:var(--soft);font-size:14px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:var(--round);padding:4px 14px;font-size:14px}
+.opt[aria-pressed=true]{background:color-mix(in srgb,var(--sys) 7%,transparent);border-color:color-mix(in srgb,var(--sys) 50%,transparent);color:var(--sys);font-weight:600}
+ol.steps{list-style:none;padding:0;counter-reset:s}
+ol.steps > li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 58px;margin:10px 0}
+ol.steps > li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--ink);display:grid;place-items:center;font:600 14px "Space Grotesk",Inter,sans-serif}
+ol.steps > li.done{opacity:.6}
+ol.steps > li.done::before{content:"\2713";background:color-mix(in srgb,var(--sys) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sys) 50%,transparent);color:var(--sys)}
+ol.steps li.hide{display:none}
+ol.steps > li > b:first-child{color:var(--ink)}
+.check{float:right;margin:0 0 6px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;cursor:pointer}
+/* The expected result of a step: a soft pastel color, calmer than the accent. */
+.result{display:block;margin-top:6px;color:var(--travel);font-size:14.5px}
+.result::before{content:"\2192  "}
+.reset{border:1px solid var(--line);background:var(--bg);border-radius:var(--round);padding:4px 14px;font-size:13px;color:var(--soft)}
+
+/* Copy button */
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:12px;padding:2px 8px;color:var(--soft)}
+
+/* Troubleshooting */
+details.issue{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+details.issue > summary{cursor:pointer;padding:11px 0;color:var(--ink);font-weight:500;list-style:none}
+/* The same + and − as "If you put it simply". */
+details.issue > summary::before{content:"+ ";font-family:var(--mono);color:var(--sys)}
+details.issue[open] > summary::before{content:"\2212 "}
+details.issue > summary::-webkit-details-marker{display:none}
+details.issue[open]{padding-bottom:12px}
+
+/* Prev / next */
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:block;max-width:48%;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}
+.pager a small{display:block;color:var(--soft)}
+.pager a.next{margin-left:auto;text-align:right}
+footer{color:var(--soft);font-size:13px;margin-top:40px}
+
+/* Only for a real mouse: on a touch screen a tapped link or button would stay highlighted. */
+@media (hover:hover){
+  a:hover{color:var(--ink)}
+  .topLink:hover{background:#ffffff;border-color:#ffffff;color:var(--bg);box-shadow:0 0 14px var(--glow)}
+  #nav a:hover{background:var(--panel)}
+  #nav .sub a:hover{color:var(--ink)}
+  h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
+  .maplink:hover{border-color:var(--sys);color:var(--ink)}
+  .card:hover{border-color:var(--c,var(--accent));color:var(--body);box-shadow:0 0 18px -4px var(--c,var(--accent))}
+  .copy:hover{color:var(--ink)}
+  .pager a:hover{border-color:var(--sys)}
+  .opt:hover,.reset:hover,#menuBtn:hover{border-color:var(--ink);color:var(--ink)}
+  .opt[aria-pressed=true]:hover{border-color:var(--sys);color:var(--sys)}
+  details.issue:hover,details.simply:hover{border-color:var(--sys)}
+  .check:hover{color:var(--ink)}
+}
+
+@media (max-width:900px){
+  #wrap{grid-template-columns:1fr}
+  #nav{position:fixed;top:var(--top-h);left:0;width:290px;z-index:25;transform:translateX(-100%);transition:transform .2s}
+  body.navOpen #nav{transform:none}
+  #menuBtn{display:inline-block}
+  .duo{grid-template-columns:1fr;gap:4px}
+  /* Like the map: the name on the first row, the search on its own row, then the buttons. */
+  #search{width:100%;margin-left:0}
+}
+@media print{#top,#nav,.pager,.filter{display:none} #wrap{display:block} section.page{display:block}}
+

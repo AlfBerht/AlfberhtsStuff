@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlfBerht's Stuff · Документация</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-map="../../index.html">
+<header id="top">
+<button id="menuBtn" type="button">Меню</button>
+<a class="brand" href="#start"><b>AlfBerht's Stuff</b><span>Документация</span></a>
+<div id="search"><input id="q" type="search" placeholder="Поиск по документации  ( / )" autocomplete="off"><div id="hits"></div></div>
+<a class="topLink" href="../../index.html" target="_blank" rel="noopener">Схема зависимостей</a>
+<a class="topLink" id="lang" data-base="../index.html" href="../index.html">English</a>
+</header>
+<div id="wrap">
+<nav id="nav"></nav>
+<main>
+<section class="page" id="start" data-group="С чего начать" data-title="Обзор">
+<h1>AlfBerht's Stuff</h1>
+<p class="lead">Набор плагинов для Unreal Engine для скучных, но жизненно важных частей игры: сохранений, перемещений между местами и картами, меню и настроек. Вы делаете игру. Плагины берут на себя всё вокруг неё.</p>
+<p>Основная версия — Unreal Engine 5.5. Есть сборки для 5.6, 5.7 и 5.8.</p>
+
+<h2 id="start-plugins">Плагины</h2>
+<p>Систем три: сохранения, перемещения и меню. Каждая — отдельный плагин и работает без двух других. Всем им нужен ещё один плагин, <b>Core</b>, он идёт в комплекте с каждой системой.</p>
+<div class="cards">
+  <a class="card" style="--c:var(--core)" href="#core"><b>Core</b>Общая основа: игровые карты, ввод и устройства, клавиши меню, затемнения при смене уровня, UI Style. Идёт в комплекте с каждой системой.<br><small>Плагин: AlfBerht's Stuff: Core</small></a>
+  <a class="card" style="--c:var(--save)" href="#save"><b>Save System</b>Ручные сохранения, автосохранения и чекпоинты, прохождения, безопасная запись.<br><small>Плагин: AlfBerht's Stuff: Save System</small></a>
+  <a class="card" style="--c:var(--travel)" href="#travel"><b>Travel System</b>Телепорты с меню телепортов, переходы (Transitions) между местами и картами, подсказки взаимодействия.<br><small>Плагин: AlfBerht's Stuff: Travel System</small></a>
+  <a class="card" style="--c:var(--menu)" href="#menu"><b>Menu System</b>Главное меню, пауза, настройки с пятью вкладками, переназначение клавиш, музыка, экран загрузки, титры.<br><small>Плагин: AlfBerht's Stuff: Menu System</small></a>
+</div>
+<div class="box note" id="start-onecore"><span class="t">Core нужен только один раз</span>Он лежит в комплекте с каждой системой, но проекту хватает одного. Получили Core ещё раз вместе с новой системой? Не устанавливайте его, просто пропустите. Исключение одно: в описании прямо написано, что это замена. Тогда <a href="#install-more">замените старый Core новым</a>.</div>
+
+<h3 id="start-demo">Примеры: Demo Content</h3>
+<div class="duo">
+  <a class="card" style="--c:var(--demo)" href="#demo"><b>Demo Content</b>Три тестовые карты, готовые персонаж и контроллер, на которых видно всё в работе. Бесплатно для покупателей.<br><small>Плагин: AlfBerht's Stuff: Demo Content</small></a>
+  <div><p><b>Устанавливать не обязательно.</b> Это примеры, а не часть систем: ни одна из них от Demo не зависит. Не нужны примеры — не устанавливайте.</p>
+  <p>Если хотите посмотреть, как всё выглядит в работе, учтите: Demo нужны Core и все три системы сразу.</p></div>
+</div>
+
+<h3 id="start-lite">Бесплатно: Save System Lite</h3>
+<div class="duo">
+  <a class="card" style="--c:var(--lite)" href="#lite"><b>Save System Lite</b>Ручные сохранения и загрузка. Один самостоятельный плагин, Core уже внутри.<br><small>Плагин: AlfBerht's Stuff: Save System</small></a>
+  <div><p>Отдельная бесплатная версия для тех, кому нужны только ручные сохранения. Устанавливается одна: рядом с плагинами выше она не работает.</p>
+  <p><b>Купили полную систему?</b> Lite нужно <a href="#lite-replace">заменить целиком</a>, а не дополнить.</p></div>
+</div>
+
+<h3 id="start-core">А что такое Core?</h3>
+<p><a href="#core">Core</a> не продаётся отдельно: он идёт в комплекте с каждой системой и хранит всё общее для них. Это список игровых карт, ввод и устройства, иконки клавиш, навигация по меню, затемнение при смене уровня и UI Style.</p>
+<p>Проекту нужен только один Core, сколько бы систем у вас ни было. Если Core уже стоит в проекте, добавьте только папку новой системы. Подробнее — <a href="#install-more">Добавить ещё одну систему</a>.</p>
+<details class="simply"><summary>Если совсем просто</summary>
+<p>Core — это удлинитель, а системы включены в его розетки. Включайте одну, две или все три, в любом порядке. Друг в друга они не включены, поэтому одну можно вынуть, а остальные продолжат работать.</p>
+</details>
+
+<h2 id="start-deps">Как они зависят друг от друга</h2>
+<div class="tw"><table>
+<thead><tr><th>Плагин</th><th>Нужен</th><th>Может жить без</th></tr></thead>
+<tbody>
+<tr><td>Core</td><td>Ничего</td><td>Любой системы</td></tr>
+<tr><td>Save System</td><td>Core</td><td>Travel System, Menu System, Demo</td></tr>
+<tr><td>Travel System</td><td>Core</td><td>Save System, Menu System, Demo</td></tr>
+<tr><td>Menu System</td><td>Core</td><td>Save System, Travel System, Demo</td></tr>
+<tr><td>Demo Content</td><td>Core и все три системы</td><td>—</td></tr>
+</tbody></table></div>
+<p>Системы общаются друг с другом только через Core. Поэтому, если одной нет, остальные не ломаются: они просто не предлагают того, что принесла бы недостающая. Например, без Menu System игра получает простые экраны главного меню и паузы из Core.</p>
+<h3 id="start-nosave">Без Save System</h3>
+<p>Travel System и Menu System работают и без неё, включать или выключать ничего не нужно. Но на диск тогда ничего не пишется: найденные телепорты и замки переходов хранятся только до начала новой игры или до закрытия игры. Чтобы хранить их постоянно, добавьте Save System или <a href="#travel-nosave">подключите свою систему сохранений</a>. Настройки, которые игрок выбрал в Menu System, сохраняются всегда: у них свой файл.</p>
+<h3 id="start-map">Схема</h3>
+<p>Хотите увидеть всё сразу? <a href="#" data-map-root>Интерактивная схема зависимостей</a> показывает, как системы сочетаются, что умеет каждая и что вы ставите или настраиваете сами. По всей документации кнопки <a class="maplink" data-n="core"></a> открывают нужное место на этой схеме.</p>
+
+<h2 id="start-solved">О чём не нужно думать</h2>
+<p>Больше всего работы в этих плагинах ушло на то, чего никто не замечает, пока оно не сломается. Несколько примеров:</p>
+<ul>
+<li>Сбой или переполненный диск не испортят старое сохранение. Повреждённый файл восстанавливается из копии.</li>
+<li>Переименуйте карту или перенесите её в другую папку — её сохранения всё равно её найдут.</li>
+<li>Возьмите геймпад — меню и подсказки клавиш переключатся на него. Тронете мышь — переключатся обратно.</li>
+<li>Все настройки проверяются перед Play. Если что-то не так, Play не запустится, а сообщение простыми словами скажет, что исправить.</li>
+<li>В меню ограничивается частота кадров, мир за меню размывается, и ничего не мигает.</li>
+</ul>
+<p>В разделе каждого плагина есть свой такой список — <b>Что уже решено</b>.</p>
+
+<h2 id="start-read">Как читать эту документацию</h2>
+<ul>
+<li><b>Впервые с плагинами?</b> Начните с <a href="#install">Установки</a>. Она проведёт по проекту шаг за шагом и подскажет, что проверить после каждого шага.</li>
+<li><b>Ищете одну настройку?</b> Поиск вверху (или клавиша <kbd>/</kbd>). Он находит заголовки, настройки и строки таблиц.</li>
+<li><b>Что-то пошло не так?</b> Загляните в <a href="#trouble">Ошибки и решения</a>.</li>
+</ul>
+<p>Названия настроек, ассетов, нод и компонентов написаны так, как их показывает редактор, — по ним можно искать прямо в Unreal.</p>
+<details class="simply"><summary>Если совсем просто</summary>
+<p>Такие блоки объясняют сложное простыми словами. Пропускайте их, если и так всё понятно.</p>
+</details>
+</section>
+
+<section class="page" id="demo" data-sys="demo" data-title="Demo Content">
+<h1>Demo Content</h1>
+<p class="lead">Маленький играбельный пример, который использует все три системы сразу. Каждый покупатель получает его бесплатно. По нему видно, как всё должно выглядеть и ощущаться, и в него удобно подсмотреть рабочую настройку, когда у вас что-то ведёт себя иначе.</p>
+<a class="maplink" data-n="demo"></a>
+<div class="box note"><span class="t">Необязательный ресурс</span>Demo — это примеры. Системам оно не нужно, и своей игре тоже. Не нужны примеры — не устанавливайте.</div>
+
+<h2 id="demo-inside">Что внутри</h2>
+<p>Плагин <b>AlfBerht's Stuff: Demo Content</b>. В Content Browser его папка называется <code>AlfBerht's Stuff: Demo Content</code> (на диске — <code>AlfBerhtsStuffDemo</code>).</p>
+<div class="tw"><table>
+<thead><tr><th>Папка</th><th>Что там</th></tr></thead>
+<tbody>
+<tr><td>Maps</td><td>Три тестовые карты: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> и <code>_03</code>. Игрок видит их как Kuro-Kiri, Second Map и Third Map.</td></tr>
+<tr><td>Blueprints</td><td>Персонаж <code>BP_AlfBerht_Example_Character</code>, контроллер <code>BP_AlfBerht_Example_PlayerController</code>, режим игры <code>BP_AlfBerht_Example_GameMode</code>, два сохраняемых куба, пример своих настроек (<code>DA_AlfBerht_Example_CustomSettings</code>) и структура данных игрока (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
+<tr><td>Input</td><td>Input Actions и Mapping Contexts демо и его таблица клавиш <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
+<tr><td>LevelPrototyping, Materials</td><td>Меши и материалы тестовых карт. LevelPrototyping — стандартный набор из шаблонов Unreal Engine.</td></tr>
+</tbody></table></div>
+
+<h2 id="demo-shows">Что оно показывает</h2>
+<ul>
+<li><b>Полный игровой цикл.</b> Главное меню, New Game, затемнение, первая карта, пауза, сохранение и загрузка, возврат в главное меню, Continue.</li>
+<li><b>Данные игрока в сохранении.</b> Персонаж хранит здоровье в сохранении через интерфейс <code>AlfBerht Save Player Data Provider</code>. Поменяйте его клавишей, сохранитесь, загрузитесь — здоровье вернётся.</li>
+<li><b>Сохраняемые объекты.</b> Кубы, созданные во время игры, остаются после загрузки. Уничтоженный куб остаётся уничтоженным.</li>
+<li><b>Перемещения.</b> Телепорты с меню телепортов и переходы между тремя картами, дверь, которую можно открыть и снова закрыть.</li>
+<li><b>Переназначение клавиш.</b> Все действия демо есть на экране Key Bindings. Бег (Sprint) переключается между Press и Hold — можно попробовать режимы действий.</li>
+<li><b>Свои настройки.</b> Дополнительная вкладка Accessibility с Subtitles и Subtitle Size и Difficulty на вкладке Game. Без кода, всё в одном Data Asset.</li>
+<li><b>Музыка.</b> У первых двух карт общий плейлист, поэтому музыка не прерывается при переходе между ними. На третьей карте музыки плагина нет.</li>
+</ul>
+<div class="box todo"><span class="t">Уточнить до публикации</span>Как покупатель получает демо: готовым проектом или плагином, который нужно добавить в свой проект. Шаги ниже написаны для плагина.</div>
+
+<h2 id="demo-keys">Клавиши демо</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Действие</th><th>Клавиатура и мышь</th><th>Геймпад</th></tr></thead>
+<tbody>
+<tr><td>Ходьба, обзор, прыжок</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки, мышь, <kbd>Space</kbd></td><td>Левый стик, правый стик, Face Button Bottom</td></tr>
+<tr><td>Бег</td><td><kbd>Left Shift</kbd></td><td>Left Thumbstick Button</td></tr>
+<tr><td>Изменить здоровье</td><td><kbd>Z</kbd></td><td>D-pad Up</td></tr>
+<tr><td>Создать куб</td><td><kbd>C</kbd></td><td>Face Button Right</td></tr>
+<tr><td>Создать красный куб</td><td><kbd>V</kbd></td><td>Face Button Top</td></tr>
+<tr><td>Уничтожить сохраняемый объект</td><td><kbd>X</kbd></td><td>Right Shoulder</td></tr>
+<tr><td>Открыть дверь / закрыть</td><td><kbd>U</kbd> / <kbd>L</kbd></td><td>D-pad Right / D-pad Left</td></tr>
+<tr><td>Shift combo (пример клавиши с модификатором)</td><td><kbd>Shift</kbd> + <kbd>E</kbd></td><td>Left Shoulder + D-pad Down</td></tr>
+<tr><td>Interact (Travel System)</td><td><kbd>E</kbd></td><td>Face Button Left</td></tr>
+<tr><td>Пауза</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
+</tbody></table></div>
+
+<h2 id="demo-run">Запустить демо</h2>
+<p>Демо нужны Core и все три системы. Вот настройки проекта, под которые оно сделано:</p>
+<div class="tw"><table>
+<thead><tr><th>Где</th><th>Настройка</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>Core &gt; Levels</td><td>Gameplay Maps Root Paths</td><td><code>/AlfBerhtsStuffDemo/Maps</code></td></tr>
+<tr><td>Core &gt; Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
+<tr><td>Core &gt; Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
+<tr><td>Core &gt; Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
+<tr><td>Core &gt; Levels</td><td>New Game Start Level</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
+<tr><td>Menu System &gt; Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
+<tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
+</tbody></table></div>
+<p>Потом откройте <code>L_AlfBerht_Core_MainMenu</code> и нажмите Play.</p>
+<div class="box note"><span class="t">Почему клавиши ходьбы в демо встречаются дважды</span>Действие ходьбы читает целый стик или четыре клавиши как одно значение, а экран Key Bindings не может показать это четырьмя строками. Поэтому в демо есть четыре действия-подсказки (<code>Input/Hints</code>), которые нужны только для того, чтобы показать на этом экране Forward, Backward, Left и Right. Сама ходьба по-прежнему работает на <code>IA_AlfBerht_Example_Move</code>. Используйте тот же приём для своей ходьбы.</div>
+
+<h2 id="demo-remove">Когда демо больше не нужно</h2>
+<p>Демо — пример, а не часть вашей игры. Перед выпуском переключите настройки выше на свои ассеты и выключите плагин Demo Content. Ни одна из трёх систем от него не зависит.</p>
+<div class="box warn"><span class="t">Не делайте игру внутри демо</span>Не правьте ассеты демо, чтобы сделать из них свою игру: обновление плагина их заменит. Сначала продублируйте нужное в папку своего проекта.</div>
+</section>
+
+<section class="page" id="install" data-group="Настройка" data-title="Установка">
+<h1>Установка</h1>
+<p class="lead">От пустого проекта до работающей игры с плагинами. Выберите свой проект ниже — шаги, которые к нему не относятся, спрячутся сами.</p>
+
+<div class="wizard">
+  <div class="q" data-k="engine" data-def="5.5"><span>Unreal Engine</span>
+    <button class="opt" data-v="5.5">5.5</button><button class="opt" data-v="5.6">5.6</button><button class="opt" data-v="5.7">5.7</button><button class="opt" data-v="5.8">5.8</button></div>
+  <div class="q" data-k="code" data-def="bp"><span>Ваш проект</span>
+    <button class="opt" data-v="bp">Только Blueprint</button><button class="opt" data-v="cpp">С кодом C++</button></div>
+  <div class="q" data-k="view" data-def="tp"><span>Ваш персонаж</span>
+    <button class="opt" data-v="tp">От третьего лица</button><button class="opt" data-v="fp">От первого лица</button><button class="opt" data-v="own">Что-то другое</button></div>
+  <div class="q" data-k="save" data-def="yes"><span>Save System</span>
+    <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
+  <div class="q" data-k="travel" data-def="yes"><span>Travel System</span>
+    <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
+  <div class="q" data-k="menu" data-def="yes"><span>Menu System</span>
+    <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
+  <div class="q" data-k="demo" data-def="no"><span>Demo Content</span>
+    <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
+</div>
+<p>Выбор и отметки сохраняются в этом браузере: можно закрыть страницу и вернуться. <button class="reset" type="button"></button></p>
+<div class="box note"><span class="t">Ставите бесплатную Lite?</span>У неё свои, более короткие шаги: <a href="#lite-install">Установка Lite</a>. А если Lite уже стоит в проекте и вы переходите на полные плагины, сначала <a href="#lite-replace">уберите её целиком</a>.</div>
+<div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выберите «Да» у всех трёх или уберите Demo.</div>
+<div class="box todo"><span class="t">Уточнить до публикации</span>Эти шаги сейчас проверяются в чистых проектах на 5.5, основной версии. Что уже проверено — <a href="#install-tested">в таблице ниже</a>.</div>
+
+<div class="box note" data-if="engine=5.6|5.7|5.8,view=tp|fp"><span class="t">Шаблоны с 5.6</span>В 5.6 Epic обновила шаблоны и добавила в них варианты игры (Variants). Имена карт, контекстов и персонажа в шагах ниже даны для обычного шаблона, без варианта. Если у вас они называются иначе, берите свои. <span class="pill chk">проверить</span></div>
+
+<h2 id="install-plugins" data-num="I">Добавьте плагины</h2>
+<ol class="steps">
+<li id="st-copy"><b>Скопируйте папки.</b> Возьмите архив для Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: для каждой версии движка он свой. Закройте редактор. Скопируйте папки плагинов в папку <code>Plugins</code> своего проекта (если её нет, создайте рядом с файлом <code>.uproject</code>):
+<ul>
+<li><code>AlfBerhtsStuffCore</code>: всегда, но только один раз. Если он уже есть в проекте, второй не копируйте (<a href="#install-more">исключение — замена</a>);</li>
+<li data-if="save=yes"><code>AlfBerhtsStuffSaveSystem</code>;</li>
+<li data-if="travel=yes"><code>AlfBerhtsStuffTravelSystem</code>;</li>
+<li data-if="menu=yes"><code>AlfBerhtsStuffMenuSystem</code>;</li>
+<li data-if="demo=yes"><code>AlfBerhtsStuffDemo</code>: примеры, для работы систем не нужны.</li>
+</ul>
+<span class="result">Каждая из этих папок лежит прямо в <code>Plugins</code>, внутри неё есть файл <code>.uplugin</code>.</span></li>
+<li id="st-enable"><b>Включите плагины.</b> Откройте проект, потом <b>Edit &gt; Plugins</b>. Включите <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>. Перезапустите редактор.
+<span class="result">В Project Settings &gt; Plugins появились разделы AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
+<li id="st-usersettings" data-if="menu=yes"><b>Включите клавиши игрока.</b> Экран Key Bindings хранит клавиши, которые выбрал игрок, средствами Enhanced Input, а движок держит их только при включённом <b>Enable User Settings</b>. При открытии редактор сам предлагает это включить в уведомлении. Согласитесь или нажмите <b>Enable Key Bindings</b> в <b>Core &gt; Input &gt; Key Bindings</b>.
+<span class="result">Project Settings &gt; Engine &gt; Enhanced Input: Enable User Settings включено, User Settings Class — AlfBerht Core Input User Settings.</span></li>
+</ol>
+
+<h2 id="install-demo" data-if="demo=yes" data-num="II">Посмотрите Demo</h2>
+<ol class="steps" data-if="demo=yes">
+<li id="st-demo-settings"><b>Настройки Demo.</b> Поставьте значения из таблицы <a href="#demo-run">Запустить демо</a>.</li>
+<li id="st-demo-play"><b>Запустите.</b> Откройте <code>L_AlfBerht_Core_MainMenu</code> и нажмите Play. Клавиши — <a href="#demo-keys">Клавиши демо</a>.
+<span class="result">Главное меню → New Game → затемнение → карта Kuro-Kiri.</span></li>
+<li id="st-demo-switch"><b>Вернитесь к своей игре.</b> Следующие шаги меняют те же настройки на ваши. Когда Demo станет не нужно, <a href="#demo-remove">выключите его</a>.</li>
+</ol>
+
+<h2 id="install-maps" data-num="III">Расскажите плагинам о своих картах</h2>
+<ol class="steps">
+<li id="st-roots"><b>Игровые карты.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: добавьте папку с игровыми картами<span data-if="view=tp"> (в шаблоне это <code>/Game/ThirdPerson/Maps</code>)</span><span data-if="view=fp"> (в шаблоне это <code>/Game/FirstPerson/Maps</code>)</span>. Подпапки учитываются. Карту главного меню туда не кладите.
+<details class="simply"><summary>Если совсем просто</summary><p>Плагины работают только с «настоящими» игровыми картами. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт, уровней Demo.</p></details></li>
+<li id="st-levelinfo"><b>Имена карт.</b> При первом Play редактор скопирует <code>DT_AlfBerht_Core_LevelInfo</code> в <code>/Game/AlfBerhtsStuff/Data</code> и поставит копию в <b>Core &gt; Levels &gt; Level Info Table</b>. Откройте копию, удалите строки Demo и добавьте строку для каждой игровой карты: карта и имя, которое видит игрок. Чтобы сделать копию до Play, нажмите <b>Copy to Project</b> рядом с настройкой.
+<span class="result">Без строки карта показывается по имени файла, и редактор предупреждает об этом перед Play.</span></li>
+<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Главное меню.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>. По желанию поставьте её и в Editor Startup Map.</li>
+<li id="st-registry"><b>ID карт.</b> Один раз нажмите <b>Play</b> на игровой карте или выберите <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
+<span class="result">Появится <code>/Game/AlfBerhtsStuff/Generated/DT_AlfBerht_Core_LevelRegistry</code> со строкой для каждой вашей игровой карты.</span><span class="result" data-if="save=yes+menu=yes">Если после этого Output Log ругается на New Game Start Level, так и должно быть: её задаёт следующий шаг.</span></li>
+<li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта.</b> <b>Core &gt; Levels &gt; New Game Start Level</b>: выберите карту, с которой начинается New Game.</li>
+</ol>
+
+<h2 id="install-input" data-num="IV">Ввод</h2>
+<ol class="steps">
+<li id="st-imc"><b>Ваши Mapping Contexts.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: добавьте Mapping Contexts своей игры<span data-if="view=tp|fp"> (в шаблоне это <code>IMC_Default</code> и, если есть, <code>IMC_MouseLook</code>)</span>. Если клавиши геймпада у вас в отдельных контекстах, добавьте их в <b>Gameplay Gamepad Mapping Contexts</b>.
+<details class="simply"><summary>Зачем плагину их знать</summary><p>Когда открывается меню, игра должна перестать слышать свои клавиши, а когда меню закрывается — снова их слышать. Плагин делает это сам, поэтому ему нужно знать, какие контексты ваши. Экран Key Bindings тоже читает из них клавиши ваших действий.</p></details></li>
+<li id="st-addmc"><b>Свой Add Mapping Context.</b> Шаблоны добавляют свой контекст сами — нодой <b>Add Mapping Context</b> в персонаже или контроллере. Контексты из списка плагин добавляет сам.
+<span class="result">Откройте <span data-if="save=yes+menu=yes">меню паузы</span><span data-if="save=no,menu=no">любое меню плагинов, например меню телепортов</span>, подвигайте мышью и понажимайте <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</span></li>
+<li id="st-keytable" data-if="menu=yes"><b>Ваши действия на экране Key Bindings.</b> Создайте DataTable со структурой строк <code>KeyBindingEntry</code> (или продублируйте <code>DT_AlfBerht_Example_KeyBindings</code> из Demo и поменяйте). Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажите таблицу в <b>Core &gt; Input &gt; Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
+<span class="result">Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Без них строка показана закрытой.</span></li>
+</ol>
+
+<h2 id="install-controller" data-num="V">Player Controller и Pawn</h2>
+<ol class="steps">
+<li id="st-pc"><b>Компоненты контроллера.</b> Откройте Player Controller своих игровых карт<span data-if="code=cpp"> (для этого шага вашему C++ контроллеру нужен Blueprint-наследник)</span> и добавьте компоненты:
+<ul>
+<li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: клавиши меню<span data-if="save=yes+menu=yes">, пауза, экран главного меню</span>;</li>
+<li><code>AlfBerht Core Action State</code>: Press, Hold и Charge ваших действий;</li>
+<li data-if="save=yes"><code>BP_AlfBerht_Save_FeedbackComponent</code>: уведомления о сохранении;</li>
+<li data-if="travel=yes"><code>AlfBerht Travel Interaction</code>: Interact у телепортов и переходов;</li>
+<li data-if="menu=yes"><code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>: настройки, применённые к игре.</li>
+</ul>
+<span data-if="menu=yes">Или короткий путь: поставьте родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавьте <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавьте</span> <code>AlfBerht Travel Interaction</code></span>.</span>
+<span class="result">Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</span></li>
+<li id="st-pawn" data-if="save=yes"><b>Компонент персонажа.</b> Добавьте <code>AlfBerht Save Player Persistence</code> своему персонажу<span data-if="view=tp"> (в шаблоне — <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне — <code>BP_FirstPersonCharacter</code>)</span>. Теперь сохранение помнит, где стоит игрок и куда смотрит.</li>
+<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Чтобы сохранять здоровье, инвентарь и прочее, добавьте персонажу интерфейс <code>AlfBerht Save Player Data Provider</code> и заполните две его функции. Подробнее — <a href="#save-playerdata">Данные игрока</a>.</li>
+<li id="st-gamemode"><b>Game Mode.</b> В Game Mode игровых карт (World Settings карты или Maps &amp; Modes) поставьте <b>Player Controller Class</b> — контроллер из шага выше, <b>Default Pawn Class</b> — своего персонажа.</li>
+</ol>
+
+<h2 id="install-camera" data-if="menu=yes" data-num="VI">Камера и звук</h2>
+<ol class="steps" data-if="menu=yes">
+<li id="st-fov" data-if="menu=yes"><b>Поле зрения.</b> <b>Menu System &gt; Settings Menu &gt; Base Field Of View</b>: Field of View компонента камеры вашего персонажа<span data-if="view=tp"> (в шаблоне — <code>FollowCamera</code>)</span><span data-if="view=fp"> (в шаблоне — <code>FirstPersonCamera</code>)</span>. Строка Field of View в настройках отсчитывается от этого значения.
+<span class="result">Со значением Field of View по умолчанию камера выглядит так же, как без плагина.</span></li>
+<li id="st-side" data-if="menu=yes,view=tp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game переносит камеру на другое плечо: она зеркалит Socket Offset у Spring Arm персонажа. Настраивать ничего не нужно.
+<span class="result">Включите Invert Camera в настройках — камера перейдёт на другое плечо.</span></li>
+<li id="st-side-fp" data-if="menu=yes,view=fp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game работает через Spring Arm. У персонажа от первого лица его обычно нет, поэтому там эта строка ничего не меняет.</li>
+<li id="st-sound" data-if="menu=yes"><b>Классы звука.</b> В <b>Menu System &gt; Sounds</b> нажмите <b>Use Plugin Sound Classes</b>. Классы звука плагина станут классами проекта по умолчанию, и ползунки громкости дотянутся до каждого звука игры.
+<span class="result">Project Settings &gt; Audio: Default Sound Class — <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class — <code>SC_AlfBerht_Core_Music</code>.</span></li>
+<li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. Замените в копии строки демо своими картами. Подробнее — <a href="#menu-music">Музыка</a>.</li>
+</ol>
+
+<h2 id="install-code" data-if="code=cpp" data-num="VII">C++</h2>
+<ol class="steps" data-if="code=cpp">
+<li id="st-buildcs"><b>Модули.</b> В <code>Build.cs</code> своего модуля добавьте модули, чьи классы вы используете: <code>"AlfBerhtsStuffCore"</code><span data-if="save=yes">, <code>"AlfBerhtsStuffSave"</code></span><span data-if="travel=yes">, <code>"AlfBerhtsStuffTravel"</code></span><span data-if="menu=yes">, <code>"AlfBerhtsStuffMenu"</code></span>. Если в коде используете Input Actions, добавьте и <code>"EnhancedInput"</code>.
+<pre><code>PublicDependencyModuleNames.AddRange(new string[] { "AlfBerhtsStuffCore"<span data-if="save=yes">, "AlfBerhtsStuffSave"</span><span data-if="travel=yes">, "AlfBerhtsStuffTravel"</span><span data-if="menu=yes">, "AlfBerhtsStuffMenu"</span> });</code></pre></li>
+<li id="st-cppcomp"><b>Компоненты в C++.</b> C++ компоненты можно создать в конструкторе: <code>UAlfBerhtCoreActionStateComponent</code><span data-if="save=yes">, <code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. Компоненты с <code>BP_</code> в имени — это Blueprint: добавляйте их в Blueprint-наследнике своего класса.</li>
+<li id="st-cppdata" data-if="save=yes"><b>Данные игрока в C++.</b> Реализуйте у персонажа <code>IAlfBerhtSavePlayerDataProvider</code>: <code>CapturePlayerSaveData</code> упаковывает вашу структуру в <code>FInstancedStruct</code>, <code>ApplyPlayerSaveData</code> распаковывает её.</li>
+</ol>
+
+<h2 id="install-test">Проверка</h2>
+<ol class="steps">
+<li id="st-test" data-if="save=yes"><b>Весь цикл.</b> Откройте <code>L_AlfBerht_Core_MainMenu</code> и нажмите Play.
+<span class="result">Главное меню → New Game → затемнение → ваша карта. <kbd>Esc</kbd> открывает паузу. Save → новый слот. Выход в главное меню → Continue возвращает на то же место.</span></li>
+<li id="st-test-menu" data-if="save=no,menu=yes"><b>Весь цикл.</b> Откройте <code>L_AlfBerht_Core_MainMenu</code> и нажмите Play.
+<span class="result">Главное меню → New Game → затемнение → ваша карта. <kbd>Esc</kbd> открывает паузу. Continue, Save и Load в меню нет: они приходят с Save System.</span></li>
+<li id="st-test-travel" data-if="save=no,menu=no"><b>Ваша карта.</b> Откройте игровую карту и нажмите Play.
+<span class="result">Игра запускается как раньше, и в Output Log нет ошибок AlfBerht's Stuff. Главного меню и паузы плагины здесь не добавляют: они приходят с Save System или Menu System.</span></li>
+<li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставьте <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохраните карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.</li>
+</ol>
+
+<h2 id="install-more">Добавить ещё одну систему</h2>
+<p>Купили ещё одну систему? Core пришёл вместе с ней, но у вас он уже есть. Закройте редактор и посмотрите в описание новой системы:</p>
+<ul>
+<li><b>О замене Core ничего не сказано.</b> Скопируйте только папку новой системы. Новый Core пропустите.</li>
+<li><b>Написано, что Core нужно заменить.</b> Удалите из <code>Plugins</code> старую папку <code>AlfBerhtsStuffCore</code> и положите на её место новую. Остальные свои системы тоже обновите до этой версии. Ваши настройки и копии лежат в проекте и не пропадут.</li>
+</ul>
+<p>Потом пройдите шаги выше ещё раз, выбрав для новой системы «Да»: на уже сделанных шагах останутся отметки.</p>
+<div class="box warn"><span class="t">Один Core на проект</span>Никогда не держите две папки <code>AlfBerhtsStuffCore</code>, даже под разными именами, и не смешивайте системы разных версий.</div>
+
+<h2 id="install-tested">Проверенные варианты</h2>
+<p>Каждый вариант ставится в чистый проект на 5.5 по шагам этой страницы. Всё, что при этом нашлось, вместе с решением попадает в <a href="#trouble-setup">Ошибки и решения</a>.</p>
+<div class="tw"><table>
+<thead><tr><th>Вариант</th><th>Состояние</th></tr></thead>
+<tbody>
+<tr><td>Third Person, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>First Person, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Проект с C++, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>С Demo Content</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Только Save System</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Только Travel System</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Только Menu System</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Save System и Travel System</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Save System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Travel System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Save System Lite</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Замена Lite на полную Save System</td><td><span class="pill chk">проверить</span></td></tr>
+</tbody></table></div>
+
+<h2 id="install-split">Несколько игроков на одной машине</h2>
+<p>Только для split screen. В <b>Project Settings &gt; General Settings &gt; Default Classes</b> поставьте <b>Game Viewport Client Class</b> = <code>AlfBerhtCoreGameViewportClient</code>. Тогда клавиатура и мышь принадлежат тому игроку, который ими пользуется, а не всегда первому. С одним игроком это ничего не меняет.</p>
+<p>Если у вашей игры уже есть свой Game Viewport Client, оставьте его и так же вызывайте из него <b>Redirect Keyboard And Mouse Input</b> у AlfBerht Core Input Device Subsystem.</p>
+</section>
+
+<section class="page" id="core" data-group="Плагины" data-sys="core" data-title="Core">
+<h1>Core</h1>
+<p class="lead">Основа, на которой стоят все системы. Это отдельный плагин, он идёт в комплекте с каждой системой. Проекту он нужен только один раз, см. <a href="#install-more">Добавить ещё одну систему</a>. Настройки — в <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>.</p>
+<a class="maplink" data-n="core"></a>
+
+<h2 id="core-does">Что делает</h2>
+<ul>
+<li><b>Знает ваши игровые карты.</b> Каждая карта из Gameplay Maps Root Paths получает стабильный LevelID и имя для игрока. Сохранения, телепорты и музыка находят карты по этому ID.</li>
+<li><b>Открывает уровни с затемнением.</b> Экран и музыка гаснут, карта открывается, экран проявляется обратно.</li>
+<li><b>Работает с вводом и устройствами.</b> Клавиатура, мышь и геймпад; какое устройство сейчас в руках; курсор в меню; иконки клавиш в подсказках.</li>
+<li><b>Ведёт меню.</b> Клавиши меню, простые экраны главного меню и паузы, модальный диалог (вопросы, уведомления, ожидание клавиши).</li>
+<li><b>Даёт действиям режимы.</b> Press, Hold и Charge — для каждого действия и каждого устройства.</li>
+<li><b>Держит внешний вид в одном месте.</b> UI Style с цветами всех меню и Backgrounds — картинка или беззвучное видео за блоком меню.</li>
+<li><b>Всё проверяет.</b> Настройки и карты проверяются перед Play и перед сборкой.</li>
+</ul>
+
+<h2 id="core-solved">Что уже решено</h2>
+<ul>
+<li>Переименуйте карту или перенесите в другую папку — её LevelID останется прежним.</li>
+<li>Реестр карт пересобирается перед каждым Play. Руками вы его не трогаете.</li>
+<li>Для ID карты не нужен свой класс World Settings.</li>
+<li>Два перемещения не могут начаться одновременно. Новая карта не мелькает до того, как проявится.</li>
+<li>Затемнение работает на паузе и закрывает весь экран, вместе с меню.</li>
+<li>Мышь, которую задели на столе, не отберёт меню у геймпада: у мыши и стика есть пороги.</li>
+<li>Отключите геймпад, которым играли, — игра попросит подключить его снова. Или просто возьмите клавиатуру.</li>
+<li>Когда открывается меню, все зажатые действия отпускаются. Персонаж не продолжит бежать сам.</li>
+<li>Подсказка клавиши сама меняет иконку, когда игрок берёт другое устройство.</li>
+<li>Меню не открывается во время перемещения, затемнения или восстановления игрока.</li>
+<li>Плагин не глотает ввод: все клавиши игры работают как раньше. В редакторе продолжают работать горячие клавиши редактора.</li>
+<li>Перенесите ассет, на который указывает настройка, — настройка последует за ним.</li>
+</ul>
+
+<h2 id="core-settings">Настройки</h2>
+<p><b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. Редко нужные — в Advanced.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Levels</td></tr>
+<tr id="core-startlevel"><td>New Game Start Level</td><td>Карта, с которой начинается New Game, выбирается из списка игровых карт. Карта попадает в список, когда у неё появляется LevelID: нажмите Play один раз или пересоберите реестры. В плагине здесь стоит карта Demo, поэтому выберите свою: без этого Play не запустится. В проекте без главного меню не используется.</td><td class="def">Карта Demo</td></tr>
+<tr id="core-mainmenulevel"><td>Main Menu Level</td><td>Карта главного меню, её открывает Return to Main Menu. Пусто: <code>L_AlfBerht_Core_MainMenu</code> — пустая карта, которая открывает экран главного меню (см. Screens ниже). Поставьте свою карту, если хотите главное меню со сценой позади. Она должна быть вне Gameplay Maps Root Paths: в главном меню нечего сохранять.</td><td class="def">Пусто</td></tr>
+<tr><td>Main Menu Player Controller Class</td><td>Контроллер карты главного меню. В нём должен быть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Пусто: контроллер Menu System, если она есть в проекте, иначе <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Пусто</td></tr>
+<tr><td>Gameplay Maps Root Paths</td><td>Папки с вашими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задайте в каждом проекте.</td><td class="def">Пусто</td></tr>
+<tr><td>Level Info Table</td><td>Имена карт, которые видит игрок: в слотах сохранений, в меню телепортов. Подробнее — <a href="#core-levelinfo">Level Info Table</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. Пусто: каждая карта показывается по имени файла.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
+<tr class="grp"><td colspan="3">Input</td></tr>
+<tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет свои Mapping Contexts. Контексты вашей игры он не трогает.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Gameplay Input Mode</td><td>Как игра принимает ввод, пока меню плагина закрыто. Плагин возвращается к нему каждый раз, когда его меню закрываются, а прочитать его из вашей игры не может — поставьте то, что использует игра. Game Only: всё идёт в игру, обычно для первого и третьего лица. Game and UI: мышь ещё и нажимает виджеты HUD, обычно для вида сверху и стратегий.</td><td class="def">Game Only</td></tr>
+<tr><td>Menu Mouse Mode</td><td>Курсор в меню. Auto: виден, только пока используется мышь. Always: виден всегда, кроме игры на геймпаде. Disabled: никогда не виден, мышь в меню ничего не делает.</td><td class="def">Auto</td></tr>
+<tr><td>Mouse Move Threshold</td><td>Сколько пикселей должна пройти мышь, чтобы забрать меню у клавиатуры или геймпада.</td><td class="def">2</td></tr>
+<tr><td>Global Mapping Context</td><td>Клавиши клавиатуры для команд меню всех систем, например открытия паузы. Чтобы поменять их, продублируйте <code>IMC_AlfBerht_Core_Global</code> в свой проект и укажите копию здесь.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
+<tr><td>Global Gamepad Mapping Context</td><td>То же для геймпада: чтобы поменять, продублируйте <code>IMC_AlfBerht_Core_GlobalGamepad</code>.</td><td class="def">IMC_AlfBerht_Core_GlobalGamepad</td></tr>
+<tr id="core-menuimc"><td>Menu Mapping Context</td><td>Клавиши клавиатуры и мыши для движения по меню плагинов: вверх, вниз, подтвердить, назад. Добавляется, пока открыто меню плагина. Подсказки клавиш в меню показывают его клавиши. Чтобы поменять их, нажмите <b>Copy to Project</b> и измените копию. <span class="pill chk">проверить</span></td><td class="def">IMC_AlfBerht_Core_Menu</td></tr>
+<tr><td>Menu Gamepad Mapping Context</td><td>То же для геймпада. <span class="pill chk">проверить</span></td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
+<tr><td>Key Icon Table</td><td>Иконки клавиш в подсказках и на экране Key Bindings. Подробнее — <a href="#core-keyicons">Key Icon Table</a>. Клавиша без иконки показывается по имени, и игрок не может выбрать её на экране Key Bindings. Работает только с Menu System.</td><td class="def">DT_AlfBerht_Core_InputKeyIcons</td></tr>
+<tr><td>Gamepad Icon Style</td><td>Иконки PlayStation или Xbox. Auto выбирает по платформе. На PC движок считает любой геймпад геймпадом Xbox, поэтому там Auto берёт Fallback Gamepad Icon Style. Игрок тоже может выбрать иконки в настройках. Только с Menu System.</td><td class="def">Auto</td></tr>
+<tr><td>Fallback Gamepad Icon Style</td><td>Иконки, которые Auto берёт на PC и на всех платформах, кроме PlayStation и Xbox. Только с Menu System.</td><td class="def">PlayStation</td></tr>
+<tr><td>Key Bindings Table</td><td>Действия вашей игры для экрана Key Bindings, в том порядке, в каком он их покажет, и как работает клавиша каждого. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>. Пусто: своих действий на этом экране у игры нет.</td><td class="def">Пусто</td></tr>
+<tr><td>Charge Duration</td><td>Сколько секунд держать клавишу Charge, пока заполняется кольцо вокруг иконки, прежде чем действие сработает. Одно значение для всех действий. Только с Menu System.</td><td class="def">1</td></tr>
+<tr><td>Gameplay Mapping Contexts</td><td>Контексты клавиатуры и мыши вашей игры. Плагин добавляет их, пока идёт игра, и убирает, пока открыто меню. Экран Key Bindings и подсказки берут из них клавиши ваших действий. Только ваши контексты: каждая система добавляет свои сама.</td><td class="def">Пусто</td></tr>
+<tr><td>Gameplay Gamepad Mapping Contexts</td><td>Контексты геймпада вашей игры. Добавляются вместе с предыдущими, если геймпад разрешён.</td><td class="def">Пусто</td></tr>
+<tr class="grp"><td colspan="3">Style</td></tr>
+<tr><td>Rich Text Style Table</td><td>Шрифты меню всех систем. Подробнее — <a href="#core-richtext">Rich Text Styles</a>. <span class="pill chk">проверить</span></td><td class="def">DT_AlfBerht_Core_RichTextStyles</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr id="core-screens"><td>Main Menu Screen Class</td><td>Экран главного меню. Пусто: экран Menu System, если она есть в проекте, иначе простой <code>WB_AlfBerht_Core_MainMenu</code>. Ваш экран должен быть наследником <code>WB_AlfBerht_Core_MainMenu</code>. Подробнее — <a href="#update-widgets">Шрифты, цвета и экраны</a>.</td><td class="def">Пусто</td></tr>
+<tr><td>Pause Screen Class</td><td>То же для паузы. Родитель: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Пусто</td></tr>
+<tr class="grp"><td colspan="3">Level Start Fade</td></tr>
+<tr><td>Level Start Fade</td><td>Затемнение New Game, Continue и Load: экран вместе с меню гаснет в цвет, карта открывается, новая карта проявляется. У музыки свои времена. У телепортов и переходов затемнение своё. Поля описаны в разделе <a href="#core-fade">Fade</a>.</td><td class="def">Экран: 0.15 гаснет, 0.2 проявляется. Музыка: 0.15 затихает, 1 тишина, 2 нарастает.</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Core Service Class</td><td>Как уровень открывается с затемнением и как игра закрывается. <code>BP_AlfBerht_Core_Service</code> или его Blueprint-наследник.</td><td class="def">BP_AlfBerht_Core_Service</td></tr>
+<tr><td>Modal Dialog Class</td><td>Диалог меню: вопросы, действия со слотом, ожидание клавиши, уведомления. <code>WB_AlfBerht_Core_ModalDialog</code> или его наследник.</td><td class="def">WB_AlfBerht_Core_ModalDialog</td></tr>
+<tr><td>Level Registry Table</td><td>LevelID и файл каждой игровой карты. Заполняется редактором, не правьте её. При первой пересборке редактор переносит её в <code>/Game/AlfBerhtsStuff/Generated</code>, чтобы обновление плагина её не заменило.</td><td class="def">создаётся сама</td></tr>
+<tr><td>Editor Icon Table</td><td>Иконки, которые актёры показывают во вьюпорте уровня. Только для редактора: в игру и в сборку не попадают.</td><td class="def">DT_AlfBerht_Core_EditorIcons</td></tr>
+</tbody></table></div>
+<div class="box note"><span class="t">Настройки-классы</span>Каждая настройка-класс принимает класс плагина или его Blueprint-наследника. Всё остальное отклоняется перед Play с сообщением. Так можно поменять внешний вид или поведение экрана, сделав наследника, и не трогать плагин.</div>
+
+<h3 id="core-menus">Главное меню и пауза</h3>
+<p>В Core есть простое главное меню и простая пауза. Они появляются, когда в проекте есть Save System или Menu System, а Menu System заменяет их своими. С одной Travel System главного меню и паузы у плагинов нет: у игры остаются свои. Если простые экраны нужны и там, выберите <code>WB_AlfBerht_Core_MainMenu</code> и <code>WB_AlfBerht_Core_Pause</code> в <a href="#core-screens">Core &gt; Screens</a>.</p>
+<p>Меню показывают только то, что игра умеет. Без Save System в них нет Continue, Load и Save, а New Game просто начинает игру заново.</p>
+
+<h3 id="core-fade">Fade</h3>
+<p>Один и тот же набор полей у Level Start Fade, у каждого телепорта и каждого перехода. Значения по умолчанию в таблице — для телепортов и переходов.</p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Use Screen Fade</td><td>Выключено: экран не гаснет, карта открывается, как только затихнет музыка.</td><td class="def">Вкл</td></tr>
+<tr><td>Screen Fade Color</td><td>Цвет, в который гаснет экран.</td><td class="def">Чёрный</td></tr>
+<tr><td>Screen Fade Out Duration</td><td>Сколько секунд гаснет экран.</td><td class="def">0.5</td></tr>
+<tr><td>Screen Fade In Duration</td><td>Сколько секунд экран проявляется по прибытии.</td><td class="def">0.5</td></tr>
+<tr><td>Music Fade Out Duration</td><td>Сколько секунд затихает музыка. Музыка, которая продолжится по прибытии (тот же плейлист), не затихает.</td><td class="def">1</td></tr>
+<tr><td>Music Delay</td><td>Секунды тишины по прибытии, прежде чем начнётся новая музыка. Только если музыка меняется.</td><td class="def">0</td></tr>
+<tr><td>Music Fade In Duration</td><td>Сколько секунд нарастает новая музыка, после Music Delay.</td><td class="def">1.5</td></tr>
+</tbody></table></div>
+
+<h2 id="core-tables">Таблицы и ассеты</h2>
+<p>Какие ассеты копировать в свой проект, а какие оставить как есть. Правило: не правьте ассет внутри папки плагина, обновление плагина его заменит. Вместо этого нажмите <b>Copy to Project</b> рядом с настройкой и меняйте копию. Подробнее — <a href="#update">Обновления и свои копии</a>. Папки в таблице — внутри <b>AlfBerht's Stuff: Core</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом удалите в копии строки демо и добавьте свои карты.</td></tr>
+<tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы поменять иконки или добавить клавиши.</td></tr>
+<tr><td>DT_AlfBerht_Core_RichTextStyles</td><td>Data / DataTables</td><td>Copy to Project, чтобы поменять шрифты. Подробнее — <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
+<tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
+<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Дублировать, только чтобы поменять клавиши меню.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td><b>Copy to Project</b> рядом с Core &gt; Input &gt; Menu Mapping Context, чтобы поменять клавиши движения по меню.</td></tr>
+<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Делать наследника, только чтобы поменять поведение или вид.</td></tr>
+<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Audio / Classes</td><td>Использовать как есть. Давайте своим звукам эти классы.</td></tr>
+</tbody></table></div>
+
+<h3 id="core-levelinfo">Level Info Table</h3>
+<p>Структура строк <code>AlfBerhtCoreLevelInfoEntry</code>. Одна строка на игровую карту.</p>
+<div class="tw"><table>
+<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>Level</td><td>Карта, выбирается из списка игровых карт.</td></tr>
+<tr><td>Display Name</td><td>Имя, которое видит игрок. Локализуется.</td></tr>
+</tbody></table></div>
+<p>Её читает нода <b>Get Level Display Name</b>, поэтому все системы показывают одно и то же имя. Карта без строки показывается по имени файла, и редактор предупреждает об этом перед Play.</p>
+
+<h3 id="core-keybindings">Key Bindings Table</h3>
+<p>Структура строк <code>KeyBindingEntry</code>. Одна строка на действие вашей игры. Экран Key Bindings показывает сначала ваши действия, потом действия систем (Interact из Travel System, Pause из Menu System). У каждой системы своя таблица, поэтому действие должно быть только в одной.</p>
+<div class="tw"><table>
+<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>Action</td><td>Input Action строки.</td></tr>
+<tr><td>Display Name</td><td>Имя действия для игрока, например «Прыжок».</td></tr>
+<tr><td>Category</td><td>Заголовок, под которым показана строка, например «Движение».</td></tr>
+<tr><td>Mode</td><td>Как клавиша работает по умолчанию: Press, Hold или Charge. См. ниже.</td></tr>
+<tr><td>Allowed Modes</td><td>Режимы, которые игрок может выбрать на экране Key Bindings, отдельно для клавиатуры и геймпада. Если разрешён только Mode, игрок его не поменяет.</td></tr>
+</tbody></table></div>
+<p>Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Остальные строки показаны закрытыми. Без Menu System экрана Key Bindings нет, и все действия работают на нажатие.</p>
+
+<h4 id="core-modes">Press, Hold и Charge</h4>
+<div class="tw"><table>
+<thead><tr><th>Режим</th><th>Один раз (On Action Triggered)</th><th>Вкл и выкл (On Action State Changed)</th></tr></thead>
+<tbody>
+<tr><td>Press</td><td>При нажатии</td><td>Каждое нажатие переключает</td></tr>
+<tr><td>Hold</td><td>При нажатии</td><td>Включено, пока клавиша зажата</td></tr>
+<tr><td>Charge</td><td>Когда клавишу продержали Charge Duration. Отпустили раньше — ничего не происходит.</td><td>Каждый полный заряд переключает</td></tr>
+</tbody></table></div>
+<details class="simply"><summary>Если совсем просто</summary>
+<p>Возьмём бег. Одни игроки любят держать Shift, другие это ненавидят и хотят нажать один раз и бежать, пока не нажмут снова. Выбирать за них не нужно. Поставьте Mode = Hold, разрешите ещё Press и слушайте <b>On Action State Changed</b> у компонента <code>AlfBerht Core Action State</code> на контроллере. Что бы ни выбрал игрок, вы получите «бег вкл» и «бег выкл».</p>
+</details>
+<p>Игра слушает события <code>AlfBerht Core Action State</code> или спрашивает <b>Is Action Active</b>. Чтобы выключить действие из игры (здесь персонаж не может присесть), вызовите <b>Set Action Active</b>. <a class="maplink" data-n="core-action-state"></a></p>
+
+<h3 id="core-keyicons">Key Icon Table</h3>
+<p>Структура строк <code>RichImageRow</code>. Строка называется по клавише: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Кнопкам геймпада нужны две строки, с <code>PS_</code> и <code>XB_</code> перед именем клавиши, например <code>PS_Gamepad_FaceButton_Bottom</code>. Строки <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> и <code>XB_Gamepad</code> — заголовки колонок экрана Key Bindings. Перед Play редактор перечисляет клавиши ваших Mapping Contexts, у которых нет иконки.</p>
+
+<h3 id="core-richtext">Rich Text Styles</h3>
+<p><code>DT_AlfBerht_Core_RichTextStyles</code>, структура строк <code>RichTextStyleRow</code>. Шрифт меню плагина задаётся здесь один раз, сразу для всех: строка <b>Default</b> с Font Family <code>Font_AlfBerht_Core_AryaBold_Face</code>, размер 24. <span class="pill chk">проверить</span></p>
+<p>Чтобы поставить свои шрифты, нажмите <b>Copy to Project</b> рядом с <b>Core &gt; Style &gt; Rich Text Style Table</b> и меняйте копию: шрифт, размер, интервал, обводку. Каждый <code>AlfBerht Core Rich Text Block</code> в меню следует за таблицей из этой настройки.</p>
+<p>Текст со своим особым видом: включите <b>Keep Own Text Style Set</b> у его <code>AlfBerht Core Rich Text Block</code>, и он оставит таблицу, заданную в самом виджете. Этот же блок в ваших виджетах тоже следует за настройкой.</p>
+
+<h3 id="core-editoricons">Editor Icon Table</h3>
+<p>Структура строк <code>EditorIconEntry</code>: Sprite, Scale и Height над актёром. Чтобы показать иконку на своём актёре, добавьте компонент <code>AlfBerht Core Editor Icon</code> и выберите строку в его <b>Icon</b>. Иконки есть только в редакторе.</p>
+
+<h3 id="core-backgrounds">Backgrounds</h3>
+<p>Ассет Background (<code>BG_</code>) — картинка или беззвучное видео за блоком меню. Без Menu System это всегда картинка.</p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td>Picture</td><td>Ваша картинка. Показывается, пока Picture From Video выключено.</td></tr>
+<tr><td>Video</td><td>По желанию. Играет вместо картинки, без звука. На Windows играет MP4 (H.264).</td></tr>
+<tr><td>Prepare At Game Start</td><td>Видео открывается при запуске игры и остаётся открытым, поэтому появляется сразу. Стоит памяти открытого видео на всю игру.</td></tr>
+<tr><td>Video Speed</td><td>1 — родная скорость, 0.5 — вдвое медленнее, 2 — вдвое быстрее. Скорость, которую платформа не умеет, заменяется на 1, и Output Log об этом пишет.</td></tr>
+<tr><td>Picture From Video</td><td>Картинкой становится первый кадр видео, его сохраняет редактор. После замены самого файла MP4 нажмите <b>Update Video Picture</b>: редактор этого заметить не может.</td></tr>
+<tr><td>Video Picture Max Width</td><td>Сохранённый первый кадр не шире этого значения.</td></tr>
+<tr><td>Max Video Size</td><td>Видео крупнее всё равно играет, но вы получите предупреждение: оно тратит больше памяти, чем нужно.</td></tr>
+</tbody></table></div>
+
+<h2 id="core-keys">Клавиши меню по умолчанию</h2>
+<div class="tw"><table>
+<thead><tr><th>Команда</th><th>Клавиатура</th><th>Геймпад</th></tr></thead>
+<tbody>
+<tr><td>Пауза</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
+<tr><td>Движение по меню</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки</td><td>D-pad или левый стик</td></tr>
+<tr><td>Подтвердить</td><td><kbd>Enter</kbd></td><td>Face Button Bottom</td></tr>
+<tr><td>Назад</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
+</tbody></table></div>
+
+<h2 id="core-bp">В ваших Blueprint</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Нода или компонент</th><th>Зачем</th></tr></thead>
+<tbody>
+<tr><td>Begin New Game, Return to Main Menu</td><td>Кнопки вашего собственного главного меню и паузы.</td></tr>
+<tr><td>Continue Game, Open Save Menu, Open Load Menu</td><td>То же для того, что приносит Save System. Без неё ничего не делают.</td></tr>
+<tr><td>Can Continue Game, Can Save Manually</td><td>Показывать ли эти кнопки прямо сейчас. Без Save System всегда false.</td></tr>
+<tr><td>Start New Session</td><td>Игра начинается заново без New Game плагинов: всё, что хранилось только в памяти, забывается. Нужна для <a href="#travel-nosave">своей системы сохранений</a>.</td></tr>
+<tr><td>Get Level Display Name</td><td>Имя карты для игрока из Level Info Table.</td></tr>
+<tr><td>Play Menu Sound</td><td>Проигрывает строку Menu Sound Table (Menu System). Строка выбирается из списка.</td></tr>
+<tr><td>Get Style Color, Get Style Custom Color</td><td>Цвет из UI Style для ваших виджетов.</td></tr>
+<tr><td>Get Menu Mapping Context</td><td>Контекст движения по меню из настроек. С Gamepad — контекст геймпада. <span class="pill chk">проверить</span></td></tr>
+<tr><td>Is Gameplay Map, Is Player Pawn</td><td>Игровая ли это карта; пешка ли это игрока.</td></tr>
+<tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
+<tr><td>AlfBerht Core Editor Icon</td><td>Иконка вашего актёра во вьюпорте.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="save" data-sys="save" data-title="Save System">
+<h1>Save System</h1>
+<p class="lead">New Game, Continue, Load, ручные сохранения и автосохранения. Помнит, где игрок, что у него с собой и что он поменял в мире. Настройки — в <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Save System</b>. Нужен только <a href="#core">Core</a>.</p>
+<a class="maplink" data-n="save"></a>
+
+<h2 id="save-does">Что делает</h2>
+<ul>
+<li><b>Ведёт игровой цикл.</b> New Game начинает новое прохождение на выбранной карте. Continue загружает самое новое сохранение, которое можно загрузить. Load открывает список сохранений.</li>
+<li><b>Сохраняет вручную.</b> Игрок сохраняется из меню паузы, перезаписывает или удаляет слот. У ручных сохранений есть лимит.</li>
+<li><b>Сохраняет сама</b> — по таймеру и на чекпоинтах. У автосохранений свой лимит на каждое прохождение.</li>
+<li><b>Разделяет прохождения.</b> Каждый New Game — отдельное прохождение со своими сохранениями. У прохождения может быть имя, например имя героя.</li>
+<li><b>Хранит мир.</b> Сохраняемые актёры помнят положение, физику и меши. Созданные во время игры актёры возвращаются. Расставленные на карте актёры, которые игрок уничтожил, остаются уничтоженными.</li>
+<li><b>Хранит игроков.</b> Где стоит и куда смотрит каждый игрок, плюс любые ваши данные: здоровье, инвентарь, какая угодно структура.</li>
+<li><b>Показывает сохранения.</b> Меню сохранения и меню загрузки. Главное меню и пауза вокруг них — простые из Core или более богатые из Menu System, если она есть в проекте.</li>
+<li><b>Хранит данные Travel System.</b> Найденные телепорты и замки переходов попадают в сохранение сами.</li>
+</ul>
+
+<h2 id="save-solved">Что уже решено</h2>
+<ul>
+<li>Запись безопасна: сбой или переполненный диск не испортят старое сохранение. Предыдущая версия ручного сохранения остаётся копией.</li>
+<li>Повреждённый файл восстанавливается из копии. Хорошая копия никогда не заменяется повреждённой.</li>
+<li>Если игра закрылась во время записи, сохранение восстановится при следующей загрузке.</li>
+<li>Повреждённое сохранение не исчезает молча: в списке оно помечено как Damaged. Сохранение старого формата, которое игра не может прочитать, помечено как Incompatible.</li>
+<li>Список сохранений защищён от потери и при необходимости собирается заново из файлов сохранений. Открывается быстро, даже если сохранений много.</li>
+<li>Continue пропускает сохранения, которые не удалось загрузить.</li>
+<li>Автосохранения не мешают друг другу и не ловят мир посреди изменения. Если автосохранение не удалось, возвращается предыдущее.</li>
+<li>Время игры считается только на игровых картах. Пауза, меню и загрузка не считаются.</li>
+<li>World Partition: состояние незагруженных частей карты не теряется.</li>
+<li>Уведомление о сохранении ждёт, пока закроется меню.</li>
+</ul>
+
+<h2 id="save-settings">Настройки</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Saves</td></tr>
+<tr><td>Playthrough Name Format</td><td>Имя прохождения в слотах, если игра не дала ему своего. <code>{Number}</code> — его номер, минимум из двух цифр: Game 01, Game 02.</td><td class="def">Game {Number}</td></tr>
+<tr><td>Max Manual Saves</td><td>Сколько ручных сохранений может держать игрок. На лимите старое придётся перезаписать или удалить.</td><td class="def">10</td></tr>
+<tr><td>Play Time Minutes Format</td><td>Как показывается время игры до часа. <code>{0}</code> — минуты.</td><td class="def">{0}m</td></tr>
+<tr><td>Play Time Hours Format</td><td>То же с первого часа. <code>{0}</code> — часы.</td><td class="def">{0}h</td></tr>
+<tr class="grp"><td colspan="3">Autosave</td></tr>
+<tr><td>Timed Autosave</td><td>Сохраняет игру каждые Autosave Interval Seconds на игровых картах. Выключено: по таймеру не сохраняет, чекпоинты сохраняют по-прежнему.</td><td class="def">Вкл</td></tr>
+<tr><td>Player Chooses Autosave Interval</td><td>Показывает строку Autosave на вкладке Game в настройках (Menu System): игрок выбирает интервал или выключает автосохранения. Выключено: строка скрыта, используется ваш интервал.</td><td class="def">Вкл</td></tr>
+<tr><td>Autosave Interval Seconds</td><td>Секунды между автосохранениями по таймеру, считая от последнего сохранения любого вида.</td><td class="def">600</td></tr>
+<tr><td>Autosave Retry Seconds</td><td>Если автосохранение не получилось вовремя, через столько секунд будет новая попытка.</td><td class="def">10</td></tr>
+<tr><td>Autosave in Network Game</td><td>В сетевой игре никто не сохраняется и не загружается вручную. Включено: сервер всё равно автосохраняет по таймеру и на чекпоинтах. Выключено: в сетевой игре ничего не сохраняется.</td><td class="def">Вкл</td></tr>
+<tr><td>Max Autosaves</td><td>Сколько автосохранений держит каждое прохождение. В Max Manual Saves они не входят. Сначала пишется новое автосохранение, потом удаляются самые старые сверх лимита.</td><td class="def">5</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr><td>Save Menu Class</td><td>Экран ручного сохранения. Пусто: <code>WB_AlfBerht_Save_SaveMenu</code>. Ваш экран должен быть наследником <code>WB_AlfBerht_Save_SaveMenu</code>.</td><td class="def">Пусто</td></tr>
+<tr><td>Load Menu Class</td><td>То же для загрузки. Родитель: <code>WB_AlfBerht_Save_LoadMenu</code>.</td><td class="def">Пусто</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Game Save Class</td><td>Класс игрового сохранения: <code>BP_AlfBerht_Save_GameSave</code> или наследник.</td><td class="def">BP_AlfBerht_Save_GameSave</td></tr>
+<tr><td>Game Save Slot Prefix</td><td>Начало имени каждого файла сохранения, за ним идёт ID сохранения. Если поменять позже, сохранения со старым префиксом пропадут из списка.</td><td class="def">GameSave_</td></tr>
+<tr><td>Current Save Version</td><td>Версия формата сохранения. Увеличьте на один, когда Game Save Class меняется так, что старые сохранения не прочитать как есть, и добавьте шаг миграции в Game Save Class.</td><td class="def">1</td></tr>
+<tr><td>Save Catalog Class</td><td>Класс каталога, списка всех сохранений: <code>BP_AlfBerht_Save_SaveCatalog</code> или наследник.</td><td class="def">BP_AlfBerht_Save_SaveCatalog</td></tr>
+<tr><td>Save Catalog Slot Name</td><td>Имя файла каталога. Его копия пишется рядом как <code>&lt;имя&gt;_Backup</code>, повреждённый сохраняется как <code>&lt;имя&gt;_Corrupt</code>. Если поменять позже, плагин соберёт каталог заново из файлов сохранений.</td><td class="def">SaveCatalog</td></tr>
+<tr><td>Current Catalog Version</td><td>Версия формата каталога, как Current Save Version.</td><td class="def">1</td></tr>
+<tr><td>Game Service Class</td><td>Новая игра, продолжение, сохранение и загрузка: <code>BP_AlfBerht_Save_GameService</code> или наследник.</td><td class="def">BP_AlfBerht_Save_GameService</td></tr>
+<tr><td>World Service Class</td><td>Восстанавливает уровень и игроков из сохранения и запоминает изменения уровня: <code>BP_AlfBerht_Save_WorldService</code> или наследник.</td><td class="def">BP_AlfBerht_Save_WorldService</td></tr>
+</tbody></table></div>
+<p>Карта для New Game, главное меню и пауза настраиваются в <a href="#core-settings">Core</a>: они работают и без Save System.</p>
+
+<h2 id="save-world">Как сохранять вещи в мире</h2>
+<p>Сохранение хранит только то, что вы попросите. Обычный актёр на карте не сохраняется: после загрузки он стоит там, где его поставила карта.</p>
+
+<h3 id="save-actors">Ваши актёры</h3>
+<p>Сделайте актёра наследником <code>AlfBerhtSavePersistentActor</code>. Больше ничего не нужно: сохранение запомнит его класс, положение и, при включённом <b>Save Component States</b>, положение, физику и Static Mesh каждого компонента. <a class="maplink" data-n="save-actor"></a></p>
+<ul>
+<li><b>Созданный во время игры</b> (выброшенный предмет, построенная стена): сохраняется и создаётся снова при загрузке.</li>
+<li><b>Расставленный на карте</b> и изменённый игроком: вызовите <b>Mark Modified by Player</b>, когда игрок его меняет, например при ударе. С этого момента сохранение его помнит.</li>
+<li><b>Расставленный и уничтоженный</b> игроком: после загрузки остаётся уничтоженным.</li>
+</ul>
+<p>Чтобы сохранить больше (сундук открыт, лампа горит), переопределите <b>Capture Persistent State</b> и <b>Restore Persistent State</b> и сначала вызовите Parent. <code>BP_AlfBerht_Save_PlaceableItem</code> — маленький пример: меш, который помечается изменённым, когда игрок его толкает. <a class="maplink" data-n="save-item"></a></p>
+<details class="simply"><summary>Если совсем просто</summary>
+<p>В комнате стоит ящик. Пока его никто не трогает, сохранению до него нет дела: карта всё равно поставит его на место. Игрок пинает ящик в угол, ящик говорит «меня сдвинули», и с этого момента сохранение помнит, где он.</p>
+</details>
+<div class="tw"><table>
+<thead><tr><th>Настройка актёра</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Save Component States</td><td>Хранит положение, физику (скорость, сон) и Static Mesh каждого компонента. Выключите у актёра, чьи компоненты никогда не меняются.</td><td class="def">Вкл</td></tr>
+</tbody></table></div>
+
+<h3 id="save-playerdata">Данные игрока</h3>
+<p>Две части, обе на вашем персонаже:</p>
+<ol>
+<li>Компонент <code>AlfBerht Save Player Persistence</code>. Сохраняет, где игрок стоит и куда смотрит на каждом уровне. <a class="maplink" data-n="save-position"></a></li>
+<li>Интерфейс <code>AlfBerht Save Player Data Provider</code>, если у вас есть свои данные. <b>Capture Player Save Data</b> упаковывает вашу структуру в Instanced Struct, <b>Apply Player Save Data</b> забирает её обратно при загрузке. <a class="maplink" data-n="save-data"></a></li>
+</ol>
+<p>Структура ваша: здоровье, инвентарь, флаги квестов, что угодно. В Demo данные лежат в <code>S_AlfBerht_Example_PlayerSaveData</code>. Каждый игрок хранится отдельно, поэтому split screen работает сразу.</p>
+
+<h3 id="save-checkpoints">Чекпоинты</h3>
+<p>Поставьте на карту <code>BP_AlfBerht_Save_Checkpoint</code>. Когда игрок заходит в его сферу, игра автосохраняется, если автосохранение в этот момент разрешено. <a class="maplink" data-n="save-checkpoint"></a></p>
+
+<h2 id="save-screens">Экраны и клавиши</h2>
+<p>У Save System два экрана: <code>WB_AlfBerht_Save_SaveMenu</code> и <code>WB_AlfBerht_Save_LoadMenu</code>. С Menu System и без неё они одни и те же, только цвета, фон слотов и звуки приходят из Menu System. Чтобы поставить свой экран, сделайте наследника экрана плагина и укажите его в <b>Screens</b>. Главное меню и пауза настраиваются в <a href="#core-screens">Core &gt; Screens</a>.</p>
+<p>Экран загрузки группирует сохранения по прохождениям. Слот показывает Damaged или Incompatible, если его нельзя загрузить.</p>
+<div class="tw"><table>
+<thead><tr><th>Действие со слотом</th><th>Клавиатура</th><th>Геймпад</th></tr></thead>
+<tbody>
+<tr><td>Перезаписать</td><td><kbd>V</kbd></td><td>Face Button Top</td></tr>
+<tr><td>Удалить</td><td><kbd>X</kbd></td><td>Face Button Left</td></tr>
+</tbody></table></div>
+
+<h2 id="save-versions">Когда меняется ваше сохранение</h2>
+<p>Игра меняется от версии к версии, а вместе с ней и то, что она сохраняет. Если изменение такое, что старые сохранения не прочитать как есть, увеличьте <b>Current Save Version</b> на один и добавьте шаг миграции в свой Game Save Class. Сохранения, которые игра не может перенести, помечаются как Incompatible, а не ломают игру.</p>
+
+<h2 id="save-bp">В ваших Blueprint</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Нода или событие</th><th>Зачем</th></tr></thead>
+<tbody>
+<tr><td>On Manual Save Finished</td><td>Ручное сохранение закончено, успешно или нет.</td></tr>
+<tr><td>On Autosave Started, On Autosave Finished</td><td>Например, показать свою иконку автосохранения.</td></tr>
+<tr><td>On Player Restored</td><td>Игрок восстановлен из сохранения. Мир для него готов.</td></tr>
+<tr><td>Mark Modified by Player</td><td>Игрок изменил расставленного актёра, и его нужно сохранить.</td></tr>
+<tr><td>Set Playthrough Display Name</td><td>Даёт текущему прохождению имя, например имя героя.</td></tr>
+<tr><td>Can Save Manually, Can Autosave</td><td>Можно ли сохраниться прямо сейчас.</td></tr>
+<tr><td>Open Save Menu, Open Load Menu</td><td>Открыть эти экраны из своего меню.</td></tr>
+<tr><td>Get Save Menu Class, Get Load Menu Class</td><td>Экраны сохранения и загрузки из настроек, чтобы открыть их из своего интерфейса.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="travel" data-sys="travel" data-title="Travel System">
+<h1>Travel System</h1>
+<p class="lead">Телепорты с меню телепортов и переходы (Transitions): двери, проходы, лестницы на другую карту. С подсказками вроде «Нажмите E, чтобы войти», замками и затемнением по пути. Настройки — в <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Travel System</b>. Нужен только <a href="#core">Core</a>.</p>
+<a class="maplink" data-n="travel"></a>
+
+<h2 id="travel-does">Что делает</h2>
+<ul>
+<li><b>Телепорты.</b> Игрок находит телепорт, и с этого момента может переместиться к нему из любого другого телепорта, на любой карте, через меню телепортов.</li>
+<li><b>Переходы.</b> У перехода есть Entry (зона, в которую заходит игрок) и Exit (где встаёт игрок, прибывший сюда). Entry ведёт к Exit другого перехода, на этой карте или на другой. One-Way или Two-Way.</li>
+<li><b>Замки.</b> Переход может быть закрыт с самого начала и открыт вашей игрой или закрываться и открываться когда угодно. С Save System сохранение это помнит.</li>
+<li><b>Взаимодействие.</b> Игрок стоит в зоне, видит подсказку с нужной иконкой клавиши и нажимает Interact. Переход может быть и просто проходом: без подсказки, игрок просто входит.</li>
+<li><b>Прибытие.</b> Точка прибытия переживает смену карты: когда новая карта загружена и игрок готов, он стоит ровно там и смотрит куда нужно.</li>
+</ul>
+
+<h2 id="travel-solved">Что уже решено</h2>
+<ul>
+<li>ID телепорта или перехода — это уникальный ID актёра. Скопируйте актёра — копия сама получит новый ID.</li>
+<li>Цели выбираются из списка «Карта ▸ Имя». Неправильную цель не выбрать: она серая, а рядом написана причина.</li>
+<li>Связь Two-Way сама подключает другую сторону.</li>
+<li>Точку прибытия двигают мышкой прямо во вьюпорте.</li>
+<li>Фокус всегда на последней зоне, в которую вошёл игрок. У каждого игрока своя подсказка.</li>
+<li>Подсказки прячутся в меню, во время затемнения и когда игрок их выключил.</li>
+<li>Переводчики могут поставить <code>{Key}</code> туда, где он нужен в их языке.</li>
+<li>Реестры собираются сами, и быстро, даже в большом проекте.</li>
+<li>Точка прибытия внутри зоны перехода без взаимодействия — ошибка. Иначе игрок приземлится прямо в переход и уедет снова.</li>
+<li>Переход никогда не закрывается сам, только по вашим настройкам.</li>
+</ul>
+
+<h2 id="travel-setup">Настройка</h2>
+<ol>
+<li>Добавьте <code>AlfBerht Travel Interaction</code> своему Player Controller. Без него игрок ничего не видит и не может взаимодействовать. <a class="maplink" data-n="travel-interact"></a></li>
+<li>Поставьте <code>BP_AlfBerht_Travel_Teleport</code> или <code>BP_AlfBerht_Travel_Transition</code> на игровую карту. Заполните их настройки (ниже).</li>
+<li>Передвиньте точку прибытия туда, где должен встать прибывший игрок, и поверните ромб туда, куда он должен смотреть.</li>
+<li>Сохраните карту. Реестры пересоберутся перед следующим Play.</li>
+</ol>
+<div class="box warn"><span class="t">Сохраните карту</span>Реестры читают сохранённые карты. Телепорта или перехода, который поставлен, но не сохранён, для них ещё не существует.</div>
+
+<h2 id="travel-teleport">Телепорт</h2>
+<p><code>BP_AlfBerht_Travel_Teleport</code>. Игрок заходит в его сферу, нажимает Interact, и открывается меню телепортов со всеми известными ему телепортами со всех карт, по алфавиту. Первый визит делает телепорт известным. <a class="maplink" data-n="travel-teleport-actor"></a></p>
+<div class="tw"><table>
+<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Display Name</td><td>Имя в меню телепортов.</td><td class="def">Пусто</td></tr>
+<tr><td>Prompt</td><td>Текст рядом с телепортом: строка Interaction Prompt Table для Teleport. Пусто: строка по умолчанию.</td><td class="def">Пусто</td></tr>
+<tr><td>Discovered At Start</td><td>Игрок знает этот телепорт с самого начала, без визита. После изменения сохраните карту.</td><td class="def">Выкл</td></tr>
+<tr><td>Remove From Saves When Unchecked</td><td>Что будет в существующих сохранениях, если позже выключить Discovered At Start. Включено: телепорт пропадёт из тех сохранений, где игрок у него не был. Выключено: он останется известным во всех сохранениях, где был.</td><td class="def">Вкл</td></tr>
+<tr><td>Fade</td><td>Затемнение при перемещении от этого телепорта. См. <a href="#core-fade">Fade</a>.</td><td class="def">см. Fade</td></tr>
+</tbody></table></div>
+
+<h3 id="travel-menu">Своё меню телепортов</h3>
+<p>Продублируйте <code>WB_AlfBerht_Travel_TeleportMenu</code> в свой проект, измените копию и укажите её в <b>Travel System &gt; Screens &gt; Teleport Menu Class</b>. Teleport открывает её нодой <b>Create Teleport Menu</b> и сообщает, из какого телепорта её открыли, поэтому меню отметит его в списке. <a class="maplink" data-n="travel-teleport-menu"></a> <span class="pill chk">проверить</span></p>
+<p>Меню, сделанному с нуля, нужен интерфейс <code>AlfBerht Travel Teleport Menu</code> в Class Settings &gt; Interfaces. В его событии <b>Set Current Teleport</b> сохраните Teleport ID: оно приходит до Construct. В копии меню плагина интерфейс уже есть.</p>
+
+<h2 id="travel-transition">Переход</h2>
+<p><code>BP_AlfBerht_Travel_Transition</code>. Его коробка — Entry, его точка прибытия — Exit. <a class="maplink" data-n="travel-transition-actor"></a></p>
+<div class="tw"><table>
+<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Display Name</td><td>Имя в редакторе: в списках, в реестре, в логе. Игрок его не видит. Обязательно: без него Play не запустится.</td><td class="def">Пусто</td></tr>
+<tr><td>Mode</td><td>One-Way: Entry ведёт к Exit цели, обратно ничего не ведёт. Two-Way: Entry цели тоже ведёт сюда. Цели Two-Way нужен свободный Entry.</td><td class="def">One-Way</td></tr>
+<tr><td>Target</td><td>Куда ведёт Entry, выбирается из списка. Пусто: Entry никуда не ведёт, переход — только чей-то Exit.</td><td class="def">Пусто</td></tr>
+<tr><td>Requires Interaction</td><td>Включено: игрок видит подсказку и нажимает Interact. Выключено: подсказки нет, игрок перемещается, как только вошёл.</td><td class="def">Вкл</td></tr>
+<tr><td>Prompt</td><td>Текст, пока переход открыт: строка таблицы для Open. Пусто: строка по умолчанию.</td><td class="def">Пусто</td></tr>
+<tr><td>Locked At Start</td><td>Закрыт в начале игры. <b>Unlock Transition</b> открывает его, и это запоминается. Без Lockable он остаётся открытым навсегда.</td><td class="def">Выкл</td></tr>
+<tr><td>Lockable</td><td>Игра может закрывать и открывать его в любой момент через <b>Lock Transition</b> и <b>Unlock Transition</b>, например по квесту.</td><td class="def">Выкл</td></tr>
+<tr><td>Locked Prompt</td><td>Текст, пока переход закрыт: строка таблицы для Locked. Только с Requires Interaction и замком.</td><td class="def">Пусто</td></tr>
+<tr><td>Fade</td><td>Затемнение при перемещении через этот Entry. См. <a href="#core-fade">Fade</a>.</td><td class="def">см. Fade</td></tr>
+</tbody></table></div>
+<div class="box note"><span class="t">Закрыта только эта сторона</span>Замок закрывает Entry перехода. Entry цели Two-Way по-прежнему ведёт сюда: если нужно, закройте и его.</div>
+<details class="simply"><summary>Если совсем просто</summary>
+<p>Переход — дверь с двумя сторонами. Входите с лицевой (Entry), выходите с обратной стороны другой двери (её Exit). One-Way — горка: вниз можно, обратно нет. Two-Way — обычная дверь. Locked at Start — дверь, которой один раз нужен ключ. Lockable — дверь, которую игра открывает и закрывает, когда захочет.</p>
+</details>
+<p>Панель Details перехода ещё показывает (только для чтения), куда ведёт его Entry и какие Entry ведут к его Exit — на момент последнего сохранения карт.</p>
+
+<h2 id="travel-settings">Настройки</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Interaction</td></tr>
+<tr><td>Interact Action</td><td>Input Action, которым игрок использует то, что перед ним. Пусто: подсказки видны, но ничего нельзя использовать.</td><td class="def">IA_AlfBerht_Travel_Interact</td></tr>
+<tr><td>Interaction Mapping Context</td><td>Клавиши клавиатуры для действий Travel System. Добавляется вместе с вашими Gameplay Mapping Contexts, поэтому туда его не вписывайте.</td><td class="def">IMC_AlfBerht_Travel_Interaction</td></tr>
+<tr><td>Interaction Gamepad Mapping Context</td><td>То же для геймпада.</td><td class="def">IMC_AlfBerht_Travel_InteractionGamepad</td></tr>
+<tr><td>Interaction Prompt Table</td><td>Тексты подсказок. Подробнее — <a href="#travel-prompts">Подсказки</a>. Обязательна, как только на картах есть телепорты или переходы.</td><td class="def">DT_AlfBerht_Travel_InteractionPrompts</td></tr>
+<tr><td>Key Bindings Table</td><td>Действия Travel System на экране Key Bindings, после действий вашей игры. Пусто: Interact нет на этом экране, и он всегда использует клавиши своего Mapping Context.</td><td class="def">DT_AlfBerht_Travel_KeyBindings</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr><td>Teleport Menu Class</td><td>Меню телепортов, которое открывает Teleport. Чтобы поменять его, продублируйте <code>WB_AlfBerht_Travel_TeleportMenu</code> в свой проект и укажите копию здесь. Подробнее — <a href="#travel-menu">Своё меню телепортов</a>. Пусто: Play не запустится. <span class="pill chk">проверить</span></td><td class="def">WB_AlfBerht_Travel_TeleportMenu</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Teleport Registry Table</td><td>Все телепорты всех игровых карт. Заполняется редактором и переезжает в <code>/Game/AlfBerhtsStuff/Generated</code>, как Level Registry.</td><td class="def">создаётся сама</td></tr>
+<tr><td>Transition Registry Table</td><td>То же для переходов.</td><td class="def">создаётся сама</td></tr>
+<tr><td>Travel Service Class</td><td>Как игрок перемещается: <code>BP_AlfBerht_Travel_Service</code> или наследник.</td><td class="def">BP_AlfBerht_Travel_Service</td></tr>
+</tbody></table></div>
+
+<h2 id="travel-prompts">Подсказки</h2>
+<p><code>DT_AlfBerht_Travel_InteractionPrompts</code>, структура строк <code>AlfBerhtTravelPromptEntry</code>. Чтобы поменять или добавить тексты, продублируйте её в свой проект и укажите копию в Interaction Prompt Table.</p>
+<div class="tw"><table>
+<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>Text</td><td>Что видит игрок. <code>{Key}</code> заменяется иконкой клавиши из Key Action.</td></tr>
+<tr><td>Key Action</td><td>Input Action, чья клавиша встаёт в <code>{Key}</code>. Пусто, если в тексте нет <code>{Key}</code>.</td></tr>
+<tr><td>For</td><td>В каком списке появляется строка: Open (Prompt перехода), Locked, Teleport или Leave Session (что видит сетевой клиент у телепорта).</td></tr>
+<tr><td>Default</td><td>Показывается у каждого телепорта или перехода, у которого подсказка не выбрана. В каждом виде отмечена ровно одна строка.</td></tr>
+</tbody></table></div>
+<p>Строки плагина: <b>Enter</b> «Press {Key} to enter», <b>Locked</b> «Locked», <b>NeedKey</b> «You need a key», <b>Teleport</b> «Press {Key} to teleport», <b>LeaveSessionTeleport</b> «Leave the session to use teleports.»</p>
+<p>Переименовали строку? Проверка карты покажет телепорты и переходы, которые всё ещё используют старое имя. Игрок может выключить подсказки на вкладке Game в настройках (Menu System).</p>
+
+<h2 id="travel-keys">Клавиши</h2>
+<div class="tw"><table>
+<thead><tr><th>Действие</th><th>Клавиатура</th><th>Геймпад</th><th>Режимы</th></tr></thead>
+<tbody>
+<tr><td>Interact</td><td><kbd>E</kbd></td><td>Face Button Left</td><td>По умолчанию Press, можно Charge</td></tr>
+</tbody></table></div>
+
+<h2 id="travel-nosave">С системой сохранений и без неё</h2>
+<p>Если в проекте есть <b>Save System</b>, настраивать ничего не нужно. Найденные телепорты, замки и изменения на каждой карте попадают в сохранение.</p>
+<p><b>Без неё</b> всё тоже работает, но на диск ничего не пишется:</p>
+<ul>
+<li>найденные телепорты и замки хранятся только до начала новой игры или до закрытия игры;</li>
+<li>карта, на которую переходит игрок, начинается заново, как после обычного Open Level;</li>
+<li>то, что есть у персонажа (здоровье, инвентарь), на другую карту не переносится. Храните это там, где ваша игра держит такие данные, например в Game Instance.</li>
+</ul>
+<h3 id="travel-ownsave">Своя система сохранений</h3>
+<ol>
+<li>При сохранении запишите результат <b>Get Discovered Teleports</b> и <b>Is Transition Locked</b> для каждого перехода, который ваша игра закрывает и открывает.</li>
+<li>При загрузке сначала вызовите <b>Start New Session</b> у AlfBerht Core Subsystem. Она очищает то, что хранилось в памяти.</li>
+<li>Потом вызовите <b>Discover Teleport</b> для каждого сохранённого телепорта и <b>Unlock Transition</b> или <b>Lock Transition</b> для каждого сохранённого перехода.</li>
+</ol>
+<p>Сделайте это до открытия карты с игроком или сразу после её запуска. <span class="pill chk">проверить</span></p>
+
+<h2 id="travel-own">Свои интерактивные вещи</h2>
+<p>Через Interact можно использовать что угодно, не только телепорты и переходы: рычаг, сундук, NPC. Добавьте интерфейс <code>AlfBerht Travel Interactable</code> в Class Settings &gt; Interfaces и:</p>
+<ol>
+<li>В On Component Begin Overlap и End Overlap его зоны вызывайте <b>Enter Interaction Zone</b> и <b>Leave Interaction Zone</b> у <code>AlfBerht Travel Interaction</code> игрока.</li>
+<li>В <b>Interaction Focus Changed</b> показывайте или прячьте подсказку (компонент <code>AlfBerht Travel Prompt</code> делает это для каждого игрока отдельно).</li>
+<li>В <b>Interact</b> делайте своё.</li>
+</ol>
+
+<h2 id="travel-bp">В ваших Blueprint</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Нода или событие</th><th>Зачем</th></tr></thead>
+<tbody>
+<tr><td>Unlock Transition, Lock Transition</td><td>Открыть или закрыть переход с замком, по ID или по ссылке. Для квестов, ключей, катсцен.</td></tr>
+<tr><td>Is Transition Locked</td><td>Закрыт ли он сейчас.</td></tr>
+<tr><td>Discover Teleport</td><td>Сделать телепорт известным без визита, например после квеста. Есть и вариант со ссылкой — для телепорта на другой карте.</td></tr>
+<tr><td>Is Teleport Discovered, Get Discovered Teleports</td><td>Знает ли его игрок; все телепорты, которые игрок знает.</td></tr>
+<tr><td>Are Interaction Prompts Shown</td><td>Включил ли игрок подсказки.</td></tr>
+<tr><td>Create Teleport Menu</td><td>У Teleport: создаёт меню из Teleport Menu Class для игрока и сообщает ему этот телепорт. Не открывает его. <span class="pill chk">проверить</span></td></tr>
+<tr><td>Set Current Teleport</td><td>Событие интерфейса <code>AlfBerht Travel Teleport Menu</code>: телепорт, из которого открыли меню. <span class="pill chk">проверить</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="menu" data-sys="menu" data-title="Menu System">
+<h1>Menu System</h1>
+<p class="lead">Всё, что игрок видит до игры и вокруг неё: главное меню, пауза, меню настроек с пятью вкладками, переназначение клавиш, музыка, экран загрузки и титры. Настройки — в <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Menu System</b>. Нужен только <a href="#core">Core</a>.</p>
+<a class="maplink" data-n="menu"></a>
+
+<h2 id="menu-does">Что делает</h2>
+<ul>
+<li><b>Экраны.</b> Главное меню, пауза, настройки, титры. Главное меню и пауза сами заменяют простые экраны Core.</li>
+<li><b>Меню настроек.</b> Display, Graphics, Audio, Controls и Game. Изменения можно отменить до сохранения, а вкладку — сбросить к значениям по умолчанию.</li>
+<li><b>Ваши собственные настройки.</b> Субтитры, сложность, что угодно: переключатель, список или число, на вкладке плагина или на своей. Без кода.</li>
+<li><b>Переназначение клавиш.</b> Все действия вашей игры и систем, отдельно для клавиатуры и геймпада, с Press, Hold и Charge.</li>
+<li><b>Картинка.</b> Яркость, контраст и резкость сразу видны на настоящем кадре вашей игры. HDR с калибровкой.</li>
+<li><b>Музыка и звук.</b> Плейлисты для главного меню, паузы и каждой карты. Шесть громкостей. Звуки меню из одной таблицы.</li>
+<li><b>Экран загрузки.</b> Картинки, советы, индикатор и надпись — всё настраивается в одном Data Asset, с кнопкой Preview.</li>
+<li><b>Внешний вид.</b> Один UI Style с цветами всех меню всех систем.</li>
+</ul>
+
+<h2 id="menu-solved">Что уже решено</h2>
+<ul>
+<li>В меню ограничена частота кадров. Когда закрывается последнее меню, возвращается лимит игры.</li>
+<li>Мир за меню размыт. Главное меню не размывается никогда: за ним нет мира.</li>
+<li>Яркость и контраст меняют только мир, интерфейс остаётся прежним. Работают и с автоэкспозицией, и поверх постобработки вашего уровня.</li>
+<li>Превью показывает настройки так, как они будут выглядеть в игре: тени, сглаживание, резкость.</li>
+<li>С Save System превью главного меню показывает кадр последнего ручного сохранения. Пешки и персонажи в кадр по умолчанию никогда не попадают.</li>
+<li>Громкость меняется плавно, так, как её слышит ухо. Пауза музыки без щелчков.</li>
+<li>На картах с одинаковым плейлистом трек продолжает играть при переходе между ними.</li>
+<li>Звук идёт в выбранное игроком устройство вывода (Windows). Отключили его — звук переходит на системное, подключили обратно — возвращается.</li>
+<li>Скорость обзора и инверсия Y работают и для мыши, и для стика. Сила тряски камеры действует на всю тряску в игре.</li>
+<li>На экране Key Bindings меняется только колонка устройства в руках. Клавишу без иконки назначить нельзя.</li>
+<li>Экран загрузки не мигает: у него есть задержка показа и минимальное время. Анимация не замирает, пока грузится карта.</li>
+<li>Файл настроек от старой версии вашей игры обновляется сам.</li>
+</ul>
+
+<h2 id="menu-nosave">С Save System и без неё</h2>
+<p>Если в проекте есть <b>Save System</b>, Continue, Load и Save появляются в меню сами, как и строка Autosave на вкладке Game. Экраны сохранения и загрузки принадлежат Save System.</p>
+<p><b>Без неё</b> меню всё это прячут. New Game просто начинает игру заново, а превью в главном меню показывает Default Preview Frame. Настройки игрока сохраняются в любом случае.</p>
+<p>У вас своя система сохранений? Сделайте наследников главного меню и паузы, добавьте в них свои кнопки и укажите наследников в <a href="#core-screens">Core &gt; Screens</a>.</p>
+
+<h2 id="menu-tabs">Меню настроек</h2>
+<div class="tw"><table>
+<thead><tr><th>Вкладка</th><th>Что меняет игрок</th></tr></thead>
+<tbody>
+<tr><td>Display</td><td>Режим окна, разрешение, масштаб разрешения, лимит кадров, VSync, яркость, контраст, резкость, HDR.</td></tr>
+<tr><td>Graphics</td><td>Пресет и качество текстур, теней, сглаживания, дальности прорисовки, эффектов, постобработки, глобального освещения, отражений, размытия в движении.</td></tr>
+<tr><td>Audio</td><td>Громкости Master, Music, Effects, Voice, Ambient и UI, устройство вывода.</td></tr>
+<tr><td>Controls</td><td>Чувствительность мыши и геймпада, инверсия Y, иконки геймпада, сила вибрации, Key Bindings.</td></tr>
+<tr><td>Game</td><td>Поле зрения, Invert Camera (другое плечо для камеры на Spring Arm), сила тряски камеры, интервал автосохранения, подсказки взаимодействия (Travel System).</td></tr>
+</tbody></table></div>
+<p>Строки, которые сейчас не имеют смысла, скрыты: например, строка HDR на дисплее без HDR или строка Autosave без Save System или когда игрок не может выбирать интервал.</p>
+<p>Настройки хранятся в своём файле (Settings Slot Name), отдельно от сохранений игры.</p>
+
+<h2 id="menu-settings">Настройки</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Style</td></tr>
+<tr><td>UI Style</td><td>Цвета меню всех систем. Подробнее — <a href="#menu-style">UI Style</a>. Пусто: каждый виджет остаётся со своими цветами.</td><td class="def">DA_AlfBerht_Menu_UIStyle</td></tr>
+<tr><td>Teleport Entry Background</td><td>Фон записей меню телепортов Travel System. Подробнее — <a href="#core-backgrounds">Backgrounds</a>. Пусто: у каждой записи остаётся фон, заданный в ней самой. <span class="pill chk">проверить</span></td><td class="def">BG_AlfBerht_Menu_TeleportEntry</td></tr>
+<tr><td>Save Slot Background</td><td>Фон слотов Save System. Чтобы поменять его, продублируйте <code>BG_AlfBerht_Menu_Slot</code> в свой проект и укажите копию здесь. Пусто: у каждого слота остаётся фон, заданный в нём самом.</td><td class="def">BG_AlfBerht_Menu_Slot</td></tr>
+<tr class="grp"><td colspan="3">Music</td></tr>
+<tr><td>Main Menu Playlist</td><td>Музыка главного меню. Начинается заново при открытии главного меню и играет дальше через Load, Settings и титры.</td><td class="def">DA_AlfBerht_Menu_PlaylistMainMenu</td></tr>
+<tr><td>Main Menu Music Delay</td><td>Секунды до её начала.</td><td class="def">0</td></tr>
+<tr><td>Main Menu Music Fade In Duration</td><td>Сколько секунд она нарастает.</td><td class="def">1</td></tr>
+<tr><td>Main Menu Music Volume In Submenus</td><td>Её громкость, пока открыты Load или Settings. 100% — как в главном меню, 0% — тишина.</td><td class="def">100</td></tr>
+<tr><td>Main Menu Music Lower Duration</td><td>Сколько секунд она затихает, когда открывается подменю.</td><td class="def">0.3</td></tr>
+<tr><td>Main Menu Music Restore Duration</td><td>Сколько секунд она возвращается, когда игрок выходит в главное меню.</td><td class="def">0.5</td></tr>
+<tr><td>Main Menu Music In Credits</td><td>Включено: титры приглушают музыку, как подменю. Выключено: она затихает до тишины, чтобы титры играли свой звук.</td><td class="def">Вкл</td></tr>
+<tr><td>Restart Main Menu Music After Credits</td><td>Если музыки в титрах нет: включено — после них она начинается заново; выключено — продолжается с того места, где остановилась.</td><td class="def">Выкл</td></tr>
+<tr><td>Pause Menu Playlist</td><td>Музыка меню паузы. Начинается заново каждый раз, когда открывается пауза.</td><td class="def">DA_AlfBerht_Menu_PlaylistPause</td></tr>
+<tr><td>Pause Menu Music Delay</td><td>Секунды в паузе до начала её музыки. Переход в Load или Settings и обратно её не перезапускает.</td><td class="def">3</td></tr>
+<tr><td>Pause Menu Music Fade In Duration</td><td>Сколько секунд она нарастает.</td><td class="def">2</td></tr>
+<tr><td>Pause Menu Music Fade Out Duration</td><td>Сколько секунд она затихает, когда пауза закрывается. 0: останавливается сразу.</td><td class="def">0</td></tr>
+<tr><td>Level Music Table</td><td>Музыка каждой игровой карты. Подробнее — <a href="#menu-music">Музыка</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда.</td><td class="def">DT_AlfBerht_Menu_LevelMusic</td></tr>
+<tr><td>Level Music Pause Duration</td><td>Сколько секунд музыка уровня затихает, когда открывается пауза. Потом она стоит и продолжается с того же места.</td><td class="def">0.05</td></tr>
+<tr><td>Level Music Resume Duration</td><td>Сколько секунд она возвращается, когда пауза закрывается.</td><td class="def">2</td></tr>
+<tr><td>Level Music Volume In Menus</td><td>Её громкость, пока открыто меню, при котором она продолжает играть, например меню телепортов.</td><td class="def">100</td></tr>
+<tr><td>Level Music Lower Duration</td><td>Сколько секунд она затихает, когда такое меню открывается, и возвращается, когда закрывается.</td><td class="def">0.15</td></tr>
+<tr class="grp"><td colspan="3">Sounds</td></tr>
+<tr><td>Menu Sound Table</td><td>Звуки меню, одна строка на событие. Подробнее — <a href="#menu-sounds">Звуки меню</a>. Пусто: меню беззвучны.</td><td class="def">DT_AlfBerht_Menu_Sounds</td></tr>
+<tr><td>User Volumes Sound Mix</td><td>Sound Mix, в котором живут шесть громкостей игрока.</td><td class="def">Mix_AlfBerht_Core_UserVolumes</td></tr>
+<tr><td>Master Sound Class</td><td>Корневой класс: Master управляет всем.</td><td class="def">SC_AlfBerht_Core_Master</td></tr>
+<tr><td>Music Sound Class</td><td>Музыка. Его же Use Plugin Sound Classes даёт медиа, например видео в меню.</td><td class="def">SC_AlfBerht_Core_Music</td></tr>
+<tr><td>Effects Sound Class</td><td>Шаги, удары, предметы. Его же Use Plugin Sound Classes даёт каждому звуку без класса.</td><td class="def">SC_AlfBerht_Core_Effects</td></tr>
+<tr><td>Voice Sound Class</td><td>Диалоги и реплики.</td><td class="def">SC_AlfBerht_Core_Voice</td></tr>
+<tr><td>Ambient Sound Class</td><td>Ветер, лес, город.</td><td class="def">SC_AlfBerht_Core_Ambient</td></tr>
+<tr><td>UI Sound Class</td><td>Звуки меню. В нём играет каждая строка Menu Sound Table. Его родителем должен быть Master, а не Effects.</td><td class="def">SC_AlfBerht_Core_UI</td></tr>
+<tr><td>Preview Lower Volume</td><td>Пока игрок двигает ползунок громкости, играет пробный звук, а всё остальное становится вот настолько тише. 0% — тишина.</td><td class="def">0</td></tr>
+<tr><td>Preview Lower Duration</td><td>Сколько секунд музыка меню затихает ради пробного звука.</td><td class="def">0.3</td></tr>
+<tr><td>Preview Restore Delay</td><td>Секунды после последнего изменения, прежде чем пробный звук остановится. Пробные звуки должны быть длиннее.</td><td class="def">2</td></tr>
+<tr><td>Preview Restore Duration</td><td>Сколько секунд всё остальное возвращается.</td><td class="def">1</td></tr>
+<tr class="grp"><td colspan="3">Loading Screen</td></tr>
+<tr><td>Loading Screen</td><td>Вид экрана загрузки. Подробнее — <a href="#menu-loading">Экран загрузки</a>. Пусто: экрана загрузки нет, экран остаётся цвета затемнения.</td><td class="def">DA_AlfBerht_Menu_LoadingScreen</td></tr>
+<tr><td>Loading Screen Show After</td><td>Секунды загрузки, прежде чем он появится. Короткая загрузка показывает только цвет затемнения.</td><td class="def">1</td></tr>
+<tr><td>Loading Screen Minimum Display Time</td><td>Появившись, он держится не меньше этого времени.</td><td class="def">1.5</td></tr>
+<tr class="grp"><td colspan="3">Credits</td></tr>
+<tr><td>Credits</td><td>Экран титров главного меню. Подробнее — <a href="#menu-credits">Титры</a>. Пусто: экран титров пустой. <span class="pill chk">проверить</span></td><td class="def">DA_AlfBerht_Menu_Credits</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr id="menu-screens"><td>Settings Screen Class</td><td>Экран настроек, который открывается из главного меню и из паузы. Чтобы поменять его, продублируйте <code>WB_AlfBerht_Menu_Settings</code> в свой проект и укажите копию здесь. <span class="pill chk">проверить</span></td><td class="def">WB_AlfBerht_Menu_Settings</td></tr>
+<tr><td>Credits Screen Class</td><td>Экран титров главного меню. Чтобы поменять его, продублируйте <code>WB_AlfBerht_Menu_Credits</code> и укажите копию здесь. Содержимое задаётся в Credits, а не в экране. <span class="pill chk">проверить</span></td><td class="def">WB_AlfBerht_Menu_Credits</td></tr>
+<tr class="grp"><td colspan="3">Settings Menu</td></tr>
+<tr><td>Custom Settings</td><td>Настройки вашей игры. Подробнее — <a href="#menu-custom">Ваши собственные настройки</a>. Пусто: только настройки плагина.</td><td class="def">Пусто</td></tr>
+<tr><td>Key Bindings Table</td><td>Действия Menu System на экране Key Bindings (Pause), после действий вашей игры и Travel System.</td><td class="def">DT_AlfBerht_Menu_KeyBindings</td></tr>
+<tr><td>Key Bindings Column Headers</td><td>Icon: заголовки колонок клавиатуры и геймпада — иконки из Key Icon Table. Text: их названия.</td><td class="def">Icon</td></tr>
+<tr><td>Base Field Of View</td><td>Field of View камеры вашей игры. От него отсчитывается строка Field of View. Зумы вашей игры, например прицеливание, продолжают работать. От 70 до 110.</td><td class="def">90</td></tr>
+<tr><td>Menu Shake Duration</td><td>Сколько трясётся меню настроек после изменения строки Camera Shake, чтобы игрок увидел силу.</td><td class="def">0.4</td></tr>
+<tr><td>Menu Shake Frequency</td><td>Рывков в секунду при этой тряске.</td><td class="def">25</td></tr>
+<tr><td>Menu Shake Offset</td><td>Насколько сдвигается меню при 100%, в пикселях.</td><td class="def">12</td></tr>
+<tr><td>Vibration Preview Effect</td><td>Вибрация, которая играет, когда игрок меняет Vibration Strength, чтобы он её почувствовал. Пусто: без пробы.</td><td class="def">FFE_AlfBerht_Menu_VibrationPreview</td></tr>
+<tr><td>Brightness Fade Time</td><td>Сколько секунд мир переходит к новой яркости и контрасту после закрытия меню настроек. Пока меню открыто, меняется только превью.</td><td class="def">1</td></tr>
+<tr><td>Allow HDR</td><td>Включено: на HDR-дисплеях во вкладке Display есть строка HDR, и плагин сам разрешает вывод HDR. Выключено: для игры только под SDR.</td><td class="def">Вкл</td></tr>
+<tr><td>HDR Calibration Logo</td><td>Картинка экрана калибровки HDR: белый логотип на прозрачном фоне, квадратный, около 1024×1024. Используется только альфа.</td><td class="def">T_AlfBerht_Menu_Logo_1024</td></tr>
+<tr><td>Preview Frame Source</td><td>Работает вместе с Save System. Last Manual Save: превью главного меню показывает кадр последнего ручного сохранения, пауза показывает игру. Default Frame Only: оба всегда показывают Default Preview Frame, а сохранения кадр не снимают.</td><td class="def">Last Manual Save</td></tr>
+<tr><td>Default Preview Frame</td><td>Кадр превью до первого ручного сохранения, а без Save System — всегда. Подробнее — <a href="#menu-preview">Кадр превью</a>.</td><td class="def">DA_AlfBerht_Menu_DefaultPreviewFrame</td></tr>
+<tr><td>Default Preview Frame Folder</td><td>Куда камера пишет новый кадр по умолчанию. Только в редакторе. <span class="pill chk">проверить</span></td><td class="def">/Game/AlfBerhtsStuff/PreviewFrames</td></tr>
+<tr class="grp"><td colspan="3">Scene Blur</td></tr>
+<tr><td>Blur Strength</td><td>Насколько размыт мир за меню. 0: не размыт.</td><td class="def">5</td></tr>
+<tr><td>Fade Time</td><td>Сколько секунд размытие появляется и уходит. 0: сразу.</td><td class="def">0</td></tr>
+<tr><td>Blur Material</td><td>Материал постобработки для размытия.</td><td class="def">M_AlfBerht_Menu_SceneBlur</td></tr>
+<tr class="grp"><td colspan="3">Performance</td></tr>
+<tr><td>Menu Frame Rate Limit</td><td>Кадров в секунду, пока показано меню. Меню много кадров не нужно, а видеокарта отдыхает. Когда закрывается последнее меню, возвращается лимит, выбранный игроком. 0: меню используют лимит игры.</td><td class="def">30</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Settings Slot Name</td><td>Имя файла настроек игрока.</td><td class="def">SaveSettings</td></tr>
+<tr><td>Current Settings Version</td><td>Версия файла настроек. Увеличьте, когда настройки меняются так, что старые файлы не прочитать как есть, и добавьте шаг миграции в User Settings Service.</td><td class="def">1</td></tr>
+<tr><td>Preview Frame Slot Name</td><td>Файл последнего сохранённого кадра превью. Не должен начинаться с Game Save Slot Prefix из Save System.</td><td class="def">SettingsPreview</td></tr>
+<tr><td>Settings Preview Class</td><td>Актёр, который снимает кадр превью.</td><td class="def">BP_AlfBerht_Menu_SettingsPreview</td></tr>
+<tr><td>User Settings Service Class</td><td>Хранит настройки игрока: <code>BP_AlfBerht_Menu_UserSettingsService</code> или наследник. Пусто: настроек игрока нет.</td><td class="def">BP_AlfBerht_Menu_UserSettingsService</td></tr>
+</tbody></table></div>
+
+<h2 id="menu-assets">Таблицы и ассеты</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом замените в копии строки демо.</td></tr>
+<tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои цвета.</td></tr>
+<tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои картинки и советы. Советы демо — про кубы.</td></tr>
+<tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td><b>Copy to Project</b> рядом с Menu System &gt; Credits — и напишите титры своей игры. Это титры плагинов. <span class="pill chk">проверить</span></td></tr>
+<tr><td>DA_AlfBerht_Menu_PlaylistMainMenu, PlaylistPause, PlaylistLevel01, PlaylistLevel02</td><td>Audio / Playlists</td><td>Сделайте свои плейлисты. Наши — примеры.</td></tr>
+<tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Дублировать, чтобы поменять звуки или добавить события своей игры.</td></tr>
+<tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Использовать как есть.</td></tr>
+<tr><td>DA_AlfBerht_Menu_DefaultPreviewFrame</td><td>Data / DataAssets</td><td>Снимите свой кадр камерой превью.</td></tr>
+<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Фоны главного меню, слотов сохранений и записей телепортов. Дублировать, чтобы поставить свою картинку или видео. Куда поставить копию — <a href="#menu-backgrounds">Фоны меню</a>. Подробнее — <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
+<tr><td>Ассет Custom Settings</td><td>—</td><td>Создайте свой. Подробнее — <a href="#menu-custom">Ваши собственные настройки</a>.</td></tr>
+</tbody></table></div>
+<h3 id="menu-backgrounds">Фоны меню</h3>
+<p>Продублируйте ассет <code>BG_</code> в свой проект, выберите в копии свою картинку или видео и укажите копию здесь:</p>
+<div class="tw"><table>
+<thead><tr><th>Фон</th><th>Где указать</th></tr></thead>
+<tbody>
+<tr><td>Главное меню</td><td>Сделайте наследника <code>WB_AlfBerht_Menu_MainMenu</code>, задайте <b>Menu Background</b> в его Class Defaults и укажите наследника в <a href="#core-screens">Core &gt; Screens &gt; Main Menu Screen Class</a>.</td></tr>
+<tr><td>Слоты сохранений</td><td><b>Menu System &gt; Style &gt; Save Slot Background</b></td></tr>
+<tr><td>Записи телепортов</td><td><b>Menu System &gt; Style &gt; Teleport Entry Background</b></td></tr>
+</tbody></table></div>
+
+<h3 id="menu-style">UI Style</h3>
+<p>Ассет <code>AlfBerht Core UI Style</code>. Поменяйте здесь цвет — и меню всех систем последуют за ним, включая слоты сохранений и меню телепортов. Виджеты сохраняют свою прозрачность, поэтому полупрозрачные панели остаются полупрозрачными. Шрифты в стиль не входят: они берутся из таблицы <a href="#core-richtext">Rich Text Styles</a>. <a class="maplink" data-n="menu-colors"></a></p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>Light Color, Accent Color, Dark Color, Deep Color, White Color</td><td>Пять цветов палитры.</td></tr>
+<tr><td>Custom Colors</td><td>Ваши цвета, у каждого своё имя. Виджет читает цвет нодой <b>Get Style Custom Color</b> с тем же именем. В стиле плагина есть цвет «DeeperHa!». Это просто шутливое имя для примера, никакого тайного смысла.</td></tr>
+</tbody></table></div>
+<p>Виджет с включённым <b>Override Style Colors</b> остаётся со своими цветами.</p>
+
+<div class="box tip"><span class="t">Сначала таблицы, виджеты — для особых случаев</span>Цвета и шрифты задаются в одном месте сразу для всех меню: цвета — в UI Style, шрифты — в таблице <a href="#core-richtext">Rich Text Styles</a>. Если одному виджету нужно что-то уникальное, задайте это в самом виджете (для цветов — с включённым <b>Override Style Colors</b>).</div>
+
+<h3 id="menu-music">Музыка</h3>
+<p>Плейлист — ассет <code>AlfBerht Menu Music Playlist</code>. <a class="maplink" data-n="menu-playlist"></a></p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Tracks</td><td>Звуки. Дайте каждому класс Music, чтобы им управляла громкость Music. Looping должен быть выключен, иначе следующий трек не начнётся.</td><td class="def">Пусто</td></tr>
+<tr><td>Volume</td><td>Громкость каждого трека, поверх собственной громкости звука.</td><td class="def">100</td></tr>
+<tr><td>Shuffle Tracks</td><td>Включено: каждый круг новый случайный порядок, без повторов подряд. Выключено: по порядку списка.</td><td class="def">Вкл</td></tr>
+<tr><td>Track Fade In Duration</td><td>Сколько секунд каждый трек нарастает с начала.</td><td class="def">0</td></tr>
+<tr><td>Track Fade Out Duration</td><td>Сколько секунд каждый трек затихает перед концом.</td><td class="def">0</td></tr>
+<tr><td>Track Gap Duration</td><td>Секунды тишины между треками.</td><td class="def">0</td></tr>
+</tbody></table></div>
+<p><b>Level Music Table</b> (структура строк <code>AlfBerhtMenuLevelMusicEntry</code>) даёт каждой игровой карте плейлист: <b>Level</b> и <b>Music Playlist</b>. На картах с одинаковым плейлистом трек продолжает играть при переходе. У карты без строки музыки плагина нет — она может играть свою.</p>
+
+<h3 id="menu-sounds">Звуки меню</h3>
+<p><code>DT_AlfBerht_Menu_Sounds</code>, структура строк <code>MenuSoundEntry</code>: одна строка на событие, названная по нему, с одним Sound. Строка без звука беззвучна.</p>
+<p>Меню проигрывают: GameStart, Navigate, TabChange, ValueChange, PageOpen, PageClose, TeleportOpen, TeleportClose, PauseOpen, PauseClose, DialogOpen, DialogClose, Accept, Decline, Unavailable. Вкладка Audio проигрывает PreviewEffects, PreviewVoice и PreviewAmbient, пока игрок двигает ползунок.</p>
+<p>Добавляйте строки для событий своей игры и проигрывайте их нодой <b>Play Menu Sound</b>: в таблице плагина для примера есть AutosaveFinished. Каждая строка играет в UI Sound Class, поэтому громкость UI управляет ими всеми.</p>
+
+<h3 id="menu-loading">Экран загрузки</h3>
+<p>Ассет <code>AlfBerht Menu Loading Screen Data</code>. Показывается, пока грузится игровая карта: New Game, Continue, Load, перемещение на другую карту. При возврате в главное меню не показывается. Нажмите <b>Preview</b> вверху ассета, чтобы увидеть его точно как в игре, с анимацией. <a class="maplink" data-n="menu-loading-look"></a></p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Фон и картинки</td></tr>
+<tr><td>Background Color</td><td>Заливает экран за картинками и там, куда картинка не достаёт.</td><td class="def">Чёрный</td></tr>
+<tr><td>Images</td><td>Показываются по очереди, растянутые на весь экран. Пусто: только Background Color.</td><td class="def">Пусто</td></tr>
+<tr><td>Image Duration</td><td>Сколько секунд держится каждая картинка.</td><td class="def">4</td></tr>
+<tr><td>Image Transition Duration</td><td>Сколько секунд одна картинка перетекает в другую.</td><td class="def">1</td></tr>
+<tr><td>Image Order</td><td>Случайно или по порядку.</td><td class="def">Random</td></tr>
+<tr class="grp"><td colspan="3">Затенение</td></tr>
+<tr><td>Use Shade</td><td>Затемняет один край экрана, чтобы тексты читались на любой картинке.</td><td class="def">Вкл</td></tr>
+<tr><td>Shade Side</td><td>Какой край.</td><td class="def">Bottom</td></tr>
+<tr><td>Shade Gradient</td><td>Включено: тень плавно уходит от края. Выключено: одна прозрачность везде.</td><td class="def">Вкл</td></tr>
+<tr><td>Shade Color, Shade Strength, Shade Size</td><td>Цвет, прозрачность у края и какую часть экрана она закрывает (0.35 — примерно треть).</td><td class="def">Чёрный, 0.75, 0.35</td></tr>
+<tr class="grp"><td colspan="3">Советы</td></tr>
+<tr><td>Tips</td><td>У каждого необязательный Title и Text. Показываются в случайном порядке, один и тот же два раза подряд не бывает. Если картинок несколько, совет меняется вместе с картинкой. Пусто: советов нет.</td><td class="def">Пусто</td></tr>
+<tr><td>Tip Duration</td><td>Сколько секунд держится каждый совет, если картинок не больше одной.</td><td class="def">6</td></tr>
+<tr><td>Tip Transition Duration</td><td>Сколько секунд совет появляется и исчезает.</td><td class="def">0.5</td></tr>
+<tr><td>Tip Image Gap</td><td>Пауза между картинкой и её советом.</td><td class="def">0.5</td></tr>
+<tr><td>Tip Placement</td><td>Anchor (угол, край или центр) и Offset в пикселях экрана 1920×1080.</td><td class="def">Bottom Left, 64×64</td></tr>
+<tr><td>Tip Max Width</td><td>Ширина, после которой текст переносится. 0: на краю экрана.</td><td class="def">900</td></tr>
+<tr><td>Tip Justification</td><td>По левому краю, по центру или по правому.</td><td class="def">Left</td></tr>
+<tr><td>Title Style, Text Style</td><td>Шрифт, цвет и тень заголовка и текста.</td><td class="def">—</td></tr>
+<tr><td>Title Spacing</td><td>Отступ между заголовком и текстом.</td><td class="def">8</td></tr>
+<tr class="grp"><td colspan="3">Индикатор</td></tr>
+<tr><td>Indicator Type</td><td>None, Throbber (точки) или Image (ваша картинка).</td><td class="def">Throbber</td></tr>
+<tr><td>Indicator Image, Indicator Animation, Indicator Animation Period</td><td>Ваша картинка, как она движется (Rotate или Pulse) и как быстро.</td><td class="def">—, Rotate, 1.5</td></tr>
+<tr><td>Rotate Clockwise, Indicator Pulse Min Opacity</td><td>Направление Rotate; насколько бледнеет Pulse.</td><td class="def">Вкл, 0.3</td></tr>
+<tr><td>Throbber Shape</td><td>Circular или Linear (ряд точек).</td><td class="def">Circular</td></tr>
+<tr><td>Throbber Circular Animation, Throbber Clockwise, Throbber Fade Min Opacity, Throbber Period</td><td>Как движутся точки круга, в какую сторону и как быстро.</td><td class="def">Scale, Вкл, 0.15, 0.75</td></tr>
+<tr><td>Throbber Pieces, Throbber Piece Shape, Throbber Piece Image, Throbber Piece Size</td><td>Сколько точек, их форма или своя картинка, их размер.</td><td class="def">6, Square, —, 8</td></tr>
+<tr><td>Throbber Animate Vertically, Horizontally, Opacity</td><td>Как движутся точки ряда.</td><td class="def">Вкл</td></tr>
+<tr><td>Indicator Size, Indicator Color, Indicator Placement</td><td>Размер, цвет точек и где стоит индикатор.</td><td class="def">48, White, —</td></tr>
+<tr class="grp"><td colspan="3">Надпись</td></tr>
+<tr><td>Label Text</td><td>Текст вроде «Загрузка». Пусто: надписи нет.</td><td class="def">Пусто</td></tr>
+<tr><td>Label Placement, Label Style</td><td>Где она стоит и как выглядит.</td><td class="def">—</td></tr>
+<tr><td>Label Pulse, Label Pulse Period, Label Pulse Min Opacity</td><td>Надпись снова и снова бледнеет и возвращается. С пульсирующей картинкой-индикатором пульсирует вместе с ней.</td><td class="def">Выкл, 1.5, 0.3</td></tr>
+</tbody></table></div>
+<p>Поля, которые сейчас ничего не меняют, неактивны, и подсказка объясняет почему.</p>
+
+<h3 id="menu-custom">Ваши собственные настройки</h3>
+<p>Создайте Data Asset <code>AlfBerht Menu Custom Settings</code> и укажите его в <b>Settings Menu &gt; Custom Settings</b>. Каждая настройка получает строку в меню настроек и сохраняется, отменяется и сбрасывается вместе с настройками плагина. <code>DA_AlfBerht_Example_CustomSettings</code> в Demo показывает все три вида. <a class="maplink" data-n="menu-custom-settings"></a></p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что это</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">New Tabs</td></tr>
+<tr><td>Section ID</td><td>Имя, которое ваши настройки пишут в Section, чтобы попасть на эту вкладку. Не должно совпадать с вкладками плагина.</td></tr>
+<tr><td>Title</td><td>Заголовок вкладки.</td></tr>
+<tr class="grp"><td colspan="2">Settings</td></tr>
+<tr><td>Setting ID</td><td>Имя, по которому игра читает настройку. Если поменять позже, настройка начнётся с значения по умолчанию.</td></tr>
+<tr><td>Section</td><td>Вкладка строки: Display, Graphics, Audio, Controls, Game или одна из ваших New Tabs.</td></tr>
+<tr><td>Label, Description</td><td>Название строки и текст, который показывается, пока она выделена.</td></tr>
+<tr><td>Type</td><td>On / Off, List of Choices или Whole Number.</td></tr>
+<tr><td>Default On, Off Text, On Text</td><td>Для On / Off. Пустые тексты: Off и On.</td></tr>
+<tr><td>Choices, Default Choice</td><td>Для списка. Значение — номер варианта, первый — 0, поэтому новые варианты добавляйте в конец.</td></tr>
+<tr><td>Min Value, Max Value, Step, Default Value, Use Slider, Value Suffix</td><td>Для числа: диапазон, шаг, начальное значение, ползунок или стрелки и текст после числа, например « %».</td></tr>
+</tbody></table></div>
+<p>Игра читает значения из User Settings Service: <b>Get Custom Setting Value</b>, <b>Is Custom Setting On</b> и событие <b>On Custom Setting Changed</b>.</p>
+
+<h3 id="menu-credits">Титры</h3>
+<p>Ассет <code>AlfBerht Menu Credits</code>: список Sections сверху вниз. У секции есть Heading, Names (по одному на строку) и Note. Заполните Right Heading, Right Names и Right Note, чтобы получить две колонки рядом. Space After — отступ до следующей секции. <a class="maplink" data-n="menu-credits-text"></a></p>
+<div class="box warn"><span class="t">Сторонние звуки</span>Звуки меню плагина взяты из сторонних библиотек, и титры плагина их упоминают. Если оставляете эти звуки в своей игре, проверьте, чего требуют их лицензии.</div>
+<p>Ассет задаётся в <b>Menu System &gt; Credits</b>. Экран титров читает его нодой <b>Get Credits</b>. Чтобы поменять сам экран, продублируйте <code>WB_AlfBerht_Menu_Credits</code> и укажите копию в <b>Screens &gt; Credits Screen Class</b>. <span class="pill chk">проверить</span></p>
+
+<h3 id="menu-preview">Кадр превью</h3>
+<p>Меню настроек показывает живое превью картинки. В паузе это сама игра. В главном меню игры нет, поэтому превью показывает сохранённый кадр: кадр последнего ручного сохранения или кадр по умолчанию до первого сохранения. Без Save System это всегда кадр по умолчанию.</p>
+<p>Чтобы снять свой кадр по умолчанию, поставьте на карту <code>BP_AlfBerht_Menu_DefaultPreviewCamera</code>, наведите её и нажмите <b>Capture Default Preview Frame</b> в её Details. Она запишет кадр в <code>/Game/AlfBerhtsStuff/PreviewFrames</code> (Default Preview Frame Folder) и сама укажет его в настройках. <span class="pill chk">проверить</span> Пешки и персонажи в кадр не попадают никогда; другие актёры добавьте в <b>Hidden Actors</b>. <a class="maplink" data-n="menu-preview-camera"></a></p>
+<div class="tw"><table>
+<thead><tr><th>Поле камеры</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Frame Width</td><td>Ширина кадра; высота по 16:9.</td><td class="def">1920</td></tr>
+<tr><td>Capture Scale</td><td>Кадр снимается во столько раз крупнее и усредняется — для гладких краёв.</td><td class="def">2</td></tr>
+<tr><td>Settle Frames</td><td>Сколько кадров отрисовать сначала, чтобы освещение успокоилось.</td><td class="def">30</td></tr>
+<tr><td>Hidden Actors</td><td>Другие актёры, которых не должно быть в кадре.</td><td class="def">Пусто</td></tr>
+</tbody></table></div>
+<p>Если сохранённый кадр выглядит отзеркаленным, включите <b>Mirror Saved Frame Horizontally</b> или <b>Vertically</b> в <code>BP_AlfBerht_Menu_SettingsPreview</code> (в его наследнике в вашем проекте, указанном в Settings Preview Class).</p>
+
+<h2 id="menu-keys">Клавиши меню</h2>
+<p>Клавиши движения по меню (вверх, вниз, подтвердить, назад) задаются в <a href="#core-menuimc">Core &gt; Input &gt; Menu Mapping Context</a>. Клавиши ниже заданы внутри экранов: чтобы поменять их, измените свою копию экрана. <span class="pill chk">проверить</span></p>
+<div class="tw"><table>
+<thead><tr><th>Действие</th><th>Клавиатура</th><th>Геймпад</th></tr></thead>
+<tbody>
+<tr><td>Предыдущая / следующая вкладка</td><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Left Shoulder / Right Shoulder</td></tr>
+<tr><td>Сбросить к значениям по умолчанию</td><td><kbd>R</kbd></td><td>Face Button Left</td></tr>
+</tbody></table></div>
+
+<h2 id="menu-controller">Контроллеры</h2>
+<div class="tw"><table>
+<thead><tr><th>Blueprint</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>BP_AlfBerht_Menu_PlayerController</td><td>Контроллер карты главного меню, используется сам, когда Menu System есть в проекте.</td></tr>
+<tr><td>BP_AlfBerht_Menu_GameplayPlayerController</td><td>Готовый игровой контроллер со всеми компонентами Core и Menu System. Компоненты других систем добавьте сами. Сделайте его родителем своего контроллера, чтобы не добавлять компоненты по одному. <a class="maplink" data-n="menu-controller-ready"></a></td></tr>
+<tr><td>BP_AlfBerht_Menu_GameModeBase</td><td>Режим игры с этим контроллером.</td></tr>
+</tbody></table></div>
+
+<h2 id="menu-bp">В ваших Blueprint</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Нода или событие</th><th>Зачем</th></tr></thead>
+<tbody>
+<tr><td>Get Custom Setting Value, Is Custom Setting On</td><td>Прочитать свою настройку.</td></tr>
+<tr><td>On Custom Setting Changed</td><td>Отреагировать, когда игрок её поменял.</td></tr>
+<tr><td>Play Menu Sound</td><td>Проиграть строку Menu Sound Table.</td></tr>
+<tr><td>Get Credits</td><td>Ассет титров из настроек. <span class="pill chk">проверить</span></td></tr>
+<tr><td>Get Style Color, Get Style Custom Color</td><td>Цвета UI Style для ваших виджетов.</td></tr>
+<tr><td>Get Settings Screen Class, Get Credits Screen Class</td><td>Экраны из настроек, чтобы открывать их из своих меню. <span class="pill chk">проверить</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="lite" data-group="Бесплатная версия" data-sys="lite" data-title="Save System Lite">
+<h1>Save System Lite</h1>
+<p class="lead">Бесплатная система сохранения: игрок сохраняется и загружается вручную. Один самостоятельный плагин, Core уже внутри, больше ничего не нужно.</p>
+<div class="box warn"><span class="t">Не ставится рядом с полными плагинами</span>Купили Save System, Travel System или Menu System? Lite нужно убрать целиком и поставить полные плагины на её место. Как это сделать — <a href="#lite-replace">Переход на полную версию</a>.</div>
+<div class="box todo"><span class="t">Уточнить до публикации</span>Lite готова, но ещё не проверена в чистом проекте. Места с пометкой <span class="pill chk">проверить</span> подтвердятся после тестов.</div>
+
+<h2 id="lite-does">Что делает</h2>
+<ul>
+<li><b>Ведёт игровой цикл.</b> New Game, Continue, Load и возврат в главное меню.</li>
+<li><b>Сохраняет вручную.</b> Игрок сохраняется из паузы, перезаписывает и удаляет слоты. У сохранений есть лимит, его задаёте вы.</li>
+<li><b>Разделяет прохождения.</b> Каждый New Game — отдельное прохождение со своими сохранениями.</li>
+<li><b>Хранит мир.</b> Сохраняемые актёры помнят положение, физику и меши. Созданные во время игры возвращаются, уничтоженные остаются уничтоженными.</li>
+<li><b>Хранит игрока.</b> Где он стоит, куда смотрит и любые ваши данные: здоровье, инвентарь, какая угодно структура.</li>
+<li><b>Приносит простые экраны.</b> Главное меню, пауза, сохранение и загрузка.</li>
+</ul>
+
+<h2 id="lite-solved">Что уже решено</h2>
+<ul>
+<li>Сбой или переполненный диск не испортят старое сохранение. Повреждённый файл восстанавливается из копии.</li>
+<li>Повреждённое сохранение не исчезает молча: в списке оно помечено как Damaged. Continue такие пропускает.</li>
+<li>Список сохранений при необходимости собирается заново из файлов.</li>
+<li>Переименуйте карту или перенесите её в другую папку — её сохранения всё равно её найдут.</li>
+<li>Время игры считается только на игровых картах, без пауз и меню.</li>
+<li>Настройки проверяются перед Play. Если что-то не так, Output Log скажет, что исправить.</li>
+</ul>
+
+<h2 id="lite-limits">Ограничения</h2>
+<ul>
+<li><b>Только ручные сохранения.</b> Автосохранений по таймеру и чекпоинтов нет.</li>
+<li><b>Другие системы не подключаются.</b> Travel System и Menu System с Lite не работают: им нужен отдельный Core.</li>
+<li><b>Экраны простые.</b> Меню настроек, переназначения клавиш, музыки, экрана загрузки, затемнений и титров нет. Иконок клавиш тоже: подсказки показывают имя клавиши.</li>
+<li><b>Только одиночная игра.</b> Сетевая игра и split screen не поддерживаются.</li>
+<li><b>Версии движка:</b> основная — 5.5; сборки для 5.6, 5.7 и 5.8. <span class="pill chk">проверить</span></li>
+</ul>
+
+<h2 id="lite-diff">Чем отличается от полной версии</h2>
+<p>«С Menu System» и «с Travel System» значит, что одной Save System мало: рядом должна стоять и эта система.</p>
+<div class="tw"><table class="cmp">
+<thead><tr><th></th><th>Lite</th><th>Save System</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Сохранения</td></tr>
+<tr><td>New Game, Continue, Load</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Ручные сохранения с лимитом</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Прохождения, у каждого свои сохранения</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Безопасная запись и резервные копии</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Сохранение актёров и данных игрока</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>World Partition: незагруженные части карты не теряются</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Перенос старых сохранений на новую версию вашей игры</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Автосохранение по таймеру</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Игрок сам выбирает интервал автосохранения</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Чекпоинты</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Отдельный лимит автосохранений</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Split screen: каждый игрок хранится отдельно</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Основа для сетевой игры: автосохраняет сервер</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Найденные телепорты и замки переходов в сохранении</td><td class="no">—</td><td>с Travel System</td></tr>
+<tr class="grp"><td colspan="3">Меню и ввод</td></tr>
+<tr><td>Простые главное меню и пауза</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Меню со списком сохранений (Save и Load)</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Свои экраны вместо этих меню</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Меню работают с клавиатуры, мыши и геймпада</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Затемнение при смене уровня</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Экран загрузки</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Меню настроек, переназначение клавиш, музыка, титры</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Иконки клавиш в подсказках (без них — имя клавиши)</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Видео на фоне меню</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Единые цвета всех меню (UI Style)</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Режимы Press / Hold / Charge для ваших действий</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr class="grp"><td colspan="3">Core</td></tr>
+<tr><td>Где находится</td><td>Внутри плагина</td><td>Отдельный плагин</td></tr>
+<tr><td>Игровые карты, их имена и стабильные ID</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Проверки перед Play и перед сборкой</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Иконки ваших актёров во вьюпорте редактора</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Общий для нескольких систем</td><td class="no">—</td><td class="star">★</td></tr>
+<tr class="grp"><td colspan="3">Расширение</td></tr>
+<tr><td>Можно добавить Travel System</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Можно добавить Menu System</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Системы находят друг друга сами</td><td class="no">—</td><td class="star">★</td></tr>
+</tbody></table></div>
+<div class="box note"><span class="t">Где взять</span>Lite бесплатно лежит на Fab и Patreon. Полные плагины — на Patreon, каждый вместе с Core.</div>
+<h3 id="lite-core">Чем отличается Core</h3>
+<p>В Lite Core — часть самого плагина и работает только на сохранения. В полной версии это <a href="#core">отдельный плагин</a>, к которому подключаются все системы: купили новую, положили рядом, и её возможности появились сами.</p>
+<details class="simply"><summary>Если совсем просто</summary>
+<p>Полный Core — удлинитель с розетками для трёх систем. В Lite провод впаян: сохранения работают, но больше в него ничего не включить.</p>
+</details>
+
+<h2 id="lite-install">Установка</h2>
+<ol class="steps">
+<li id="lt-copy"><b>Добавьте плагин.</b> С Fab: в Epic Games Launcher нажмите <b>Install to Engine</b>. Из архива: закройте редактор и положите папку <code>AlfBerhtsStuffSaveSystem</code> в <code>Plugins</code> своего проекта. Отдельный Core не нужен.</li>
+<li id="lt-enable"><b>Включите.</b> <b>Edit &gt; Plugins</b>: <b>AlfBerht's Stuff: Save System</b>. Перезапустите редактор.
+<span class="result">В Project Settings &gt; Plugins появились разделы AlfBerht's Stuff: Core и AlfBerht's Stuff: Save System.</span></li>
+<li id="lt-roots"><b>Игровые карты.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: добавьте папку с игровыми картами. Карту главного меню туда не кладите.</li>
+<li id="lt-mainmenu"><b>Главное меню.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>.</li>
+<li id="lt-registry"><b>ID карт.</b> <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
+<span class="result">Появится <code>/Game/AlfBerhtsStuff/Generated/DT_AlfBerht_Core_LevelRegistry</code> со строкой для каждой вашей карты.</span><span class="result">Если после этого Output Log ругается на New Game Start Level, так и должно быть: её задаёт следующий шаг.</span></li>
+<li id="lt-start"><b>Первая карта.</b> <b>Core &gt; Levels &gt; New Game Start Level</b>: карта, с которой начинается New Game.</li>
+<li id="lt-levelinfo"><b>Имена карт.</b> Предыдущий Rebuild скопировал <code>DT_AlfBerht_Core_LevelInfo</code> в <code>/Game/AlfBerhtsStuff/Data</code> и поставил копию в <b>Core &gt; Levels &gt; Level Info Table</b>. Откройте копию и добавьте строку для каждой игровой карты: карта и имя, которое видит игрок.
+<span class="result">Без строки в слоте сохранения стоит имя файла карты, и редактор предупреждает об этом перед Play.</span></li>
+<li id="lt-imc"><b>Ввод.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: добавьте Mapping Contexts своей игры, чтобы в меню персонаж не слышал клавиши.</li>
+<li id="lt-pc"><b>Player Controller.</b> Добавьте <code>BP_AlfBerht_Core_MenuNavigationComponent</code> (клавиши меню и пауза) и <code>BP_AlfBerht_Save_FeedbackComponent</code> (уведомления о сохранении).</li>
+<li id="lt-pawn"><b>Персонаж.</b> Добавьте <code>AlfBerht Save Player Persistence</code>. Для здоровья, инвентаря и прочего — ещё интерфейс <code>AlfBerht Save Player Data Provider</code>.</li>
+<li id="lt-gamemode"><b>Game Mode.</b> Поставьте в Game Mode игровых карт этот Player Controller и своего персонажа.</li>
+<li id="lt-test"><b>Проверка.</b> Откройте <code>L_AlfBerht_Core_MainMenu</code> и нажмите Play.
+<span class="result">Главное меню → New Game → ваша карта. <kbd>Esc</kbd> → Save → новый слот. Выход в главное меню → Continue возвращает на то же место.</span></li>
+</ol>
+
+<h2 id="lite-replace">Переход на полную версию</h2>
+<div class="box warn"><span class="t">Lite заменяется полностью</span>Полная Save System не ставится поверх Lite или рядом с ней. Папка Lite удаляется целиком, даже если вы купили только Travel System или Menu System. После этого Lite в проекте быть не должно.</div>
+<ol class="steps">
+<li id="lr-backup"><b>Сделайте копию проекта</b> или commit. Закройте редактор.</li>
+<li id="lr-delete"><b>Удалите Lite целиком.</b> Папка <code>AlfBerhtsStuffSaveSystem</code> в <code>Plugins</code> вашего проекта. Ставили через <b>Install to Engine</b>? Тогда она лежит в <code>Engine/Plugins</code> вашей версии движка, удалить её нужно оттуда. <span class="pill chk">проверить</span></li>
+<li id="lr-copy"><b>Поставьте полные плагины.</b> Скопируйте в <code>Plugins</code> папку <code>AlfBerhtsStuffCore</code> и папки купленных систем.
+<span class="result">Полная Save System лежит в папке с тем же именем, <code>AlfBerhtsStuffSaveSystem</code>. Это уже другой плагин: внутри неё нет Core.</span></li>
+<li id="lr-paths"><b>Исправьте пути в Config.</b> Core переехал в отдельный плагин. В файлах <code>.ini</code> папки <code>Config</code> своего проекта замените <code>/AlfBerhtsStuffSaveSystem/Core/</code> на <code>/AlfBerhtsStuffCore/</code>. <span class="pill chk">проверить</span></li>
+<li id="lr-redirect"><b>Перенаправьте ссылки ассетов.</b> После замены в прошлом шаге добавьте в конец <code>Config/DefaultEngine.ini</code> (если раздел <code>[CoreRedirects]</code> уже есть, только вторую строку): <span class="pill chk">проверить</span>
+<pre><code>[CoreRedirects]
++PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre></li>
+<li id="lr-resave"><b>Пересохраните ассеты.</b> Откройте проект, включите новые плагины, щёлкните правой кнопкой по папке <b>Content</b> и выберите <b>Resave All</b>. Потом уберите строку из прошлого шага: она временная. <span class="pill chk">проверить</span>
+<span class="result">Проект открывается без ошибок, Player Controller и персонаж на месте со своими компонентами.</span></li>
+<li id="lr-test"><b>Пройдите <a href="#install">Установку</a></b> для новых систем и проверьте игру.</li>
+</ol>
+<p>Купили только Travel System или Menu System, без полной Save System? Тогда сохранений в проекте больше не будет. Перед удалением Lite уберите из проекта всё, что от неё зависит: <a href="#remove-save">Удаление: Save System</a>.</p>
+<p>Ваши настройки, таблицы и Blueprint лежат в проекте и остаются. Старые сохранения игроков полная Save System должна открыть. <span class="pill chk">проверить</span></p>
+</section>
+
+<section class="page" id="editor" data-group="Справочник" data-title="Инструменты редактора">
+<h1>Инструменты редактора</h1>
+<p class="lead">Плагины проверяют вашу работу прямо по ходу дела, чтобы ошибки всплывали в редакторе, а не в руках у игрока.</p>
+
+<h2 id="editor-checks">Проверки</h2>
+<div class="tw"><table>
+<thead><tr><th>Когда</th><th>Что проверяется</th></tr></thead>
+<tbody>
+<tr><td>Перед каждым Play</td><td>Реестры пересобираются, потом проверяются все настройки всех систем проекта, карты и их ID. Если что-то не так, Play не запустится: редактор покажет уведомление, а Output Log скажет, что исправить. Компоненты контроллера и персонажа здесь не проверяются: о недостающем Output Log напишет во время игры.</td></tr>
+<tr><td>При сохранении карты</td><td>LevelID карты, ID её сохраняемых актёров, её телепорты и переходы: ID, имена, подсказки, связи.</td></tr>
+<tr><td>Validate Data</td><td>То же самое для выбранных карт.</td></tr>
+<tr><td>Перед сборкой</td><td>Всё ещё раз: реестры должны совпадать с сохранёнными картами.</td></tr>
+</tbody></table></div>
+<p>Одинаковые имена телепортов или переходов на одной карте — ошибка, на разных картах — только предупреждение.</p>
+
+<h2 id="editor-tools">Кнопки и помощники</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Где</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td>Tools &gt; Rebuild AlfBerht's Stuff Registries</td><td>Пересобирает реестры карт, телепортов и переходов вручную. Перед каждым Play они и так пересобираются.</td></tr>
+<tr><td>Core &gt; Input &gt; Key Bindings: Enable Key Bindings</td><td>Включает Enable User Settings у Enhanced Input с классом плагина. Это нужно экрану Key Bindings. Редактор тоже предлагает это в уведомлении.</td></tr>
+<tr><td>Menu System &gt; Sounds: Use Plugin Sound Classes</td><td>Делает классы звука плагина классами проекта по умолчанию.</td></tr>
+<tr><td>Ассет Loading Screen Data: Preview</td><td>Показывает экран загрузки как в игре, с выбором разрешения.</td></tr>
+<tr><td>Default Preview Camera: Capture Default Preview Frame</td><td>Снимает кадр превью настроек по умолчанию.</td></tr>
+<tr><td>Ассет Background: Update Video Picture</td><td>Заново сохраняет первый кадр видео после замены файла MP4.</td></tr>
+<tr><td>Списки карт</td><td>New Game Start Level, Level в таблицах и Target переходов выбираются из списков, а не вводятся руками.</td></tr>
+<tr><td>Точка прибытия</td><td>Ромб телепорта или перехода перетаскивается мышью — так задаётся, куда смотрит игрок по прибытии.</td></tr>
+<tr><td>Иконки в редакторе</td><td>Телепорты, переходы и чекпоинты показывают во вьюпорте свои иконки.</td></tr>
+</tbody></table></div>
+
+<h2 id="editor-quiet">Что происходит само</h2>
+<ul>
+<li>Перенесите или переименуйте ассет, на который указывает настройка, — настройка последует за ним.</li>
+<li>Реестры живут в <code>/Game/AlfBerhtsStuff/Generated</code> вашего проекта, поэтому обновление плагина их не заменит.</li>
+<li>Часть настроек игра применяет ко всему движку (качество, сглаживание, VSync, частота кадров). После Play in Editor редактор получает свои значения обратно.</li>
+<li>При сохранении ассета внутри папки плагина появляется предупреждение: изменение пропадёт при обновлении.</li>
+<li>У каждой настройки, которая указывает на DataTable или Data Asset плагина, есть кнопка <b>Copy to Project</b>.</li>
+<li>Level Info Table и Level Music Table переезжают в <code>/Game/AlfBerhtsStuff/Data</code>, пока указывают в плагин.</li>
+<li>Когда плагин сам меняет настройку, он записывает в <code>DefaultGame.ini</code> только её.</li>
+</ul>
+</section>
+
+<section class="page" id="update" data-title="Обновления и свои копии">
+<h1>Обновления и свои копии</h1>
+<p class="lead">Обновление плагина заменяет всё внутри его папки. Поэтому всё, что вы настроили, живёт в вашем проекте, а плагины только на это указывают.</p>
+<div class="box todo"><span class="t">Уточнить до публикации</span>Места с пометкой <span class="pill chk">проверить</span> ещё не проверены в редакторе.</div>
+<h2 id="update-core">Core и системы обновляются вместе</h2>
+<p>У Core и всех систем один номер версии. Обновляете одну систему — возьмите и остальные вместе с Core той же версии: удалите старые папки плагинов из <code>Plugins</code> и положите на их место новые. Сначала закройте редактор. Если Core нужно заменить, это прямо написано в описании обновления. Подробнее о Core — <a href="#install-more">Добавить ещё одну систему</a>.</p>
+<h2 id="update-rule">Правило</h2>
+<p>Не меняйте ассеты внутри папок плагинов. Копируйте их в свой проект, меняйте копии и указывайте копии в настройках. Тогда обновление принесёт новое и не тронет вашу настройку.</p>
+<details class="simply"><summary>Если совсем просто</summary><p>Папка плагина — съёмная квартира: хозяин может переделать её в любой момент. Ваши вещи в безопасности только у вас дома, в <code>/Game</code>.</p></details>
+
+<h2 id="update-copy">Copy to Project</h2>
+<p>В <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> у каждой настройки, которая указывает на DataTable или Data Asset плагина (включая Mapping Contexts), в конце строки есть кнопка <b>Copy to Project</b>.</p>
+<ul>
+<li>Она копирует ассет в <code>/Game/AlfBerhtsStuff/Data</code>, сохраняет копию и ставит её в строку. Ничего не перезаписывается: если имя занято, копия получает номер.</li>
+<li>Ctrl+Z возвращает ассет плагина.</li>
+<li>Если в строке уже ассет вашего проекта, кнопки нет.</li>
+<li>У классов, материалов и Sound Class кнопки нет: их копия ничего не меняет. Делайте вместо этого класс-наследник.</li>
+</ul>
+
+<h2 id="update-auto">Что переезжает само</h2>
+<div class="tw"><table>
+<thead><tr><th>Ассет</th><th>Куда</th><th>Когда</th></tr></thead>
+<tbody>
+<tr><td>Level Registry, Teleport Registry, Transition Registry</td><td><code>/Game/AlfBerhtsStuff/Generated</code></td><td>При первой пересборке</td></tr>
+<tr><td>Level Info Table, Level Music Table</td><td><code>/Game/AlfBerhtsStuff/Data</code></td><td>Перед Play или по Tools &gt; Rebuild AlfBerht's Stuff Registries, пока они указывают в плагин</td></tr>
+<tr><td>Кадр превью по умолчанию <span class="pill chk">проверить</span></td><td><code>/Game/AlfBerhtsStuff/PreviewFrames</code></td><td>Когда вы его снимаете</td></tr>
+</tbody></table></div>
+<p>Таблица переезжает один раз и со всеми строками. Таблица в плагине остаётся как есть.</p>
+
+<h2 id="update-warn">Предупреждение при сохранении</h2>
+<p>Сохраните ассет внутри папки плагина — редактор предупредит, что изменение пропадёт при обновлении. Один раз на ассет за сессию.</p>
+<p>Если вы правда работаете внутри плагинов, нажмите в предупреждении <b>Don't Warn in This Project</b> или выключите <b>Editor Preferences &gt; Plugins &gt; AlfBerht's Stuff &gt; Warn When Saving Plugin Assets</b>. Это хранится только на вашем компьютере.</p>
+
+<h2 id="update-widgets">Шрифты, цвета и экраны</h2>
+<p>Цвета берутся из <a href="#menu-style">UI Style</a>, шрифты — из <a href="#core-richtext">Rich Text Style Table</a>. Скопируйте их в проект, и меню всех систем последуют за вашими копиями.</p>
+<p>Что-то особое для одного экрана делается в своём экране. Укажите его в настройке этого экрана:</p>
+<div class="tw"><table>
+<thead><tr><th>Экран</th><th>Что сделать</th><th>Настройка</th></tr></thead>
+<tbody>
+<tr><td>Главное меню, пауза</td><td>С Menu System: копию или наследника <code>WB_AlfBerht_Menu_MainMenu</code>, <code>WB_AlfBerht_Menu_Pause</code>. Без неё: наследника <code>WB_AlfBerht_Core_MainMenu</code>, <code>WB_AlfBerht_Core_Pause</code>.</td><td><a href="#core-screens">Core &gt; Screens</a></td></tr>
+<tr><td>Сохранение, загрузка</td><td>Наследника <code>WB_AlfBerht_Save_SaveMenu</code>, <code>WB_AlfBerht_Save_LoadMenu</code></td><td><a href="#save-settings">Save System &gt; Screens</a></td></tr>
+<tr><td>Настройки, титры</td><td>Копию</td><td><a href="#menu-screens">Menu System &gt; Screens</a> <span class="pill chk">проверить</span></td></tr>
+<tr><td>Меню телепортов</td><td>Копию</td><td><a href="#travel-menu">Travel System &gt; Screens</a> <span class="pill chk">проверить</span></td></tr>
+<tr><td>Диалог</td><td>Наследника <code>WB_AlfBerht_Core_ModalDialog</code></td><td><a href="#core-settings">Core &gt; Advanced &gt; Modal Dialog Class</a></td></tr>
+</tbody></table></div>
+<p>Там, где в таблице нужен наследник, простая копия названного родителя отклоняется перед Play. Наследник меняет логику и Class Defaults экрана, но не разметку, которую получил от родителя. Копию можно менять целиком.</p>
+<p>Клавиши движения по меню: <b>Copy to Project</b> рядом с <a href="#core-menuimc">Core &gt; Input &gt; Menu Mapping Context</a>. <span class="pill chk">проверить</span></p>
+
+<h2 id="update-ini">Ваши настройки в DefaultGame.ini</h2>
+<p>Настройки плагинов хранятся в <code>Config/DefaultGame.ini</code> вашего проекта. Туда записываются только настройки, которые изменили вы или плагин. Остальные берут значение по умолчанию из плагина, поэтому новое значение по умолчанию приходит вместе с обновлением.</p>
+</section>
+
+<section class="page" id="remove" data-title="Удаление плагина">
+<h1>Удаление плагина</h1>
+<p class="lead">Любая система может уйти, не сломав остальные. Прежде чем выключить плагин, уберите то, что ваш проект от него использует, иначе Blueprint, которые на него ссылаются, не скомпилируются.</p>
+<div class="box tip"><span class="t">Как найти, что его использует</span>Щёлкните правой кнопкой по папке плагина в Content Browser и выберите <b>Reference Viewer</b> или щёлкните правой кнопкой по ассету и выберите <b>Find References</b>. Всё ваше, что ссылается внутрь плагина, нужно поменять в первую очередь.</div>
+<div class="box todo"><span class="t">Уточнить до публикации</span>Эти списки сейчас проверяются в редакторе.</div>
+
+<h2 id="remove-menu">Menu System</h2>
+<ol>
+<li>Player Controller: уберите <code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>. Если его родитель — <code>BP_AlfBerht_Menu_GameplayPlayerController</code>, смените родителя на <code>PlayerController</code> и добавьте компоненты Core и тех систем, которые остаются (см. <a href="#st-pc">Установку</a>).</li>
+<li>Game Mode: если используете <code>BP_AlfBerht_Menu_GameModeBase</code>, переключитесь на свой.</li>
+<li>Core &gt; Screens: если там ваши наследники <code>WB_AlfBerht_Menu_MainMenu</code> или <code>WB_AlfBerht_Menu_Pause</code>, очистите эти настройки.</li>
+<li>Ваши Blueprint: уберите ноды User Settings Service (Get Custom Setting Value и другие). Удалите свой ассет Custom Settings.</li>
+<li>Выключите плагин и перезапустите редактор.</li>
+</ol>
+<p>Само: если в проекте есть Save System, главное меню и пауза вернутся к простым экранам Core. Без неё главного меню и паузы у плагинов больше нет, поэтому поставьте в <b>Game Default Map</b> свою карту. Классы звука остаются: они принадлежат Core.</p>
+
+<h2 id="remove-travel">Travel System</h2>
+<ol>
+<li>Уберите все <code>BP_AlfBerht_Travel_Teleport</code> и <code>BP_AlfBerht_Travel_Transition</code> с карт и сохраните карты.</li>
+<li>Player Controller: уберите <code>AlfBerht Travel Interaction</code>.</li>
+<li>Ваши Blueprint: уберите Lock Transition, Unlock Transition, Discover Teleport и другие ноды Travel, интерфейс <code>AlfBerht Travel Interactable</code> и компонент <code>AlfBerht Travel Prompt</code> у своих актёров.</li>
+<li>Удалите <code>DT_AlfBerht_Travel_TeleportRegistry</code> и <code>DT_AlfBerht_Travel_TransitionRegistry</code> из <code>/Game/AlfBerhtsStuff/Generated</code> и свои копии его таблиц, если делали.</li>
+<li>Выключите плагин и перезапустите редактор.</li>
+</ol>
+
+<h2 id="remove-save">Save System</h2>
+<p>Travel System и Menu System продолжают работать без неё. Что для них меняется: <a href="#travel-nosave">Travel System</a>, <a href="#menu-nosave">Menu System</a>.</p>
+<ol>
+<li>Player Controller: уберите <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
+<li>Персонаж: уберите <code>AlfBerht Save Player Persistence</code> и интерфейс <code>AlfBerht Save Player Data Provider</code>.</li>
+<li>Актёры-наследники <code>AlfBerhtSavePersistentActor</code>: смените родителя на <code>Actor</code>. Наследники <code>BP_AlfBerht_Save_PlaceableItem</code> тоже. Уберите все <code>BP_AlfBerht_Save_Checkpoint</code> с карт и сохраните карты.</li>
+<li>Ваши Blueprint: уберите ноды и события Save System.</li>
+<li>Свои наследники её экранов и классов удалите.</li>
+<li>Если Menu System в проекте тоже нет, поставьте в <b>Game Default Map</b> свою карту: главного меню у плагинов больше нет.</li>
+<li>Выключите плагин и перезапустите редактор.</li>
+</ol>
+<p>Файлы сохранений игрока остаются на диске. Плагины их не удаляют.</p>
+
+<h2 id="remove-core">Core</h2>
+<p>Он нужен каждой системе, поэтому уходит последним, когда Save System, Travel System и Menu System уже удалены.</p>
+<ol>
+<li>Player Controller: уберите <code>BP_AlfBerht_Core_MenuNavigationComponent</code> и <code>AlfBerht Core Action State</code>.</li>
+<li>Ваши Blueprint: уберите ноды Core. Свои актёры: уберите <code>AlfBerht Core Editor Icon</code>.</li>
+<li>Ваш ввод: плагин больше не добавляет ваши Mapping Contexts. Снова добавьте их сами нодой Add Mapping Context.</li>
+<li>Project Settings: Game Default Map — обратно на свою карту; Enhanced Input &gt; User Settings Class — обратно по умолчанию, если клавиши игрока не нужны; General Settings &gt; Game Viewport Client Class — обратно по умолчанию, если меняли; Audio &gt; классы звука по умолчанию — обратно на классы движка, если нажимали Use Plugin Sound Classes.</li>
+<li>Ваши звуки: дайте другой класс тем, что используют <code>SC_AlfBerht_Core_*</code>.</li>
+<li>Удалите <code>/Game/AlfBerhtsStuff</code>, если там нет ничего вашего.</li>
+<li>Выключите плагин и перезапустите редактор.</li>
+</ol>
+
+<h2 id="remove-demo">Demo Content</h2>
+<p>Переключите каждую настройку, которая указывает на демо (см. <a href="#demo-run">Запустить демо</a>), на свои ассеты и выключите плагин.</p>
+</section>
+
+<section class="page" id="trouble" data-title="Ошибки и решения">
+<h1>Ошибки и решения</h1>
+<p class="lead">Что-то работает не так, как должно. Сначала загляните в <b>Output Log</b>: плагины пишут туда простыми словами, что пошло не так и где. Если не помогло, найдите свой случай ниже.</p>
+
+<h2 id="trouble-setup">Установка и настройка</h2>
+<details class="issue"><summary>Редактор пишет, что плагин собран для другой версии движка</summary>
+<p>Скорее всего, взят архив для другой версии. Удалите папки плагинов из <code>Plugins</code> и скопируйте их из архива для своей версии Unreal Engine. Ваши настройки и копии лежат в проекте и не пропадут. <span class="pill chk">проверить</span></p></details>
+<details class="issue"><summary>Core пришёл ещё раз вместе с новой системой</summary>
+<p>Пропустите его: проекту нужен один Core. Заменяйте старый, только если в описании прямо написано, что это замена. Подробнее — <a href="#install-more">Добавить ещё одну систему</a>.</p></details>
+<details class="issue"><summary>Проект не открывается: не найден плагин AlfBerhtsStuffCore</summary>
+<p>Папки <code>AlfBerhtsStuffCore</code> нет в <code>Plugins</code>. Она лежит в том же архиве, что и система. Скопируйте её и откройте проект снова. <span class="pill chk">проверить</span></p></details>
+<details class="issue"><summary>После новой системы проект не собирается или не открывается</summary>
+<p>Проверьте две вещи. В <code>Plugins</code> только одна папка <code>AlfBerhtsStuffCore</code>. И номер <code>VersionName</code> в файлах <code>.uplugin</code> у Core и у всех систем одинаковый. Если нет, обновите всё до одной версии. <span class="pill chk">проверить</span></p></details>
+<details class="issue"><summary>Полные плагины не работают рядом с Lite</summary>
+<p>Так и должно быть: внутри Lite свой Core, и в проекте их оказывается два. Lite нужно убрать целиком. Подробнее — <a href="#lite-replace">Переход на полную версию</a>.</p></details>
+<details class="issue"><summary>Play не запускается: «The configuration of AlfBerht's Stuff is invalid»</summary>
+<p>Это проверка перед Play. Откройте Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправьте — и Play запустится.</p></details>
+<details class="issue"><summary>New Game Start Level не задана или не относится к картам проекта</summary>
+<p>Пока вы не выбрали свою первую карту, эта настройка указывает на карту Demo. Выберите карту в <b>Core &gt; Levels &gt; New Game Start Level</b>.</p></details>
+<details class="issue"><summary>В меню нет Continue, Load и Save</summary>
+<p>Они приходят с Save System. Проверьте, что <b>AlfBerht's Stuff: Save System</b> включена. В сетевой игре никто не сохраняется вручную, поэтому там они тоже скрыты.</p></details>
+<details class="issue"><summary>Нет главного меню и паузы</summary>
+<p>Они приходят с Save System или Menu System. В проекте, где только Core и Travel System, их нет. Подробнее — <a href="#core-menus">Главное меню и пауза</a>. Если одна из этих систем есть, проверьте, что у контроллера есть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>.</p></details>
+<details class="issue"><summary>Найденные телепорты забываются после перезапуска игры</summary>
+<p>В проекте нет Save System. Подробнее — <a href="#travel-nosave">С системой сохранений и без неё</a>.</p></details>
+<details class="issue"><summary>Список New Game Start Level пустой</summary>
+<p>Карта попадает в список, когда у неё появляется LevelID. Проверьте, что папка карты есть в <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>, потом нажмите Play один раз или выберите <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
+<details class="issue"><summary>Карта показывается по имени файла, а не по своему имени</summary>
+<p>У неё нет строки в Level Info Table. Добавьте её — в своей копии таблицы.</p></details>
+<details class="issue"><summary>Мои правки в таблице плагина пропали после обновления</summary>
+<p>Обновление заменяет всё внутри папок плагина. В следующий раз нажмите <b>Copy to Project</b> рядом с настройкой и меняйте копию. Подробнее — <a href="#update">Обновления и свои копии</a>.</p></details>
+<details class="issue"><summary>Не работает пауза, взаимодействие, уведомления о сохранении или место игрока после загрузки</summary>
+<p>Скорее всего, на контроллере или персонаже не хватает компонента. Поищите его в Output Log во время игры и сверьтесь со списком в разделе <a href="#install-controller">Player Controller и Pawn</a>.</p></details>
+
+<h2 id="trouble-input">Ввод</h2>
+<details class="issue"><summary>Персонаж ходит или камера крутится, пока открыто меню</summary>
+<p>Плагин выключает только те контексты, которые знает. Добавьте все свои контексты в <b>Gameplay Mapping Contexts</b> (а геймпадные — в <b>Gameplay Gamepad Mapping Contexts</b>) и проверьте, что персонаж или контроллер не добавляет контекст сам нодой Add Mapping Context.</p></details>
+<details class="issue"><summary>Строка на экране Key Bindings закрыта</summary>
+<p>У её Input Action нет <b>Player Mappable Key Settings</b>. Добавьте их в Input Action.</p></details>
+<details class="issue"><summary>Переназначенные клавиши забываются</summary>
+<p>Проверьте <b>Project Settings &gt; Engine &gt; Enhanced Input &gt; Enable User Settings</b>. Нажмите <b>Enable Key Bindings</b> в <b>Core &gt; Input &gt; Key Bindings</b>.</p></details>
+<details class="issue"><summary>Клавиша показывается названием, а не иконкой, и игрок не может её выбрать</summary>
+<p>В Key Icon Table нет строки для этой клавиши. Добавьте строку в свою копию таблицы. Для кнопки геймпада — обе строки, <code>PS_</code> и <code>XB_</code>.</p></details>
+<details class="issue"><summary>На геймпаде PlayStation видны иконки Xbox или наоборот</summary>
+<p>На PC движок считает любой геймпад геймпадом Xbox. Задайте <b>Fallback Gamepad Icon Style</b> и дайте игроку выбрать иконки на вкладке Controls.</p></details>
+
+<h2 id="trouble-travel">Перемещения</h2>
+<details class="issue"><summary>У телепорта или перехода нет подсказки, и Interact ничего не делает</summary>
+<p>Проверьте, что у контроллера есть <code>AlfBerht Travel Interaction</code>, что задан <b>Interact Action</b> и что игрок не выключил подсказки на вкладке Game.</p></details>
+<details class="issue"><summary>Телепорта нет в меню телепортов</summary>
+<p>Игрок у него ещё не был. Включите <b>Discovered At Start</b> или вызовите <b>Discover Teleport</b>. Если вы только что его поставили, сохраните карту.</p></details>
+<details class="issue"><summary>Игрок приземляется обратно в переход и уезжает снова</summary>
+<p>Точка прибытия внутри зоны перехода без взаимодействия. Проверка перед Play об этом сообщает: вынесите точку прибытия из зоны.</p></details>
+
+<details class="issue"><summary>Меню телепортов не отмечает телепорт, из которого его открыли</summary>
+<p>У вашего меню нет интерфейса <code>AlfBerht Travel Teleport Menu</code>, и Output Log об этом предупреждает. Добавьте его в Class Settings &gt; Interfaces и обработайте <b>Set Current Teleport</b>. Подробнее — <a href="#travel-menu">Своё меню телепортов</a>. <span class="pill chk">проверить</span></p></details>
+
+<h2 id="trouble-sound">Звук и картинка</h2>
+<details class="issue"><summary>Ползунок громкости не меняет какой-то звук</summary>
+<p>У звука класс не из классов плагина. Нажмите <b>Use Plugin Sound Classes</b> в <b>Menu System &gt; Sounds</b> или дайте звуку один из классов <code>SC_AlfBerht_Core_*</code>.</p></details>
+<details class="issue"><summary>Плейлист играет один трек бесконечно</summary>
+<p>У трека включён Looping. Выключите его в звуке: зацикленный звук никогда не кончается, поэтому следующий трек не начинается.</p></details>
+<details class="issue"><summary>Со значением Field of View по умолчанию камера выглядит иначе</summary>
+<p><b>Base Field Of View</b> не совпадает с Field of View вашего компонента камеры. Сделайте их одинаковыми.</p></details>
+</section>
+
+<section class="page" id="limits" data-title="Ограничения">
+<h1>Ограничения</h1>
+<p class="lead">Чего плагины не делают — чтобы вы знали это до того, как планировать.</p>
+<ul>
+<li><b>Мультиплеер не поддерживается.</b> Есть база, на которой его можно построить: файлы сохранений пишет только сервер, ручные сохранения есть только в одиночной игре, клиент просит сервер переместить его и не может открыть другую карту (у телепорта он видит «Leave the session»). Сама сетевая игра — на вас.</li>
+<li><b>Split screen работает.</b> Несколько игроков на одной машине поддерживаются. См. <a href="#install-split">Несколько игроков на одной машине</a>.</li>
+<li><b>VR не поддерживается.</b> Меню и подсказки плагинов сделаны для обычного экрана.</li>
+<li><b>У бесплатной Lite ограничения свои.</b> См. <a href="#lite-limits">Save System Lite</a>.</li>
+<li><b>Версии движка:</b> основная — 5.5; есть сборки для 5.6, 5.7 и 5.8.</li>
+<li><b>Фоновое видео:</b> на Windows играет MP4 (H.264); другие платформы поддерживают другие форматы.</li>
+<li><b>Выбор устройства вывода</b> работает на Windows.</li>
+<li><b>Модель геймпада на PC</b> не различить: движок считает любой геймпад геймпадом Xbox.</li>
+<li><b>Шрифты</b> не входят в UI Style. Шрифт меню задаётся в одном месте — в таблице <a href="#core-richtext">Rich Text Styles</a>.</li>
+</ul>
+<footer>© 2026 AlfBerht. Все права защищены.</footer>
+</section>
+
+</main>
+</div>
+<script src="../assets/docs.js"></script>
+</body>
+</html>
