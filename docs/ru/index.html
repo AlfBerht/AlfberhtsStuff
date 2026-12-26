@@ -156,8 +156,6 @@
 <p>Потом открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.</p>
 <div class="box note"><span class="t">Почему клавиши ходьбы в демо встречаются дважды</span>Действие ходьбы читает целый стик или четыре клавиши как одно значение, а экран Key Bindings не может показать это четырьмя строками. Поэтому в демо есть четыре действия-подсказки (<code>Input/Hints</code>), которые нужны только для того, чтобы показать на этом экране Forward, Backward, Left и Right. Сама ходьба по-прежнему работает на <code>IA_AlfBerht_Example_Move</code>. Используй тот же приём для своей ходьбы.</div>
 
-<h2 id="demo-remove">Когда демо больше не нужно</h2>
-<p>Демо — пример, а не часть твоей игры. Перед выпуском переключи настройки выше на свои ассеты и выключи плагин Demo Content. Ни одна из трёх систем от него не зависит.</p>
 <div class="box warn"><span class="t">Не делай игру внутри демо</span>Не правь ассеты демо, чтобы сделать из них свою игру: обновление плагина их заменит. Сначала продублируй нужное в папку своего проекта.</div>
 </section>
 
@@ -166,31 +164,35 @@
 <p class="lead">От пустого проекта до работающей игры с плагинами. Выбери свой проект ниже — шаги, которые к нему не относятся, спрячутся сами.</p>
 
 <div class="wizard">
+  <div class="q" data-k="edition" data-def="full"><span>Версия плагинов</span>
+    <button class="opt" data-v="full">Полная</button><button class="opt" data-v="lite">Бесплатная Lite</button></div>
   <div class="q" data-k="engine" data-def="5.5"><span>Unreal Engine</span>
     <button class="opt" data-v="5.5">5.5</button><button class="opt" data-v="5.6">5.6</button><button class="opt" data-v="5.7">5.7</button><button class="opt" data-v="5.8">5.8</button></div>
   <div class="q" data-k="code" data-def="bp"><span>Твой проект</span>
     <button class="opt" data-v="bp">Только Blueprint</button><button class="opt" data-v="cpp">С кодом C++</button></div>
   <div class="q" data-k="view" data-def="tp"><span>Твой персонаж</span>
-    <button class="opt" data-v="tp">От третьего лица</button><button class="opt" data-v="fp">От первого лица</button><button class="opt" data-v="own">Что-то другое</button></div>
-  <div class="q" data-k="save" data-def="yes"><span>Save System</span>
+    <button class="opt" data-v="tp">От третьего лица</button><button class="opt" data-v="fp">От первого лица</button></div>
+  <div class="q" data-k="save" data-def="yes" data-lite="yes" data-if="edition=full"><span>Save System</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
-  <div class="q" data-k="travel" data-def="yes"><span>Travel System</span>
+  <div class="q" data-k="travel" data-def="yes" data-lite="no" data-if="edition=full"><span>Travel System</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
-  <div class="q" data-k="menu" data-def="yes"><span>Menu System</span>
+  <div class="q" data-k="menu" data-def="yes" data-lite="no" data-if="edition=full"><span>Menu System</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
-  <div class="q" data-k="demo" data-def="no"><span>Demo Content</span>
+  <div class="q" data-k="demo" data-def="no" data-lite="no" data-if="edition=full"><span>Demo Content</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
 </div>
+<p>Персонаж устроен иначе? Есть Spring Arm — выбери «От третьего лица», нет — «От первого лица». Имена карт и ассетов бери свои.</p>
 <p>Выбор и отметки сохраняются в этом браузере: можно закрыть страницу и вернуться. <button class="reset" type="button"></button></p>
-<div class="box note"><span class="t">Ставишь бесплатную Lite?</span>У неё свои, более короткие шаги: <a href="#lite-install">Установка Lite</a>. А если Lite уже стоит в проекте и ты переходишь на полные плагины, сначала <a href="#lite-replace">убери её целиком</a>.</div>
+<div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
+<div class="box note" data-if="edition=lite"><span class="t">Lite — это один плагин</span>Core уже внутри. Рядом с полными Save System, Travel System и Menu System она не ставится.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выбери «Да» у всех трёх или убери Demo.</div>
 <div class="box todo"><span class="t">Уточнить до публикации</span>Эти шаги сейчас проверяются в чистых проектах на 5.5, основной версии. Что уже проверено — <a href="#install-tested">в таблице ниже</a>.</div>
 
-<div class="box note" data-if="engine=5.6|5.7|5.8,view=tp|fp"><span class="t">Шаблоны с 5.6</span>В 5.6 Epic обновила шаблоны и добавила в них варианты игры (Variants). Имена карт, контекстов и персонажа в шагах ниже даны для обычного шаблона, без варианта. Если у тебя они называются иначе, бери свои. <span class="pill chk">проверить</span></div>
+<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Шаблоны с 5.6</span>В 5.6 Epic обновила шаблоны и добавила в них варианты игры (Variants). Имена карт, контекстов и персонажа в шагах ниже даны для обычного шаблона, без варианта. Если у тебя они называются иначе, бери свои. <span class="pill chk">проверить</span></div>
 
 <h2 id="install-plugins" data-num="I">Добавь плагины</h2>
 <ol class="steps">
-<li id="st-copy"><b>Скопируй папки.</b> Возьми архив для Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: для каждой версии движка он свой. Закрой редактор. Скопируй папки плагинов в папку <code>Plugins</code> своего проекта (если её нет, создай рядом с файлом <code>.uproject</code>):
+<li id="st-copy" data-if="edition=full"><b>Скопируй папки.</b> Возьми архив для Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: для каждой версии движка он свой. Закрой редактор. Скопируй папки плагинов в папку <code>Plugins</code> своего проекта (если её нет, создай рядом с файлом <code>.uproject</code>):
 <ul>
 <li><code>AlfBerhtsStuffCore</code>: всегда, но только один раз. Если он уже есть в проекте, второй не копируй (<a href="#install-more">исключение — замена</a>);</li>
 <li data-if="save=yes"><code>AlfBerhtsStuffSaveSystem</code>;</li>
@@ -199,8 +201,16 @@
 <li data-if="demo=yes"><code>AlfBerhtsStuffDemo</code>: примеры, для работы систем не нужны.</li>
 </ul>
 <span class="result">Каждая из этих папок лежит прямо в <code>Plugins</code>, внутри неё есть файл <code>.uplugin</code>.</span></li>
-<li id="st-enable"><b>Включи плагины.</b> Открой проект, потом <b>Edit &gt; Plugins</b>. Включи <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>. Перезапусти редактор.
+<li id="st-enable" data-if="edition=full"><b>Включи плагины.</b> Открой проект, потом <b>Edit &gt; Plugins</b>. Включи <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>. Перезапусти редактор.
 <span class="result">В Project Settings &gt; Plugins появились разделы AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
+<li id="lt-copy" data-if="edition=lite"><b>Добавь плагин.</b> Есть два способа:
+<ul>
+<li><b>С Fab.</b> В Epic Games Launcher нажми <b>Install to Engine</b> и выбери Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>. <span class="pill chk">проверить</span></li>
+<li><b>Из архива.</b> Возьми архив для Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: для каждой версии движка он свой. Закрой редактор и скопируй папку <code>AlfBerhtsStuffSaveSystem</code> в папку <code>Plugins</code> своего проекта (если её нет, создай рядом с файлом <code>.uproject</code>).
+<span class="result">Папка лежит прямо в <code>Plugins</code>, внутри неё есть файл <code>.uplugin</code>.</span></li>
+</ul></li>
+<li id="lt-enable" data-if="edition=lite"><b>Включи плагин.</b> Открой проект, потом <b>Edit &gt; Plugins</b>. Включи <b>AlfBerht's Stuff: Save System</b>. Перезапусти редактор.
+<span class="result">В Project Settings &gt; Plugins появились разделы AlfBerht's Stuff: Core и AlfBerht's Stuff: Save System.</span></li>
 <li id="st-usersettings" data-if="menu=yes"><b>Включи клавиши игрока.</b> Экран Key Bindings хранит клавиши, которые выбрал игрок, средствами Enhanced Input, а движок держит их только при включённом <b>Enable User Settings</b>. При открытии редактор сам предлагает это включить в уведомлении. Согласись или нажми <b>Enable Key Bindings</b> в <b>Core &gt; Input &gt; Key Bindings</b>.
 <span class="result">Project Settings &gt; Engine &gt; Enhanced Input: Enable User Settings включено, User Settings Class — AlfBerht Core Input User Settings.</span></li>
 </ol>
@@ -210,14 +220,14 @@
 <li id="st-demo-settings"><b>Настройки Demo.</b> Поставь значения из таблицы <a href="#demo-run">Запустить демо</a>.</li>
 <li id="st-demo-play"><b>Запусти.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play. Клавиши — <a href="#demo-keys">Клавиши демо</a>.
 <span class="result">Главное меню → New Game → затемнение → карта Kuro-Kiri.</span></li>
-<li id="st-demo-switch"><b>Вернись к своей игре.</b> Следующие шаги меняют те же настройки на твои. Когда Demo станет не нужно, <a href="#demo-remove">выключи его</a>.</li>
+<li id="st-demo-switch"><b>Вернись к своей игре.</b> Следующие шаги меняют те же настройки на твои. Когда Demo станет не нужно, <a href="#remove-demo">выключи его</a>.</li>
 </ol>
 
 <h2 id="install-maps" data-num="III">Расскажи плагинам о своих картах</h2>
 <ol class="steps">
 <li id="st-roots"><b>Игровые карты.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: добавь папку с игровыми картами<span data-if="view=tp"> (в шаблоне это <code>/Game/ThirdPerson/Maps</code>)</span><span data-if="view=fp"> (в шаблоне это <code>/Game/FirstPerson/Maps</code>)</span>. Подпапки учитываются. Карту главного меню туда не клади.
-<details class="simply"><summary>Если совсем просто</summary><p>Плагины работают только с «настоящими» игровыми картами. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт, уровней Demo.</p></details></li>
-<li id="st-levelinfo"><b>Имена карт.</b> При первом Play редактор скопирует <code>DT_AlfBerht_Core_LevelInfo</code> в <code>/Game/AlfBerhtsStuff/Data</code> и поставит копию в <b>Core &gt; Levels &gt; Level Info Table</b>. Открой копию, удали строки Demo и добавь строку для каждой игровой карты: карта и имя, которое видит игрок. Чтобы сделать копию до Play, нажми <b>Copy to Project</b> рядом с настройкой.
+<details class="simply"><summary>Если совсем просто</summary><p>Плагины работают только с «настоящими» игровыми картами. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт<span data-if="edition=full">, уровней Demo</span>.</p></details></li>
+<li id="st-levelinfo"><b>Имена карт.</b> При первом Play редактор скопирует <code>DT_AlfBerht_Core_LevelInfo</code> в <code>/Game/AlfBerhtsStuff/Data</code> и поставит копию в <b>Core &gt; Levels &gt; Level Info Table</b>. Открой копию<span data-if="edition=full">, удали строки Demo</span> и добавь строку для каждой игровой карты: карта и имя, которое видит игрок. Чтобы сделать копию до Play, нажми <b>Copy to Project</b> рядом с настройкой.
 <span class="result">Без строки карта показывается по имени файла, и редактор предупреждает об этом перед Play.</span></li>
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Главное меню.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>. По желанию поставь её и в Editor Startup Map.</li>
 <li id="st-registry"><b>ID карт.</b> Один раз нажми <b>Play</b> на игровой карте или выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
@@ -227,8 +237,8 @@
 
 <h2 id="install-input" data-num="IV">Ввод</h2>
 <ol class="steps">
-<li id="st-imc"><b>Твои Mapping Contexts.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: добавь Mapping Contexts своей игры<span data-if="view=tp|fp"> (в шаблоне это <code>IMC_Default</code> и, если есть, <code>IMC_MouseLook</code>)</span>. Если клавиши геймпада у тебя в отдельных контекстах, добавь их в <b>Gameplay Gamepad Mapping Contexts</b>.
-<details class="simply"><summary>Зачем плагину их знать</summary><p>Когда открывается меню, игра должна перестать слышать свои клавиши, а когда меню закрывается — снова их слышать. Плагин делает это сам, поэтому ему нужно знать, какие контексты твои. Экран Key Bindings тоже читает из них клавиши твоих действий.</p></details></li>
+<li id="st-imc"><b>Твои Mapping Contexts.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: добавь Mapping Contexts своей игры<span> (в шаблоне это <code>IMC_Default</code> и, если есть, <code>IMC_MouseLook</code>)</span>. Если клавиши геймпада у тебя в отдельных контекстах, добавь их в <b>Gameplay Gamepad Mapping Contexts</b>.
+<details class="simply"><summary>Зачем плагину их знать</summary><p>Когда открывается меню, игра должна перестать слышать свои клавиши, а когда меню закрывается — снова их слышать. Плагин делает это сам, поэтому ему нужно знать, какие контексты твои.<span data-if="menu=yes"> Экран Key Bindings тоже читает из них клавиши твоих действий.</span></p></details></li>
 <li id="st-addmc"><b>Свой Add Mapping Context.</b> Шаблоны добавляют свой контекст сами — нодой <b>Add Mapping Context</b> в персонаже или контроллере. Контексты из списка плагин добавляет сам.
 <span class="result">Открой <span data-if="save=yes+menu=yes">меню паузы</span><span data-if="save=no,menu=no">любое меню плагинов, например меню телепортов</span>, подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</span></li>
 <li id="st-keytable" data-if="menu=yes"><b>Твои действия на экране Key Bindings.</b> Создай DataTable со структурой строк <code>KeyBindingEntry</code> (или продублируй <code>DT_AlfBerht_Example_KeyBindings</code> из Demo и поменяй). Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажи таблицу в <b>Core &gt; Input &gt; Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
@@ -240,7 +250,7 @@
 <li id="st-pc"><b>Компоненты контроллера.</b> Открой Player Controller своих игровых карт<span data-if="code=cpp"> (для этого шага твоему C++ контроллеру нужен Blueprint-наследник)</span> и добавь компоненты:
 <ul>
 <li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: клавиши меню<span data-if="save=yes+menu=yes">, пауза, экран главного меню</span>;</li>
-<li><code>AlfBerht Core Action State</code>: Press, Hold и Charge твоих действий;</li>
+<li data-if="edition=full"><code>AlfBerht Core Action State</code>: Press, Hold и Charge твоих действий;</li>
 <li data-if="save=yes"><code>BP_AlfBerht_Save_FeedbackComponent</code>: уведомления о сохранении;</li>
 <li data-if="travel=yes"><code>AlfBerht Travel Interaction</code>: Interact у телепортов и переходов;</li>
 <li data-if="menu=yes"><code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>: настройки, применённые к игре.</li>
@@ -268,14 +278,14 @@
 <ol class="steps" data-if="code=cpp">
 <li id="st-buildcs"><b>Модули.</b> В <code>Build.cs</code> своего модуля добавь модули, чьи классы ты используешь: <code>"AlfBerhtsStuffCore"</code><span data-if="save=yes">, <code>"AlfBerhtsStuffSave"</code></span><span data-if="travel=yes">, <code>"AlfBerhtsStuffTravel"</code></span><span data-if="menu=yes">, <code>"AlfBerhtsStuffMenu"</code></span>. Если в коде используешь Input Actions, добавь и <code>"EnhancedInput"</code>.
 <pre><code>PublicDependencyModuleNames.AddRange(new string[] { "AlfBerhtsStuffCore"<span data-if="save=yes">, "AlfBerhtsStuffSave"</span><span data-if="travel=yes">, "AlfBerhtsStuffTravel"</span><span data-if="menu=yes">, "AlfBerhtsStuffMenu"</span> });</code></pre></li>
-<li id="st-cppcomp"><b>Компоненты в C++.</b> C++ компоненты можно создать в конструкторе: <code>UAlfBerhtCoreActionStateComponent</code><span data-if="save=yes">, <code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. Компоненты с <code>BP_</code> в имени — это Blueprint: добавляй их в Blueprint-наследнике своего класса.</li>
+<li id="st-cppcomp"><b>Компоненты в C++.</b> C++ компоненты можно создать в конструкторе: <span data-if="edition=full"><code>UAlfBerhtCoreActionStateComponent</code></span><span data-if="edition=full,save=yes">, </span><span data-if="save=yes"><code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. Компоненты с <code>BP_</code> в имени — это Blueprint: добавляй их в Blueprint-наследнике своего класса.</li>
 <li id="st-cppdata" data-if="save=yes"><b>Данные игрока в C++.</b> Реализуй у персонажа <code>IAlfBerhtSavePlayerDataProvider</code>: <code>CapturePlayerSaveData</code> упаковывает твою структуру в <code>FInstancedStruct</code>, <code>ApplyPlayerSaveData</code> распаковывает её.</li>
 </ol>
 
 <h2 id="install-test">Проверка</h2>
 <ol class="steps">
 <li id="st-test" data-if="save=yes"><b>Весь цикл.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.
-<span class="result">Главное меню → New Game → затемнение → твоя карта. <kbd>Esc</kbd> открывает паузу. Save → новый слот. Выход в главное меню → Continue возвращает на то же место.</span></li>
+<span class="result">Главное меню → New Game →<span data-if="edition=full"> затемнение →</span> твоя карта. <kbd>Esc</kbd> открывает паузу. Save → новый слот. Выход в главное меню → Continue возвращает на то же место.</span></li>
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Весь цикл.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.
 <span class="result">Главное меню → New Game → затемнение → твоя карта. <kbd>Esc</kbd> открывает паузу. Continue, Save и Load в меню нет: они приходят с Save System.</span></li>
 <li id="st-test-travel" data-if="save=no,menu=no"><b>Твоя карта.</b> Открой игровую карту и нажми Play.
@@ -283,7 +293,8 @@
 <li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставь <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохрани карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.</li>
 </ol>
 
-<h2 id="install-more">Добавить ещё одну систему</h2>
+<h2 id="install-more" data-if="edition=full">Добавить ещё одну систему</h2>
+<div data-if="edition=full">
 <p>Появилась ещё одна система? Core пришёл вместе с ней, но у тебя он уже есть. Закрой редактор и посмотри в описание новой системы:</p>
 <ul>
 <li><b>О замене Core ничего не сказано.</b> Скопируй только папку новой системы. Новый Core пропусти.</li>
@@ -291,9 +302,10 @@
 </ul>
 <p>Потом пройди шаги выше ещё раз, выбрав для новой системы «Да»: на уже сделанных шагах останутся отметки.</p>
 <div class="box warn"><span class="t">Один Core на проект</span>Никогда не держи две папки <code>AlfBerhtsStuffCore</code>, даже под разными именами, и не смешивай системы разных версий.</div>
+</div>
 
 <h2 id="install-tested">Проверенные варианты</h2>
-<p>Каждый вариант ставится в чистый проект на 5.5 по шагам этой страницы. Всё, что при этом нашлось, вместе с решением попадает в <a href="#trouble-setup">Ошибки и решения</a>.</p>
+<p>Каждый вариант ставится в чистый проект на 5.5 по шагам этой страницы. Всё, что при этом нашлось, вместе с решением попадает в <a href="#trouble">Ошибки и решения</a>.</p>
 <div class="tw"><table>
 <thead><tr><th>Вариант</th><th>Состояние</th></tr></thead>
 <tbody>
@@ -311,9 +323,11 @@
 <tr><td>Замена Lite на полную Save System</td><td><span class="pill chk">проверить</span></td></tr>
 </tbody></table></div>
 
-<h2 id="install-split">Несколько игроков на одной машине</h2>
+<h2 id="install-split" data-if="edition=full">Несколько игроков на одной машине</h2>
+<div data-if="edition=full">
 <p>Только для split screen. В <b>Project Settings &gt; General Settings &gt; Default Classes</b> поставь <b>Game Viewport Client Class</b> = <code>AlfBerhtCoreGameViewportClient</code>. Тогда клавиатура и мышь принадлежат тому игроку, который ими пользуется, а не всегда первому. С одним игроком это ничего не меняет.</p>
 <p>Если у твоей игры уже есть свой Game Viewport Client, оставь его и так же вызывай из него <b>Redirect Keyboard And Mouse Input</b> у AlfBerht Core Input Device Subsystem.</p>
+</div>
 </section>
 
 <section class="page" id="core" data-group="Плагины" data-sys="core" data-title="Core">
@@ -1104,15 +1118,6 @@
 <li>Настройки проверяются перед Play. Если что-то не так, Output Log скажет, что исправить.</li>
 </ul>
 
-<h2 id="lite-limits">Ограничения</h2>
-<ul>
-<li><b>Только ручные сохранения.</b> Автосохранений по таймеру и чекпоинтов нет.</li>
-<li><b>Другие системы не подключаются.</b> Travel System и Menu System с Lite не работают: им нужен отдельный Core.</li>
-<li><b>Экраны простые.</b> Меню настроек, переназначения клавиш, музыки, экрана загрузки, затемнений и титров нет. Иконок клавиш тоже: подсказки показывают имя клавиши.</li>
-<li><b>Только одиночная игра.</b> Сетевая игра и split screen не поддерживаются.</li>
-<li><b>Версии движка:</b> основная — 5.5; сборки для 5.6, 5.7 и 5.8. <span class="pill chk">проверить</span></li>
-</ul>
-
 <h2 id="lite-diff">Чем отличается от полной версии</h2>
 <p>«С Menu System» и «с Travel System» значит, что одной Save System мало: рядом должна стоять и эта система.</p>
 <div class="tw"><table class="cmp">
@@ -1164,24 +1169,8 @@
 </details>
 
 <h2 id="lite-install">Установка</h2>
-<ol class="steps">
-<li id="lt-copy"><b>Добавь плагин.</b> С Fab: в Epic Games Launcher нажми <b>Install to Engine</b>. Из архива: закрой редактор и положи папку <code>AlfBerhtsStuffSaveSystem</code> в <code>Plugins</code> своего проекта. Отдельный Core не нужен.</li>
-<li id="lt-enable"><b>Включи.</b> <b>Edit &gt; Plugins</b>: <b>AlfBerht's Stuff: Save System</b>. Перезапусти редактор.
-<span class="result">В Project Settings &gt; Plugins появились разделы AlfBerht's Stuff: Core и AlfBerht's Stuff: Save System.</span></li>
-<li id="lt-roots"><b>Игровые карты.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: добавь папку с игровыми картами. Карту главного меню туда не клади.</li>
-<li id="lt-mainmenu"><b>Главное меню.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>.</li>
-<li id="lt-registry"><b>ID карт.</b> <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
-<span class="result">Появится <code>/Game/AlfBerhtsStuff/Generated/DT_AlfBerht_Core_LevelRegistry</code> со строкой для каждой твоей карты.</span><span class="result">Если после этого Output Log ругается на New Game Start Level, так и должно быть: её задаёт следующий шаг.</span></li>
-<li id="lt-start"><b>Первая карта.</b> <b>Core &gt; Levels &gt; New Game Start Level</b>: карта, с которой начинается New Game.</li>
-<li id="lt-levelinfo"><b>Имена карт.</b> Предыдущий Rebuild скопировал <code>DT_AlfBerht_Core_LevelInfo</code> в <code>/Game/AlfBerhtsStuff/Data</code> и поставил копию в <b>Core &gt; Levels &gt; Level Info Table</b>. Открой копию и добавь строку для каждой игровой карты: карта и имя, которое видит игрок.
-<span class="result">Без строки в слоте сохранения стоит имя файла карты, и редактор предупреждает об этом перед Play.</span></li>
-<li id="lt-imc"><b>Ввод.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: добавь Mapping Contexts своей игры, чтобы в меню персонаж не слышал клавиши.</li>
-<li id="lt-pc"><b>Player Controller.</b> Добавь <code>BP_AlfBerht_Core_MenuNavigationComponent</code> (клавиши меню и пауза) и <code>BP_AlfBerht_Save_FeedbackComponent</code> (уведомления о сохранении).</li>
-<li id="lt-pawn"><b>Персонаж.</b> Добавь <code>AlfBerht Save Player Persistence</code>. Для здоровья, инвентаря и прочего — ещё интерфейс <code>AlfBerht Save Player Data Provider</code>.</li>
-<li id="lt-gamemode"><b>Game Mode.</b> Поставь в Game Mode игровых карт этот Player Controller и своего персонажа.</li>
-<li id="lt-test"><b>Проверка.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.
-<span class="result">Главное меню → New Game → твоя карта. <kbd>Esc</kbd> → Save → новый слот. Выход в главное меню → Continue возвращает на то же место.</span></li>
-</ol>
+<p>Lite ставится по тем же шагам, что и полная версия, только их меньше. По ссылке откроется «Установка», где уже выбрана Lite: всё, что к ней не относится, скрыто.</p>
+<p><a href="#install" data-set="edition=lite"><b>Установить Lite</b></a></p>
 
 <h2 id="lite-replace">Переход на полную версию</h2>
 <div class="box warn"><span class="t">Lite заменяется полностью</span>Полная Save System не ставится поверх Lite или рядом с ней. Папка Lite удаляется целиком, даже если у тебя теперь только Travel System или Menu System. После этого Lite в проекте быть не должно.</div>
@@ -1196,9 +1185,9 @@
 +PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre></li>
 <li id="lr-resave"><b>Пересохрани ассеты.</b> Открой проект, включи новые плагины, щёлкни правой кнопкой по папке <b>Content</b> и выбери <b>Resave All</b>. Потом убери строку из прошлого шага: она временная. <span class="pill chk">проверить</span>
 <span class="result">Проект открывается без ошибок, Player Controller и персонаж на месте со своими компонентами.</span></li>
-<li id="lr-test"><b>Пройди <a href="#install">Установку</a></b> для новых систем и проверь игру.</li>
+<li id="lr-test"><b>Пройди <a href="#install" data-set="edition=full">Установку</a></b> для новых систем и проверь игру.</li>
 </ol>
-<p>Есть только Travel System или Menu System, без полной Save System? Тогда сохранений в проекте больше не будет. Перед удалением Lite убери из проекта всё, что от неё зависит: <a href="#remove-save">Удаление: Save System</a>.</p>
+<p>Есть только Travel System или Menu System, без полной Save System? Тогда сохранений в проекте больше не будет. Перед удалением Lite убери из проекта всё, что от неё зависит: <a href="#remove-lite">Удаление: Save System Lite</a>.</p>
 <p>Твои настройки, таблицы и Blueprint лежат в проекте и остаются. Старые сохранения игроков полная Save System должна открыть. <span class="pill chk">проверить</span></p>
 </section>
 
@@ -1298,137 +1287,185 @@
 
 <section class="page" id="remove" data-title="Удаление плагина">
 <h1>Удаление плагина</h1>
-<p class="lead">Любая система может уйти, не сломав остальные. Прежде чем выключить плагин, убери то, что твой проект от него использует, иначе Blueprint, которые на него ссылаются, не скомпилируются.</p>
-<div class="box tip"><span class="t">Как найти, что его использует</span>Щёлкни правой кнопкой по папке плагина в Content Browser и выбери <b>Reference Viewer</b> или щёлкни правой кнопкой по ассету и выбери <b>Find References</b>. Всё твоё, что ссылается внутрь плагина, нужно поменять в первую очередь.</div>
+<p class="lead">Любую систему можно убрать, не сломав остальные. Сначала прочитай общий порядок, потом открой раздел своего плагина.</p>
 <div class="box todo"><span class="t">Уточнить до публикации</span>Эти списки сейчас проверяются в редакторе.</div>
 
-<h2 id="remove-menu">Menu System</h2>
+<h2 id="remove-all">Общий порядок</h2>
 <ol>
-<li>Player Controller: убери <code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>. Если его родитель — <code>BP_AlfBerht_Menu_GameplayPlayerController</code>, смени родителя на <code>PlayerController</code> и добавь компоненты Core и тех систем, которые остаются (см. <a href="#st-pc">Установку</a>).</li>
-<li>Game Mode: если используешь <code>BP_AlfBerht_Menu_GameModeBase</code>, переключись на свой.</li>
-<li>Core &gt; Screens: если там твои наследники <code>WB_AlfBerht_Menu_MainMenu</code> или <code>WB_AlfBerht_Menu_Pause</code>, очисти эти настройки.</li>
-<li>Твои Blueprint: убери ноды User Settings Service (Get Custom Setting Value и другие). Удали свой ассет Custom Settings.</li>
-<li>Выключи плагин и перезапусти редактор.</li>
+<li>Сделай копию проекта или commit.</li>
+<li>Убери из проекта всё, что использует плагин: список есть в его разделе ниже. Если этого не сделать, твои Blueprint не скомпилируются. Есть код на C++? Убери из него классы плагина, а из <code>Build.cs</code> — его модули.</li>
+<li>Выключи плагин в <b>Edit &gt; Plugins</b> и перезапусти редактор.</li>
+<li>Закрой редактор и удали папку плагина из <code>Plugins</code>.</li>
 </ol>
-<p>Само: если в проекте есть Save System, главное меню и пауза вернутся к простым экранам Core. Без неё главного меню и паузы у плагинов больше нет, поэтому поставь в <b>Game Default Map</b> свою карту. Классы звука остаются: они принадлежат Core.</p>
+<p><b>Удаляешь всё?</b> Сначала Demo Content, потом Save System, Travel System и Menu System в любом порядке, последним — Core.</p>
+<div class="box tip"><span class="t">Как найти, что использует плагин</span>Щёлкни правой кнопкой по папке плагина в Content Browser и выбери <b>Reference Viewer</b>. Всё твоё, что ссылается внутрь плагина, нужно поменять до его удаления.</div>
+<p>В <code>Config/DefaultGame.ini</code> могут остаться разделы с настройками удалённого плагина. Они начинаются с <code>[/Script/AlfBerhtsStuff</code>, ничего не меняют, и их можно удалить.</p>
 
-<h2 id="remove-travel">Travel System</h2>
+<h2 id="remove-demo">Demo Content</h2>
+<p>Demo — это примеры, ни одна система от него не зависит. Убери его из настроек до выпуска игры:</p>
 <ol>
-<li>Убери все <code>BP_AlfBerht_Travel_Teleport</code> и <code>BP_AlfBerht_Travel_Transition</code> с карт и сохрани карты.</li>
-<li>Player Controller: убери <code>AlfBerht Travel Interaction</code>.</li>
-<li>Твои Blueprint: убери Lock Transition, Unlock Transition, Discover Teleport и другие ноды Travel, интерфейс <code>AlfBerht Travel Interactable</code> и компонент <code>AlfBerht Travel Prompt</code> у своих актёров.</li>
-<li>Удали <code>DT_AlfBerht_Travel_TeleportRegistry</code> и <code>DT_AlfBerht_Travel_TransitionRegistry</code> из <code>/Game/AlfBerhtsStuff/Generated</code> и свои копии его таблиц, если они есть.</li>
-<li>Выключи плагин и перезапусти редактор.</li>
+<li><b>Core &gt; Levels &gt; Gameplay Maps Root Paths:</b> удали <code>/AlfBerhtsStuffDemo/Maps</code>, оставь только папки своих карт.</li>
+<li><b>Core &gt; Levels &gt; New Game Start Level:</b> выбери свою первую карту.</li>
+<li><b>Core &gt; Levels &gt; Level Info Table</b> и <b>Menu System &gt; Music &gt; Level Music Table:</b> открой свои копии и удали строки с картами Demo.</li>
+<li><b>Core &gt; Input &gt; Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts:</b> удали все <code>IMC_AlfBerht_Example_*</code>, оставь свои.</li>
+<li><b>Core &gt; Input &gt; Key Bindings Table:</b> поставь свою таблицу. Если её нет, очисти настройку.</li>
+<li><b>Menu System &gt; Settings Menu &gt; Custom Settings:</b> поставь свой ассет. Если его нет, очисти настройку.</li>
+<li>Твои карты, Game Mode и Blueprint: замени всё с <code>AlfBerht_Example</code> в имени на своё.</li>
 </ol>
 
 <h2 id="remove-save">Save System</h2>
-<p>Travel System и Menu System продолжают работать без неё. Что для них меняется: <a href="#travel-nosave">Travel System</a>, <a href="#menu-nosave">Menu System</a>.</p>
 <ol>
 <li>Player Controller: убери <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
 <li>Персонаж: убери <code>AlfBerht Save Player Persistence</code> и интерфейс <code>AlfBerht Save Player Data Provider</code>.</li>
-<li>Актёры-наследники <code>AlfBerhtSavePersistentActor</code>: смени родителя на <code>Actor</code>. Наследники <code>BP_AlfBerht_Save_PlaceableItem</code> тоже. Убери все <code>BP_AlfBerht_Save_Checkpoint</code> с карт и сохрани карты.</li>
-<li>Твои Blueprint: убери ноды и события Save System.</li>
-<li>Свои наследники её экранов и классов удали.</li>
-<li>Если Menu System в проекте тоже нет, поставь в <b>Game Default Map</b> свою карту: главного меню у плагинов больше нет.</li>
-<li>Выключи плагин и перезапусти редактор.</li>
+<li>Актёры-наследники <code>AlfBerhtSavePersistentActor</code> и <code>BP_AlfBerht_Save_PlaceableItem</code>: смени родителя на <code>Actor</code>.</li>
+<li>Карты: убери все <code>BP_AlfBerht_Save_PlaceableItem</code> и <code>BP_AlfBerht_Save_Checkpoint</code>, сохрани карты.</li>
+<li>Твои Blueprint: убери ноды и события Save System. Свои наследники её экранов и классов удали.</li>
+<li>Menu System в проекте тоже нет? Поставь в <b>Game Default Map</b> свою карту: главного меню у плагинов больше нет.</li>
 </ol>
-<p>Файлы сохранений игрока остаются на диске. Плагины их не удаляют.</p>
+<p>Файлы сохранений игрока остаются на диске. Как другие системы работают без Save System: <a href="#travel-nosave">Travel System</a>, <a href="#menu-nosave">Menu System</a>.</p>
+
+<h2 id="remove-travel">Travel System</h2>
+<ol>
+<li>Карты: убери все <code>BP_AlfBerht_Travel_Teleport</code> и <code>BP_AlfBerht_Travel_Transition</code>, сохрани карты.</li>
+<li>Player Controller: убери <code>AlfBerht Travel Interaction</code>.</li>
+<li>Твои актёры: убери интерфейс <code>AlfBerht Travel Interactable</code> и компонент <code>AlfBerht Travel Prompt</code>.</li>
+<li>Твои Blueprint: убери Lock Transition, Unlock Transition, Discover Teleport и другие ноды Travel System.</li>
+<li>Удали <code>DT_AlfBerht_Travel_TeleportRegistry</code> и <code>DT_AlfBerht_Travel_TransitionRegistry</code> из <code>/Game/AlfBerhtsStuff/Generated</code> и свои копии таблиц Travel System, если они есть.</li>
+</ol>
+
+<h2 id="remove-menu">Menu System</h2>
+<ol>
+<li>Player Controller: убери <code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>.</li>
+<li>Родитель контроллера — <code>BP_AlfBerht_Menu_GameplayPlayerController</code>? Смени его на <code>PlayerController</code> и добавь компоненты Core и тех систем, которые остаются. Список — в <a href="#st-pc">Установке</a>.</li>
+<li>Game Mode: если используешь <code>BP_AlfBerht_Menu_GameModeBase</code>, переключись на свой.</li>
+<li><b>Core &gt; Screens:</b> очисти настройки, где стоят твои наследники <code>WB_AlfBerht_Menu_MainMenu</code> или <code>WB_AlfBerht_Menu_Pause</code>.</li>
+<li>Твои Blueprint: убери ноды User Settings Service (Get Custom Setting Value и другие). Удали свой ассет Custom Settings.</li>
+<li>Save System в проекте тоже нет? Поставь в <b>Game Default Map</b> свою карту: главного меню и паузы у плагинов больше нет.</li>
+</ol>
+<p>Если Save System остаётся, главное меню и пауза сами вернутся к простым экранам Core. Классы звука тоже остаются: они принадлежат Core.</p>
 
 <h2 id="remove-core">Core</h2>
-<p>Он нужен каждой системе, поэтому уходит последним, когда Save System, Travel System и Menu System уже удалены.</p>
+<p>Core нужен каждой системе, поэтому удаляй его последним.</p>
 <ol>
 <li>Player Controller: убери <code>BP_AlfBerht_Core_MenuNavigationComponent</code> и <code>AlfBerht Core Action State</code>.</li>
-<li>Твои Blueprint: убери ноды Core. Свои актёры: убери <code>AlfBerht Core Editor Icon</code>.</li>
-<li>Твой ввод: плагин больше не добавляет твои Mapping Contexts. Снова добавь их вручную нодой Add Mapping Context.</li>
-<li>Project Settings: Game Default Map — обратно на свою карту; Enhanced Input &gt; User Settings Class — обратно по умолчанию, если клавиши игрока не нужны; General Settings &gt; Game Viewport Client Class — обратно по умолчанию, если он изменён; Audio &gt; классы звука по умолчанию — обратно на классы движка, если в проекте стоят классы звука плагина.</li>
+<li>Твои Blueprint: убери ноды Core. Твои актёры: убери <code>AlfBerht Core Editor Icon</code>.</li>
+<li>Твой ввод: плагин больше не добавляет твои Mapping Contexts. Проверь, что их добавляет твоя нода Add Mapping Context.</li>
 <li>Твои звуки: дай другой класс тем, что используют <code>SC_AlfBerht_Core_*</code>.</li>
+<li><b>Project Settings</b>, верни прежние значения:
+<ul>
+<li>Maps &amp; Modes &gt; Game Default Map и Editor Startup Map — свои карты;</li>
+<li>Audio &gt; классы звука по умолчанию — классы движка, если там классы плагина;</li>
+<li>Enhanced Input &gt; User Settings Class — значение по умолчанию;</li>
+<li>General Settings &gt; Game Viewport Client Class — значение по умолчанию, если там класс плагина.</li>
+</ul></li>
 <li>Удали <code>/Game/AlfBerhtsStuff</code>, если там нет ничего твоего.</li>
-<li>Выключи плагин и перезапусти редактор.</li>
+<li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. <span class="pill chk">проверить</span></li>
 </ol>
 
-<h2 id="remove-demo">Demo Content</h2>
-<p>Переключи каждую настройку, которая указывает на демо (см. <a href="#demo-run">Запустить демо</a>), на свои ассеты и выключи плагин.</p>
+<h2 id="remove-lite">Save System Lite</h2>
+<p>Меняешь Lite на полную Save System? Тогда тебе нужен <a href="#lite-replace">Переход на полную версию</a>. Здесь Lite уходит из проекта совсем.</p>
+<ol>
+<li>Player Controller: убери <code>BP_AlfBerht_Core_MenuNavigationComponent</code> и <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
+<li>Персонаж: убери <code>AlfBerht Save Player Persistence</code> и интерфейс <code>AlfBerht Save Player Data Provider</code>.</li>
+<li>Актёры-наследники <code>AlfBerhtSavePersistentActor</code> и <code>BP_AlfBerht_Save_PlaceableItem</code>: смени родителя на <code>Actor</code>.</li>
+<li>Карты: убери все <code>BP_AlfBerht_Save_PlaceableItem</code>, сохрани карты.</li>
+<li>Твои Blueprint: убери ноды и события плагина. Свои наследники его экранов и классов удали.</li>
+<li>Твой ввод: плагин больше не добавляет твои Mapping Contexts. Проверь, что их добавляет твоя нода Add Mapping Context.</li>
+<li><b>Project Settings &gt; Maps &amp; Modes:</b> верни свои карты в Game Default Map и Editor Startup Map.</li>
+<li>Удали <code>/Game/AlfBerhtsStuff</code>, если там нет ничего твоего.</li>
+<li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. <span class="pill chk">проверить</span></li>
+</ol>
+<p>Папка плагина — <code>AlfBerhtsStuffSaveSystem</code>. Если Lite установлена через <b>Install to Engine</b>, она лежит в <code>Engine/Plugins</code> твоей версии движка. Нужна другим проектам? Не удаляй её оттуда, просто выключи в этом. <span class="pill chk">проверить</span></p>
+<p>Файлы сохранений игрока остаются на диске.</p>
 </section>
 
 <section class="page" id="trouble" data-title="Ошибки и решения">
 <h1>Ошибки и решения</h1>
 <p class="lead">Что-то работает не так, как должно. Сначала загляни в <b>Output Log</b>: плагины пишут туда простыми словами, что пошло не так и где. Если не помогло, найди свой случай ниже.</p>
 
-<h2 id="trouble-setup">Установка и настройка</h2>
+<h2 id="trouble-all">Общие вопросы</h2>
 <details class="issue"><summary>Редактор пишет, что плагин собран для другой версии движка</summary>
 <p>Скорее всего, взят архив для другой версии. Удали папки плагинов из <code>Plugins</code> и скопируй их из архива для своей версии Unreal Engine. Твои настройки и копии лежат в проекте и не пропадут. <span class="pill chk">проверить</span></p></details>
-<details class="issue"><summary>Core пришёл ещё раз вместе с новой системой</summary>
-<p>Пропусти его: проекту нужен один Core. Заменяй старый, только если в описании прямо написано, что это замена. Подробнее — <a href="#install-more">Добавить ещё одну систему</a>.</p></details>
-<details class="issue"><summary>Проект не открывается: не найден плагин AlfBerhtsStuffCore</summary>
-<p>Папки <code>AlfBerhtsStuffCore</code> нет в <code>Plugins</code>. Она лежит в том же архиве, что и система. Скопируй её и открой проект снова. <span class="pill chk">проверить</span></p></details>
 <details class="issue"><summary>После новой системы проект не собирается или не открывается</summary>
 <p>Проверь две вещи. В <code>Plugins</code> только одна папка <code>AlfBerhtsStuffCore</code>. И номер <code>VersionName</code> в файлах <code>.uplugin</code> у Core и у всех систем одинаковый. Если нет, обнови всё до одной версии. <span class="pill chk">проверить</span></p></details>
-<details class="issue"><summary>Полные плагины не работают рядом с Lite</summary>
-<p>Так и должно быть: внутри Lite свой Core, и в проекте их оказывается два. Lite нужно убрать целиком. Подробнее — <a href="#lite-replace">Переход на полную версию</a>.</p></details>
 <details class="issue"><summary>Play не запускается: «The configuration of AlfBerht's Stuff is invalid»</summary>
-<p>Это проверка перед Play. Открой Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправь — и Play запустится.</p></details>
-<details class="issue"><summary>New Game Start Level не задана или не относится к картам проекта</summary>
-<p>Пока твоя первая карта не выбрана, эта настройка указывает на карту Demo. Выбери карту в <b>Core &gt; Levels &gt; New Game Start Level</b>.</p></details>
-<details class="issue"><summary>В меню нет Continue, Load и Save</summary>
-<p>Они приходят с Save System. Проверь, что <b>AlfBerht's Stuff: Save System</b> включена. В сетевой игре никто не сохраняется вручную, поэтому там они тоже скрыты.</p></details>
-<details class="issue"><summary>Нет главного меню и паузы</summary>
-<p>Они приходят с Save System или Menu System. В проекте, где только Core и Travel System, их нет. Подробнее — <a href="#core-menus">Главное меню и пауза</a>. Если одна из этих систем есть, проверь, что у контроллера есть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>.</p></details>
-<details class="issue"><summary>Найденные телепорты забываются после перезапуска игры</summary>
-<p>В проекте нет Save System. Подробнее — <a href="#travel-nosave">С системой сохранений и без неё</a>.</p></details>
-<details class="issue"><summary>Список New Game Start Level пустой</summary>
-<p>Карта попадает в список, когда у неё появляется LevelID. Проверь, что папка карты есть в <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>, потом нажми Play один раз или выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
-<details class="issue"><summary>Карта показывается по имени файла, а не по своему имени</summary>
-<p>У неё нет строки в Level Info Table. Добавь её — в своей копии таблицы.</p></details>
+<p>Это проверка перед Play. Открой Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправь — и Play запустится. Сразу после установки в логе будет New Game Start Level: пока твоя первая карта не выбрана, эта настройка указывает на карту Demo. Выбери карту в <b>Core &gt; Levels &gt; New Game Start Level</b>.</p></details>
 <details class="issue"><summary>Мои правки в таблице плагина пропали после обновления</summary>
 <p>Обновление заменяет всё внутри папок плагина. В следующий раз нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>.</p></details>
-<details class="issue"><summary>Не работает пауза, взаимодействие, уведомления о сохранении или место игрока после загрузки</summary>
-<p>Скорее всего, на контроллере или персонаже не хватает компонента. Поищи его в Output Log во время игры и сверься со списком в разделе <a href="#install-controller">Player Controller и Pawn</a>.</p></details>
 
-<h2 id="trouble-input">Ввод</h2>
+<h2 id="trouble-core">Core</h2>
+<details class="issue"><summary>Проект не открывается: не найден плагин AlfBerhtsStuffCore</summary>
+<p>Папки <code>AlfBerhtsStuffCore</code> нет в <code>Plugins</code>. Она лежит в том же архиве, что и система. Скопируй её и открой проект снова. <span class="pill chk">проверить</span></p></details>
+<details class="issue"><summary>Меню не реагирует на клавиши или не открывается пауза</summary>
+<p>Скорее всего, на твоём Player Controller нет <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Добавь его и проверь, что в Game Mode этой карты стоит именно этот контроллер.</p></details>
 <details class="issue"><summary>Персонаж ходит или камера крутится, пока открыто меню</summary>
 <p>Плагин выключает только те контексты, которые знает. Добавь все свои контексты в <b>Gameplay Mapping Contexts</b> (а геймпадные — в <b>Gameplay Gamepad Mapping Contexts</b>) и проверь, что персонаж или контроллер не добавляет контекст сам нодой Add Mapping Context.</p></details>
-<details class="issue"><summary>Строка на экране Key Bindings закрыта</summary>
-<p>У её Input Action нет <b>Player Mappable Key Settings</b>. Добавь их в Input Action.</p></details>
+
+<h2 id="trouble-save">Save System</h2>
+<details class="issue"><summary>После загрузки персонаж стоит не там, где было сохранение</summary>
+<p>Скорее всего, на персонаже нет <code>AlfBerht Save Player Persistence</code>: без него место игрока не сохраняется, и Output Log об этом пишет. Добавь компонент и сохранись заново.</p></details>
+<details class="issue"><summary>Нет уведомления о сохранении</summary>
+<p>Добавь <code>BP_AlfBerht_Save_FeedbackComponent</code> на свой Player Controller.</p></details>
+
+<h2 id="trouble-travel">Travel System</h2>
+<details class="issue"><summary>Interact не срабатывает у телепорта или перехода</summary>
+<p>Скорее всего, на твоём Player Controller нет <code>AlfBerht Travel Interaction</code>. Добавь его.</p></details>
+
+<h2 id="trouble-menu">Menu System</h2>
 <details class="issue"><summary>Переназначенные клавиши забываются</summary>
 <p>Проверь <b>Project Settings &gt; Engine &gt; Enhanced Input &gt; Enable User Settings</b>. Нажми <b>Enable Key Bindings</b> в <b>Core &gt; Input &gt; Key Bindings</b>.</p></details>
-<details class="issue"><summary>Клавиша показывается названием, а не иконкой, и игрок не может её выбрать</summary>
-<p>В Key Icon Table нет строки для этой клавиши. Добавь строку в свою копию таблицы. Для кнопки геймпада — обе строки, <code>PS_</code> и <code>XB_</code>.</p></details>
 <details class="issue"><summary>На геймпаде PlayStation видны иконки Xbox или наоборот</summary>
 <p>На PC движок считает любой геймпад геймпадом Xbox. Задай <b>Fallback Gamepad Icon Style</b> и дай игроку выбрать иконки на вкладке Controls.</p></details>
-
-<h2 id="trouble-travel">Перемещения</h2>
-<details class="issue"><summary>У телепорта или перехода нет подсказки, и Interact ничего не делает</summary>
-<p>Проверь, что у контроллера есть <code>AlfBerht Travel Interaction</code>, что задан <b>Interact Action</b> и что игрок не выключил подсказки на вкладке Game.</p></details>
-<details class="issue"><summary>Телепорта нет в меню телепортов</summary>
-<p>Игрок у него ещё не был. Включи <b>Discovered At Start</b> или вызови <b>Discover Teleport</b>. Если он поставлен только что, сохрани карту.</p></details>
-<details class="issue"><summary>Игрок приземляется обратно в переход и уезжает снова</summary>
-<p>Точка прибытия внутри зоны перехода без взаимодействия. Проверка перед Play об этом сообщает: вынеси точку прибытия из зоны.</p></details>
-
-<details class="issue"><summary>Меню телепортов не отмечает телепорт, из которого его открыли</summary>
-<p>У твоего меню нет интерфейса <code>AlfBerht Travel Teleport Menu</code>, и Output Log об этом предупреждает. Добавь его в Class Settings &gt; Interfaces и обработай <b>Set Current Teleport</b>. Подробнее — <a href="#travel-menu">Своё меню телепортов</a>. <span class="pill chk">проверить</span></p></details>
-
-<h2 id="trouble-sound">Звук и картинка</h2>
 <details class="issue"><summary>Ползунок громкости не меняет какой-то звук</summary>
 <p>У звука класс не из классов плагина. Нажми <b>Use Plugin Sound Classes</b> в <b>Menu System &gt; Sounds</b> или дай звуку один из классов <code>SC_AlfBerht_Core_*</code>.</p></details>
-<details class="issue"><summary>Плейлист играет один трек бесконечно</summary>
-<p>У трека включён Looping. Выключи его в звуке: зацикленный звук никогда не кончается, поэтому следующий трек не начинается.</p></details>
-<details class="issue"><summary>Со значением Field of View по умолчанию камера выглядит иначе</summary>
-<p><b>Base Field Of View</b> не совпадает с Field of View твоего компонента камеры. Сделай их одинаковыми.</p></details>
+
+<h2 id="trouble-lite">Save System Lite</h2>
+<p>Ввод, пауза и сохранения в Lite устроены так же, поэтому загляни и в разделы <a href="#trouble-core">Core</a> и <a href="#trouble-save">Save System</a>.</p>
+<details class="issue"><summary>Полные плагины не работают рядом с Lite</summary>
+<p>Так и должно быть: внутри Lite свой Core, и в проекте их оказывается два. Lite нужно убрать целиком. Подробнее — <a href="#lite-replace">Переход на полную версию</a>. <span class="pill chk">проверить</span></p></details>
 </section>
 
 <section class="page" id="limits" data-title="Ограничения">
 <h1>Ограничения</h1>
 <p class="lead">Чего плагины не делают. Об этом лучше знать до того, как планировать.</p>
+
+<h2 id="limits-all">Общие</h2>
 <ul>
-<li><b>Мультиплеер не поддерживается.</b> Есть база, на которой его можно построить: файлы сохранений пишет только сервер, ручные сохранения есть только в одиночной игре, клиент просит сервер переместить его и не может открыть другую карту (у телепорта он видит «Leave the session»). Сама сетевая игра — на тебе.</li>
-<li><b>Split screen работает.</b> Несколько игроков на одной машине поддерживаются. См. <a href="#install-split">Несколько игроков на одной машине</a>.</li>
+<li><b>Мультиплеер не поддерживается.</b> Есть только база, на которой его можно построить. Сама сетевая игра — на тебе.</li>
+<li><b>Split screen работает</b>, но его нужно настроить: <a href="#install-split">Несколько игроков на одной машине</a>.</li>
 <li><b>VR не поддерживается.</b> Меню и подсказки плагинов сделаны для обычного экрана.</li>
-<li><b>У бесплатной Lite ограничения свои.</b> См. <a href="#lite-limits">Save System Lite</a>.</li>
 <li><b>Версии движка:</b> основная — 5.5; есть сборки для 5.6, 5.7 и 5.8.</li>
-<li><b>Фоновое видео:</b> на Windows играет MP4 (H.264); другие платформы поддерживают другие форматы.</li>
-<li><b>Выбор устройства вывода</b> работает на Windows.</li>
+</ul>
+
+<h2 id="limits-core">Core</h2>
+<ul>
 <li><b>Модель геймпада на PC</b> не различить: движок считает любой геймпад геймпадом Xbox.</li>
 <li><b>Шрифты</b> не входят в UI Style. Шрифт меню задаётся в одном месте — в таблице <a href="#core-richtext">Rich Text Styles</a>.</li>
+</ul>
+
+<h2 id="limits-save">Save System</h2>
+<ul>
+<li><b>Сетевая игра:</b> файлы сохранений пишет только сервер, ручных сохранений нет.</li>
+</ul>
+
+<h2 id="limits-travel">Travel System</h2>
+<ul>
+<li><b>Сетевая игра:</b> клиент просит сервер переместить его и не может открыть другую карту. У телепорта он видит «Leave the session».</li>
+</ul>
+
+<h2 id="limits-menu">Menu System</h2>
+<ul>
+<li><b>Фоновое видео:</b> на Windows играет MP4 (H.264); другие платформы поддерживают другие форматы.</li>
+<li><b>Выбор устройства вывода</b> работает на Windows.</li>
+</ul>
+
+<h2 id="lite-limits">Save System Lite</h2>
+<ul>
+<li><b>Поддержки и обновлений нет.</b></li>
+<li><b>Только ручные сохранения.</b> Автосохранений по таймеру и чекпоинтов нет.</li>
+<li><b>Другие системы не подключаются.</b> Travel System и Menu System с Lite не работают: им нужен отдельный Core.</li>
+<li><b>Экраны простые.</b> Меню настроек, переназначения клавиш, музыки, экрана загрузки, затемнений и титров нет. Иконок клавиш тоже: подсказки показывают имя клавиши.</li>
+<li><b>Только одиночная игра.</b> Базы для мультиплеера и split screen в Lite нет.</li>
 </ul>
 <footer>© 2026 AlfBerht. Все права защищены.</footer>
 </section>

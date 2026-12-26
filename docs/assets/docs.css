@@ -137,6 +137,7 @@ tr.grp td{background:var(--panel)!important;color:var(--sys);font-weight:600;fon
 /* Installation wizard */
 .wizard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0}
 .wizard .q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.wizard .q[hidden]{display:none}
 .wizard .q > span{min-width:150px;color:var(--soft);font-size:14px}
 .opt{border:1px solid var(--line);background:var(--bg);border-radius:var(--round);padding:4px 14px;font-size:14px}
 .opt[aria-pressed=true]{background:color-mix(in srgb,var(--sys) 7%,transparent);border-color:color-mix(in srgb,var(--sys) 50%,transparent);color:var(--sys);font-weight:600}

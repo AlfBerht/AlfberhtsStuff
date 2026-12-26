@@ -117,13 +117,21 @@
   // Installation wizard: the choices hide the steps that do not apply; checkmarks are kept in this browser.
   const choice = JSON.parse(store('abs-install') || '{}');
   const opts = $$('.wizard .opt');
+  // Lite has no choice of systems: its answers are fixed in data-lite. A stored answer that is no longer offered falls back to the default.
+  function answer(k) {
+    const q = $(`.wizard .q[data-k="${k}"]`);
+    if (!q) return undefined;
+    if (q.dataset.lite && answer('edition') === 'lite') return q.dataset.lite;
+    return $$('.opt', q).some(o => o.dataset.v === choice[k]) ? choice[k] : q.dataset.def;
+  }
+  function choose(k, v) { choice[k] = v; store('abs-install', JSON.stringify(choice)); applyWizard(); }
   function applyWizard() {
-    opts.forEach(o => o.setAttribute('aria-pressed', String((choice[o.dataset.k] ?? o.closest('.q').dataset.def) === o.dataset.v)));
+    opts.forEach(o => o.setAttribute('aria-pressed', String(answer(o.dataset.k) === o.dataset.v)));
     $$('[data-if]').forEach(el => {
       // "a=x,b=y": both; "a=x+b=y": at least one; "a=x|y": either value.
       const ok = el.dataset.if.split(',').every(group => group.split('+').some(c => {
-        const [k, vs] = c.split('='); const v = choice[k] ?? $(`.wizard .q[data-k="${k}"]`)?.dataset.def;
-        return vs.split('|').includes(v);
+        const [k, vs] = c.split('=');
+        return vs.split('|').includes(answer(k));
       }));
       el.classList.toggle('hide', !ok); if (el.tagName !== 'LI') el.hidden = !ok;
     });
@@ -136,7 +144,9 @@
     });
   }
   $$('.wizard .q').forEach(q => $$('.opt', q).forEach(o => o.dataset.k = q.dataset.k));
-  opts.forEach(o => o.onclick = () => { choice[o.dataset.k] = o.dataset.v; store('abs-install', JSON.stringify(choice)); applyWizard(); });
+  opts.forEach(o => o.onclick = () => choose(o.dataset.k, o.dataset.v));
+  // A link to Installation can bring an answer with it: data-set="edition=lite".
+  $$('a[data-set]').forEach(a => a.addEventListener('click', () => choose(...a.dataset.set.split('='))));
   applyWizard();
   const ticks = JSON.parse(store('abs-ticks') || '{}');
   $$('ol.steps > li[id]').forEach(li => {

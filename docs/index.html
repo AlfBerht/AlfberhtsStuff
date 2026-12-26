@@ -156,8 +156,6 @@
 <p>Then open <code>L_AlfBerht_Core_MainMenu</code> and press Play.</p>
 <div class="box note"><span class="t">Why the movement keys show up twice in the demo input</span>A movement action reads a whole stick or four keys as one value, and the Key Bindings screen can't show that as four rows. So the demo adds four hint actions (<code>Input/Hints</code>), used only to show Forward, Backward, Left and Right on that screen. The movement itself still runs on <code>IA_AlfBerht_Example_Move</code>. Use the same trick for your own movement.</div>
 
-<h2 id="demo-remove">When you're done with it</h2>
-<p>The demo is an example, not a part of your game. Before you ship, switch the settings above to your own assets and disable the Demo Content plugin. Nothing of the three systems depends on it.</p>
 <div class="box warn"><span class="t">Don't build your game inside the demo</span>Don't edit the demo assets to make your own game: an update of the plugin replaces them. Duplicate what you need into your project folder first.</div>
 </section>
 
@@ -166,31 +164,35 @@
 <p class="lead">From an empty project to a working game with the plugins. Pick your project below: the steps that don't apply to it hide themselves.</p>
 
 <div class="wizard">
+  <div class="q" data-k="edition" data-def="full"><span>Plugin version</span>
+    <button class="opt" data-v="full">Full</button><button class="opt" data-v="lite">Free Lite</button></div>
   <div class="q" data-k="engine" data-def="5.5"><span>Unreal Engine</span>
     <button class="opt" data-v="5.5">5.5</button><button class="opt" data-v="5.6">5.6</button><button class="opt" data-v="5.7">5.7</button><button class="opt" data-v="5.8">5.8</button></div>
   <div class="q" data-k="code" data-def="bp"><span>Your project</span>
     <button class="opt" data-v="bp">Blueprint only</button><button class="opt" data-v="cpp">With C++ code</button></div>
   <div class="q" data-k="view" data-def="tp"><span>Your character</span>
-    <button class="opt" data-v="tp">Third person</button><button class="opt" data-v="fp">First person</button><button class="opt" data-v="own">Something else</button></div>
-  <div class="q" data-k="save" data-def="yes"><span>Save System</span>
+    <button class="opt" data-v="tp">Third person</button><button class="opt" data-v="fp">First person</button></div>
+  <div class="q" data-k="save" data-def="yes" data-lite="yes" data-if="edition=full"><span>Save System</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
-  <div class="q" data-k="travel" data-def="yes"><span>Travel System</span>
+  <div class="q" data-k="travel" data-def="yes" data-lite="no" data-if="edition=full"><span>Travel System</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
-  <div class="q" data-k="menu" data-def="yes"><span>Menu System</span>
+  <div class="q" data-k="menu" data-def="yes" data-lite="no" data-if="edition=full"><span>Menu System</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
-  <div class="q" data-k="demo" data-def="no"><span>Demo Content</span>
+  <div class="q" data-k="demo" data-def="no" data-lite="no" data-if="edition=full"><span>Demo Content</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
 </div>
+<p>Is your character built differently? If it has a Spring Arm, choose "Third person"; if not, "First person". Use your own names of maps and assets.</p>
 <p>Your choices and checkmarks are kept in this browser, so you can close the page and come back. <button class="reset" type="button"></button></p>
-<div class="box note"><span class="t">Installing the free Lite?</span>It has its own, shorter steps: <a href="#lite-install">Installing Lite</a>. And if Lite is already in your project and you are moving to the full plugins, <a href="#lite-replace">remove it completely</a> first.</div>
+<div class="box note" data-if="edition=full"><span class="t">Is Lite already in your project?</span><a href="#lite-replace">Remove it completely</a> first: it doesn't work next to the full plugins.</div>
+<div class="box note" data-if="edition=lite"><span class="t">Lite is a single plugin</span>Core is already inside. It can't be installed next to the full Save System, Travel System or Menu System.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">The Demo needs all three systems</span>Without the Save System, the Travel System or the Menu System the Demo Content plugin won't work. Choose Yes for all three, or leave the Demo out.</div>
 <div class="box todo"><span class="t">To confirm before publishing</span>These steps are being checked in clean projects on 5.5, the main version. What is already checked is <a href="#install-tested">in the table below</a>.</div>
 
-<div class="box note" data-if="engine=5.6|5.7|5.8,view=tp|fp"><span class="t">Templates since 5.6</span>In 5.6 Epic updated the templates and added Variants to them. The names of maps, contexts and characters in the steps below are for the plain template, without a variant. If yours are called something else, use your own. <span class="pill chk">to do</span></div>
+<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Templates since 5.6</span>In 5.6 Epic updated the templates and added Variants to them. The names of maps, contexts and characters in the steps below are for the plain template, without a variant. If yours are called something else, use your own. <span class="pill chk">to do</span></div>
 
 <h2 id="install-plugins" data-num="I">Add the plugins</h2>
 <ol class="steps">
-<li id="st-copy"><b>Copy the folders.</b> Take the archive for Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: each engine version has its own. Close the editor. Copy the plugin folders into the <code>Plugins</code> folder of your project (create it next to the <code>.uproject</code> file if there is none):
+<li id="st-copy" data-if="edition=full"><b>Copy the folders.</b> Take the archive for Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: each engine version has its own. Close the editor. Copy the plugin folders into the <code>Plugins</code> folder of your project (create it next to the <code>.uproject</code> file if there is none):
 <ul>
 <li><code>AlfBerhtsStuffCore</code>: always, but only once. If it is already in the project, don't copy a second one (<a href="#install-more">the exception is a replacement</a>);</li>
 <li data-if="save=yes"><code>AlfBerhtsStuffSaveSystem</code>;</li>
@@ -199,8 +201,16 @@
 <li data-if="demo=yes"><code>AlfBerhtsStuffDemo</code>: examples, the systems work without them.</li>
 </ul>
 <span class="result">Each of these folders lies right in <code>Plugins</code>, with its <code>.uplugin</code> file inside.</span></li>
-<li id="st-enable"><b>Enable the plugins.</b> Open the project, then <b>Edit &gt; Plugins</b>. Enable <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>. Restart the editor.
+<li id="st-enable" data-if="edition=full"><b>Enable the plugins.</b> Open the project, then <b>Edit &gt; Plugins</b>. Enable <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>. Restart the editor.
 <span class="result">Project Settings &gt; Plugins has the sections AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
+<li id="lt-copy" data-if="edition=lite"><b>Add the plugin.</b> There are two ways:
+<ul>
+<li><b>From Fab.</b> In the Epic Games Launcher press <b>Install to Engine</b> and choose Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>. <span class="pill chk">to do</span></li>
+<li><b>From an archive.</b> Take the archive for Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: each engine version has its own. Close the editor and copy the <code>AlfBerhtsStuffSaveSystem</code> folder into the <code>Plugins</code> folder of your project (create it next to the <code>.uproject</code> file if there is none).
+<span class="result">The folder lies right in <code>Plugins</code>, with its <code>.uplugin</code> file inside.</span></li>
+</ul></li>
+<li id="lt-enable" data-if="edition=lite"><b>Enable the plugin.</b> Open the project, then <b>Edit &gt; Plugins</b>. Enable <b>AlfBerht's Stuff: Save System</b>. Restart the editor.
+<span class="result">Project Settings &gt; Plugins has the sections AlfBerht's Stuff: Core and AlfBerht's Stuff: Save System.</span></li>
 <li id="st-usersettings" data-if="menu=yes"><b>Turn on the player keys.</b> The Key Bindings screen stores the keys the player picks with Enhanced Input, and the engine keeps them only with <b>Enable User Settings</b> on. When the editor opens, it offers to turn this on in a notification. Accept it, or press <b>Enable Key Bindings</b> in <b>Core &gt; Input &gt; Key Bindings</b>.
 <span class="result">Project Settings &gt; Engine &gt; Enhanced Input: Enable User Settings is on, User Settings Class is AlfBerht Core Input User Settings.</span></li>
 </ol>
@@ -210,14 +220,14 @@
 <li id="st-demo-settings"><b>Demo settings.</b> Set the values from the table in <a href="#demo-run">Play the demo</a>.</li>
 <li id="st-demo-play"><b>Play.</b> Open <code>L_AlfBerht_Core_MainMenu</code> and press Play. The keys are in <a href="#demo-keys">Demo keys</a>.
 <span class="result">Main menu → New Game → fade → the Kuro-Kiri map.</span></li>
-<li id="st-demo-switch"><b>Back to your own game.</b> The next steps change the same settings to yours. When you no longer need the Demo, <a href="#demo-remove">disable it</a>.</li>
+<li id="st-demo-switch"><b>Back to your own game.</b> The next steps change the same settings to yours. When you no longer need the Demo, <a href="#remove-demo">disable it</a>.</li>
 </ol>
 
 <h2 id="install-maps" data-num="III">Tell the plugins about your maps</h2>
 <ol class="steps">
 <li id="st-roots"><b>Gameplay maps.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: add the folder with your gameplay maps<span data-if="view=tp"> (in the template it's <code>/Game/ThirdPerson/Maps</code>)</span><span data-if="view=fp"> (in the template it's <code>/Game/FirstPerson/Maps</code>)</span>. Subfolders are included. Don't put the main menu map there.
-<details class="simply"><summary>If you put it simply</summary><p>The plugins work only with "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps, levels of the Demo.</p></details></li>
-<li id="st-levelinfo"><b>Map names.</b> On the first Play the editor copies <code>DT_AlfBerht_Core_LevelInfo</code> to <code>/Game/AlfBerhtsStuff/Data</code> and sets the copy in <b>Core &gt; Levels &gt; Level Info Table</b>. Open the copy, delete the Demo rows and add a row for each gameplay map: the map and the name the player sees. To make the copy before Play, press <b>Copy to Project</b> next to the setting.
+<details class="simply"><summary>If you put it simply</summary><p>The plugins work only with "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps<span data-if="edition=full">, levels of the Demo</span>.</p></details></li>
+<li id="st-levelinfo"><b>Map names.</b> On the first Play the editor copies <code>DT_AlfBerht_Core_LevelInfo</code> to <code>/Game/AlfBerhtsStuff/Data</code> and sets the copy in <b>Core &gt; Levels &gt; Level Info Table</b>. Open the copy<span data-if="edition=full">, delete the Demo rows</span> and add a row for each gameplay map: the map and the name the player sees. To make the copy before Play, press <b>Copy to Project</b> next to the setting.
 <span class="result">Without a row the map is shown by its file name, and the editor warns you before Play.</span></li>
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Main menu.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>. Set it as the Editor Startup Map too, if you like.</li>
 <li id="st-registry"><b>Map IDs.</b> Press <b>Play</b> once on a gameplay map, or choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
@@ -227,8 +237,8 @@
 
 <h2 id="install-input" data-num="IV">Input</h2>
 <ol class="steps">
-<li id="st-imc"><b>Your Mapping Contexts.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: add the Mapping Contexts of your game<span data-if="view=tp|fp"> (in the template, <code>IMC_Default</code> and, if there is one, <code>IMC_MouseLook</code>)</span>. If your gamepad keys live in separate contexts, add those to <b>Gameplay Gamepad Mapping Contexts</b>.
-<details class="simply"><summary>Why the plugin wants to know them</summary><p>When a menu opens, the game must stop hearing its keys, and when the menu closes it must hear them again. The plugin does this itself, so it needs to know which contexts are yours. The Key Bindings screen also reads the keys of your actions from them.</p></details></li>
+<li id="st-imc"><b>Your Mapping Contexts.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: add the Mapping Contexts of your game<span> (in the template, <code>IMC_Default</code> and, if there is one, <code>IMC_MouseLook</code>)</span>. If your gamepad keys live in separate contexts, add those to <b>Gameplay Gamepad Mapping Contexts</b>.
+<details class="simply"><summary>Why the plugin wants to know them</summary><p>When a menu opens, the game must stop hearing its keys, and when the menu closes it must hear them again. The plugin does this itself, so it needs to know which contexts are yours.<span data-if="menu=yes"> The Key Bindings screen also reads the keys of your actions from them.</span></p></details></li>
 <li id="st-addmc"><b>Your own Add Mapping Context.</b> Templates add their context themselves, with an <b>Add Mapping Context</b> node in the character or the controller. The plugin adds the contexts of the list itself.
 <span class="result">Open <span data-if="save=yes+menu=yes">the pause menu</span><span data-if="save=no,menu=no">a menu of the plugins, for example the teleport menu,</span> and move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</span></li>
 <li id="st-keytable" data-if="menu=yes"><b>Your actions on the Key Bindings screen.</b> Create a DataTable with the row structure <code>KeyBindingEntry</code> (or duplicate <code>DT_AlfBerht_Example_KeyBindings</code> from the Demo and change it). One row per action: the Input Action, the name the player sees, a category and how its key works. Set it in <b>Core &gt; Input &gt; Key Bindings Table</b>. See <a href="#core-keybindings">Key Bindings Table</a>.
@@ -240,7 +250,7 @@
 <li id="st-pc"><b>Controller components.</b> Open the Player Controller of your gameplay maps<span data-if="code=cpp"> (your C++ controller needs a Blueprint child for this step)</span> and add these components:
 <ul>
 <li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: menu keys<span data-if="save=yes+menu=yes">, pause, the main menu screen</span>;</li>
-<li><code>AlfBerht Core Action State</code>: Press, Hold and Charge of your actions;</li>
+<li data-if="edition=full"><code>AlfBerht Core Action State</code>: Press, Hold and Charge of your actions;</li>
 <li data-if="save=yes"><code>BP_AlfBerht_Save_FeedbackComponent</code>: save notices;</li>
 <li data-if="travel=yes"><code>AlfBerht Travel Interaction</code>: Interact at Teleports and Transitions;</li>
 <li data-if="menu=yes"><code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>: settings applied to the game.</li>
@@ -268,14 +278,14 @@
 <ol class="steps" data-if="code=cpp">
 <li id="st-buildcs"><b>Modules.</b> In the <code>Build.cs</code> of your module, add the modules whose classes you use: <code>"AlfBerhtsStuffCore"</code><span data-if="save=yes">, <code>"AlfBerhtsStuffSave"</code></span><span data-if="travel=yes">, <code>"AlfBerhtsStuffTravel"</code></span><span data-if="menu=yes">, <code>"AlfBerhtsStuffMenu"</code></span>. Add <code>"EnhancedInput"</code> too if you use Input Actions in code.
 <pre><code>PublicDependencyModuleNames.AddRange(new string[] { "AlfBerhtsStuffCore"<span data-if="save=yes">, "AlfBerhtsStuffSave"</span><span data-if="travel=yes">, "AlfBerhtsStuffTravel"</span><span data-if="menu=yes">, "AlfBerhtsStuffMenu"</span> });</code></pre></li>
-<li id="st-cppcomp"><b>Components in C++.</b> The C++ components can be created in the constructor: <code>UAlfBerhtCoreActionStateComponent</code><span data-if="save=yes">, <code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. The components with <code>BP_</code> in the name are Blueprints: add them in the Blueprint child of your class.</li>
+<li id="st-cppcomp"><b>Components in C++.</b> The C++ components can be created in the constructor: <span data-if="edition=full"><code>UAlfBerhtCoreActionStateComponent</code></span><span data-if="edition=full,save=yes">, </span><span data-if="save=yes"><code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. The components with <code>BP_</code> in the name are Blueprints: add them in the Blueprint child of your class.</li>
 <li id="st-cppdata" data-if="save=yes"><b>Player data in C++.</b> Implement <code>IAlfBerhtSavePlayerDataProvider</code> on your character: <code>CapturePlayerSaveData</code> packs your structure into an <code>FInstancedStruct</code>, <code>ApplyPlayerSaveData</code> unpacks it.</li>
 </ol>
 
 <h2 id="install-test">Check it</h2>
 <ol class="steps">
 <li id="st-test" data-if="save=yes"><b>The whole loop.</b> Open <code>L_AlfBerht_Core_MainMenu</code> and press Play.
-<span class="result">Main menu → New Game → fade → your map. <kbd>Esc</kbd> opens the pause menu. Save → a new slot. Back to the main menu → Continue brings you back to the same spot.</span></li>
+<span class="result">Main menu → New Game →<span data-if="edition=full"> fade →</span> your map. <kbd>Esc</kbd> opens the pause menu. Save → a new slot. Back to the main menu → Continue brings you back to the same spot.</span></li>
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>The whole loop.</b> Open <code>L_AlfBerht_Core_MainMenu</code> and press Play.
 <span class="result">Main menu → New Game → fade → your map. <kbd>Esc</kbd> opens the pause menu. There is no Continue, Save or Load in the menus: they come with the Save System.</span></li>
 <li id="st-test-travel" data-if="save=no,menu=no"><b>Your map.</b> Open a gameplay map and press Play.
@@ -283,7 +293,8 @@
 <li id="st-travel" data-if="travel=yes"><b>Travel.</b> Place <code>BP_AlfBerht_Travel_Teleport</code> on two maps, or two <code>BP_AlfBerht_Travel_Transition</code> actors pointing at each other, and save the maps. See <a href="#travel-setup">Travel System: setup</a>.</li>
 </ol>
 
-<h2 id="install-more">Adding another system later</h2>
+<h2 id="install-more" data-if="edition=full">Adding another system later</h2>
+<div data-if="edition=full">
 <p>Bought one more system? Core came with it, but you already have one. Close the editor and look at the description of the new system:</p>
 <ul>
 <li><b>It says nothing about replacing Core.</b> Copy only the folder of the new system. Skip the new Core.</li>
@@ -291,9 +302,10 @@
 </ul>
 <p>Then go through the steps above once more with the new system set to Yes: the steps you have already done keep their checkmarks.</p>
 <div class="box warn"><span class="t">One Core per project</span>Never keep two <code>AlfBerhtsStuffCore</code> folders, even under different names, and never mix systems of different versions.</div>
+</div>
 
 <h2 id="install-tested">Tested setups</h2>
-<p>Every setup is installed into a clean 5.5 project by the steps of this page. Whatever turns up goes into <a href="#trouble-setup">Troubleshooting</a>, together with its solution.</p>
+<p>Every setup is installed into a clean 5.5 project by the steps of this page. Whatever turns up goes into <a href="#trouble">Troubleshooting</a>, together with its solution.</p>
 <div class="tw"><table>
 <thead><tr><th>Setup</th><th>State</th></tr></thead>
 <tbody>
@@ -311,9 +323,11 @@
 <tr><td>Lite replaced with the full Save System</td><td><span class="pill chk">to do</span></td></tr>
 </tbody></table></div>
 
-<h2 id="install-split">Several players on one machine</h2>
+<h2 id="install-split" data-if="edition=full">Several players on one machine</h2>
+<div data-if="edition=full">
 <p>Only for split screen. In <b>Project Settings &gt; General Settings &gt; Default Classes</b> set <b>Game Viewport Client Class</b> to <code>AlfBerhtCoreGameViewportClient</code>. Then the keyboard and the mouse belong to the player who uses them, not always to the first one. With one player it changes nothing.</p>
 <p>If your game already has a Game Viewport Client of its own, keep it and call <b>Redirect Keyboard And Mouse Input</b> of the AlfBerht Core Input Device Subsystem from it in the same way.</p>
+</div>
 </section>
 
 <section class="page" id="core" data-group="Plugins" data-sys="core" data-title="Core">
@@ -1105,15 +1119,6 @@
 <li>Settings are checked before Play. If something is wrong, the Output Log says what to fix.</li>
 </ul>
 
-<h2 id="lite-limits">Limitations</h2>
-<ul>
-<li><b>Manual saves only.</b> There are no timed autosaves and no checkpoints.</li>
-<li><b>Other systems can't be connected.</b> The Travel System and the Menu System don't work with Lite: they need Core as a separate plugin.</li>
-<li><b>The screens are simple.</b> There is no settings menu, key rebinding, music, loading screen, screen fade or credits. There are no key icons either: the hints show the name of the key.</li>
-<li><b>Single player only.</b> Network games and split screen are not supported.</li>
-<li><b>Engine versions:</b> 5.5 is the main one; builds for 5.6, 5.7 and 5.8. <span class="pill chk">to do</span></li>
-</ul>
-
 <h2 id="lite-diff">How it differs from the full version</h2>
 <p>“With the Menu System” and “with the Travel System” mean that the Save System alone is not enough: that system has to be in the project too.</p>
 <div class="tw"><table class="cmp">
@@ -1165,24 +1170,8 @@
 </details>
 
 <h2 id="lite-install">Installing Lite</h2>
-<ol class="steps">
-<li id="lt-copy"><b>Add the plugin.</b> From Fab: press <b>Install to Engine</b> in the Epic Games Launcher. From an archive: close the editor and put the <code>AlfBerhtsStuffSaveSystem</code> folder into <code>Plugins</code> of your project. You don't need a separate Core.</li>
-<li id="lt-enable"><b>Enable it.</b> <b>Edit &gt; Plugins</b>: <b>AlfBerht's Stuff: Save System</b>. Restart the editor.
-<span class="result">Project Settings &gt; Plugins has the sections AlfBerht's Stuff: Core and AlfBerht's Stuff: Save System.</span></li>
-<li id="lt-roots"><b>Gameplay maps.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: add the folder with your gameplay maps. Don't put the main menu map there.</li>
-<li id="lt-mainmenu"><b>Main menu.</b> <b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: <code>L_AlfBerht_Core_MainMenu</code>.</li>
-<li id="lt-registry"><b>Map IDs.</b> <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.
-<span class="result"><code>/Game/AlfBerhtsStuff/Generated/DT_AlfBerht_Core_LevelRegistry</code> appears, with a row for each of your maps.</span><span class="result">If the Output Log complains about New Game Start Level after this, that's expected: the next step sets it.</span></li>
-<li id="lt-start"><b>First map.</b> <b>Core &gt; Levels &gt; New Game Start Level</b>: the map New Game starts on.</li>
-<li id="lt-levelinfo"><b>Map names.</b> The Rebuild above copied <code>DT_AlfBerht_Core_LevelInfo</code> to <code>/Game/AlfBerhtsStuff/Data</code> and set the copy in <b>Core &gt; Levels &gt; Level Info Table</b>. Open the copy and add a row for each gameplay map: the map and the name the player sees.
-<span class="result">Without a row the save slot shows the file name of the map, and the editor warns about it before Play.</span></li>
-<li id="lt-imc"><b>Input.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: add the Mapping Contexts of your game, so the character doesn't hear the keys while a menu is open.</li>
-<li id="lt-pc"><b>Player Controller.</b> Add <code>BP_AlfBerht_Core_MenuNavigationComponent</code> (menu keys and pause) and <code>BP_AlfBerht_Save_FeedbackComponent</code> (save notices).</li>
-<li id="lt-pawn"><b>Character.</b> Add <code>AlfBerht Save Player Persistence</code>. For health, inventory and the like, add the interface <code>AlfBerht Save Player Data Provider</code> too.</li>
-<li id="lt-gamemode"><b>Game Mode.</b> Set this Player Controller and your character in the Game Mode of your gameplay maps.</li>
-<li id="lt-test"><b>Check it.</b> Open <code>L_AlfBerht_Core_MainMenu</code> and press Play.
-<span class="result">Main menu → New Game → your map. <kbd>Esc</kbd> → Save → a new slot. Back to the main menu → Continue brings you back to the same spot.</span></li>
-</ol>
+<p>Lite is installed with the same steps as the full version, there are just fewer of them. The link opens Installation with Lite already selected: everything that doesn't apply to it is hidden.</p>
+<p><a href="#install" data-set="edition=lite"><b>Install Lite</b></a></p>
 
 <h2 id="lite-replace">Moving to the full version</h2>
 <div class="box warn"><span class="t">Lite is replaced completely</span>The full Save System is not installed over Lite or next to it. The Lite folder is deleted as a whole, even if you bought only the Travel System or the Menu System. Nothing of Lite may stay in the project.</div>
@@ -1197,9 +1186,9 @@
 +PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre></li>
 <li id="lr-resave"><b>Resave your assets.</b> Open the project, enable the new plugins, right-click the <b>Content</b> folder and choose <b>Resave All</b>. Then remove the line from the step above: it's temporary. <span class="pill chk">to do</span>
 <span class="result">The project opens without errors, and the Player Controller and the character still have their components.</span></li>
-<li id="lr-test"><b>Go through <a href="#install">Installation</a></b> for the new systems and check the game.</li>
+<li id="lr-test"><b>Go through <a href="#install" data-set="edition=full">Installation</a></b> for the new systems and check the game.</li>
 </ol>
-<p>Bought only the Travel System or the Menu System, without the full Save System? Then the project will have no saves any more. Before you delete Lite, take everything that depends on it out of the project: <a href="#remove-save">Removing the Save System</a>.</p>
+<p>Bought only the Travel System or the Menu System, without the full Save System? Then the project will have no saves any more. Before you delete Lite, take everything that depends on it out of the project: <a href="#remove-lite">Removing Save System Lite</a>.</p>
 <p>Your settings, tables and Blueprints live in the project and stay. The full Save System should open the old saves of your players. <span class="pill chk">to do</span></p>
 </section>
 
@@ -1299,137 +1288,185 @@
 
 <section class="page" id="remove" data-title="Removing a plugin">
 <h1>Removing a plugin</h1>
-<p class="lead">Every system can leave without breaking the others. Before you disable a plugin, take away what your project uses of it: otherwise Blueprints that point to it won't compile.</p>
-<div class="box tip"><span class="t">Find what uses it</span>Right-click a plugin folder in the Content Browser and choose <b>Reference Viewer</b>, or right-click an asset and <b>Find References</b>. Everything of yours that points into the plugin has to change first.</div>
+<p class="lead">You can remove any system without breaking the others. Read the general steps first, then open the part about your plugin.</p>
 <div class="box todo"><span class="t">To confirm before publishing</span>These lists are being checked in the editor.</div>
 
-<h2 id="remove-menu">Menu System</h2>
+<h2 id="remove-all">General steps</h2>
 <ol>
-<li>Player Controller: remove <code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>. If its parent is <code>BP_AlfBerht_Menu_GameplayPlayerController</code>, change the parent to <code>PlayerController</code> and add the components of Core and of the systems that stay (see <a href="#st-pc">Installation</a>).</li>
-<li>Game Mode: if you use <code>BP_AlfBerht_Menu_GameModeBase</code>, switch to your own.</li>
-<li>Core &gt; Screens: if you set your own children of <code>WB_AlfBerht_Menu_MainMenu</code> or <code>WB_AlfBerht_Menu_Pause</code>, clear these settings.</li>
-<li>Your Blueprints: remove the nodes of the User Settings Service (Get Custom Setting Value and others). Delete your Custom Settings asset.</li>
-<li>Disable the plugin and restart.</li>
+<li>Make a copy of the project, or a commit.</li>
+<li>Take everything that uses the plugin out of the project: the list is in the part about that plugin below. If you skip this, your Blueprints won't compile. Do you have C++ code? Remove the classes of the plugin from it, and its modules from <code>Build.cs</code>.</li>
+<li>Disable the plugin in <b>Edit &gt; Plugins</b> and restart the editor.</li>
+<li>Close the editor and delete the plugin folder from <code>Plugins</code>.</li>
 </ol>
-<p>By themselves: with the Save System in the project, the main menu and the pause menu go back to the simple ones of Core. Without it there is no main menu and no pause menu of the plugins any more, so set <b>Game Default Map</b> to a map of your own. The sound classes stay: they belong to Core.</p>
+<p><b>Removing everything?</b> Demo Content goes first, then the Save System, the Travel System and the Menu System in any order, and Core goes last.</p>
+<div class="box tip"><span class="t">Find what uses a plugin</span>Right-click the plugin folder in the Content Browser and choose <b>Reference Viewer</b>. Everything of yours that points into the plugin has to change before you remove it.</div>
+<p><code>Config/DefaultGame.ini</code> may still have sections with the settings of a removed plugin. They start with <code>[/Script/AlfBerhtsStuff</code>, change nothing, and you can delete them.</p>
 
-<h2 id="remove-travel">Travel System</h2>
+<h2 id="remove-demo">Demo Content</h2>
+<p>The Demo is a set of examples, and no system depends on it. Take it out of your settings before you ship the game:</p>
 <ol>
-<li>Remove every <code>BP_AlfBerht_Travel_Teleport</code> and <code>BP_AlfBerht_Travel_Transition</code> from your maps, and save the maps.</li>
-<li>Player Controller: remove <code>AlfBerht Travel Interaction</code>.</li>
-<li>Your Blueprints: remove Lock Transition, Unlock Transition, Discover Teleport and the other Travel nodes, the interface <code>AlfBerht Travel Interactable</code> and the component <code>AlfBerht Travel Prompt</code> from your own actors.</li>
-<li>Delete <code>DT_AlfBerht_Travel_TeleportRegistry</code> and <code>DT_AlfBerht_Travel_TransitionRegistry</code> from <code>/Game/AlfBerhtsStuff/Generated</code>, and your copies of its tables if you made any.</li>
-<li>Disable the plugin and restart.</li>
+<li><b>Core &gt; Levels &gt; Gameplay Maps Root Paths:</b> delete <code>/AlfBerhtsStuffDemo/Maps</code> and keep only the folders of your own maps.</li>
+<li><b>Core &gt; Levels &gt; New Game Start Level:</b> choose your own first map.</li>
+<li><b>Core &gt; Levels &gt; Level Info Table</b> and <b>Menu System &gt; Music &gt; Level Music Table:</b> open your copies and delete the rows with Demo maps.</li>
+<li><b>Core &gt; Input &gt; Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts:</b> delete every <code>IMC_AlfBerht_Example_*</code> and keep your own.</li>
+<li><b>Core &gt; Input &gt; Key Bindings Table:</b> set your own table. If you have none, clear the setting.</li>
+<li><b>Menu System &gt; Settings Menu &gt; Custom Settings:</b> set your own asset. If you have none, clear the setting.</li>
+<li>Your maps, Game Modes and Blueprints: replace everything with <code>AlfBerht_Example</code> in its name with your own.</li>
 </ol>
 
 <h2 id="remove-save">Save System</h2>
-<p>The Travel System and the Menu System keep working without it. What changes for them: <a href="#travel-nosave">Travel System</a>, <a href="#menu-nosave">Menu System</a>.</p>
 <ol>
 <li>Player Controller: remove <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
-<li>Pawn: remove <code>AlfBerht Save Player Persistence</code> and the interface <code>AlfBerht Save Player Data Provider</code>.</li>
-<li>Actors that are children of <code>AlfBerhtSavePersistentActor</code>: change their parent to <code>Actor</code>. Children of <code>BP_AlfBerht_Save_PlaceableItem</code> too. Remove every <code>BP_AlfBerht_Save_Checkpoint</code> from your maps, and save the maps.</li>
-<li>Your Blueprints: remove the nodes and events of the Save System.</li>
-<li>Your own children of its screens and classes: delete them.</li>
-<li>If the Menu System isn't in the project either, set <b>Game Default Map</b> to a map of your own: there is no main menu of the plugins any more.</li>
-<li>Disable the plugin and restart.</li>
+<li>Character: remove <code>AlfBerht Save Player Persistence</code> and the interface <code>AlfBerht Save Player Data Provider</code>.</li>
+<li>Actors that are children of <code>AlfBerhtSavePersistentActor</code> or <code>BP_AlfBerht_Save_PlaceableItem</code>: change their parent to <code>Actor</code>.</li>
+<li>Maps: remove every <code>BP_AlfBerht_Save_PlaceableItem</code> and <code>BP_AlfBerht_Save_Checkpoint</code>, and save the maps.</li>
+<li>Your Blueprints: remove the nodes and events of the Save System. Delete your own children of its screens and classes.</li>
+<li>No Menu System in the project either? Set <b>Game Default Map</b> to a map of your own: the plugins have no main menu any more.</li>
 </ol>
-<p>The save files of the player stay on the disk. The plugins don't delete them.</p>
+<p>The save files of the player stay on the disk. How the other systems work without the Save System: <a href="#travel-nosave">Travel System</a>, <a href="#menu-nosave">Menu System</a>.</p>
+
+<h2 id="remove-travel">Travel System</h2>
+<ol>
+<li>Maps: remove every <code>BP_AlfBerht_Travel_Teleport</code> and <code>BP_AlfBerht_Travel_Transition</code>, and save the maps.</li>
+<li>Player Controller: remove <code>AlfBerht Travel Interaction</code>.</li>
+<li>Your actors: remove the interface <code>AlfBerht Travel Interactable</code> and the component <code>AlfBerht Travel Prompt</code>.</li>
+<li>Your Blueprints: remove Lock Transition, Unlock Transition, Discover Teleport and the other nodes of the Travel System.</li>
+<li>Delete <code>DT_AlfBerht_Travel_TeleportRegistry</code> and <code>DT_AlfBerht_Travel_TransitionRegistry</code> from <code>/Game/AlfBerhtsStuff/Generated</code>, and your copies of the Travel System tables if you made any.</li>
+</ol>
+
+<h2 id="remove-menu">Menu System</h2>
+<ol>
+<li>Player Controller: remove <code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>.</li>
+<li>Is <code>BP_AlfBerht_Menu_GameplayPlayerController</code> the parent of your controller? Change it to <code>PlayerController</code> and add the components of Core and of the systems that stay. The list is in <a href="#st-pc">Installation</a>.</li>
+<li>Game Mode: if you use <code>BP_AlfBerht_Menu_GameModeBase</code>, switch to your own.</li>
+<li><b>Core &gt; Screens:</b> clear the settings that hold your children of <code>WB_AlfBerht_Menu_MainMenu</code> or <code>WB_AlfBerht_Menu_Pause</code>.</li>
+<li>Your Blueprints: remove the nodes of the User Settings Service (Get Custom Setting Value and others). Delete your Custom Settings asset.</li>
+<li>No Save System in the project either? Set <b>Game Default Map</b> to a map of your own: the plugins have no main menu and no pause menu any more.</li>
+</ol>
+<p>If the Save System stays, the main menu and the pause menu go back to the simple screens of Core by themselves. The sound classes stay too: they belong to Core.</p>
 
 <h2 id="remove-core">Core</h2>
-<p>Every system needs it, so it goes last, when the Save System, the Travel System and the Menu System are already gone.</p>
+<p>Every system needs Core, so remove it last.</p>
 <ol>
 <li>Player Controller: remove <code>BP_AlfBerht_Core_MenuNavigationComponent</code> and <code>AlfBerht Core Action State</code>.</li>
-<li>Your Blueprints: remove the nodes of Core. Your own actors: remove <code>AlfBerht Core Editor Icon</code>.</li>
-<li>Your input: the plugin no longer adds your Mapping Contexts. Add them yourself again with Add Mapping Context.</li>
-<li>Project Settings: Game Default Map back to your own map; Enhanced Input &gt; User Settings Class back to the default, if you don't need player keys; General Settings &gt; Game Viewport Client Class back to the default, if you set it; Audio &gt; the default sound classes back to the ones of the engine, if you pressed Use Plugin Sound Classes.</li>
+<li>Your Blueprints: remove the nodes of Core. Your actors: remove <code>AlfBerht Core Editor Icon</code>.</li>
+<li>Your input: the plugin no longer adds your Mapping Contexts. Make sure your own Add Mapping Context node adds them.</li>
 <li>Your sounds: give another class to those that use <code>SC_AlfBerht_Core_*</code>.</li>
+<li><b>Project Settings</b>, set these back:
+<ul>
+<li>Maps &amp; Modes &gt; Game Default Map and Editor Startup Map: your own maps;</li>
+<li>Audio &gt; the default sound classes: the ones of the engine, if they are set to the plugin ones;</li>
+<li>Enhanced Input &gt; User Settings Class: the default;</li>
+<li>General Settings &gt; Game Viewport Client Class: the default, if it is set to the plugin class.</li>
+</ul></li>
 <li>Delete <code>/Game/AlfBerhtsStuff</code>, if nothing of yours is there.</li>
-<li>Disable the plugin and restart.</li>
+<li>After the restart, open each gameplay map and save it: this clears the ID the plugin kept in it. <span class="pill chk">to do</span></li>
 </ol>
 
-<h2 id="remove-demo">Demo Content</h2>
-<p>Switch every setting that points to the demo (see <a href="#demo-run">Play the demo</a>) to your own assets, then disable the plugin.</p>
+<h2 id="remove-lite">Save System Lite</h2>
+<p>Replacing Lite with the full Save System? Then you need <a href="#lite-replace">Moving to the full version</a>. Here Lite leaves the project for good.</p>
+<ol>
+<li>Player Controller: remove <code>BP_AlfBerht_Core_MenuNavigationComponent</code> and <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
+<li>Character: remove <code>AlfBerht Save Player Persistence</code> and the interface <code>AlfBerht Save Player Data Provider</code>.</li>
+<li>Actors that are children of <code>AlfBerhtSavePersistentActor</code> or <code>BP_AlfBerht_Save_PlaceableItem</code>: change their parent to <code>Actor</code>.</li>
+<li>Maps: remove every <code>BP_AlfBerht_Save_PlaceableItem</code>, and save the maps.</li>
+<li>Your Blueprints: remove the nodes and events of the plugin. Delete your own children of its screens and classes.</li>
+<li>Your input: the plugin no longer adds your Mapping Contexts. Make sure your own Add Mapping Context node adds them.</li>
+<li><b>Project Settings &gt; Maps &amp; Modes:</b> set Game Default Map and Editor Startup Map back to your own maps.</li>
+<li>Delete <code>/Game/AlfBerhtsStuff</code>, if nothing of yours is there.</li>
+<li>After the restart, open each gameplay map and save it: this clears the ID the plugin kept in it. <span class="pill chk">to do</span></li>
+</ol>
+<p>The plugin folder is <code>AlfBerhtsStuffSaveSystem</code>. If you used <b>Install to Engine</b>, it is in <code>Engine/Plugins</code> of your engine version. Do other projects need it? Then don't delete it there, just disable it in this one. <span class="pill chk">to do</span></p>
+<p>The save files of the player stay on the disk.</p>
 </section>
 
 <section class="page" id="trouble" data-title="Troubleshooting">
 <h1>Troubleshooting</h1>
 <p class="lead">Something doesn't work the way it should. First, look at the <b>Output Log</b>: the plugins write there in plain words what went wrong and where. If that didn't help, look for your case below.</p>
 
-<h2 id="trouble-setup">Installation and setup</h2>
+<h2 id="trouble-all">General</h2>
 <details class="issue"><summary>The editor says a plugin was built for another engine version</summary>
 <p>Most likely the archive is for another version. Delete the plugin folders from <code>Plugins</code> and copy them from the archive for your version of Unreal Engine. Your settings and copies are in the project and stay. <span class="pill chk">to do</span></p></details>
-<details class="issue"><summary>Core came again with a new system</summary>
-<p>Skip it: a project needs one Core. Replace the old one only if the description says outright that it's a replacement. See <a href="#install-more">Adding another system later</a>.</p></details>
-<details class="issue"><summary>The project doesn't open: the plugin AlfBerhtsStuffCore is not found</summary>
-<p>There is no <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. It is in the same archive as the system. Copy it and open the project again. <span class="pill chk">to do</span></p></details>
 <details class="issue"><summary>The project doesn't build or open after adding a system</summary>
 <p>Check two things. There is only one <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. And <code>VersionName</code> in the <code>.uplugin</code> files of Core and every system is the same. If it isn't, update everything to one version. <span class="pill chk">to do</span></p></details>
-<details class="issue"><summary>The full plugins don't work next to Lite</summary>
-<p>They can't: Lite has its own Core inside, so the project ends up with two. Lite has to be removed completely. See <a href="#lite-replace">Moving to the full version</a>.</p></details>
 <details class="issue"><summary>Play doesn't start: "The configuration of AlfBerht's Stuff is invalid"</summary>
-<p>That's the check before Play. Open the Output Log: each error line names the setting, the asset or the map to fix. Fix them, and Play starts.</p></details>
-<details class="issue"><summary>New Game Start Level is not set, or is not a gameplay map of this project</summary>
-<p>Until you choose your own first map, this setting points to a map of the Demo. Choose the map in <b>Core &gt; Levels &gt; New Game Start Level</b>.</p></details>
-<details class="issue"><summary>There is no Continue, Load or Save in the menus</summary>
-<p>They come with the Save System. Check that <b>AlfBerht's Stuff: Save System</b> is enabled. In a network game nobody saves by hand, so they are hidden there too.</p></details>
-<details class="issue"><summary>There is no main menu and no pause menu</summary>
-<p>They come with the Save System or the Menu System. In a project with Core and the Travel System only there are none. See <a href="#core-menus">Main menu and pause</a>. If one of these systems is there, check that the controller has <code>BP_AlfBerht_Core_MenuNavigationComponent</code>.</p></details>
-<details class="issue"><summary>The Teleports the player found are forgotten after a restart</summary>
-<p>There is no Save System in the project. See <a href="#travel-nosave">With and without a save system</a>.</p></details>
-<details class="issue"><summary>The list of New Game Start Level is empty</summary>
-<p>A map gets into the list once it has a LevelID. Check that the folder of the map is in <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>, then press Play once or choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
-<details class="issue"><summary>A map is shown by its file name instead of its name</summary>
-<p>It has no row in the Level Info Table. Add one, in your own copy of the table.</p></details>
+<p>That's the check before Play. Open the Output Log: each error line names the setting, the asset or the map to fix. Fix them, and Play starts. Right after installation the log names New Game Start Level: until you choose your own first map, this setting points to a map of the Demo. Choose the map in <b>Core &gt; Levels &gt; New Game Start Level</b>.</p></details>
 <details class="issue"><summary>My changes to a plugin table disappeared after an update</summary>
 <p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and change the copy. See <a href="#update">Updates and your own copies</a>.</p></details>
-<details class="issue"><summary>Something doesn't work: the pause menu, interaction, save notices, the place of the player after loading</summary>
-<p>A component is probably missing on the controller or on the character. Look for it in the Output Log while you play, and compare with the list in <a href="#install-controller">Player Controller and Pawn</a>.</p></details>
 
-<h2 id="trouble-input">Input</h2>
+<h2 id="trouble-core">Core</h2>
+<details class="issue"><summary>The project doesn't open: the plugin AlfBerhtsStuffCore is not found</summary>
+<p>There is no <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. It is in the same archive as the system. Copy it and open the project again. <span class="pill chk">to do</span></p></details>
+<details class="issue"><summary>The menus ignore the keys, or the pause menu doesn't open</summary>
+<p>Your Player Controller probably has no <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Add it, and check that the Game Mode of this map uses this very controller.</p></details>
 <details class="issue"><summary>The character moves or the camera turns while a menu is open</summary>
 <p>The plugin switches off only the contexts it knows. Add all your contexts to <b>Gameplay Mapping Contexts</b> (and the gamepad ones to <b>Gameplay Gamepad Mapping Contexts</b>), and check that your character or controller doesn't add a context itself with Add Mapping Context.</p></details>
-<details class="issue"><summary>A row on the Key Bindings screen is locked</summary>
-<p>Its Input Action has no <b>Player Mappable Key Settings</b>. Add them in the Input Action.</p></details>
+
+<h2 id="trouble-save">Save System</h2>
+<details class="issue"><summary>After loading, the character isn't where the save was made</summary>
+<p>The character probably has no <code>AlfBerht Save Player Persistence</code>: without it the place of the player isn't saved, and the Output Log says so. Add the component and save again.</p></details>
+<details class="issue"><summary>No notice about saving</summary>
+<p>Add <code>BP_AlfBerht_Save_FeedbackComponent</code> to your Player Controller.</p></details>
+
+<h2 id="trouble-travel">Travel System</h2>
+<details class="issue"><summary>Interact does nothing at a Teleport or a Transition</summary>
+<p>Your Player Controller probably has no <code>AlfBerht Travel Interaction</code>. Add it.</p></details>
+
+<h2 id="trouble-menu">Menu System</h2>
 <details class="issue"><summary>Rebound keys are forgotten</summary>
 <p>Check <b>Project Settings &gt; Engine &gt; Enhanced Input &gt; Enable User Settings</b>. Press <b>Enable Key Bindings</b> in <b>Core &gt; Input &gt; Key Bindings</b>.</p></details>
-<details class="issue"><summary>A key shows its name instead of an icon, and the player can't pick it</summary>
-<p>The Key Icon Table has no row for that key. Add the row in your copy of the table. For a gamepad button add both rows, <code>PS_</code> and <code>XB_</code>.</p></details>
 <details class="issue"><summary>The gamepad shows Xbox icons on a PlayStation controller, or the other way round</summary>
 <p>On PC the engine reports every gamepad as an Xbox one. Set <b>Fallback Gamepad Icon Style</b>, and let the player pick the icons on the Controls tab.</p></details>
-
-<h2 id="trouble-travel">Travel</h2>
-<details class="issue"><summary>No prompt next to a Teleport or a Transition, and Interact does nothing</summary>
-<p>Check that the controller has <code>AlfBerht Travel Interaction</code>, that <b>Interact Action</b> is set, and that the player hasn't turned the prompts off on the Game tab.</p></details>
-<details class="issue"><summary>A Teleport is missing in the teleport menu</summary>
-<p>The player hasn't visited it yet. Turn on <b>Discovered At Start</b> or call <b>Discover Teleport</b>. If you just placed it, save the map.</p></details>
-<details class="issue"><summary>The player lands back in the Transition and travels again</summary>
-<p>The arrival point is inside the zone of a Transition without interaction. The check before Play reports it: move the arrival point out of the zone.</p></details>
-
-<details class="issue"><summary>The teleport menu doesn't mark the Teleport it was opened from</summary>
-<p>Your menu has no <code>AlfBerht Travel Teleport Menu</code> interface, and the Output Log warns about it. Add it in Class Settings &gt; Interfaces and handle <b>Set Current Teleport</b>. See <a href="#travel-menu">Your own teleport menu</a>. <span class="pill chk">to do</span></p></details>
-
-<h2 id="trouble-sound">Sound and picture</h2>
 <details class="issue"><summary>A volume slider doesn't change some sound</summary>
 <p>The sound has a class outside the plugin classes. Press <b>Use Plugin Sound Classes</b> in <b>Menu System &gt; Sounds</b>, or give the sound one of the <code>SC_AlfBerht_Core_*</code> classes.</p></details>
-<details class="issue"><summary>A playlist plays one track forever</summary>
-<p>That track is looping. Turn looping off in the sound: a looping sound never ends, so the next track never starts.</p></details>
-<details class="issue"><summary>The camera looks different with the default Field of View</summary>
-<p><b>Base Field Of View</b> differs from the Field of View of your camera component. Make them equal.</p></details>
+
+<h2 id="trouble-lite">Save System Lite</h2>
+<p>Input, the pause menu and saves work the same way in Lite, so look into <a href="#trouble-core">Core</a> and <a href="#trouble-save">Save System</a> too.</p>
+<details class="issue"><summary>The full plugins don't work next to Lite</summary>
+<p>They can't: Lite has its own Core inside, so the project ends up with two. Lite has to be removed completely. See <a href="#lite-replace">Moving to the full version</a>. <span class="pill chk">to do</span></p></details>
 </section>
 
 <section class="page" id="limits" data-title="Limitations">
 <h1>Limitations</h1>
 <p class="lead">What the plugins don't do, so you know before you plan around them.</p>
+
+<h2 id="limits-all">General</h2>
 <ul>
-<li><b>Multiplayer is not supported.</b> There is a base to build it on: only the server writes save files, manual saves exist only in single player, a client asks the server to move it and can't open another map (next to a Teleport it sees "Leave the session"). A network game itself is up to you.</li>
-<li><b>Split screen works.</b> Several players on one machine are supported. See <a href="#install-split">Several players on one machine</a>.</li>
+<li><b>Multiplayer is not supported.</b> There is only a base to build it on. The network game itself is up to you.</li>
+<li><b>Split screen works</b>, but you have to set it up: <a href="#install-split">Several players on one machine</a>.</li>
 <li><b>VR is not supported.</b> The menus and prompts of the plugins are made for a regular screen.</li>
-<li><b>The free Lite has limits of its own.</b> See <a href="#lite-limits">Save System Lite</a>.</li>
 <li><b>Engine versions:</b> 5.5 is the main one; builds for 5.6, 5.7 and 5.8 are available.</li>
+</ul>
+
+<h2 id="limits-core">Core</h2>
+<ul>
+<li><b>The gamepad model on PC</b> can't be told apart: the engine reports every gamepad as an Xbox one.</li>
+<li><b>Fonts</b> are not part of the UI Style. The font of the menus is set in one place, the <a href="#core-richtext">Rich Text Styles</a> table.</li>
+</ul>
+
+<h2 id="limits-save">Save System</h2>
+<ul>
+<li><b>Network game:</b> only the server writes save files, and there are no manual saves.</li>
+</ul>
+
+<h2 id="limits-travel">Travel System</h2>
+<ul>
+<li><b>Network game:</b> a client asks the server to move it and can't open another map. Next to a Teleport it sees "Leave the session".</li>
+</ul>
+
+<h2 id="limits-menu">Menu System</h2>
+<ul>
 <li><b>Background videos:</b> MP4 (H.264) plays on Windows; other platforms support other formats.</li>
 <li><b>Output device</b> selection works on Windows.</li>
-<li><b>Gamepad model on PC</b> can't be told apart: the engine reports every gamepad as an Xbox one.</li>
-<li><b>Fonts</b> are not part of the UI Style. The font of the menus is set in one place, the <a href="#core-richtext">Rich Text Styles</a> table.</li>
+</ul>
+
+<h2 id="lite-limits">Save System Lite</h2>
+<ul>
+<li><b>No support and no updates.</b></li>
+<li><b>Manual saves only.</b> No autosaves on a timer and no checkpoints.</li>
+<li><b>Other systems can't be added.</b> The Travel System and the Menu System don't work with Lite: they need the separate Core.</li>
+<li><b>The screens are simple.</b> No settings menu, key rebinding, music, loading screen, fades or credits. No key icons either: the hints show the name of the key.</li>
+<li><b>Single player only.</b> Lite has no base for multiplayer or split screen.</li>
 </ul>
 <footer>© 2026 AlfBerht. All rights reserved.</footer>
 </section>
