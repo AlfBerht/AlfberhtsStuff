@@ -100,8 +100,9 @@ details.simply > summary::-webkit-details-marker{display:none}
 /* The same thin see-through frame as the hint boxes, without the color line. */
 .card{position:relative;display:block;background:var(--panel);border:1px solid color-mix(in srgb,var(--c,var(--line)) 50%,transparent);border-radius:12px;padding:14px 16px 60px;text-decoration:none;color:var(--body);transition:border-color .2s,box-shadow .2s}
 /* Only the first <b> is the card title; a <b> inside the text stays inline. */
-.card > b:first-child{display:block;color:var(--ink);font:600 17px "Space Grotesk",Inter,sans-serif;margin-bottom:4px}
 .card b{color:var(--ink)}
+/* The title takes the plugin color and glows, like the heading of the plugin's own section. */
+.card > b:first-child{display:block;color:var(--c,var(--ink));font:600 19px "Space Grotesk",Inter,sans-serif;margin-bottom:6px;text-shadow:0 0 12px color-mix(in srgb,var(--c,transparent) 45%,transparent)}
 /* The plugin line is pinned to the bottom with room for two lines, so it starts at the same height in every card of a row. */
 .card small{position:absolute;left:16px;right:16px;bottom:12px;height:36px;font-size:13px;line-height:18px;color:var(--soft)}
 /* One card with a note next to it, for what stands apart from the plugins (Demo Content, Lite). */
