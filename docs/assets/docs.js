@@ -40,7 +40,8 @@
     const a = document.createElement('a');
     a.href = '#' + p.id; a.dataset.page = p.id;
     const title = p.dataset.title || $('h1', p).textContent;
-    if (p.dataset.sys) { a.style.setProperty('--c', `var(--${p.dataset.sys})`); a.innerHTML = `<i class="dot"></i>`; }
+    a.innerHTML = '<i class="dot"></i>';
+    if (p.dataset.sys) a.style.setProperty('--c', `var(--${p.dataset.sys})`);
     a.append(title);
     nav.append(a);
     const subs = $$(':scope > h2', p);
