@@ -100,8 +100,8 @@
   });
 
   // Copy buttons on code blocks.
-  // Break points in names and paths: after "/" and "_", so /Game/AlfBerhtsStuff/Generated never breaks inside a word.
-  $$('code').forEach(c => {
+  // Break points in names, paths and default values: after "/" and "_", so /Game/AlfBerhtsStuff/Generated never breaks inside a word.
+  $$('code, td.def').forEach(c => {
     if (c.closest('pre') || c.children.length || !/[\/_]/.test(c.textContent)) return;
     const parts = c.textContent.split(/(?<=[\/_])/);
     c.textContent = '';

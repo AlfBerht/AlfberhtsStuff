@@ -125,7 +125,9 @@ th{background:var(--panel2);color:var(--ink);font-weight:600;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 tbody tr:nth-child(even) td{background:#ffffff05}
 td:first-child{color:var(--ink);font-weight:500}
-td.def,td.c{white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--soft)}
+td.def,td.c{font-family:var(--mono);font-size:13px;color:var(--soft)}
+/* A long default value wraps: on one line it would squeeze the description next to it. */
+td.def{width:25%;min-width:110px}
 table.cmp td:not(:first-child),table.cmp th:not(:first-child){text-align:center;white-space:nowrap}
 .star{color:var(--sys);letter-spacing:2px}
 .no{color:var(--soft)}

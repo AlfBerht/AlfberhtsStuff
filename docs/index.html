@@ -168,8 +168,6 @@
     <button class="opt" data-v="full">Full</button><button class="opt" data-v="lite">Free Lite</button></div>
   <div class="q" data-k="engine" data-def="5.5"><span>Unreal Engine</span>
     <button class="opt" data-v="5.5">5.5</button><button class="opt" data-v="5.6">5.6</button><button class="opt" data-v="5.7">5.7</button><button class="opt" data-v="5.8">5.8</button></div>
-  <div class="q" data-k="code" data-def="bp"><span>Your project</span>
-    <button class="opt" data-v="bp">Blueprint only</button><button class="opt" data-v="cpp">With C++ code</button></div>
   <div class="q" data-k="view" data-def="tp"><span>Your character</span>
     <button class="opt" data-v="tp">Third person</button><button class="opt" data-v="fp">First person</button></div>
   <div class="q" data-k="save" data-def="yes" data-lite="yes" data-if="edition=full"><span>Save System</span>
@@ -252,7 +250,7 @@
 <li>open the table <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. It's your own copy, the editor made it on the first Rebuild<span data-if="edition=lite">, and it starts out empty</span>;</li>
 <li data-if="edition=full">delete the Demo rows;</li>
 <li>press <b>Add</b> and make one row for each gameplay map. The Row Name can be anything;</li>
-<li>choose the map in <b>Level</b> and type the name for the player in <b>Display Name</b>;</li>
+<li>choose the map in <b>Level</b> and type the name for the player in <b>Display Name</b>. Use Latin letters: the plugin font has no Cyrillic, for example. See <a href="#trouble-font">Boxes instead of letters</a>;</li>
 <li>save the table.</li>
 </ul>
 <span class="result">The player sees this name<span data-if="save=yes"> in the save slots</span><span data-if="save=yes,travel=yes"> and</span><span data-if="travel=yes"> in the teleport menu</span>. While a map has no row, the Output Log warns about it. It doesn't affect the game.</span></li>
@@ -286,7 +284,7 @@
 <ol class="steps">
 <li id="st-pc"><b>Player Controller.</b> It runs the menu keys<span data-if="save=yes+menu=yes"> and the pause menu</span>.
 <ol>
-<li>If your game has no Player Controller of its own, create one: in the Content Browser press <b>Add &gt; Blueprint Class &gt; Player Controller</b> and name it, for example, <code>BP_MyPlayerController</code>.<span data-if="code=cpp"> If your controller is written in C++, create a Blueprint child of it.</span></li>
+<li>If your game has no Player Controller of its own, create one: in the Content Browser press <b>Add &gt; Blueprint Class &gt; Player Controller</b> and name it, for example, <code>BP_MyPlayerController</code>. If your controller is written in C++, create a Blueprint child of it.</li>
 <li>Open it. In the <b>Components</b> panel press <b>Add</b> and add:
 <ul>
 <li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: menu keys<span data-if="save=yes+menu=yes">, pause, the main menu screen</span>;</li>
@@ -321,14 +319,6 @@
 <li id="st-sound" data-if="menu=yes"><b>Sound classes.</b> In <b>Menu System &gt; Sounds</b> press <b>Use Plugin Sound Classes</b>. It makes the sound classes of the plugin the project default ones, so the volume sliders reach every sound of the game.
 <span class="result">Project Settings &gt; Audio: Default Sound Class is <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class is <code>SC_AlfBerht_Core_Music</code>.</span></li>
 <li id="st-music" data-if="menu=yes"><b>Music (optional).</b> The Level Music Table moves to <code>/Game/AlfBerhtsStuff/Data</code> by itself, like the Level Info Table. Replace the demo rows in the copy with your maps. See <a href="#menu-music">Music</a>.</li>
-</ol>
-
-<h2 id="install-code" data-if="code=cpp" data-num="VII">C++</h2>
-<ol class="steps" data-if="code=cpp">
-<li id="st-buildcs"><b>Modules.</b> In the <code>Build.cs</code> of your module, add the modules whose classes you use: <code>"AlfBerhtsStuffCore"</code><span data-if="save=yes">, <code>"AlfBerhtsStuffSave"</code></span><span data-if="travel=yes">, <code>"AlfBerhtsStuffTravel"</code></span><span data-if="menu=yes">, <code>"AlfBerhtsStuffMenu"</code></span>. Add <code>"EnhancedInput"</code> too if you use Input Actions in code.
-<pre><code>PublicDependencyModuleNames.AddRange(new string[] { "AlfBerhtsStuffCore"<span data-if="save=yes">, "AlfBerhtsStuffSave"</span><span data-if="travel=yes">, "AlfBerhtsStuffTravel"</span><span data-if="menu=yes">, "AlfBerhtsStuffMenu"</span> });</code></pre></li>
-<li id="st-cppcomp"><b>Components in C++.</b> The C++ components can be created in the constructor: <span data-if="edition=full"><code>UAlfBerhtCoreActionStateComponent</code></span><span data-if="edition=full,save=yes">, </span><span data-if="save=yes"><code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. The components with <code>BP_</code> in the name are Blueprints: add them in the Blueprint child of your class.</li>
-<li id="st-cppdata" data-if="save=yes"><b>Player data in C++.</b> Implement <code>IAlfBerhtSavePlayerDataProvider</code> on your character: <code>CapturePlayerSaveData</code> packs your structure into an <code>FInstancedStruct</code>, <code>ApplyPlayerSaveData</code> unpacks it.</li>
 </ol>
 
 <h2 id="install-test">Check it</h2>
@@ -372,35 +362,22 @@
 <tr data-if="save=yes"><td>Health, an inventory and other data</td><td><a href="#save-playerdata">Player data</a>.</td></tr>
 <tr data-if="save=yes"><td>Items that have to be saved</td><td><a href="#save-world">Saving things in the world</a>.</td></tr>
 <tr data-if="save=yes+menu=yes"><td>A main menu or a pause menu</td><td><a href="#core-menus">Main menu and pause</a>.</td></tr>
+<tr><td>Your own pause key, menu fonts</td><td>Copy the table or the Mapping Context into your project with <b>Copy to Project</b>: <a href="#update-copy">Copy to Project</a>.</td></tr>
+<tr data-if="save=yes+menu=yes"><td>Your own look of a menu, your own button in a menu</td><td><a href="#update-screen">How to make your own screen</a>, <a href="#update-button">Your own button in a menu</a>.</td></tr>
+<tr><td>A HUD and other widgets of yours</td><td>You can put a key hint and a background of the plugin into them: <a href="#core-widgets">Elements for your widgets</a>.</td></tr>
+<tr><td>A finished game for players</td><td>Is your project Blueprint-only? Packaging needs one extra step: <a href="#trouble-package">How to package the game</a>.</td></tr>
 </tbody></table></div>
+<p data-if="edition=lite">All the settings of Lite, explained: <a href="#lite-settings">Save System Lite: Settings</a>.</p>
+<p data-if="edition=full">All the settings, explained: <a href="#core-settings">Core</a><span data-if="save=yes">, <a href="#save-settings">Save System</a></span><span data-if="travel=yes">, <a href="#travel-settings">Travel System</a></span><span data-if="menu=yes">, <a href="#menu-settings">Menu System</a></span>.</p>
 
-<h2 id="install-package" data-if="code=bp">Packaging the game</h2>
-<div data-if="code=bp">
-<p>In the editor everything works without code. But the plugins are written in C++, and when you package the game the engine builds them together with it. For that it needs Visual Studio and some code in the project. A Blueprint-only project has no code, so you create one empty class. There is no programming to do.</p>
+<h2 id="install-code">If you write C++ code</h2>
+<p>The plugins work the same way in a Blueprint project and in a project with C++. You need this section only if you want to use the plugins from your own code. Otherwise skip it.</p>
 <ol class="steps">
-<li id="pk-copy"><b>Make a temporary copy of the project.</b> Close the editor and copy the whole project folder. Add the code only to the copy: your main project stays Blueprint-only.</li>
-<li id="pk-vs"><b>Install Visual Studio 2022.</b> <span data-if="engine=5.5">For 5.5 Epic recommends version 17.10.</span><span data-if="engine=5.6|5.7">For <span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span> Epic recommends version 17.14.</span><span data-if="engine=5.8">5.8 needs version 17.14 or later.</span> In the installer, tick:
-<ul>
-<li><b>Desktop development with C++</b>;</li>
-<li><b>Game development with C++</b>;</li>
-<li><b>.NET desktop development</b>.</li>
-</ul>
-The full list of components is <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine">in the Epic documentation</a>.</li>
-<li id="pk-class"><b>Create an empty class.</b>
-<ol>
-<li>Open the copy of the project.</li>
-<li>In the editor menu choose <b>Tools &gt; New C++ Class</b>.</li>
-<li>Choose <b>None</b> and press <b>Next</b>.</li>
-<li>The name can be anything, for example <code>PackagingHelper</code>. Press <b>Create Class</b> and wait until it's done.</li>
+<li id="st-buildcs"><b>Modules.</b> In the <code>Build.cs</code> of your module, add the modules whose classes you use: <code>"AlfBerhtsStuffCore"</code><span data-if="save=yes">, <code>"AlfBerhtsStuffSave"</code></span><span data-if="travel=yes">, <code>"AlfBerhtsStuffTravel"</code></span><span data-if="menu=yes">, <code>"AlfBerhtsStuffMenu"</code></span>. Add <code>"EnhancedInput"</code> too if you use Input Actions in code.
+<pre><code>PublicDependencyModuleNames.AddRange(new string[] { "AlfBerhtsStuffCore"<span data-if="save=yes">, "AlfBerhtsStuffSave"</span><span data-if="travel=yes">, "AlfBerhtsStuffTravel"</span><span data-if="menu=yes">, "AlfBerhtsStuffMenu"</span> });</code></pre></li>
+<li id="st-cppcomp"><b>Components in C++.</b> The C++ components can be created in the constructor: <span data-if="edition=full"><code>UAlfBerhtCoreActionStateComponent</code></span><span data-if="edition=full,save=yes">, </span><span data-if="save=yes"><code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. The components with <code>BP_</code> in the name are Blueprints: add them in the Blueprint child of your class.</li>
+<li id="st-cppdata" data-if="save=yes"><b>Player data in C++.</b> Implement <code>IAlfBerhtSavePlayerDataProvider</code> on your character: <code>CapturePlayerSaveData</code> packs your structure into an <code>FInstancedStruct</code>, <code>ApplyPlayerSaveData</code> unpacks it.</li>
 </ol>
-<span class="result">There is a <code>Source</code> folder next to the <code>.uproject</code> file. Visual Studio may open by itself, and you can close it.</span></li>
-<li id="pk-rebuild"><b>Open the copy again.</b> Close the editor and open the <code>.uproject</code> of the copy. If the engine offers to build the modules of the project, agree.
-<span class="result">The project opens as before. <span class="pill chk">to do</span></span></li>
-<li id="pk-package"><b>Package the game.</b> In the toolbar choose <b>Platforms &gt; Windows &gt; Package Project</b> and pick a folder for the finished game.
-<span class="result">The folder has the <code>.exe</code> of your game. Run it and go through <a href="#install-test">Check it</a> once more. <span class="pill chk">to do</span></span></li>
-</ol>
-<p>Done with the copy? Delete it, and make a new one for the next build. Don't want to copy the project every time? Create the empty class right in your own project: the Blueprints keep working as before.</p>
-</div>
 
 <h2 id="install-more" data-if="edition=full">Adding another system later</h2>
 <div data-if="edition=full">
@@ -590,6 +567,7 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <p><code>DT_AlfBerht_Core_RichTextStyles</code>, row structure <code>RichTextStyleRow</code>. The font of the plugin menus is set here once, for all of them: the row <b>Default</b> with Font Family <code>Font_AlfBerht_Core_AryaBold_Face</code>, size 24. <span class="pill chk">to do</span></p>
 <p>To use your own fonts, press <b>Copy to Project</b> next to <b>Core &gt; Style &gt; Rich Text Style Table</b> and change the copy: the font, its size, spacing or outline. Every <code>AlfBerht Core Rich Text Block</code> in the menus follows the table of this setting.</p>
 <p>A text with a look of its own: turn on <b>Keep Own Text Style Set</b> on its <code>AlfBerht Core Rich Text Block</code>, and it keeps the table set in the widget. The same block in your own widgets follows the setting too.</p>
+<p>The menu buttons and the save slots use ordinary Text Blocks, so they don't follow the table: their font is set in the plugin widgets. <span class="pill chk">to do</span></p>
 
 <h3 id="core-editoricons">Editor Icon Table</h3>
 <p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and pick the row in its <b>Icon</b>. The icons exist only in the editor.</p>
@@ -607,6 +585,49 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <tr><td>Video Picture Max Width</td><td>The saved first frame is no wider than this.</td></tr>
 <tr><td>Max Video Size</td><td>A bigger video still plays, but you get a warning: it costs more memory than needed.</td></tr>
 </tbody></table></div>
+
+<h2 id="core-widgets">Elements for your widgets</h2>
+<p>Ready-made parts of the plugin menus that you can put into your own Widget Blueprint, for example a HUD. They are optional: the plugin menus work without this.</p>
+<ol class="steps">
+<li><b>Show the content of plugins.</b> In the <b>Content Browser</b>, press <b>Settings</b> at the top right and tick <b>Show Plugin Content</b>.</li>
+<li><b>Open your widget</b> with a double click. The <b>Designer</b> tab opens.</li>
+<li><b>Add the element.</b> Find it by name in the Content Browser and drag it into your widget. <span class="pill chk">to do</span></li>
+<li><b>Set it up.</b> Click the element, and its fields appear in <b>Details</b> on the right. They are described below.</li>
+</ol>
+
+<h3 id="core-w-keyhint">Key hint</h3>
+<p><code>WB_AlfBerht_Core_KeyHint</code> shows the key of an action, for example "E Open". When the player picks up a gamepad, the hint switches to the gamepad button by itself. In Lite it's the name of the key, with the Menu System it's an icon.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td>Hint Text</td><td>The text of the hint. The player sees the key in place of <code>{Key}</code>. Write, for example, <code>{Key} Open</code>.</td><td class="def">{Key}</td></tr>
+<tr><td>Key Action</td><td>The Input Action whose key to show: the same <code>IA_</code> your game reacts to. Empty: only the text is shown.</td><td class="def">IA_AlfBerht_Core_MenuConfirm</td></tr>
+<tr><td>Mapping Contexts</td><td>Where to look for the key. For an action of your game, add the <code>IMC_</code> it is mapped in; if you have a separate <code>IMC_</code> for the gamepad, add that one too. Empty: the menu keys from Project Settings are used.</td><td class="def">Empty</td></tr>
+<tr><td>Second Key Action</td><td>A second action, for a hint with two keys. Its place in the text is <code>{Key2}</code>.</td><td class="def">Empty</td></tr>
+<tr><td>Hint Color</td><td>The color of the hint. For transparency use Hint Opacity, not this color.<br><i>In the full version the color comes from the UI Style, and this one is used when Override Style Colors is on.</i></td><td class="def">White</td></tr>
+<tr><td>Hint Opacity</td><td>The opacity of the whole hint: 0 is invisible, 1 is solid.</td><td class="def">0.75</td></tr>
+<tr><td>Override Style Colors, Hint Color Name</td><td>Use the color of this element instead of the UI Style; the name of a color in the UI Style. <i>Full version only.</i></td><td class="def">Off, White</td></tr>
+<tr><td>Ring Margin, Ring Thickness</td><td>The ring around a key in Charge mode: how much wider than the key it is, and how thick. <i>Full version only.</i></td><td class="def">10, 0.28</td></tr>
+</tbody></table></div>
+<p>In the Designer you see the text <code>{Key}</code> instead of a key. That's normal: the key appears after Play. <span class="pill chk">to do</span></p>
+<p>No key after Play? Check that <b>Key Action</b> is set and that <b>Mapping Contexts</b> has the context where this action has a key.</p>
+
+<h3 id="core-w-background">Background</h3>
+<p><code>WB_AlfBerht_Core_Background</code> shows the picture of a Background asset. One asset can be used in several widgets: change its picture, and it changes everywhere.</p>
+<p>First make your own asset. Open a folder of your project in the Content Browser, right-click an empty spot and choose <b>Miscellaneous &gt; Data Asset</b>. In the class picker find <code>AlfBerhtCoreBackground</code>. Give the asset a name that starts with <code>BG_</code>, open it, set your picture in <b>Picture</b> and save. For the other fields, see <a href="#core-backgrounds">Backgrounds</a>. <span class="pill chk">to do</span></p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td>Background</td><td>Your <code>BG_</code> asset.</td><td class="def">Empty</td></tr>
+<tr><td>Blur Strength</td><td>Blurs the picture. 0 is sharp.</td><td class="def">0</td></tr>
+<tr><td>Video Enabled, Loop</td><td>Whether the video is shown and repeated. Video plays only with the Menu System. <i>Full version only.</i></td><td class="def">On</td></tr>
+</tbody></table></div>
+
+<h3 id="core-w-text">Text</h3>
+<p><b>AlfBerht Core Rich Text Block</b> is text that takes its font from the <a href="#core-richtext">Rich Text Style Table</a>, so it looks like the plugin menus. It isn't an asset: find it by name in the <b>Palette</b>, on the left of the Designer. Turn on <b>Keep Own Text Style Set</b> when this text needs a font of its own.</p>
+
+<h3 id="core-w-button">Menu button</h3>
+<p><code>WB_AlfBerht_Core_MenuAction</code> is the button of the main menu and the pause menu. You don't place it by hand: the screen creates its buttons from its own list. To change the texts or add a button, see <a href="#update-button">Your own button in a menu</a>.</p>
 
 <h2 id="core-keys">Default menu keys</h2>
 <div class="tw"><table>
@@ -708,7 +729,7 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <li><b>Placed on the map</b> and changed by the player: call <b>Mark Modified by Player</b> when the player changes it, for example on hit. From then on the save keeps it.</li>
 <li><b>Placed and destroyed</b> by the player: stays destroyed after load.</li>
 </ul>
-<p>To save more (a chest is open, a lamp is on), override <b>Capture Persistent State</b> and <b>Restore Persistent State</b>, and call Parent first. <code>BP_AlfBerht_Save_PlaceableItem</code> is a small example: a mesh that is marked as modified when the player pushes it. <a class="maplink" data-n="save-item"></a></p>
+<p>To save more (a chest is open, a lamp is on), override <b>Capture Persistent State</b> and <b>Restore Persistent State</b>, and call Parent first.</p>
 <details class="simply"><summary>If you put it simply</summary>
 <p>A crate stands in a room. As long as nobody touches it, the save doesn't care: the map will put it back anyway. The player kicks it into the corner, the crate says "I've been moved", and from now on the save remembers where it is.</p>
 </details>
@@ -718,12 +739,46 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <tr><td>Save Component States</td><td>Keeps the position, physics (velocity, sleep) and Static Mesh of every component. Turn it off for an actor whose components never change.</td><td class="def">On</td></tr>
 </tbody></table></div>
 
+<h4 id="save-item">An item the player can push</h4>
+<p>The plugin has a ready base for this, <code>BP_AlfBerht_Save_PlaceableItem</code>. It already remembers that the player moved it, but it has no model. You don't need to copy or change it: make your own item from it. <a class="maplink" data-n="save-item"></a></p>
+<ol class="steps">
+<li><b>Create your item.</b> Open a folder of your project in the Content Browser, right-click an empty spot and choose <b>Blueprint Class</b>. Expand <b>All Classes</b>, find <code>BP_AlfBerht_Save_PlaceableItem</code> and press <b>Select</b>. Give the item a name, for example <code>BP_MyCrate</code>.</li>
+<li><b>Set the model.</b> Open <code>BP_MyCrate</code>. In the <b>Components</b> panel select the Static Mesh component, and in <b>Details</b> on the right set your model in <b>Static Mesh</b>. The model needs collision.</li>
+<li><b>Turn on physics.</b> On the same component, tick <b>Simulate Physics</b> in the <b>Physics</b> section. Press <b>Compile</b> and <b>Save</b>.</li>
+<li><b>Place the item on a map.</b> Drag <code>BP_MyCrate</code> onto a gameplay map and save the map.
+<span class="result">Push the item in the game, save and load: it stands where you pushed it.</span></li>
+</ol>
+<p><b>Need another item?</b> Make a child like this one with its own model for every kind of item. Items of the same kind can be placed on the map as many times as you like.</p>
+<p><b>The item doesn't move?</b> It's probably too heavy. Make it smaller or set a lower mass in <b>Physics &gt; Mass (kg)</b>.</p>
+<p><b>Important:</b> the item is remembered when the character itself pushes it. If another item, an explosion or your own logic moves it, call <b>Mark Modified by Player</b> on it.</p>
+
+<h4 id="save-spawn">Creating or removing an item during the game</h4>
+<p>Use the ordinary Unreal nodes. Saving needs nothing else:</p>
+<ul>
+<li><b>Spawn Actor from Class</b> with your item in <b>Class</b>. In <b>Spawn Transform</b> say where it appears. Leave the <b>Persistent ID</b> pin empty: the item gets its ID by itself. After loading it appears again.</li>
+<li><b>Destroy Actor</b> removes an item. After loading it doesn't come back, even if it was on the map from the start.</li>
+</ul>
+
+<h4 id="save-ownactor">An actor of your own</h4>
+<p>You already have an actor and want it saved? Open it, press <b>Class Settings</b> in the toolbar and choose <code>AlfBerhtSavePersistentActor</code> in <b>Parent Class</b>. If it's placed on a map, call <b>Mark Modified by Player</b> in its Blueprint where the player changes it.</p>
+
 <h3 id="save-playerdata">Player data</h3>
 <p>Two parts, both on your character:</p>
 <ol>
 <li>The component <code>AlfBerht Save Player Persistence</code>. It saves where the player stands and looks on each level. <a class="maplink" data-n="save-position"></a></li>
 <li>The interface <code>AlfBerht Save Player Data Provider</code>, if you have data of your own. <b>Capture Player Save Data</b> packs your structure into an Instanced Struct, <b>Apply Player Save Data</b> takes it back when a save loads. <a class="maplink" data-n="save-data"></a></li>
 </ol>
+<p>How to do it, with health as an example:</p>
+<ol class="steps">
+<li><b>Create a structure.</b> It's the list of what to save. In a folder of your project right-click an empty spot, choose <b>Blueprint &gt; Structure</b> and name it, for example <code>S_MyPlayerData</code>. Open it, rename the first variable to <code>Health</code>, choose the type <b>Float</b> and save.</li>
+<li><b>Give the character health.</b> Open the Blueprint of your character. In <b>My Blueprint</b> press <b>+</b> next to <b>Variables</b>, name the variable <code>Health</code> and choose the type <b>Float</b>. Press <b>Compile</b> and set the default value, for example 100. You already have health? Use your own variable.</li>
+<li><b>Add the interface.</b> Press <b>Class Settings</b> in the toolbar. On the right, in <b>Interfaces &gt; Implemented Interfaces</b>, press <b>Add</b> and choose <code>AlfBerht Save Player Data Provider</code>. Press <b>Compile</b>.</li>
+<li><b>Hand the data to the save.</b> In <b>My Blueprint &gt; Interfaces</b> open <b>Capture Player Save Data</b>. Add the nodes <b>Make S_MyPlayerData</b> and <b>Make Instanced Struct</b>. Connect <code>Health</code> of the character to Make S_MyPlayerData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to the Return Node. Run the white line from the entry through Make Instanced Struct to the Return Node.</li>
+<li><b>Take the data back on load.</b> In the <b>Event Graph</b> right-click and add <b>Event Apply Player Save Data</b>. Add the nodes <b>Get Instanced Struct Value</b> and <b>Break S_MyPlayerData</b>. Connect <b>Data</b> to <b>Instanced Struct</b>, <b>Value</b> to Break S_MyPlayerData, and its <code>Health</code> to a <b>Set Health</b> node. Run the white line from the event to Get Instanced Struct Value, and from its <b>Valid</b> output to Set Health.</li>
+<li><b>Press Compile and Save.</b>
+<span class="result">After loading, the character has the health it had when you saved.</span></li>
+</ol>
+<p>Something else to save? Add a variable to the structure and connect it the same way in both places.</p>
 <p>The structure is yours: health, inventory, quest flags, anything. The Demo keeps its data in <code>S_AlfBerht_Example_PlayerSaveData</code>. Every player is kept separately, so split screen works out of the box.</p>
 
 <h3 id="save-checkpoints">Checkpoints</h3>
@@ -1282,6 +1337,83 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <p>Lite is installed with the same steps as the full version, there are just fewer of them. The link opens Installation with Lite already selected: everything that doesn't apply to it is hidden.</p>
 <p><a href="#install" data-set="edition=lite"><b>Install Lite</b></a></p>
 
+<h2 id="lite-settings">Settings</h2>
+<p>These are all the settings of Lite. You find them in <b>Edit &gt; Project Settings</b>, at the bottom left, in the <b>Plugins</b> group. There are two sections: <b>AlfBerht's Stuff: Core</b> and <b>AlfBerht's Stuff: Save System</b>. To get started you only need what <a href="#install" data-set="edition=lite">Installation</a> asks for. The rest is already set.</p>
+<h3 id="lite-set-core">AlfBerht's Stuff: Core</h3>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Levels</td></tr>
+<tr><td>New Game Start Level ID</td><td>The map New Game starts on, picked from the list of gameplay maps. A map gets into the list once it has a LevelID: rebuild the registries. Play doesn't start until a map is chosen. Step by step: <a href="#st-start" data-set="edition=lite">The first map of the game</a>.</td><td class="def">Choose your own</td></tr>
+<tr><td>Main Menu Level</td><td>The main menu map, opened by Return to Main Menu. Empty: <code>L_AlfBerht_Core_MainMenu</code>, an empty map that opens the main menu screen (see Screens below). Set your own map here if you want a main menu with a scene behind it. It must stay outside the Gameplay Maps Root Paths: the main menu has nothing to save.</td><td class="def">Empty</td></tr>
+<tr><td>Main Menu Player Controller Class</td><td>The controller of the main menu map. It must have <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Empty: <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Empty</td></tr>
+<tr><td>Gameplay Maps Root Paths</td><td>Folders with your gameplay maps, subfolders included. Only these maps are saved, get a LevelID and appear in the registries. Set it in every project.</td><td class="def">Empty</td></tr>
+<tr><td>Level Info Table</td><td>The names of the maps the player sees in the save slots. See <a href="#core-levelinfo">Level Info Table</a>. While it points into the plugin, the editor copies it to <code>/Game/AlfBerhtsStuff/Data</code> before Play and sets the copy here. Empty: every map is shown by its file name.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
+<tr class="grp"><td colspan="3">Input</td></tr>
+<tr><td>Input Devices</td><td>Which devices the menus and the prompts react to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. The plugin then doesn't add its Mapping Contexts for the device that is off. The contexts of your game are not touched.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Gameplay Input Mode</td><td>How the game takes input while no plugin menu is open. The plugin returns to it every time its menus close, and it can't read it from your game, so set it to what your game uses. Game Only: everything goes to the game, usual for first and third person. Game and UI: the mouse can also click widgets of a HUD, usual for top-down and strategy.</td><td class="def">Game Only</td></tr>
+<tr><td>Menu Mouse Mode</td><td>The cursor in the menus. Auto: shown only while the mouse is in use. Always: shown except while the gamepad is in use. Disabled: never shown, the mouse does nothing in the menus.</td><td class="def">Auto</td></tr>
+<tr><td>Mouse Move Threshold</td><td>How many pixels the mouse has to move before it takes the menus back from the keyboard or the gamepad.</td><td class="def">2</td></tr>
+<tr><td>Global Mapping Context</td><td>Keyboard keys of the menu commands, such as opening the pause menu. To change them, press <b>Copy to Project</b> and change the copy.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
+<tr><td>Global Gamepad Mapping Context</td><td>The same for the gamepad.</td><td class="def">IMC_AlfBerht_Core_GlobalGamepad</td></tr>
+<tr><td>Menu Mapping Context</td><td>Keyboard and mouse keys of moving through the plugin menus: up, down, accept, back. Added while a plugin menu is open. The key hints of the menus show its keys. To change them, press <b>Copy to Project</b> and change the copy. <span class="pill chk">to do</span></td><td class="def">IMC_AlfBerht_Core_Menu</td></tr>
+<tr><td>Menu Gamepad Mapping Context</td><td>The same for the gamepad. <span class="pill chk">to do</span></td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
+<tr><td>Gameplay Mapping Contexts</td><td>The keyboard and mouse contexts of your game. The plugin adds them while the game is played and takes them away while a menu is open. Step by step: <a href="#st-imc" data-set="edition=lite">The keys of your game</a>.</td><td class="def">Empty</td></tr>
+<tr><td>Gameplay Gamepad Mapping Contexts</td><td>The gamepad contexts of your game. Added together with the ones above when the gamepad is allowed.</td><td class="def">Empty</td></tr>
+<tr class="grp"><td colspan="3">Style</td></tr>
+<tr><td>Rich Text Style Table</td><td>The fonts of the menus. See <a href="#core-richtext">Rich Text Styles</a>.</td><td class="def">DT_AlfBerht_Core_RichTextStyles</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr><td>Main Menu Screen Class</td><td>The main menu screen. Empty: <code>WB_AlfBerht_Core_MainMenu</code>. Your own screen must be a child of it. Step by step: <a href="#update-screen">How to make your own screen</a>.</td><td class="def">Empty</td></tr>
+<tr><td>Pause Screen Class</td><td>The same for the pause menu. Parent: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Empty</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Core Service Class</td><td>How a level opens and how the game quits. <code>BP_AlfBerht_Core_Service</code> or a Blueprint child of it.</td><td class="def">BP_AlfBerht_Core_Service</td></tr>
+<tr><td>Modal Dialog Class</td><td>The dialog of the menus: questions, slot actions, notices. <code>WB_AlfBerht_Core_ModalDialog</code> or a child of it.</td><td class="def">WB_AlfBerht_Core_ModalDialog</td></tr>
+<tr><td>Level Registry Table</td><td>The LevelID and the file of every gameplay map. Filled by the editor, don't edit it. On the first rebuild the editor moves it to <code>/Game/AlfBerhtsStuff/Generated</code>, so an update of the plugin won't replace it.</td><td class="def">generated</td></tr>
+</tbody></table></div>
+<h3 id="lite-set-save">AlfBerht's Stuff: Save System</h3>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Saves</td></tr>
+<tr><td>Playthrough Name Format</td><td>The name of a playthrough on the save slots when the game gave it no name of its own. <code>{Number}</code> is its number with at least two digits: Game 01, Game 02.</td><td class="def">Game {Number}</td></tr>
+<tr><td>Max Manual Saves</td><td>How many manual saves the player may keep. At the limit an old save has to be overwritten or deleted.</td><td class="def">10</td></tr>
+<tr><td>Play Time Minutes Format</td><td>How the play time of a save is shown under an hour. <code>{0}</code> is the minutes.</td><td class="def">{0}m</td></tr>
+<tr><td>Play Time Hours Format</td><td>The same from the first hour on. <code>{0}</code> is the hours.</td><td class="def">{0}h</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr><td>Save Menu Class</td><td>The screen of manual saves. Empty: <code>WB_AlfBerht_Save_SaveMenu</code>. Your own screen must be a child of <code>WB_AlfBerht_Save_SaveMenu</code>.</td><td class="def">Empty</td></tr>
+<tr><td>Load Menu Class</td><td>The same for loading. Parent: <code>WB_AlfBerht_Save_LoadMenu</code>.</td><td class="def">Empty</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Game Save Class</td><td>The class of a gameplay save: <code>BP_AlfBerht_Save_GameSave</code> or a child.</td><td class="def">BP_AlfBerht_Save_GameSave</td></tr>
+<tr><td>Game Save Slot Prefix</td><td>The start of every save file name, followed by the save ID. Changing it later hides the saves made with the old prefix.</td><td class="def">GameSave_</td></tr>
+<tr><td>Current Save Version</td><td>The version of the save format. Raise it by one when the Game Save Class changes so that old saves can't be read as they are, and add the migration step to the Game Save Class.</td><td class="def">1</td></tr>
+<tr><td>Save Catalog Class</td><td>The class of the catalog, the list of all saves: <code>BP_AlfBerht_Save_SaveCatalog</code> or a child.</td><td class="def">BP_AlfBerht_Save_SaveCatalog</td></tr>
+<tr><td>Save Catalog Slot Name</td><td>The file name of the catalog. Its backup is written next to it as <code>&lt;name&gt;_Backup</code>, a damaged one is kept as <code>&lt;name&gt;_Corrupt</code>. Changing it later makes the plugin rebuild the catalog from the save files.</td><td class="def">SaveCatalog</td></tr>
+<tr><td>Current Catalog Version</td><td>The version of the catalog format, like Current Save Version.</td><td class="def">1</td></tr>
+<tr><td>Game Service Class</td><td>New game, continue, saving and loading: <code>BP_AlfBerht_Save_GameService</code> or a child.</td><td class="def">BP_AlfBerht_Save_GameService</td></tr>
+<tr><td>World Service Class</td><td>Restores the level and the players from a save and keeps the changes of the level: <code>BP_AlfBerht_Save_WorldService</code> or a child.</td><td class="def">BP_AlfBerht_Save_WorldService</td></tr>
+</tbody></table></div>
+
+<h2 id="lite-tables">Tables and assets you can make your own</h2>
+<p>The assets themselves are inside the plugin. Don't change them there: an update would undo it all. Make a copy in your project and change that. The <b>Copy to Project</b> button is at the end of the setting's row: it copies the asset to <code>/Game/AlfBerhtsStuff/Data</code> and sets the copy right away. See <a href="#update-copy">Copy to Project</a>.</p>
+<div class="tw"><table>
+<thead><tr><th>What to change</th><th>Setting</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>The names of the maps</td><td>Core &gt; Levels &gt; <b>Level Info Table</b></td><td>The copy is made for you. Add a row for every map: <a href="#core-levelinfo">Level Info Table</a>.</td></tr>
+<tr><td>The fonts of the menus</td><td>Core &gt; Style &gt; <b>Rich Text Style Table</b></td><td><b>Copy to Project</b>, then change the font in the copy: <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
+<tr><td>The pause key</td><td>Core &gt; Input &gt; <b>Global Mapping Context</b> and <b>Global Gamepad Mapping Context</b></td><td><b>Copy to Project</b>, open the copy and choose another key for the action.</td></tr>
+<tr><td>The keys of moving through the menus</td><td>Core &gt; Input &gt; <b>Menu Mapping Context</b> and <b>Menu Gamepad Mapping Context</b></td><td>The same way. The hints in the menus show the new keys by themselves.</td></tr>
+<tr><td>The picture behind a menu or in a slot</td><td>Set in the screen, not in the project</td><td>Make a Background asset of your own: <a href="#core-w-background">Background</a>.</td></tr>
+</tbody></table></div>
+<p>Leave <b>Level Registry Table</b> alone: the editor fills it.</p>
+
+<h2 id="lite-own">Your own screens and widgets</h2>
+<p>All of this is optional: the game works with the screens of the plugin right away. When you want your own:</p>
+<ul>
+<li><b>Change the buttons, texts, colors or background of a screen.</b> Make your own screen based on the one in the plugin: <a href="#update-screen">How to make your own screen</a>. For what each screen lets you change, see <a href="#update-fields">What you can change in the screens</a>.</li>
+<li><b>Add a button of your own</b> to the main menu or the pause menu: <a href="#update-button">Your own button in a menu</a>.</li>
+<li><b>Put a key hint or a background of the plugin into your own widget</b>, for example a HUD: <a href="#core-widgets">Elements for your widgets</a>.</li>
+</ul>
+
 <h2 id="lite-replace">Moving to the full version</h2>
 <div class="box warn"><span class="t">Lite is replaced completely</span>The full Save System is not installed over Lite or next to it. The Lite folder is deleted as a whole, even if you bought only the Travel System or the Menu System. Nothing of Lite may stay in the project.</div>
 <ol class="steps">
@@ -1390,6 +1522,53 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 </tbody></table></div>
 <p>Where the table says "a child", a plain copy of the parent named there is refused before Play. A child changes the logic and Class Defaults of a screen, not the layout it gets from its parent. A copy can be changed in full.</p>
 <p>The keys of moving through the menus: <b>Copy to Project</b> next to <a href="#core-menuimc">Core &gt; Input &gt; Menu Mapping Context</a>. <span class="pill chk">to do</span></p>
+
+<h3 id="update-screen">How to make your own screen</h3>
+<p>A child is a widget of yours that takes everything from the plugin screen and changes only what you tell it to. Here is the main menu as an example, the others work the same way:</p>
+<ol class="steps">
+<li><b>Create the widget.</b> Open a folder of your project in the Content Browser, right-click an empty spot and choose <b>User Interface &gt; Widget Blueprint</b>. In the window that asks for the parent, expand <b>All Classes</b>, find <code>WB_AlfBerht_Core_MainMenu</code> and press <b>Select</b>. Give the widget a name, for example <code>WB_MyMainMenu</code>. <span class="pill chk">to do</span></li>
+<li><b>Don't add anything in the Designer.</b> It's empty, and that's normal: the layout comes from the plugin screen. Put something there, and that layout is gone. <span class="pill chk">to do</span></li>
+<li><b>Change what you need.</b> Switch to <b>Graph</b> at the top right and press <b>Class Defaults</b> in the toolbar. The fields appear in <b>Details</b>, and they are listed below.</li>
+<li><b>Press Compile and Save.</b></li>
+<li><b>Connect the screen.</b> Open <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core &gt; Screens</b> and choose your widget in <b>Main Menu Screen Class</b>. For the other screens, the table above names the setting.
+<span class="result">After Play your screen opens. Clear the setting, and the plugin screen is back.</span></li>
+</ol>
+
+<h3 id="update-fields">What you can change in the screens</h3>
+<p>These are the fields in the <b>Class Defaults</b> of your child. <i>In the full version the colors come from the UI Style. To use these instead, turn on <b>Override Style Colors</b>.</i></p>
+<div class="tw"><table>
+<thead><tr><th>Parent</th><th>Field</th><th>What it changes</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Main menu</td></tr>
+<tr><td><code>WB_AlfBerht_Core_MainMenu</code></td><td>Menu Actions</td><td>Which buttons there are, and their order. Delete a row, and that button is gone.</td></tr>
+<tr><td></td><td>Action Labels</td><td>The text of every button.</td></tr>
+<tr><td></td><td>Menu Background</td><td>The picture behind the menu: your <a href="#core-w-background">Background asset</a>.</td></tr>
+<tr class="grp"><td colspan="3">Pause</td></tr>
+<tr><td><code>WB_AlfBerht_Core_Pause</code></td><td>Menu Actions, Action Labels</td><td>The same as in the main menu.</td></tr>
+<tr><td></td><td>Quit Actions</td><td>The buttons that appear after Quit: to the menu or to the desktop.</td></tr>
+<tr><td></td><td>Background, Text Background</td><td>The color of the background and of the panel behind the buttons.</td></tr>
+<tr class="grp"><td colspan="3">Save and load</td></tr>
+<tr><td><code>WB_AlfBerht_Save_SaveMenu</code>, <code>WB_AlfBerht_Save_LoadMenu</code></td><td>Slot Class</td><td>The widget of one slot. Set your own child of <code>WB_AlfBerht_Save_Slot</code> here.</td></tr>
+<tr><td></td><td>Slot Spacing, Group Spacing</td><td>The space under every slot and the space between playthroughs.</td></tr>
+<tr><td></td><td>Scroll Bar Color, Scroll Bar Hovered Color, Scroll Track Opacity</td><td>The color of the scroll bar, its color under the mouse and the opacity of its track.</td></tr>
+<tr class="grp"><td colspan="3">Save slot</td></tr>
+<tr><td><code>WB_AlfBerht_Save_Slot</code></td><td>Slot Background</td><td>The picture of the slot: your Background asset.</td></tr>
+<tr><td></td><td>The fields in Style &gt; Selected and Not Selected</td><td>The colors of a selected slot and of the others.</td></tr>
+<tr class="grp"><td colspan="3">Dialog</td></tr>
+<tr><td><code>WB_AlfBerht_Core_ModalDialog</code></td><td>The fields in Style</td><td>The colors of the background, the panel, the question and the line, and the blur.</td></tr>
+</tbody></table></div>
+<p><b>A slot of your own</b> isn't set in Project Settings but in <b>Slot Class</b> of your save and load screens. So make a child of the slot and a child of both screens. <span class="pill chk">to do</span></p>
+<p><b>The "saving" text</b> that appears after a manual save is a widget of its own. Open your Player Controller, select the <code>BP_AlfBerht_Save_FeedbackComponent</code> component and set your widget in <b>Saving Widget Class</b>. <b>Feedback Duration</b> is how many seconds it stays. <span class="pill chk">to do</span></p>
+
+<h3 id="update-button">Your own button in a menu</h3>
+<p>For example, a Credits button in the main menu. First <a href="#update-screen">make your own screen</a>, then in that screen:</p>
+<ol class="steps">
+<li><b>Add the button.</b> In <b>Class Defaults</b>, press <b>+</b> next to <b>Menu Actions</b> and type a name, for example <code>Credits</code>. The order of the rows is the order of the buttons.</li>
+<li><b>Give it a text.</b> Press <b>+</b> next to <b>Action Labels</b>, type the same name <code>Credits</code> on the left and the text for the player on the right.</li>
+<li><b>Say what it does.</b> On the left, in <b>My Blueprint</b>, move the mouse over <b>Functions</b>, press <b>Override</b> and choose <b>Execute Main Menu Action</b> (for the pause menu, <b>Execute Pause Action</b>). <span class="pill chk">to do</span></li>
+<li><b>Separate your button from the others.</b> Drag from <b>Action</b> to a <b>Switch on Name</b> node and add <code>Credits</code> to it. Connect your own nodes to the <code>Credits</code> output. Connect the call to the parent to the <b>Default</b> output: right-click the entry node of the function and choose <b>Add Call to Parent Function</b>. Pass <b>Action</b> into it. <span class="pill chk">to do</span>
+<span class="result">The new button does its own thing, and the others work as before. Without the call to the parent, the other buttons stop responding.</span></li>
+</ol>
 
 <h2 id="update-ini">Your settings in DefaultGame.ini</h2>
 <p>The settings of the plugins are stored in <code>Config/DefaultGame.ini</code> of your project. Only the settings that you or the plugin changed are written there. Everything else keeps the default value of the plugin, so a new default arrives with an update.</p>
@@ -1502,6 +1681,34 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <p>That's the check before Play. Open the Output Log: each error line names the setting, the asset or the map to fix. Fix them, and Play starts. Right after installation the log names New Game Start Level: until you choose your own first map, this setting points to a map of the Demo. Choose the map in <b>Core &gt; Levels &gt; New Game Start Level ID</b>.</p></details>
 <details class="issue"><summary>My changes to a plugin table disappeared after an update</summary>
 <p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and change the copy. See <a href="#update">Updates and your own copies</a>.</p></details>
+<details class="issue" id="trouble-saved-inside"><summary>The log says "was saved inside the plugin AlfBerht's Stuff"</summary>
+<p>The Output Log has the warning <code>… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> You saved an asset of the plugin itself, not your own. Everything works in the game, but an update of the plugin removes this change.</p>
+<p>Put the asset back: close the project and replace this file in <code>Plugins</code> with the same file from the downloaded archive. Then make the change on your side: for an item create <a href="#save-item">your own child</a>, and for tables, screens and the rest use <a href="#update-copy">Copy to Project</a>.</p></details>
+<details class="issue" id="trouble-package"><summary>How to package the game when the project is Blueprint-only</summary>
+<p>In the editor the plugins work in any project, with C++ or without it. The difference appears only when you package the game. The plugins are written in C++, and the engine builds them together with the game. For that it needs Visual Studio and some code in the project. A Blueprint-only project has no code, so you create one empty class. There is no programming to do. A project with C++ already has code, so it doesn't need the empty class.</p>
+<ol>
+<li id="pk-copy"><b>Make a temporary copy of the project.</b> Close the editor and copy the whole project folder. Add the code only to the copy: your main project stays Blueprint-only.</li>
+<li id="pk-vs"><b>Install Visual Studio 2022.</b> Epic recommends version 17.10 for 5.5 and 17.14 for 5.6 and 5.7. 5.8 needs 17.14 or later. In the installer, tick:
+<ul>
+<li><b>Desktop development with C++</b>;</li>
+<li><b>Game development with C++</b>;</li>
+<li><b>.NET desktop development</b>.</li>
+</ul>
+The full list of components is <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine">in the Epic documentation</a>.</li>
+<li id="pk-class"><b>Create an empty class.</b>
+<ol>
+<li>Open the copy of the project.</li>
+<li>In the editor menu choose <b>Tools &gt; New C++ Class</b>.</li>
+<li>Choose <b>None</b> and press <b>Next</b>.</li>
+<li>The name can be anything, for example <code>PackagingHelper</code>. Press <b>Create Class</b> and wait until it's done.</li>
+</ol>
+<span class="result">There is a <code>Source</code> folder next to the <code>.uproject</code> file. Visual Studio may open by itself, and you can close it.</span></li>
+<li id="pk-rebuild"><b>Open the copy again.</b> Close the editor and open the <code>.uproject</code> of the copy. If the engine offers to build the modules of the project, agree.
+<span class="result">The project opens as before. <span class="pill chk">to do</span></span></li>
+<li id="pk-package"><b>Package the game.</b> In the toolbar choose <b>Platforms &gt; Windows &gt; Package Project</b> and pick a folder for the finished game.
+<span class="result">The folder has the <code>.exe</code> of your game. Run it and go through <a href="#install-test">Check it</a> once more. <span class="pill chk">to do</span></span></li>
+</ol>
+<p>Done with the copy? Delete it, and make a new one for the next build. Don't want to copy the project every time? Create the empty class right in your own project: the Blueprints keep working as before.</p></details>
 
 <h2 id="trouble-core">Core</h2>
 <details class="issue"><summary>The project doesn't open: the plugin AlfBerhtsStuffCore is not found</summary>
@@ -1517,6 +1724,9 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <p>The plugin doesn't know yet where your gameplay maps are. Add the path to their folder in <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>.</p></details>
 <details class="issue"><summary>The list of maps is empty: "No gameplay maps found"</summary>
 <p>On Rebuild or Play the Output Log says <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> The folder in <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b> has no maps. Most often it's a typo in the path, for example <code>/Game/ThirdPerson/Map</code> instead of <code>/Game/ThirdPerson/Maps</code>. Choose the folder with the <b>…</b> button and press <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
+<details class="issue" id="trouble-font"><summary>The menus show boxes instead of letters</summary>
+<p>The Output Log says <code>LogSlate: Last resort fallback font was requested.</code> and names the font <code>Font_AlfBerht_Core_AryaBold</code> and the letter it doesn't have. The plugin font has Latin letters but, for example, no Cyrillic. You usually notice it in a save slot, when the name of a map uses other letters.</p>
+<p>Open <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>, type the <b>Display Name</b> in Latin letters and save the table.</p></details>
 
 <h2 id="trouble-save">Save System</h2>
 <details class="issue"><summary>After loading, the character isn't where the save was made</summary>
