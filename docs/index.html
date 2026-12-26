@@ -149,7 +149,7 @@
 <tr><td>Core &gt; Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
 <tr><td>Core &gt; Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
 <tr><td>Core &gt; Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
-<tr><td>Core &gt; Levels</td><td>New Game Start Level</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
+<tr><td>Core &gt; Levels</td><td>New Game Start Level ID</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
 <tr><td>Menu System &gt; Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
 <tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
 </tbody></table></div>
@@ -225,16 +225,26 @@
 
 <h2 id="install-maps" data-num="III">Tell the plugins about your maps</h2>
 <ol class="steps">
-<li id="st-roots"><b>Gameplay maps.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: add the path to the folder with your own gameplay maps. <span data-if="view=tp">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=fp">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span> Subfolders are included. Don't put the main menu map there.
+<li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=fp">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span> Subfolders are included. Don't put the main menu map there.
+<span class="result">The path matches the folder in the Content Browser exactly. Even one missing letter, for example <code>Map</code> instead of <code>Maps</code>, and the plugin won't find the maps.</span>
 <details class="simply"><summary>If you put it simply</summary><p>The plugins work only with "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps<span data-if="edition=full">, levels of the Demo</span>.</p></details></li>
-<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>The main menu map.</b> An important step: the game starts on this map. It's already in the plugin, in the folder <span data-if="edition=lite"><code>/AlfBerhtsStuffSaveSystem/Core/Maps</code></span><span data-if="edition=full"><code>/AlfBerhtsStuffCore/Maps</code></span>.
+<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>The main menu map.</b> The plugin has a ready map, <code>L_AlfBerht_Core_MainMenu</code>. Your game will start on it.
+<ol>
+<li>In the same Project Settings window open <b>Project &gt; Maps &amp; Modes</b>.</li>
+<li>In <b>Game Default Map</b> choose <code>L_AlfBerht_Core_MainMenu</code>.</li>
+<li>Press the folder icon with a magnifier (Browse) next to this setting. The Content Browser shows where the map is.</li>
+<li>Double-click the map to open it.</li>
+</ol>
+<span class="result"><code>L_AlfBerht_Core_MainMenu</code> is open in the editor. It's empty, as it should be: the menu appears when the game runs.</span></li>
+<li id="st-registry"><b>Find your maps.</b> In the editor menu choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. The plugin finds the maps in the folder from step 1.
+<div data-if="save=yes+menu=yes">
+<p>You'll see an error notification now, and that's fine. Open <b>Window &gt; Output Log</b> and look at the error there:</p>
 <ul>
-<li><b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: choose <code>L_AlfBerht_Core_MainMenu</code>. If the map isn't in the list, turn on <b>Show Plugin Content</b> in the list settings (the gear).</li>
-<li>To have the editor open this map on every start, set it as the <b>Editor Startup Map</b> too (optional).</li>
-</ul></li>
-<li id="st-registry"><b>Find your maps.</b> Choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. The plugin finds your gameplay maps, and you can choose them in the settings.
-<span class="result"><code>/Game/AlfBerhtsStuff/Generated/DT_AlfBerht_Core_LevelRegistry</code> now has a row for each of your gameplay maps.</span><span class="result" data-if="save=yes+menu=yes">An error notification and New Game Start Level in the Output Log are expected here: the next step sets it.</span></li>
-<li id="st-start" data-if="save=yes+menu=yes"><b>The first map of the game.</b> <b>Core &gt; Levels &gt; New Game Start Level</b>: pick the map New Game starts on.</li>
+<li><code>New Game Start Level is not a gameplay map of this project.</code> All good: the maps are found, and you only have to choose the first one. Go on to the next step.</li>
+<li><code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> The folder from step 1 has no maps. Check the path, fix it and choose Rebuild again.</li>
+</ul>
+</div><div data-if="save=no,menu=no"><span class="result">The notification says <b>The registries of AlfBerht's Stuff are up to date.</b></span></div></li>
+<li id="st-start" data-if="save=yes+menu=yes"><b>The first map of the game.</b> Go back to <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group, set <b>New Game Start Level ID</b> to the map that opens when the player presses New Game.</li>
 <li id="st-firstplay" data-if="save=yes+menu=yes"><b>Rebuild again.</b> Choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b> once more. Don't press Play yet: first set up the input and the controller in the next chapters.
 <span class="result">The notification says <b>The registries of AlfBerht's Stuff are up to date.</b> Your map settings are fine.</span></li>
 <li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map, for example <code>ThirdPersonMap</code>. To give a map a nice name:
@@ -250,28 +260,46 @@
 
 <h2 id="install-input" data-num="IV">Input</h2>
 <ol class="steps">
-<li id="st-imc"><b>Your Mapping Contexts.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: add the Mapping Contexts of your game<span> (in the template, <code>IMC_Default</code> and, if there is one, <code>IMC_MouseLook</code>)</span>. If your gamepad keys live in separate contexts, add those to <b>Gameplay Gamepad Mapping Contexts</b>.
+<li id="st-imc"><b>Your Mapping Contexts.</b> A Mapping Context is an asset that says which key does what in your game: walking, jumping, the camera. Its name usually starts with <code>IMC_</code>. The plugin needs to know your contexts to switch them off while a menu is open.
+<ol>
+<li>Open <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> and expand the <b>Input</b> group.</li>
+<li>In <b>Gameplay Mapping Contexts</b> press <b>+</b> and choose <code>IMC_Default</code> in the new row: it's the context of the template.<span data-if="engine=5.6|5.7|5.8"> If the project has <code>IMC_MouseLook</code> too, add it as a second row.</span> If your game uses the template as it is, there is nothing else to add.</li>
+<li>In a game of your own, add all its contexts, one per row. To find them, open the Blueprints of your character and Player Controller and see what the <b>Add Mapping Context</b> nodes have selected. Don't change or delete the nodes themselves.</li>
+<li>Don't add contexts with <code>AlfBerht</code> in the name: the plugin turns those on itself.</li>
+<li>If your gamepad keys live in separate contexts, add those to <b>Gameplay Gamepad Mapping Contexts</b>. The template doesn't need this. This list doesn't affect the keys and key hints of the menus: they have gamepad contexts of their own, already set up.</li>
+</ol>
 <details class="simply"><summary>Why the plugin wants to know them</summary><p>When a menu opens, the game must stop hearing its keys, and when the menu closes it must hear them again. The plugin does this itself, so it needs to know which contexts are yours.<span data-if="menu=yes"> The Key Bindings screen also reads the keys of your actions from them.</span></p></details></li>
-<li id="st-addmc"><b>Your own Add Mapping Context.</b> Templates add their context themselves, with an <b>Add Mapping Context</b> node in the character or the controller. The plugin adds the contexts of the list itself.</li>
 <li id="st-keytable" data-if="menu=yes"><b>Your actions on the Key Bindings screen.</b> Create a DataTable with the row structure <code>KeyBindingEntry</code> (or duplicate <code>DT_AlfBerht_Example_KeyBindings</code> from the Demo and change it). One row per action: the Input Action, the name the player sees, a category and how its key works. Set it in <b>Core &gt; Input &gt; Key Bindings Table</b>. See <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">The player can rebind an action only if its Input Action has <b>Player Mappable Key Settings</b>. Without them the row is shown locked.</span></li>
 </ol>
 
 <h2 id="install-controller" data-num="V">Player Controller and Pawn</h2>
 <ol class="steps">
-<li id="st-pc"><b>Controller components.</b> Open the Player Controller of your gameplay maps<span data-if="code=cpp"> (your C++ controller needs a Blueprint child for this step)</span> and add these components:
+<li id="st-pc"><b>Player Controller.</b> It runs the menu keys<span data-if="save=yes+menu=yes"> and the pause menu</span>.
+<ol>
+<li>If your game has no Player Controller of its own, create one: in the Content Browser press <b>Add &gt; Blueprint Class &gt; Player Controller</b> and name it, for example, <code>BP_MyPlayerController</code>.<span data-if="code=cpp"> If your controller is written in C++, create a Blueprint child of it.</span></li>
+<li>Open it. In the <b>Components</b> panel press <b>Add</b> and add:
 <ul>
 <li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: menu keys<span data-if="save=yes+menu=yes">, pause, the main menu screen</span>;</li>
 <li data-if="edition=full"><code>AlfBerht Core Action State</code>: Press, Hold and Charge of your actions;</li>
 <li data-if="save=yes"><code>BP_AlfBerht_Save_FeedbackComponent</code>: save notices;</li>
 <li data-if="travel=yes"><code>AlfBerht Travel Interaction</code>: Interact at Teleports and Transitions;</li>
 <li data-if="menu=yes"><code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>: settings applied to the game.</li>
-</ul>
+</ul></li>
+<li>Press <b>Compile</b> and <b>Save</b>.</li>
+</ol>
 <span data-if="menu=yes">Or the short way: set the parent class of your controller to <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. It already has the components of Core and of the Menu System<span data-if="save=yes">, so add <code>BP_AlfBerht_Save_FeedbackComponent</code> by hand</span><span data-if="travel=yes"><span data-if="save=yes"> and</span><span data-if="save=no">, so add by hand</span> <code>AlfBerht Travel Interaction</code></span>.</span>
 <span class="result">These components are not checked before Play. If one is missing, what it does won't work, and for most of them the Output Log says so while you play.</span></li>
-<li id="st-pawn" data-if="save=yes"><b>Pawn component.</b> Add <code>AlfBerht Save Player Persistence</code> to your character<span data-if="view=tp"> (<code>BP_ThirdPersonCharacter</code> in the template)</span><span data-if="view=fp"> (<code>BP_FirstPersonCharacter</code> in the template)</span>. Now the save remembers where the player stands and where they look.</li>
+<li id="st-pawn" data-if="save=yes"><b>Character.</b> Open the Blueprint of your character<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonCharacter</code>)</span>. In the <b>Components</b> panel press <b>Add</b> and add <code>AlfBerht Save Player Persistence</code>. Press <b>Compile</b> and <b>Save</b>.
+<span class="result">Saves now remember where the player stands and looks.</span></li>
 <li id="st-playerdata" data-if="save=yes"><b>Player data (optional).</b> To save health, inventory and the like, add the interface <code>AlfBerht Save Player Data Provider</code> to the character and fill its two functions. See <a href="#save-playerdata">Player data</a>.</li>
-<li id="st-gamemode"><b>Game Mode.</b> In the Game Mode of your gameplay maps (World Settings of the map or Maps &amp; Modes), set <b>Player Controller Class</b> to the controller from the step above and <b>Default Pawn Class</b> to your character.</li>
+<li id="st-gamemode"><b>Game Mode.</b> This is where the game learns about your controller.
+<ol>
+<li>Open the Game Mode of your game<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonGameMode</code>)</span>.</li>
+<li>In <b>Class Defaults</b> set <b>Player Controller Class</b> to the controller from step 1.</li>
+<li>Check that <b>Default Pawn Class</b> is your character.</li>
+<li>Press <b>Compile</b> and <b>Save</b>.</li>
+</ol></li>
 </ol>
 
 <h2 id="install-camera" data-if="menu=yes" data-num="VI">Camera and sound</h2>
@@ -296,15 +324,29 @@
 
 <h2 id="install-test">Check it</h2>
 <ol class="steps">
-<li id="st-test" data-if="save=yes"><b>The whole loop.</b> Open <code>L_AlfBerht_Core_MainMenu</code> and press Play.
-<span class="result">Main menu → New Game →<span data-if="edition=full"> fade →</span> your map. <kbd>Esc</kbd> opens the pause menu. Save → a new slot. Back to the main menu → Continue brings you back to the same spot.</span></li>
-<li id="st-test-menu" data-if="save=no,menu=yes"><b>The whole loop.</b> Open <code>L_AlfBerht_Core_MainMenu</code> and press Play.
-<span class="result">Main menu → New Game → fade → your map. <kbd>Esc</kbd> opens the pause menu. There is no Continue, Save or Load in the menus: they come with the Save System.</span></li>
+<li id="st-test" data-if="save=yes"><b>Press Play and check everything in order.</b>
+<ol>
+<li>Open the map <code>L_AlfBerht_Core_MainMenu</code> if it isn't open yet, and press <b>Play</b>. The main menu appears.</li>
+<li>Choose <b>New Game</b>. <span data-if="edition=full">After a fade your map opens</span><span data-if="edition=lite">Your map opens</span>, the character walks and the camera turns.</li>
+<li>Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
+<li>Choose <b>Save</b> and save to a new slot. A save notice appears.</li>
+<li>If you have a gamepad, connect it and press any button on it while the pause menu is open. The key hints in the menu change to gamepad buttons. Connecting it alone doesn't change them.</li>
+<li>Close the pause menu. The character walks again. Move to another place.</li>
+<li>Press <kbd>Esc</kbd> again and go back to the main menu.</li>
+<li>Choose <b>Continue</b>. The character stands where you saved.</li>
+</ol></li>
+<li id="st-test-menu" data-if="save=no,menu=yes"><b>Press Play and check everything in order.</b>
+<ol>
+<li>Open the map <code>L_AlfBerht_Core_MainMenu</code> if it isn't open yet, and press <b>Play</b>. The main menu appears.</li>
+<li>Choose <b>New Game</b>. After a fade your map opens, the character walks and the camera turns.</li>
+<li>Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
+<li>If you have a gamepad, connect it and press any button on it while the pause menu is open. The key hints in the menu change to gamepad buttons. Connecting it alone doesn't change them.</li>
+<li>Close the pause menu. The character walks again.</li>
+<li>The menu has no Continue, Save or Load: they come with the Save System.</li>
+</ol></li>
 <li id="st-test-travel" data-if="save=no,menu=no"><b>Your map.</b> Open a gameplay map and press Play.
 <span class="result">The game starts as it did before, and the Output Log has no errors of AlfBerht's Stuff. The plugins bring no main menu and no pause menu here: those come with the Save System or the Menu System.</span></li>
-<li id="st-test-input"><b>Controls in menus.</b> Check that the game doesn't hear its keys while a menu is open.
-<span class="result">Open <span data-if="save=yes+menu=yes">the pause menu</span><span data-if="save=no,menu=no">a menu of the plugins, for example the teleport menu,</span> and move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</span></li>
-<li id="st-travel" data-if="travel=yes"><b>Travel.</b> Place <code>BP_AlfBerht_Travel_Teleport</code> on two maps, or two <code>BP_AlfBerht_Travel_Transition</code> actors pointing at each other, and save the maps. See <a href="#travel-setup">Travel System: setup</a>.</li>
+<li id="st-travel" data-if="travel=yes"><b>Travel.</b> Place <code>BP_AlfBerht_Travel_Teleport</code> on two maps, or two <code>BP_AlfBerht_Travel_Transition</code> actors pointing at each other, and save the maps. See <a href="#travel-setup">Travel System: setup</a>.<span data-if="save=no,menu=no"> Then press Play, open the teleport menu, move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</span></li>
 </ol>
 
 <h2 id="install-more" data-if="edition=full">Adding another system later</h2>
@@ -382,7 +424,7 @@
 <thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="3">Levels</td></tr>
-<tr id="core-startlevel"><td>New Game Start Level</td><td>The map New Game starts on, picked from the list of gameplay maps. A map gets into the list once it has a LevelID: press Play once or rebuild the registries. The plugin comes with a map of the Demo here, so choose your own: without it Play doesn't start. Not used in a project without a main menu.</td><td class="def">A map of the Demo</td></tr>
+<tr id="core-startlevel"><td>New Game Start Level ID</td><td>The map New Game starts on, picked from the list of gameplay maps. A map gets into the list once it has a LevelID: press Play once or rebuild the registries. The plugin comes with a map of the Demo here, so choose your own: without it Play doesn't start. Not used in a project without a main menu.</td><td class="def">A map of the Demo</td></tr>
 <tr id="core-mainmenulevel"><td>Main Menu Level</td><td>The main menu map, opened by Return to Main Menu. Empty: <code>L_AlfBerht_Core_MainMenu</code>, an empty map that opens the main menu screen (see Screens below). Set your own map here if you want a main menu with a scene behind it. It must stay outside the Gameplay Maps Root Paths: the main menu has nothing to save.</td><td class="def">Empty</td></tr>
 <tr><td>Main Menu Player Controller Class</td><td>The controller of the main menu map. It must have <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Empty: the controller of the Menu System when it's in the project, otherwise <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Empty</td></tr>
 <tr><td>Gameplay Maps Root Paths</td><td>Folders with your gameplay maps, subfolders included. Only these maps are saved, get a LevelID and appear in the registries. Set it in every project.</td><td class="def">Empty</td></tr>
@@ -1231,7 +1273,7 @@
 <tr><td>Loading Screen Data asset: Preview</td><td>Shows the loading screen as in the game, with a choice of resolution.</td></tr>
 <tr><td>Default Preview Camera: Capture Default Preview Frame</td><td>Takes the default frame of the settings preview.</td></tr>
 <tr><td>Background asset: Update Video Picture</td><td>Saves the first frame of the video again after you replaced the MP4 file.</td></tr>
-<tr><td>Level lists</td><td>New Game Start Level, the Level of the tables and the Targets of Transitions are picked from lists, not typed.</td></tr>
+<tr><td>Level lists</td><td>New Game Start Level ID, the Level of the tables and the Targets of Transitions are picked from lists, not typed.</td></tr>
 <tr><td>Arrival point</td><td>The diamond of a Teleport or a Transition is dragged with the mouse to set where the player looks on arrival.</td></tr>
 <tr><td>Editor icons</td><td>Teleports, Transitions and Checkpoints show their own icons in the viewport.</td></tr>
 </tbody></table></div>
@@ -1320,7 +1362,7 @@
 <p>The Demo is a set of examples, and no system depends on it. Take it out of your settings before you ship the game:</p>
 <ol>
 <li><b>Core &gt; Levels &gt; Gameplay Maps Root Paths:</b> delete <code>/AlfBerhtsStuffDemo/Maps</code> and keep only the folders of your own maps.</li>
-<li><b>Core &gt; Levels &gt; New Game Start Level:</b> choose your own first map.</li>
+<li><b>Core &gt; Levels &gt; New Game Start Level ID:</b> choose your own first map.</li>
 <li><b>Core &gt; Levels &gt; Level Info Table</b> and <b>Menu System &gt; Music &gt; Level Music Table:</b> open your copies and delete the rows with Demo maps.</li>
 <li><b>Core &gt; Input &gt; Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts:</b> delete every <code>IMC_AlfBerht_Example_*</code> and keep your own.</li>
 <li><b>Core &gt; Input &gt; Key Bindings Table:</b> set your own table. If you have none, clear the setting.</li>
@@ -1404,7 +1446,7 @@
 <details class="issue"><summary>The project doesn't build or open after adding a system</summary>
 <p>Check two things. There is only one <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. And <code>VersionName</code> in the <code>.uplugin</code> files of Core and every system is the same. If it isn't, update everything to one version. <span class="pill chk">to do</span></p></details>
 <details class="issue"><summary>Play doesn't start: "The configuration of AlfBerht's Stuff is invalid"</summary>
-<p>That's the check before Play. Open the Output Log: each error line names the setting, the asset or the map to fix. Fix them, and Play starts. Right after installation the log names New Game Start Level: until you choose your own first map, this setting points to a map of the Demo. Choose the map in <b>Core &gt; Levels &gt; New Game Start Level</b>.</p></details>
+<p>That's the check before Play. Open the Output Log: each error line names the setting, the asset or the map to fix. Fix them, and Play starts. Right after installation the log names New Game Start Level: until you choose your own first map, this setting points to a map of the Demo. Choose the map in <b>Core &gt; Levels &gt; New Game Start Level ID</b>.</p></details>
 <details class="issue"><summary>My changes to a plugin table disappeared after an update</summary>
 <p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and change the copy. See <a href="#update">Updates and your own copies</a>.</p></details>
 
@@ -1414,9 +1456,14 @@
 <details class="issue"><summary>The menus ignore the keys, or the pause menu doesn't open</summary>
 <p>Your Player Controller probably has no <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Add it, and check that the Game Mode of this map uses this very controller.</p></details>
 <details class="issue"><summary>The character moves or the camera turns while a menu is open</summary>
-<p>The plugin switches off only the contexts it knows. Add all your contexts to <b>Gameplay Mapping Contexts</b> (and the gamepad ones to <b>Gameplay Gamepad Mapping Contexts</b>), and check that your character or controller doesn't add a context itself with Add Mapping Context.</p></details>
+<p>The plugin switches off only the contexts it knows. Add all your contexts to <b>Gameplay Mapping Contexts</b> (and the gamepad ones to <b>Gameplay Gamepad Mapping Contexts</b>). Check the Add Mapping Context node in your character and controller: every context it adds must be in these lists.</p></details>
+<details class="issue"><summary>The gamepad is connected, but the menus show keyboard keys</summary>
+<p>The menus show the device that was used last. Click the game window, then press any gamepad button or push a stick: <code>LogAlfBerhtCore: Input device: Gamepad.</code> appears in the Output Log and the hints change. Touch the mouse or the keyboard and they change back.</p>
+<p>If that line doesn't appear, check that <b>Core &gt; Input &gt; Input Devices</b> allows the gamepad. If it does, the engine gets no input from the gamepad: check whether it works in the game with no menu open.</p></details>
 <details class="issue"><summary>Play doesn't start: "Gameplay Maps Root Paths are empty"</summary>
 <p>The plugin doesn't know yet where your gameplay maps are. Add the path to their folder in <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>.</p></details>
+<details class="issue"><summary>The list of maps is empty: "No gameplay maps found"</summary>
+<p>On Rebuild or Play the Output Log says <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> The folder in <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b> has no maps. Most often it's a typo in the path, for example <code>/Game/ThirdPerson/Map</code> instead of <code>/Game/ThirdPerson/Maps</code>. Choose the folder with the <b>…</b> button and press <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
 
 <h2 id="trouble-save">Save System</h2>
 <details class="issue"><summary>After loading, the character isn't where the save was made</summary>

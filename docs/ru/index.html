@@ -149,7 +149,7 @@
 <tr><td>Core &gt; Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
 <tr><td>Core &gt; Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
 <tr><td>Core &gt; Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
-<tr><td>Core &gt; Levels</td><td>New Game Start Level</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
+<tr><td>Core &gt; Levels</td><td>New Game Start Level ID</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
 <tr><td>Menu System &gt; Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
 <tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
 </tbody></table></div>
@@ -225,16 +225,26 @@
 
 <h2 id="install-maps" data-num="III">Расскажи плагинам о своих картах</h2>
 <ol class="steps">
-<li id="st-roots"><b>Игровые карты.</b> <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>: добавь путь к папке со своими игровыми картами. <span data-if="view=tp">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=fp">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson/Maps</code>.</span> Подпапки учитываются. Карту главного меню туда не клади.
+<li id="st-roots"><b>Игровые карты.</b> Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> найди <b>Gameplay Maps Root Paths</b>, нажми <b>+</b>, потом <b>…</b> и выбери папку со своими игровыми картами. <span data-if="view=tp">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=fp">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson/Maps</code>.</span> Подпапки учитываются. Карту главного меню туда не клади.
+<span class="result">Путь точно совпадает с папкой в Content Browser. Даже одна пропущенная буква, например <code>Map</code> вместо <code>Maps</code>, и плагин не найдёт карты.</span>
 <details class="simply"><summary>Если совсем просто</summary><p>Плагины работают только с «настоящими» игровыми картами. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт<span data-if="edition=full">, уровней Demo</span>.</p></details></li>
-<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Карта главного меню.</b> Важный шаг: с этой карты начинается игра. Она уже есть в плагине, в папке <span data-if="edition=lite"><code>/AlfBerhtsStuffSaveSystem/Core/Maps</code></span><span data-if="edition=full"><code>/AlfBerhtsStuffCore/Maps</code></span>.
+<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Карта главного меню.</b> В плагине есть готовая карта <code>L_AlfBerht_Core_MainMenu</code>. С неё будет начинаться игра.
+<ol>
+<li>В том же окне Project Settings открой <b>Project &gt; Maps &amp; Modes</b>.</li>
+<li>В <b>Game Default Map</b> выбери <code>L_AlfBerht_Core_MainMenu</code>.</li>
+<li>Рядом с этой настройкой нажми на значок папки с лупой (Browse). Content Browser покажет, где лежит карта.</li>
+<li>Открой карту двойным щелчком.</li>
+</ol>
+<span class="result">В редакторе открыта <code>L_AlfBerht_Core_MainMenu</code>. Она пустая, так и должно быть: меню появится во время игры.</span></li>
+<li id="st-registry"><b>Найди свои карты.</b> В меню редактора выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Плагин найдёт карты в папке из шага 1.
+<div data-if="save=yes+menu=yes">
+<p>Сейчас появится уведомление об ошибке, и это нормально. Открой <b>Window &gt; Output Log</b> и посмотри, какая ошибка там:</p>
 <ul>
-<li><b>Project Settings &gt; Maps &amp; Modes &gt; Game Default Map</b>: выбери <code>L_AlfBerht_Core_MainMenu</code>. Если карты нет в списке, включи в настройках списка (шестерёнка) <b>Show Plugin Content</b>.</li>
-<li>Чтобы редактор сам открывал эту карту при запуске, поставь её и в <b>Editor Startup Map</b> (по желанию).</li>
-</ul></li>
-<li id="st-registry"><b>Найди свои карты.</b> Выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Плагин найдёт твои игровые карты, и их можно будет выбирать в настройках.
-<span class="result">В <code>/Game/AlfBerhtsStuff/Generated/DT_AlfBerht_Core_LevelRegistry</code> появилась строка для каждой твоей игровой карты.</span><span class="result" data-if="save=yes+menu=yes">Уведомление об ошибке и New Game Start Level в Output Log здесь ожидаемы: эту настройку задаёт следующий шаг.</span></li>
-<li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта игры.</b> <b>Core &gt; Levels &gt; New Game Start Level</b>: выбери карту, с которой начинается New Game.</li>
+<li><code>New Game Start Level is not a gameplay map of this project.</code> Всё правильно: карты найдены, осталось выбрать первую. Переходи к следующему шагу.</li>
+<li><code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> В папке из шага 1 нет карт. Проверь путь, исправь его и выбери Rebuild ещё раз.</li>
+</ul>
+</div><div data-if="save=no,menu=no"><span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b></span></div></li>
+<li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта игры.</b> Вернись в <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> выбери в <b>New Game Start Level ID</b> карту, которая откроется, когда игрок нажмёт New Game.</li>
 <li id="st-firstplay" data-if="save=yes+menu=yes"><b>Rebuild ещё раз.</b> Снова выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Play пока не нажимай: сначала настрой ввод и контроллер в следующих разделах.
 <span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b> Настройки карт в порядке.</span></li>
 <li id="st-levelinfo"><b>Имена карт (по желанию).</b> Без этого шага игрок видит имя файла карты, например <code>ThirdPersonMap</code>. Чтобы дать карте красивое имя:
@@ -250,28 +260,46 @@
 
 <h2 id="install-input" data-num="IV">Ввод</h2>
 <ol class="steps">
-<li id="st-imc"><b>Твои Mapping Contexts.</b> <b>Core &gt; Input &gt; Gameplay Mapping Contexts</b>: добавь Mapping Contexts своей игры<span> (в шаблоне это <code>IMC_Default</code> и, если есть, <code>IMC_MouseLook</code>)</span>. Если клавиши геймпада у тебя в отдельных контекстах, добавь их в <b>Gameplay Gamepad Mapping Contexts</b>.
+<li id="st-imc"><b>Твои Mapping Contexts.</b> Mapping Context — это ассет, где записано, какая клавиша что делает в твоей игре: ходьба, прыжок, камера. Его имя обычно начинается с <code>IMC_</code>. Плагину нужно знать твои контексты, чтобы выключать их, пока открыто меню.
+<ol>
+<li>Открой <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> и раскрой группу <b>Input</b>.</li>
+<li>В <b>Gameplay Mapping Contexts</b> нажми <b>+</b> и в новой строке выбери <code>IMC_Default</code>: это контекст шаблона.<span data-if="engine=5.6|5.7|5.8"> Если в проекте есть и <code>IMC_MouseLook</code>, добавь его второй строкой.</span> Если управление у тебя из шаблона, больше ничего добавлять не нужно.</li>
+<li>В своей игре добавь все её контексты, каждый отдельной строкой. Найти их можно так: открой Blueprint персонажа и Player Controller и посмотри, что выбрано в нодах <b>Add Mapping Context</b>. Сами ноды не меняй и не удаляй.</li>
+<li>Контексты с <code>AlfBerht</code> в имени не добавляй: плагин включает их сам.</li>
+<li>Если клавиши геймпада у тебя в отдельных контекстах, добавь их в <b>Gameplay Gamepad Mapping Contexts</b>. В шаблоне этого делать не нужно. На клавиши и подсказки самих меню этот список не влияет: у меню свои контексты геймпада, они уже настроены.</li>
+</ol>
 <details class="simply"><summary>Зачем плагину их знать</summary><p>Когда открывается меню, игра должна перестать слышать свои клавиши, а когда меню закрывается — снова их слышать. Плагин делает это сам, поэтому ему нужно знать, какие контексты твои.<span data-if="menu=yes"> Экран Key Bindings тоже читает из них клавиши твоих действий.</span></p></details></li>
-<li id="st-addmc"><b>Свой Add Mapping Context.</b> Шаблоны добавляют свой контекст сами — нодой <b>Add Mapping Context</b> в персонаже или контроллере. Контексты из списка плагин добавляет сам.</li>
 <li id="st-keytable" data-if="menu=yes"><b>Твои действия на экране Key Bindings.</b> Создай DataTable со структурой строк <code>KeyBindingEntry</code> (или продублируй <code>DT_AlfBerht_Example_KeyBindings</code> из Demo и поменяй). Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажи таблицу в <b>Core &gt; Input &gt; Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Без них строка показана закрытой.</span></li>
 </ol>
 
 <h2 id="install-controller" data-num="V">Player Controller и Pawn</h2>
 <ol class="steps">
-<li id="st-pc"><b>Компоненты контроллера.</b> Открой Player Controller своих игровых карт<span data-if="code=cpp"> (для этого шага твоему C++ контроллеру нужен Blueprint-наследник)</span> и добавь компоненты:
+<li id="st-pc"><b>Player Controller.</b> На нём держатся клавиши меню<span data-if="save=yes+menu=yes"> и пауза</span>.
+<ol>
+<li>Если у твоей игры нет своего Player Controller, создай его: в Content Browser нажми <b>Add &gt; Blueprint Class &gt; Player Controller</b> и назови, например, <code>BP_MyPlayerController</code>.<span data-if="code=cpp"> Если контроллер написан на C++, создай его Blueprint-наследника.</span></li>
+<li>Открой его. На панели <b>Components</b> нажми <b>Add</b> и добавь:
 <ul>
 <li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: клавиши меню<span data-if="save=yes+menu=yes">, пауза, экран главного меню</span>;</li>
 <li data-if="edition=full"><code>AlfBerht Core Action State</code>: Press, Hold и Charge твоих действий;</li>
 <li data-if="save=yes"><code>BP_AlfBerht_Save_FeedbackComponent</code>: уведомления о сохранении;</li>
 <li data-if="travel=yes"><code>AlfBerht Travel Interaction</code>: Interact у телепортов и переходов;</li>
 <li data-if="menu=yes"><code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code>BP_AlfBerht_Menu_GameSettingsComponent</code>: настройки, применённые к игре.</li>
-</ul>
+</ul></li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ol>
 <span data-if="menu=yes">Или короткий путь: поставь родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавь <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавь</span> <code>AlfBerht Travel Interaction</code></span>.</span>
 <span class="result">Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</span></li>
-<li id="st-pawn" data-if="save=yes"><b>Компонент персонажа.</b> Добавь <code>AlfBerht Save Player Persistence</code> своему персонажу<span data-if="view=tp"> (в шаблоне — <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне — <code>BP_FirstPersonCharacter</code>)</span>. Теперь сохранение помнит, где стоит игрок и куда смотрит.</li>
+<li id="st-pawn" data-if="save=yes"><b>Персонаж.</b> Открой Blueprint своего персонажа<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonCharacter</code>)</span>. На панели <b>Components</b> нажми <b>Add</b> и добавь <code>AlfBerht Save Player Persistence</code>. Нажми <b>Compile</b> и <b>Save</b>.
+<span class="result">Теперь сохранение помнит, где стоит игрок и куда смотрит.</span></li>
 <li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Чтобы сохранять здоровье, инвентарь и прочее, добавь персонажу интерфейс <code>AlfBerht Save Player Data Provider</code> и заполни две его функции. Подробнее — <a href="#save-playerdata">Данные игрока</a>.</li>
-<li id="st-gamemode"><b>Game Mode.</b> В Game Mode игровых карт (World Settings карты или Maps &amp; Modes) поставь <b>Player Controller Class</b> — контроллер из шага выше, <b>Default Pawn Class</b> — своего персонажа.</li>
+<li id="st-gamemode"><b>Game Mode.</b> Здесь игра узнаёт о твоём контроллере.
+<ol>
+<li>Открой Game Mode своей игры<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonGameMode</code>)</span>.</li>
+<li>В <b>Class Defaults</b> поставь <b>Player Controller Class</b>: контроллер из шага 1.</li>
+<li>Проверь, что в <b>Default Pawn Class</b> стоит твой персонаж.</li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ol></li>
 </ol>
 
 <h2 id="install-camera" data-if="menu=yes" data-num="VI">Камера и звук</h2>
@@ -296,15 +324,29 @@
 
 <h2 id="install-test">Проверка</h2>
 <ol class="steps">
-<li id="st-test" data-if="save=yes"><b>Весь цикл.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.
-<span class="result">Главное меню → New Game →<span data-if="edition=full"> затемнение →</span> твоя карта. <kbd>Esc</kbd> открывает паузу. Save → новый слот. Выход в главное меню → Continue возвращает на то же место.</span></li>
-<li id="st-test-menu" data-if="save=no,menu=yes"><b>Весь цикл.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.
-<span class="result">Главное меню → New Game → затемнение → твоя карта. <kbd>Esc</kbd> открывает паузу. Continue, Save и Load в меню нет: они приходят с Save System.</span></li>
+<li id="st-test" data-if="save=yes"><b>Нажми Play и проверь всё по порядку.</b>
+<ol>
+<li>Открой карту <code>L_AlfBerht_Core_MainMenu</code>, если она ещё не открыта, и нажми <b>Play</b>. Появится главное меню.</li>
+<li>Выбери <b>New Game</b>. <span data-if="edition=full">После затемнения откроется</span><span data-if="edition=lite">Откроется</span> твоя карта, персонаж ходит и камера вращается.</li>
+<li>Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
+<li>Выбери <b>Save</b> и сохранись в новый слот. Появится уведомление о сохранении.</li>
+<li>Если есть геймпад, подключи его и нажми на нём любую кнопку, пока открыта пауза. Подсказки клавиш в меню сменятся на кнопки геймпада. От одного подключения они не меняются.</li>
+<li>Закрой паузу. Персонаж снова ходит. Отойди в другое место.</li>
+<li>Снова нажми <kbd>Esc</kbd> и выйди в главное меню.</li>
+<li>Выбери <b>Continue</b>. Персонаж стоит там, где было сохранение.</li>
+</ol></li>
+<li id="st-test-menu" data-if="save=no,menu=yes"><b>Нажми Play и проверь всё по порядку.</b>
+<ol>
+<li>Открой карту <code>L_AlfBerht_Core_MainMenu</code>, если она ещё не открыта, и нажми <b>Play</b>. Появится главное меню.</li>
+<li>Выбери <b>New Game</b>. После затемнения откроется твоя карта, персонаж ходит и камера вращается.</li>
+<li>Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
+<li>Если есть геймпад, подключи его и нажми на нём любую кнопку, пока открыта пауза. Подсказки клавиш в меню сменятся на кнопки геймпада. От одного подключения они не меняются.</li>
+<li>Закрой паузу. Персонаж снова ходит.</li>
+<li>Continue, Save и Load в меню нет: они приходят с Save System.</li>
+</ol></li>
 <li id="st-test-travel" data-if="save=no,menu=no"><b>Твоя карта.</b> Открой игровую карту и нажми Play.
 <span class="result">Игра запускается как раньше, и в Output Log нет ошибок AlfBerht's Stuff. Главного меню и паузы плагины здесь не добавляют: они приходят с Save System или Menu System.</span></li>
-<li id="st-test-input"><b>Управление в меню.</b> Проверь, что игра не слышит клавиши, пока открыто меню.
-<span class="result">Открой <span data-if="save=yes+menu=yes">меню паузы</span><span data-if="save=no,menu=no">любое меню плагинов, например меню телепортов</span>, подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</span></li>
-<li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставь <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохрани карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.</li>
+<li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставь <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохрани карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.<span data-if="save=no,menu=no"> Потом нажми Play, открой меню телепортов, подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</span></li>
 </ol>
 
 <h2 id="install-more" data-if="edition=full">Добавить ещё одну систему</h2>
@@ -382,7 +424,7 @@
 <thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="3">Levels</td></tr>
-<tr id="core-startlevel"><td>New Game Start Level</td><td>Карта, с которой начинается New Game, выбирается из списка игровых карт. Карта попадает в список, когда у неё появляется LevelID: нажми Play один раз или пересобери реестры. В плагине здесь стоит карта Demo, поэтому выбери свою: без этого Play не запустится. В проекте без главного меню не используется.</td><td class="def">Карта Demo</td></tr>
+<tr id="core-startlevel"><td>New Game Start Level ID</td><td>Карта, с которой начинается New Game, выбирается из списка игровых карт. Карта попадает в список, когда у неё появляется LevelID: нажми Play один раз или пересобери реестры. В плагине здесь стоит карта Demo, поэтому выбери свою: без этого Play не запустится. В проекте без главного меню не используется.</td><td class="def">Карта Demo</td></tr>
 <tr id="core-mainmenulevel"><td>Main Menu Level</td><td>Карта главного меню, её открывает Return to Main Menu. Пусто: <code>L_AlfBerht_Core_MainMenu</code> — пустая карта, которая открывает экран главного меню (см. Screens ниже). Поставь свою карту, если хочешь главное меню со сценой позади. Она должна быть вне Gameplay Maps Root Paths: в главном меню нечего сохранять.</td><td class="def">Пусто</td></tr>
 <tr><td>Main Menu Player Controller Class</td><td>Контроллер карты главного меню. В нём должен быть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Пусто: контроллер Menu System, если она есть в проекте, иначе <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Пусто</td></tr>
 <tr><td>Gameplay Maps Root Paths</td><td>Папки с твоими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задай в каждом проекте.</td><td class="def">Пусто</td></tr>
@@ -1230,7 +1272,7 @@
 <tr><td>Ассет Loading Screen Data: Preview</td><td>Показывает экран загрузки как в игре, с выбором разрешения.</td></tr>
 <tr><td>Default Preview Camera: Capture Default Preview Frame</td><td>Снимает кадр превью настроек по умолчанию.</td></tr>
 <tr><td>Ассет Background: Update Video Picture</td><td>Заново сохраняет первый кадр видео после замены файла MP4.</td></tr>
-<tr><td>Списки карт</td><td>New Game Start Level, Level в таблицах и Target переходов выбираются из списков, а не вводятся руками.</td></tr>
+<tr><td>Списки карт</td><td>New Game Start Level ID, Level в таблицах и Target переходов выбираются из списков, а не вводятся руками.</td></tr>
 <tr><td>Точка прибытия</td><td>Ромб телепорта или перехода перетаскивается мышью — так задаётся, куда смотрит игрок по прибытии.</td></tr>
 <tr><td>Иконки в редакторе</td><td>Телепорты, переходы и чекпоинты показывают во вьюпорте свои иконки.</td></tr>
 </tbody></table></div>
@@ -1319,7 +1361,7 @@
 <p>Demo — это примеры, ни одна система от него не зависит. Убери его из настроек до выпуска игры:</p>
 <ol>
 <li><b>Core &gt; Levels &gt; Gameplay Maps Root Paths:</b> удали <code>/AlfBerhtsStuffDemo/Maps</code>, оставь только папки своих карт.</li>
-<li><b>Core &gt; Levels &gt; New Game Start Level:</b> выбери свою первую карту.</li>
+<li><b>Core &gt; Levels &gt; New Game Start Level ID:</b> выбери свою первую карту.</li>
 <li><b>Core &gt; Levels &gt; Level Info Table</b> и <b>Menu System &gt; Music &gt; Level Music Table:</b> открой свои копии и удали строки с картами Demo.</li>
 <li><b>Core &gt; Input &gt; Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts:</b> удали все <code>IMC_AlfBerht_Example_*</code>, оставь свои.</li>
 <li><b>Core &gt; Input &gt; Key Bindings Table:</b> поставь свою таблицу. Если её нет, очисти настройку.</li>
@@ -1403,7 +1445,7 @@
 <details class="issue"><summary>После новой системы проект не собирается или не открывается</summary>
 <p>Проверь две вещи. В <code>Plugins</code> только одна папка <code>AlfBerhtsStuffCore</code>. И номер <code>VersionName</code> в файлах <code>.uplugin</code> у Core и у всех систем одинаковый. Если нет, обнови всё до одной версии. <span class="pill chk">проверить</span></p></details>
 <details class="issue"><summary>Play не запускается: «The configuration of AlfBerht's Stuff is invalid»</summary>
-<p>Это проверка перед Play. Открой Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправь — и Play запустится. Сразу после установки в логе будет New Game Start Level: пока твоя первая карта не выбрана, эта настройка указывает на карту Demo. Выбери карту в <b>Core &gt; Levels &gt; New Game Start Level</b>.</p></details>
+<p>Это проверка перед Play. Открой Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправь — и Play запустится. Сразу после установки в логе будет New Game Start Level: пока твоя первая карта не выбрана, эта настройка указывает на карту Demo. Выбери карту в <b>Core &gt; Levels &gt; New Game Start Level ID</b>.</p></details>
 <details class="issue"><summary>Мои правки в таблице плагина пропали после обновления</summary>
 <p>Обновление заменяет всё внутри папок плагина. В следующий раз нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>.</p></details>
 
@@ -1413,9 +1455,14 @@
 <details class="issue"><summary>Меню не реагирует на клавиши или не открывается пауза</summary>
 <p>Скорее всего, на твоём Player Controller нет <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Добавь его и проверь, что в Game Mode этой карты стоит именно этот контроллер.</p></details>
 <details class="issue"><summary>Персонаж ходит или камера крутится, пока открыто меню</summary>
-<p>Плагин выключает только те контексты, которые знает. Добавь все свои контексты в <b>Gameplay Mapping Contexts</b> (а геймпадные — в <b>Gameplay Gamepad Mapping Contexts</b>) и проверь, что персонаж или контроллер не добавляет контекст сам нодой Add Mapping Context.</p></details>
+<p>Плагин выключает только те контексты, которые знает. Добавь все свои контексты в <b>Gameplay Mapping Contexts</b> (а геймпадные — в <b>Gameplay Gamepad Mapping Contexts</b>). Проверь ноду Add Mapping Context у персонажа и контроллера: каждый контекст, который она добавляет, должен быть в этих списках.</p></details>
+<details class="issue"><summary>Геймпад подключён, а меню показывает клавиши клавиатуры</summary>
+<p>Меню показывает то устройство, которым пользовались последним. Щёлкни по окну игры и нажми любую кнопку геймпада или отклони стик: в Output Log появится <code>LogAlfBerhtCore: Input device: Gamepad.</code>, и подсказки сменятся. Если тронуть мышь или клавиатуру, они сменятся обратно.</p>
+<p>Если этой строки нет, проверь, что <b>Core &gt; Input &gt; Input Devices</b> разрешает геймпад. Если разрешает, движок не получает нажатий от геймпада: проверь, работает ли он в игре без меню.</p></details>
 <details class="issue"><summary>Play не запускается: «Gameplay Maps Root Paths are empty»</summary>
 <p>Плагин ещё не знает, где лежат твои игровые карты. Добавь путь к их папке в <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b>.</p></details>
+<details class="issue"><summary>Список карт пустой: «No gameplay maps found»</summary>
+<p>При Rebuild или Play в Output Log будет <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> В папке из <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b> нет ни одной карты. Чаще всего в пути опечатка, например <code>/Game/ThirdPerson/Map</code> вместо <code>/Game/ThirdPerson/Maps</code>. Выбери папку кнопкой <b>…</b> и нажми <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
 
 <h2 id="trouble-save">Save System</h2>
 <details class="issue"><summary>После загрузки персонаж стоит не там, где было сохранение</summary>
