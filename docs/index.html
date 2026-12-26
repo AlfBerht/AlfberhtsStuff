@@ -220,7 +220,7 @@
 <li id="st-demo-settings"><b>Demo settings.</b> Set the values from the table in <a href="#demo-run">Play the demo</a>.</li>
 <li id="st-demo-play"><b>Play.</b> Open <code>L_AlfBerht_Core_MainMenu</code> and press Play. The keys are in <a href="#demo-keys">Demo keys</a>.
 <span class="result">Main menu → New Game → fade → the Kuro-Kiri map.</span></li>
-<li id="st-demo-switch"><b>Back to your own game.</b> The next steps change the same settings to yours. When you no longer need the Demo, <a href="#remove-demo">disable it</a>.</li>
+<li id="st-demo-switch"><b>Back to your own game.</b> The next steps change the same settings to yours. Delete the Demo rows from them: <code>/AlfBerhtsStuffDemo/Maps</code> and every <code>IMC_AlfBerht_Example</code>. When you no longer need the Demo, <a href="#remove-demo">disable it</a>.</li>
 </ol>
 
 <h2 id="install-maps" data-num="III">Tell the plugins about your maps</h2>
@@ -260,15 +260,24 @@
 
 <h2 id="install-input" data-num="IV">Input</h2>
 <ol class="steps">
-<li id="st-imc"><b>Your Mapping Contexts.</b> A Mapping Context is an asset that says which key does what in your game: walking, jumping, the camera. Its name usually starts with <code>IMC_</code>. The plugin needs to know your contexts to switch them off while a menu is open.
+<li id="st-imc"><b>The keys of your game.</b> While a menu is open, the character should stand still. For that the plugin has to know where the keys of the game are kept: walking, the camera, jumping. They live in assets called Mapping Contexts. Their names usually start with <code>IMC_</code>.
 <ol>
-<li>Open <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> and expand the <b>Input</b> group.</li>
-<li>In <b>Gameplay Mapping Contexts</b> press <b>+</b> and choose <code>IMC_Default</code> in the new row: it's the context of the template.<span data-if="engine=5.6|5.7|5.8"> If the project has <code>IMC_MouseLook</code> too, add it as a second row.</span> If your game uses the template as it is, there is nothing else to add.</li>
-<li>In a game of your own, add all its contexts, one per row. To find them, open the Blueprints of your character and Player Controller and see what the <b>Add Mapping Context</b> nodes have selected. Don't change or delete the nodes themselves.</li>
-<li>Don't add contexts with <code>AlfBerht</code> in the name: the plugin turns those on itself.</li>
-<li>If your gamepad keys live in separate contexts, add those to <b>Gameplay Gamepad Mapping Contexts</b>. The template doesn't need this. This list doesn't affect the keys and key hints of the menus: they have gamepad contexts of their own, already set up.</li>
+<li>Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> and expand the <b>Input</b> group.</li>
+<li data-if="demo=yes">In <b>Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts</b>, delete every row with <code>IMC_AlfBerht_Example</code>: those are the keys of the Demo.</li>
+<li>Next to <b>Gameplay Mapping Contexts</b> press <b>+</b>. An empty row appears.</li>
+<li>Click it and choose <code>IMC_Default</code>. This context comes with the <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span> template and holds all the keys of the character.</li>
+<li data-if="engine=5.6|5.7|5.8">Is there an <code>IMC_MouseLook</code> in the list too? Press <b>+</b> again and choose it.</li>
 </ol>
-<details class="simply"><summary>Why the plugin wants to know them</summary><p>When a menu opens, the game must stop hearing its keys, and when the menu closes it must hear them again. The plugin does this itself, so it needs to know which contexts are yours.<span data-if="menu=yes"> The Key Bindings screen also reads the keys of your actions from them.</span></p></details></li>
+<span class="result"><b>Gameplay Mapping Contexts</b> has <code>IMC_Default</code>. Nothing else in the Input group needs changing: the menu keys of the plugin are already set up.</span>
+<details class="simply"><summary>I have my own keys, not the ones from the template</summary>
+<ul>
+<li><b>When to add them.</b> Now, if your context already exists, or later, once you make it. Come back to this setting and add it as one more row.</li>
+<li><b>How to find them.</b> In the Content Browser open the <b>Content</b> folder and type <code>IMC_</code> in the search box. Everything it finds there is a context of your game.</li>
+<li><b>What to add.</b> The contexts that are on all the time during the game. The plugin switches on this whole list at once. If you need a context only now and then, for example in a car, don't add it here: switch it on and off in your own Blueprint. <span class="pill chk">to do</span></li>
+<li><b>What to remove.</b> If your game doesn't use <code>IMC_Default</code>, delete its row.</li>
+<li><b>Gamepad.</b> Are the gamepad buttons in the same context as the keyboard? Then there is nothing to do. Do they have a context of their own? Add it to <b>Gameplay Gamepad Mapping Contexts</b>.</li>
+<li><b>Names with <code>AlfBerht_Core</code> and <code>AlfBerht_Save</code>.</b> You'll see them in the picker too, but they are the menu keys of the plugin. Don't choose them.</li>
+</ul></details></li>
 <li id="st-keytable" data-if="menu=yes"><b>Your actions on the Key Bindings screen.</b> Create a DataTable with the row structure <code>KeyBindingEntry</code> (or duplicate <code>DT_AlfBerht_Example_KeyBindings</code> from the Demo and change it). One row per action: the Input Action, the name the player sees, a category and how its key works. Set it in <b>Core &gt; Input &gt; Key Bindings Table</b>. See <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">The player can rebind an action only if its Input Action has <b>Player Mappable Key Settings</b>. Without them the row is shown locked.</span></li>
 </ol>
@@ -348,6 +357,50 @@
 <span class="result">The game starts as it did before, and the Output Log has no errors of AlfBerht's Stuff. The plugins bring no main menu and no pause menu here: those come with the Save System or the Menu System.</span></li>
 <li id="st-travel" data-if="travel=yes"><b>Travel.</b> Place <code>BP_AlfBerht_Travel_Teleport</code> on two maps, or two <code>BP_AlfBerht_Travel_Transition</code> actors pointing at each other, and save the maps. See <a href="#travel-setup">Travel System: setup</a>.<span data-if="save=no,menu=no"> Then press Play, open the teleport menu, move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</span></li>
 </ol>
+
+<h2 id="install-own">When to connect your own things</h2>
+<p>First go through the steps with the map and the character of the template and make sure everything works. You can connect your own things at any time, without installing the plugin again. Here is what to do when something new appears in your game:</p>
+<div class="tw"><table>
+<thead><tr><th>New in your game</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>A gameplay map</td><td>Put it in a folder from <b>Gameplay Maps Root Paths</b>, or add its folder there. Choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. For the name the player sees, go to <a href="#st-levelinfo">Map names</a>.</td></tr>
+<tr data-if="save=yes+menu=yes"><td>A different first map</td><td>Choose it in <b>New Game Start Level ID</b>: <a href="#st-start">The first map of the game</a>.</td></tr>
+<tr><td>A character</td><td><span data-if="save=yes">Add <code>AlfBerht Save Player Persistence</code> to it: <a href="#st-pawn">Character</a>. </span>Set it as the <b>Default Pawn Class</b> of your Game Mode.</td></tr>
+<tr><td>A Player Controller</td><td>Add the components to it: <a href="#st-pc">Player Controller</a>. Set it as the <b>Player Controller Class</b> of your Game Mode.</td></tr>
+<tr><td>A Game Mode</td><td>Set your character and your controller in it: <a href="#st-gamemode">Game Mode</a>.</td></tr>
+<tr><td>Keys</td><td>Add their Mapping Context to <b>Gameplay Mapping Contexts</b>: <a href="#st-imc">The keys of your game</a>.</td></tr>
+<tr data-if="save=yes"><td>Health, an inventory and other data</td><td><a href="#save-playerdata">Player data</a>.</td></tr>
+<tr data-if="save=yes"><td>Items that have to be saved</td><td><a href="#save-world">Saving things in the world</a>.</td></tr>
+<tr data-if="save=yes+menu=yes"><td>A main menu or a pause menu</td><td><a href="#core-menus">Main menu and pause</a>.</td></tr>
+</tbody></table></div>
+
+<h2 id="install-package" data-if="code=bp">Packaging the game</h2>
+<div data-if="code=bp">
+<p>In the editor everything works without code. But the plugins are written in C++, and when you package the game the engine builds them together with it. For that it needs Visual Studio and some code in the project. A Blueprint-only project has no code, so you create one empty class. There is no programming to do.</p>
+<ol class="steps">
+<li id="pk-copy"><b>Make a temporary copy of the project.</b> Close the editor and copy the whole project folder. Add the code only to the copy: your main project stays Blueprint-only.</li>
+<li id="pk-vs"><b>Install Visual Studio 2022.</b> <span data-if="engine=5.5">For 5.5 Epic recommends version 17.10.</span><span data-if="engine=5.6|5.7">For <span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span> Epic recommends version 17.14.</span><span data-if="engine=5.8">5.8 needs version 17.14 or later.</span> In the installer, tick:
+<ul>
+<li><b>Desktop development with C++</b>;</li>
+<li><b>Game development with C++</b>;</li>
+<li><b>.NET desktop development</b>.</li>
+</ul>
+The full list of components is <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine">in the Epic documentation</a>.</li>
+<li id="pk-class"><b>Create an empty class.</b>
+<ol>
+<li>Open the copy of the project.</li>
+<li>In the editor menu choose <b>Tools &gt; New C++ Class</b>.</li>
+<li>Choose <b>None</b> and press <b>Next</b>.</li>
+<li>The name can be anything, for example <code>PackagingHelper</code>. Press <b>Create Class</b> and wait until it's done.</li>
+</ol>
+<span class="result">There is a <code>Source</code> folder next to the <code>.uproject</code> file. Visual Studio may open by itself, and you can close it.</span></li>
+<li id="pk-rebuild"><b>Open the copy again.</b> Close the editor and open the <code>.uproject</code> of the copy. If the engine offers to build the modules of the project, agree.
+<span class="result">The project opens as before. <span class="pill chk">to do</span></span></li>
+<li id="pk-package"><b>Package the game.</b> In the toolbar choose <b>Platforms &gt; Windows &gt; Package Project</b> and pick a folder for the finished game.
+<span class="result">The folder has the <code>.exe</code> of your game. Run it and go through <a href="#install-test">Check it</a> once more. <span class="pill chk">to do</span></span></li>
+</ol>
+<p>Done with the copy? Delete it, and make a new one for the next build. Don't want to copy the project every time? Create the empty class right in your own project: the Blueprints keep working as before.</p>
+</div>
 
 <h2 id="install-more" data-if="edition=full">Adding another system later</h2>
 <div data-if="edition=full">

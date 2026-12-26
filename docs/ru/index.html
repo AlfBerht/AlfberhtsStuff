@@ -220,7 +220,7 @@
 <li id="st-demo-settings"><b>Настройки Demo.</b> Поставь значения из таблицы <a href="#demo-run">Запустить демо</a>.</li>
 <li id="st-demo-play"><b>Запусти.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play. Клавиши — <a href="#demo-keys">Клавиши демо</a>.
 <span class="result">Главное меню → New Game → затемнение → карта Kuro-Kiri.</span></li>
-<li id="st-demo-switch"><b>Вернись к своей игре.</b> Следующие шаги меняют те же настройки на твои. Когда Demo станет не нужно, <a href="#remove-demo">выключи его</a>.</li>
+<li id="st-demo-switch"><b>Вернись к своей игре.</b> Следующие шаги меняют те же настройки на твои. Строки Demo из них удали: <code>/AlfBerhtsStuffDemo/Maps</code> и все <code>IMC_AlfBerht_Example</code>. Когда Demo станет не нужно, <a href="#remove-demo">выключи его</a>.</li>
 </ol>
 
 <h2 id="install-maps" data-num="III">Расскажи плагинам о своих картах</h2>
@@ -260,15 +260,24 @@
 
 <h2 id="install-input" data-num="IV">Ввод</h2>
 <ol class="steps">
-<li id="st-imc"><b>Твои Mapping Contexts.</b> Mapping Context — это ассет, где записано, какая клавиша что делает в твоей игре: ходьба, прыжок, камера. Его имя обычно начинается с <code>IMC_</code>. Плагину нужно знать твои контексты, чтобы выключать их, пока открыто меню.
+<li id="st-imc"><b>Клавиши твоей игры.</b> Пока открыто меню, персонаж должен стоять на месте. Для этого плагину нужно знать, где записаны клавиши игры: ходьба, камера, прыжок. Они лежат в ассетах, которые называются Mapping Context. Их имена обычно начинаются с <code>IMC_</code>.
 <ol>
-<li>Открой <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> и раскрой группу <b>Input</b>.</li>
-<li>В <b>Gameplay Mapping Contexts</b> нажми <b>+</b> и в новой строке выбери <code>IMC_Default</code>: это контекст шаблона.<span data-if="engine=5.6|5.7|5.8"> Если в проекте есть и <code>IMC_MouseLook</code>, добавь его второй строкой.</span> Если управление у тебя из шаблона, больше ничего добавлять не нужно.</li>
-<li>В своей игре добавь все её контексты, каждый отдельной строкой. Найти их можно так: открой Blueprint персонажа и Player Controller и посмотри, что выбрано в нодах <b>Add Mapping Context</b>. Сами ноды не меняй и не удаляй.</li>
-<li>Контексты с <code>AlfBerht</code> в имени не добавляй: плагин включает их сам.</li>
-<li>Если клавиши геймпада у тебя в отдельных контекстах, добавь их в <b>Gameplay Gamepad Mapping Contexts</b>. В шаблоне этого делать не нужно. На клавиши и подсказки самих меню этот список не влияет: у меню свои контексты геймпада, они уже настроены.</li>
+<li>Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> и раскрой группу <b>Input</b>.</li>
+<li data-if="demo=yes">Удали из <b>Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts</b> все строки с <code>IMC_AlfBerht_Example</code>: это клавиши Demo.</li>
+<li>Рядом с <b>Gameplay Mapping Contexts</b> нажми <b>+</b>. Появится пустая строка.</li>
+<li>Нажми на неё и выбери <code>IMC_Default</code>. Этот контекст уже есть в шаблоне <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span>, в нём все клавиши персонажа.</li>
+<li data-if="engine=5.6|5.7|5.8">Есть в списке ещё и <code>IMC_MouseLook</code>? Нажми <b>+</b> ещё раз и выбери его.</li>
 </ol>
-<details class="simply"><summary>Зачем плагину их знать</summary><p>Когда открывается меню, игра должна перестать слышать свои клавиши, а когда меню закрывается — снова их слышать. Плагин делает это сам, поэтому ему нужно знать, какие контексты твои.<span data-if="menu=yes"> Экран Key Bindings тоже читает из них клавиши твоих действий.</span></p></details></li>
+<span class="result">В <b>Gameplay Mapping Contexts</b> стоит <code>IMC_Default</code>. Больше ничего в группе Input менять не нужно: клавиши меню плагина уже настроены.</span>
+<details class="simply"><summary>У меня свои клавиши, а не из шаблона</summary>
+<ul>
+<li><b>Когда добавлять.</b> Сразу, если твой контекст уже есть, или потом, когда он появится. Вернись к этой настройке и добавь его ещё одной строкой.</li>
+<li><b>Как найти.</b> В Content Browser открой папку <b>Content</b> и напиши в поиске <code>IMC_</code>. Всё, что нашлось там, — контексты твоей игры.</li>
+<li><b>Что добавлять.</b> Контексты, которые работают в игре всё время. Плагин включает весь этот список сразу. Если контекст нужен только иногда, например в машине, не добавляй его сюда, а включай и выключай в своём Blueprint. <span class="pill chk">проверить</span></li>
+<li><b>Что убрать.</b> Если твоя игра не использует <code>IMC_Default</code>, удали его строку.</li>
+<li><b>Геймпад.</b> Кнопки геймпада лежат в том же контексте, что и клавиатура? Ничего делать не нужно. Для геймпада есть отдельный контекст? Добавь его в <b>Gameplay Gamepad Mapping Contexts</b>.</li>
+<li><b>Имена с <code>AlfBerht_Core</code> и <code>AlfBerht_Save</code>.</b> Они тоже видны в списке выбора, но это клавиши меню плагина. Не выбирай их.</li>
+</ul></details></li>
 <li id="st-keytable" data-if="menu=yes"><b>Твои действия на экране Key Bindings.</b> Создай DataTable со структурой строк <code>KeyBindingEntry</code> (или продублируй <code>DT_AlfBerht_Example_KeyBindings</code> из Demo и поменяй). Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажи таблицу в <b>Core &gt; Input &gt; Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Без них строка показана закрытой.</span></li>
 </ol>
@@ -348,6 +357,50 @@
 <span class="result">Игра запускается как раньше, и в Output Log нет ошибок AlfBerht's Stuff. Главного меню и паузы плагины здесь не добавляют: они приходят с Save System или Menu System.</span></li>
 <li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставь <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохрани карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.<span data-if="save=no,menu=no"> Потом нажми Play, открой меню телепортов, подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</span></li>
 </ol>
+
+<h2 id="install-own">Когда подключать своё</h2>
+<p>Сначала пройди шаги на карте и персонаже из шаблона и убедись, что всё работает. Своё можно подключить в любой момент, заново ставить плагин не нужно. Что делать, когда в игре появилось что-то новое:</p>
+<div class="tw"><table>
+<thead><tr><th>Появилось</th><th>Что сделать</th></tr></thead>
+<tbody>
+<tr><td>Игровая карта</td><td>Положи её в папку из <b>Gameplay Maps Root Paths</b> или добавь туда её папку. Выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Имя для игрока — <a href="#st-levelinfo">Имена карт</a>.</td></tr>
+<tr data-if="save=yes+menu=yes"><td>Другая первая карта</td><td>Выбери её в <b>New Game Start Level ID</b>: <a href="#st-start">Первая карта игры</a>.</td></tr>
+<tr><td>Персонаж</td><td><span data-if="save=yes">Добавь ему <code>AlfBerht Save Player Persistence</code>: <a href="#st-pawn">Персонаж</a>. </span>Поставь его в <b>Default Pawn Class</b> своего Game Mode.</td></tr>
+<tr><td>Player Controller</td><td>Добавь ему компоненты: <a href="#st-pc">Player Controller</a>. Поставь его в <b>Player Controller Class</b> своего Game Mode.</td></tr>
+<tr><td>Game Mode</td><td>Поставь в нём своего персонажа и свой контроллер: <a href="#st-gamemode">Game Mode</a>.</td></tr>
+<tr><td>Клавиши</td><td>Добавь их Mapping Context в <b>Gameplay Mapping Contexts</b>: <a href="#st-imc">Клавиши твоей игры</a>.</td></tr>
+<tr data-if="save=yes"><td>Здоровье, инвентарь и другие данные</td><td><a href="#save-playerdata">Данные игрока</a>.</td></tr>
+<tr data-if="save=yes"><td>Предметы, которые нужно сохранять</td><td><a href="#save-world">Как сохранять вещи в мире</a>.</td></tr>
+<tr data-if="save=yes+menu=yes"><td>Главное меню или пауза</td><td><a href="#core-menus">Главное меню и пауза</a>.</td></tr>
+</tbody></table></div>
+
+<h2 id="install-package" data-if="code=bp">Сборка игры</h2>
+<div data-if="code=bp">
+<p>В редакторе всё работает и без кода. Но плагины написаны на C++, и при сборке игры движок собирает их вместе с ней. Для этого ему нужны Visual Studio и код в проекте. В проекте только на Blueprint кода нет, поэтому создай один пустой класс. Программировать не нужно.</p>
+<ol class="steps">
+<li id="pk-copy"><b>Сделай временную копию проекта.</b> Закрой редактор и скопируй всю папку проекта. Код добавляй только в копию: твой основной проект останется на Blueprint.</li>
+<li id="pk-vs"><b>Установи Visual Studio 2022.</b> <span data-if="engine=5.5">Epic советует для 5.5 версию 17.10.</span><span data-if="engine=5.6|5.7">Epic советует для <span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span> версию 17.14.</span><span data-if="engine=5.8">Для 5.8 нужна версия 17.14 или новее.</span> В установщике отметь:
+<ul>
+<li><b>Desktop development with C++</b>;</li>
+<li><b>Game development with C++</b>;</li>
+<li><b>.NET desktop development</b>.</li>
+</ul>
+Полный список компонентов — <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine">в документации Epic</a>.</li>
+<li id="pk-class"><b>Создай пустой класс.</b>
+<ol>
+<li>Открой копию проекта.</li>
+<li>В меню редактора выбери <b>Tools &gt; New C++ Class</b>.</li>
+<li>Выбери <b>None</b> и нажми <b>Next</b>.</li>
+<li>Имя может быть любым, например <code>PackagingHelper</code>. Нажми <b>Create Class</b> и дождись конца.</li>
+</ol>
+<span class="result">Рядом с файлом <code>.uproject</code> появилась папка <code>Source</code>. Visual Studio может открыться сама, её можно закрыть.</span></li>
+<li id="pk-rebuild"><b>Открой копию заново.</b> Закрой редактор и открой <code>.uproject</code> копии. Если движок предложит собрать модули проекта, согласись.
+<span class="result">Проект открывается как раньше. <span class="pill chk">проверить</span></span></li>
+<li id="pk-package"><b>Собери игру.</b> На панели инструментов выбери <b>Platforms &gt; Windows &gt; Package Project</b> и укажи папку для готовой игры.
+<span class="result">В этой папке лежит <code>.exe</code> твоей игры. Запусти его и пройди <a href="#install-test">Проверку</a> ещё раз. <span class="pill chk">проверить</span></span></li>
+</ol>
+<p>Копия больше не нужна? Удали её. Для следующей сборки сделай новую. Не хочешь каждый раз делать копию? Создай пустой класс прямо в своём проекте: Blueprint продолжат работать как раньше.</p>
+</div>
 
 <h2 id="install-more" data-if="edition=full">Добавить ещё одну систему</h2>
 <div data-if="edition=full">

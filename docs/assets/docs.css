@@ -92,8 +92,8 @@ details.simply{background:var(--panel);border:1px solid color-mix(in srgb,var(--
 details.simply > summary:focus-visible{outline:none}
 details.simply:has(> summary:focus-visible){outline:2px solid var(--sys);outline-offset:2px}
 details.simply > summary{cursor:pointer;padding:10px 0;color:var(--sys);font-weight:600;list-style:none}
-details.simply > summary::before{content:"+ ";font-family:var(--mono)}
-details.simply[open] > summary::before{content:"\2212 "}
+details.simply > summary::before{content:"+";display:inline-block;width:1ch;margin-right:1ch;font-family:var(--mono)}
+details.simply[open] > summary::before{content:"\2212"}
 details.simply[open]{padding-bottom:12px}
 details.simply > summary::-webkit-details-marker{display:none}
 .maplink{display:inline-flex;align-items:center;font-size:13px;border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--round);padding:1px 10px;text-decoration:none;color:var(--soft);vertical-align:2px;margin-left:6px;white-space:nowrap}
@@ -161,8 +161,8 @@ ol.steps > li > b:first-child{color:var(--ink)}
 details.issue{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
 details.issue > summary{cursor:pointer;padding:11px 0;color:var(--ink);font-weight:500;list-style:none}
 /* The same + and − as "If you put it simply". */
-details.issue > summary::before{content:"+ ";font-family:var(--mono);color:var(--sys)}
-details.issue[open] > summary::before{content:"\2212 "}
+details.issue > summary::before{content:"+";display:inline-block;width:1ch;margin-right:1ch;font-family:var(--mono);color:var(--sys)}
+details.issue[open] > summary::before{content:"\2212"}
 details.issue > summary::-webkit-details-marker{display:none}
 details.issue[open]{padding-bottom:12px}
 
