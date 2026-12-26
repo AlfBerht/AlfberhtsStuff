@@ -55,6 +55,8 @@ pre code{background:none;padding:0}
 #nav > a{display:flex;align-items:baseline;gap:10px}
 #nav a.on{color:var(--ink)}
 #nav .grp{margin:18px 12px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+/* The installation hides the parts that don't fit the choice; without this line "display:block" above would keep them in the menu. */
+#nav a[hidden]{display:none}
 #nav .sub{margin:2px 0 6px 18px;display:none}
 #nav .sub a{font-size:13.5px;padding:3px 12px;color:var(--soft)}
 #nav a.on + .sub{display:block}
@@ -68,7 +70,7 @@ section.page{display:none}
 section.page.on{display:block}
 section.page > h1{font-size:clamp(30px,4vw,42px);margin:4px 0 12px}
 .lead{font-size:18px;color:var(--ink);margin:6px 0 22px}
-section.page h2{font-size:26px;margin:44px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+section.page h2{font-size:26px;margin:52px 0 12px}
 section.page h3{font-size:19px;margin:30px 0 8px}
 section.page h4{font-size:16px;margin:22px 0 6px}
 section.page[data-sys] > h1{color:var(--sys)}
@@ -94,8 +96,9 @@ details.simply > summary::before{content:"+ ";font-family:var(--mono)}
 details.simply[open] > summary::before{content:"\2212 "}
 details.simply[open]{padding-bottom:12px}
 details.simply > summary::-webkit-details-marker{display:none}
-.maplink{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:var(--round);padding:1px 10px;text-decoration:none;color:var(--soft);vertical-align:2px;margin-left:6px;white-space:nowrap}
-.maplink::before{content:"";width:8px;height:8px;border-radius:2px;border:1.5px solid var(--sys)}
+.maplink{display:inline-flex;align-items:center;font-size:13px;border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--round);padding:1px 10px;text-decoration:none;color:var(--soft);vertical-align:2px;margin-left:6px;white-space:nowrap}
+/* On a line of its own the button starts at the text edge. */
+section.page > .maplink{margin-left:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
 /* The same thin see-through frame as the hint boxes, without the color line. */
 .card{position:relative;display:block;background:var(--panel);border:1px solid color-mix(in srgb,var(--c,var(--line)) 50%,transparent);border-radius:12px;padding:14px 16px 60px;text-decoration:none;color:var(--body);transition:border-color .2s,box-shadow .2s}

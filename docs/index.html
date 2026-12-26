@@ -21,39 +21,33 @@
 <main>
 <section class="page" id="start" data-group="Getting started" data-title="Overview">
 <h1>AlfBerht's Stuff</h1>
-<p class="lead">A set of Unreal Engine plugins for the boring but vital parts of a game: saves, travel between places and maps, menus and settings. You build the game. The plugins take care of everything around it.</p>
+<p class="lead">A set of plugins for people who want to focus on making the game itself and not get distracted by its other parts. You work on what matters to you, and the plugins take on the less exciting work.</p>
 <p>Unreal Engine 5.5 is the main version. There are also builds for 5.6, 5.7 and 5.8.</p>
 
 <h2 id="start-plugins">The plugins</h2>
-<p>There are three systems: saves, travel and menus. Each is a plugin of its own and works without the other two. All of them need one more plugin, <b>Core</b>, which comes with every system.</p>
+<p>Right now there are three systems: saves, travel and menus. Each one is a separate plugin and works without the others. But all of them depend on <b>Core</b>, which comes with every system.</p>
 <div class="cards">
   <a class="card" style="--c:var(--core)" href="#core"><b>Core</b>The shared base: gameplay maps, input and devices, menu keys, level fades, the UI style. Comes with every system.<br><small>Plugin: AlfBerht's Stuff: Core</small></a>
   <a class="card" style="--c:var(--save)" href="#save"><b>Save System</b>Manual saves, autosaves and checkpoints, playthroughs, safe writing.<br><small>Plugin: AlfBerht's Stuff: Save System</small></a>
   <a class="card" style="--c:var(--travel)" href="#travel"><b>Travel System</b>Teleports with a teleport menu, Transitions between places and maps, interaction prompts.<br><small>Plugin: AlfBerht's Stuff: Travel System</small></a>
   <a class="card" style="--c:var(--menu)" href="#menu"><b>Menu System</b>Main menu, pause, settings with five tabs, key rebinding, music, loading screen, credits.<br><small>Plugin: AlfBerht's Stuff: Menu System</small></a>
 </div>
-<div class="box note" id="start-onecore"><span class="t">You need Core only once</span>It comes with every system, but one is enough for a project. Got Core again with a new system? Don't install it, just skip it. There is one exception: the description says outright that it's a replacement. Then <a href="#install-more">replace the old Core with the new one</a>.</div>
+<div class="box note" id="start-onecore"><span class="t">You need Core only once</span>I add Core to every system you can buy separately. I can't know in advance what you'll choose, but I want to be sure you have everything you need. So when you buy another system, feel free to skip Core and don't install it again. There is one exception: the description says outright that Core needs to be replaced. Then <a href="#install-more">replace the old Core with the new one</a>.</div>
 
 <h3 id="start-demo">Examples: Demo Content</h3>
 <div class="duo">
   <a class="card" style="--c:var(--demo)" href="#demo"><b>Demo Content</b>Three test maps and a ready character and controller that show everything at work. Free for buyers.<br><small>Plugin: AlfBerht's Stuff: Demo Content</small></a>
-  <div><p><b>You don't have to install it.</b> These are examples, not a part of the systems: none of them depends on the Demo. If you don't need examples, leave it out.</p>
-  <p>If you do want to see everything at work, keep in mind that the Demo needs Core and all three systems.</p></div>
+  <div><p>Optional content for those who want to see how everything looks at work. It contains examples of the systems and how they work together.</p>
+  <p><b>Important:</b> the Demo needs Core and all the systems. If any of them is missing, the Demo won't work.</p></div>
 </div>
 
 <h3 id="start-lite">Free: Save System Lite</h3>
 <div class="duo">
   <a class="card" style="--c:var(--lite)" href="#lite"><b>Save System Lite</b>Manual saves and loading. One plugin that stands on its own, with Core already inside.<br><small>Plugin: AlfBerht's Stuff: Save System</small></a>
-  <div><p>A separate free version for those who need manual saves only. Install it alone: it doesn't work next to the plugins above.</p>
-  <p><b>Bought a full system?</b> Lite has to be <a href="#lite-replace">replaced completely</a>, not added to.</p></div>
+  <div><p>A free, independent version you can keep using for good: it has reliable manual saves and a simple menu.</p>
+  <p>But the main goal of this plugin is to show how my systems are built and how I approach my work. I want you to know in advance what to expect from my plugins and from me. I don't plan to support or update Lite.</p>
+  <p><b>Important:</b> if you buy any of the full systems, Lite has to be <a href="#lite-replace">replaced completely</a>, not added to.</p></div>
 </div>
-
-<h3 id="start-core">And what is Core?</h3>
-<p><a href="#core">Core</a> is not sold on its own: it comes with every system and holds what they share. That is the list of gameplay maps, input and devices, key icons, menu navigation, level fades and the UI style.</p>
-<p>A project needs Core only once, however many systems you have. If Core is already in your project, add only the folder of the new system. See <a href="#install-more">Adding another system later</a>.</p>
-<details class="simply"><summary>If you put it simply</summary>
-<p>Core is a power strip, and the systems are plugged into it. Plug in one, two or all three, in any order. None of them is plugged into another, so you can pull one out and the rest keep working.</p>
-</details>
 
 <h2 id="start-deps">How they depend on each other</h2>
 <div class="tw"><table>
@@ -65,32 +59,39 @@
 <tr><td>Menu System</td><td>Core</td><td>Save System, Travel System, Demo</td></tr>
 <tr><td>Demo Content</td><td>Core and all three systems</td><td>—</td></tr>
 </tbody></table></div>
-<p>Systems talk to each other only through Core. So when one of them is missing, the others don't break: they simply don't offer what the missing one would bring. For example, without the Menu System the game gets the simple main menu and pause screens of Core.</p>
+<h3 id="start-core">What is Core?</h3>
+<p><a href="#core">Core</a> isn't sold separately. It gives all the systems a shared base and connects them to each other. It holds the list of gameplay maps, input and devices, key icons, menu navigation, the fade between levels, the UI Style and more.</p>
+<details class="simply"><summary>If you put it simply</summary>
+<p>Think of a power strip. The strip is Core, and the systems are the devices you plug into it. You don't have to plug them all in at once. And if you unplug one device, the others keep working.</p>
+</details>
 <h3 id="start-nosave">Without the Save System</h3>
-<p>The Travel System and the Menu System work without it, and there is nothing to switch on or off. But nothing is written to disk then: the Teleports the player found and the locks of Transitions are kept only until a new game starts or the game closes. To keep them for good, add the Save System or <a href="#travel-nosave">connect your own save system</a>. The settings the player picks in the Menu System are always kept: they have a file of their own.</p>
+<p>The Travel System and the Menu System work without the Save System too, and there is nothing to turn on or off.</p>
+<p><b>Important:</b> in this case the game progress isn't written to disk. Discovered teleports and transition locks last only until a new game starts or the game closes. To keep them for good, add my Save System or <a href="#travel-nosave">connect your own</a>.</p>
+<p>The settings the player chose in the Menu System are always saved, because they have a file of their own.</p>
 <h3 id="start-map">The map</h3>
-<p>Want to see it all at once? The <a href="#" data-map-root>interactive dependency map</a> shows how the systems go together, what each one can do, and what you place or set up yourself. Throughout these docs, the <a class="maplink" data-n="core"></a> buttons open the right place on that map.</p>
+<p>Want to see how it all fits together? The <a href="#" data-map-root>interactive dependency map</a> shows how the systems combine, what each one can do and what you need to add or set up yourself.</p>
+<p>Across the docs you'll see <a class="maplink" data-n="core"></a> buttons. They open the right place, so you can quickly find your way around.</p>
 
 <h2 id="start-solved">What you don't have to think about</h2>
-<p>Most of the work in these plugins went into things nobody notices until they break. A few examples:</p>
+<p>Most of the time spent on these plugins went into problems nobody usually notices until something breaks. Here are a few examples:</p>
 <ul>
 <li>A crash or a full disk won't ruin an old save. A damaged file restores itself from a copy.</li>
-<li>Rename a map or move it to another folder, and its saves still find it.</li>
+<li>Renaming a map or moving it to another folder won't break its saves. They will still find it.</li>
 <li>Pick up a gamepad, and the menus and key hints switch to it. Touch the mouse, and they switch back.</li>
-<li>Every setting is checked before Play. If something is wrong, Play doesn't start, and the message says what to fix in plain words.</li>
-<li>Menus cap the frame rate, blur the world behind them and never flicker.</li>
+<li>Every setting is checked before Play. If something is wrong, Play doesn't start, and a message in the Output Log explains in plain words what to fix.</li>
+<li>The frame rate is limited separately in menus and in the game, so menus don't load the graphics card for nothing.</li>
 </ul>
-<p>Each plugin section has its own list of these under <b>What is already solved</b>.</p>
+<p>Every plugin section has a list called <b>What is already solved</b>. It covers these solutions in more detail.</p>
 
 <h2 id="start-read">How to read these docs</h2>
 <ul>
-<li><b>New to the plugins?</b> Start with <a href="#install">Installation</a>. It walks you through a project step by step and marks what to check after each step.</li>
-<li><b>Looking for one setting?</b> Use the search at the top (or press <kbd>/</kbd>). It finds headings, settings and table rows.</li>
-<li><b>Something went wrong?</b> See <a href="#trouble">Troubleshooting</a>.</li>
+<li><b>Not sure where to start?</b> Start with <a href="#install">Installation</a>. It is made to get the plugins into your project as painlessly as possible, and it tells you what to check before you move on.</li>
+<li><b>Looking for a setting?</b> There is a search at the top (or press <kbd>/</kbd>).</li>
+<li><b>Something went wrong while installing or using a plugin?</b> See <a href="#trouble">Troubleshooting</a>.</li>
 </ul>
-<p>Names of settings, assets, nodes and components are written exactly as the editor shows them, so you can search for them right in Unreal.</p>
+<p>Names of settings, assets, nodes and components are written the way the editor shows them. That makes them easier to find in Unreal too.</p>
 <details class="simply"><summary>If you put it simply</summary>
-<p>Blocks like this one explain a tricky thing in plain words. Skip them if everything is already clear.</p>
+<p>Blocks like this one are only here to explain in a simpler way what may seem complicated. If everything is clear without them, just skip them.</p>
 </details>
 </section>
 
