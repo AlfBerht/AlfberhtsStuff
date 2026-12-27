@@ -169,7 +169,7 @@
   <div class="q" data-k="engine" data-def="5.5"><span>Unreal Engine</span>
     <button class="opt" data-v="5.5">5.5</button><button class="opt" data-v="5.6">5.6</button><button class="opt" data-v="5.7">5.7</button><button class="opt" data-v="5.8">5.8</button></div>
   <div class="q" data-k="view" data-def="tp"><span>Your character</span>
-    <button class="opt" data-v="tp">Third person</button><button class="opt" data-v="fp">First person</button></div>
+    <button class="opt" data-v="tp">Third person</button><button class="opt" data-v="fp">First person</button><button class="opt" data-v="td">Top down</button><button class="opt" data-v="car">Vehicle</button></div>
   <div class="q" data-k="save" data-def="yes" data-lite="yes" data-if="edition=full"><span>Save System</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
   <div class="q" data-k="travel" data-def="yes" data-lite="no" data-if="edition=full"><span>Travel System</span>
@@ -179,14 +179,16 @@
   <div class="q" data-k="demo" data-def="no" data-lite="no" data-if="edition=full"><span>Demo Content</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
 </div>
-<p>Is your character built differently? If it has a Spring Arm, choose "Third person"; if not, "First person". Use your own names of maps and assets.</p>
+<p>Is your project not from a template? If the character walks where you click, choose "Top down". If the player drives a vehicle, choose "Vehicle". Otherwise: with a Spring Arm choose "Third person", without one "First person". Use your own names of maps and assets.</p>
 <p>Your choices and checkmarks are kept in this browser, so you can close the page and come back. <button class="reset" type="button"></button></p>
 <div class="box note" data-if="edition=full"><span class="t">Is Lite already in your project?</span><a href="#lite-replace">Remove it completely</a> first: it doesn't work next to the full plugins.</div>
 <div class="box note" data-if="edition=lite"><span class="t">Lite is a single plugin</span>Core is already inside. It can't be installed next to the full Save System, Travel System or Menu System.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">The Demo needs all three systems</span>Without the Save System, the Travel System or the Menu System the Demo Content plugin won't work. Choose Yes for all three, or leave the Demo out.</div>
 <div class="box todo"><span class="t">To confirm before publishing</span>Save System Lite is checked on 5.5, the main version, and on 5.6. The full plugins are still being checked. What is ready is <a href="#install-tested">in the table below</a>.</div>
 
-<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Templates since 5.6</span>In 5.6 Epic updated the templates and added Variants to them. The names of maps, contexts and characters in the steps below are for the plain template: <b>Variant</b> is set to <b>None</b> when the project is created. If yours are called something else, use your own. <span class="pill chk">to do</span></div>
+<div class="box todo" data-if="view=td|car"><span class="t">To confirm before publishing</span>The steps for Top down and Vehicle are written for the Top Down and Vehicle templates. Nobody has gone through them in the editor yet.</div>
+
+<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Templates since 5.6</span>In 5.6 Epic updated the templates and added Variants to them. The names of maps, contexts and characters in the steps below are for the plain template: <b>Variant</b> is set to <b>None</b> when the project is created. If yours are called something else, use your own. <span data-if="engine=5.7|5.8+view=fp"><span class="pill chk">to do</span></span></div>
 
 <h2 id="install-plugins" data-num="I">Add the plugins</h2>
 <ol class="steps">
@@ -223,7 +225,7 @@
 
 <h2 id="install-maps" data-num="III">Tell the plugins about your maps</h2>
 <ol class="steps">
-<li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp,engine=5.5">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">In a project made from the Third Person template it's <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">In a project made from the First Person template, choose the folder that holds the template map.</span> Subfolders are included. Don't put the main menu map there.
+<li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp,engine=5.5">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">In a project made from the Third Person template it's <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">In a project made from the First Person template, choose the folder that holds the template map.</span><span data-if="view=td,engine=5.5">In a project made from the Top Down template, choose the folder that holds the template map.</span><span data-if="view=td,engine=5.6|5.7|5.8">In a project made from the Top Down template it's <code>/Game/TopDown</code>. <span class="pill chk">to do</span></span><span data-if="view=car,engine=5.5">In a project made from the Vehicle template, choose the folder that holds the template map.</span><span data-if="view=car,engine=5.6|5.7|5.8">In a project made from the Vehicle template it's <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">to do</span></span> Subfolders are included. Don't put the main menu map there.
 <span class="result">The path matches the folder in the Content Browser exactly. Even one missing letter<span data-if="engine=5.5">, for example <code>Map</code> instead of <code>Maps</code></span>, and the plugin won't find the maps.</span>
 <details class="simply"><summary>If you put it simply</summary><p>The plugins work only with "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps<span data-if="edition=full">, levels of the Demo</span>.</p></details></li>
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>The main menu map.</b> The plugin has a ready map, <code>L_AlfBerht_Core_MainMenu</code>. Your game will start on it.
@@ -245,7 +247,7 @@
 <li id="st-start" data-if="save=yes+menu=yes"><b>The first map of the game.</b> Go back to <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group, set <b>New Game Start Level ID</b> to the map that opens when the player presses New Game.</li>
 <li id="st-firstplay" data-if="save=yes+menu=yes"><b>Rebuild again.</b> Choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b> once more. Don't press Play yet: first set up the input and the controller in the next chapters.
 <span class="result">The notification says <b>The registries of AlfBerht's Stuff are up to date.</b> Your map settings are fine. The Output Log may still show the yellow warning <code>DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code> It is about the name the player sees for the map, and that is the next step.</span></li>
-<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span>. To give a map a nice name:
+<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map<span data-if="view=tp|fp">, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=td,engine=5.6|5.7|5.8">, for example <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, for example <code>Lvl_VehicleBasic</code></span>. To give a map a nice name:
 <ul>
 <li>open the table <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. It's your own copy, the editor made it on the first Rebuild<span data-if="edition=lite">, and it starts out empty</span>;</li>
 <li data-if="edition=full">delete the Demo rows;</li>
@@ -258,24 +260,28 @@
 
 <h2 id="install-input" data-num="IV">Input</h2>
 <ol class="steps">
-<li id="st-imc"><b>The keys of your game.</b> While a menu is open, the character should stand still. For that the plugin has to know where the keys of the game are kept: walking, the camera, jumping. They live in assets called Mapping Contexts. Their names usually start with <code>IMC_</code>.
+<li id="st-imc"><b>The keys of your game.</b> While a menu is open, the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span> should stand still. For that the plugin has to know where the keys of the game are kept: <span data-if="view=tp|fp">walking, the camera, jumping</span><span data-if="view=td">for example, walking by mouse click</span><span data-if="view=car">throttle, brake, steering, the camera</span>. They live in assets called Mapping Contexts. Their names usually start with <code>IMC_</code>.
 <ol>
 <li>Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> and expand the <b>Input</b> group.</li>
 <li data-if="demo=yes">In <b>Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts</b>, delete every row with <code>IMC_AlfBerht_Example</code>: those are the keys of the Demo.</li>
 <li>Next to <b>Gameplay Mapping Contexts</b> press <b>+</b>. An empty row appears.</li>
-<li>Click it and choose <code>IMC_Default</code>. This context comes with the <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span> template and holds all the keys of the character.</li>
-<li data-if="engine=5.6|5.7|5.8">Is there an <code>IMC_MouseLook</code> in the list too? Press <b>+</b> again and choose it.</li>
+<li data-if="view=tp|fp">Click it and choose <code>IMC_Default</code>. This context comes with the <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span> template and holds all the keys of the character.</li>
+<li data-if="view=td|car">Click it and choose the context of the template. To find it, open the <b>Content</b> folder in the Content Browser and type <code>IMC_</code> in the search box. <span class="pill chk">to do</span></li>
+<li data-if="view=td|car">Did you find several contexts? Add each one as a row of its own.</li>
+<li data-if="view=tp|fp,engine=5.6|5.7|5.8">Is there an <code>IMC_MouseLook</code> in the list too? Press <b>+</b> again and choose it.</li>
 </ol>
-<span class="result"><b>Gameplay Mapping Contexts</b> has <code>IMC_Default</code>. Nothing else in the Input group needs changing: the menu keys of the plugin are already set up.</span>
+<span class="result"><b>Gameplay Mapping Contexts</b> has <span data-if="view=tp|fp"><code>IMC_Default</code></span><span data-if="view=td|car">all the contexts of the template</span>. <span data-if="view=tp|fp|car">Nothing else in the Input group needs changing</span><span data-if="view=td">One setting is left in the Input group, and it comes in the next step</span>: the menu keys of the plugin are already set up.</span>
 <details class="simply"><summary>I have my own keys, not the ones from the template</summary>
 <ul>
 <li><b>When to add them.</b> Now, if your context already exists, or later, once you make it. Come back to this setting and add it as one more row.</li>
 <li><b>How to find them.</b> In the Content Browser open the <b>Content</b> folder and type <code>IMC_</code> in the search box. Everything it finds there is a context of your game.</li>
-<li><b>What to add.</b> The contexts that are on all the time during the game. The plugin switches on this whole list at once. If you need a context only now and then, for example in a car, don't add it here: switch it on and off in your own Blueprint.</li>
+<li><b>What to add.</b> The contexts that are on all the time during the game. The plugin switches on this whole list at once. If you need a context only now and then<span data-if="view=tp|fp|td">, for example in a car</span>, don't add it here: switch it on and off in your own Blueprint.</li>
 <li><b>What to remove.</b> If your game doesn't use <code>IMC_Default</code>, delete its row.</li>
 <li><b>Gamepad.</b> Are the gamepad buttons in the same context as the keyboard? Then there is nothing to do. Do they have a context of their own? Add it to <b>Gameplay Gamepad Mapping Contexts</b>.</li>
 <li><b>Names with <code>AlfBerht_Core</code> and <code>AlfBerht_Save</code>.</b> You'll see them in the picker too, but they are the menu keys of the plugin. Don't choose them.</li>
 </ul></details></li>
+<li id="st-inputmode" data-if="view=td"><b>Input mode.</b> In the same <b>Input</b> group set <b>Gameplay Input Mode</b> to <b>Game and UI</b>. In a top down game the cursor is always visible and the character walks where you click. With Game Only, the default, some of the clicks may get lost. <span class="pill chk">to do</span>
+<span class="result"><b>Gameplay Input Mode</b> is <b>Game and UI</b>. Your own Player Controller shows the cursor in the game, and the plugin doesn't change that.</span></li>
 <li id="st-keytable" data-if="menu=yes"><b>Your actions on the Key Bindings screen.</b> Create a DataTable with the row structure <code>KeyBindingEntry</code> (or duplicate <code>DT_AlfBerht_Example_KeyBindings</code> from the Demo and change it). One row per action: the Input Action, the name the player sees, a category and how its key works. Set it in <b>Core &gt; Input &gt; Key Bindings Table</b>. See <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">The player can rebind an action only if its Input Action has <b>Player Mappable Key Settings</b>. Without them the row is shown locked.</span></li>
 </ol>
@@ -284,7 +290,8 @@
 <ol class="steps">
 <li id="st-pc"><b>Player Controller.</b> It runs the menu keys<span data-if="save=yes+menu=yes"> and the pause menu</span>.
 <ol>
-<li>If your game has no Player Controller of its own, create one: in the Content Browser press <b>Add &gt; Blueprint Class &gt; Player Controller</b> and name it, for example, <code>BP_MyPlayerController</code>. If your controller is written in C++, create a Blueprint child of it.</li>
+<li data-if="view=td|car">Don't create a new Player Controller: the template already has one<span data-if="view=td">, and walking by mouse click depends on it</span>. To find it, open the template map, then <b>Window &gt; World Settings</b>. In the <b>Game Mode</b> group expand <b>Selected GameMode</b> and press the magnifying glass next to <b>Player Controller Class</b>. Is it empty there? Look at the same setting in <b>Project Settings &gt; Maps &amp; Modes</b>.<span data-if="engine=5.6|5.7|5.8"> It's in the folder <span data-if="view=td"><code>/Game/TopDown/Blueprints</code></span><span data-if="view=car"><code>/Game/VehicleTemplate/Blueprints</code></span>.</span> <span class="pill chk">to do</span></li>
+<li data-if="view=tp|fp">If your game has no Player Controller of its own, create one: in the Content Browser press <b>Add &gt; Blueprint Class &gt; Player Controller</b> and name it, for example, <code>BP_MyPlayerController</code>. If your controller is written in C++, create a Blueprint child of it.</li>
 <li>Open it. In the <b>Components</b> panel press <b>Add</b> and add:
 <ul>
 <li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: menu keys<span data-if="save=yes+menu=yes">, pause, the main menu screen</span>;</li>
@@ -295,27 +302,28 @@
 </ul></li>
 <li>Press <b>Compile</b> and <b>Save</b>.</li>
 </ol>
-<span data-if="menu=yes">Or the short way: set the parent class of your controller to <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. It already has the components of Core and of the Menu System<span data-if="save=yes">, so add <code>BP_AlfBerht_Save_FeedbackComponent</code> by hand</span><span data-if="travel=yes"><span data-if="save=yes"> and</span><span data-if="save=no">, so add by hand</span> <code>AlfBerht Travel Interaction</code></span>.</span>
+<span data-if="menu=yes,view=tp|fp">Or the short way: set the parent class of your controller to <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. It already has the components of Core and of the Menu System<span data-if="save=yes">, so add <code>BP_AlfBerht_Save_FeedbackComponent</code> by hand</span><span data-if="travel=yes"><span data-if="save=yes"> and</span><span data-if="save=no">, so add by hand</span> <code>AlfBerht Travel Interaction</code></span>.</span>
 <span class="result">These components are not checked before Play. If one is missing, what it does won't work, and for most of them the Output Log says so while you play.</span></li>
-<li id="st-pawn" data-if="save=yes"><b>Character.</b> Open the Blueprint of your character<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonCharacter</code>)</span>. In the <b>Components</b> panel press <b>Add</b> and add <code>AlfBerht Save Player Persistence</code>. Press <b>Compile</b> and <b>Save</b>.
-<span class="result">Saves now remember where the player stands and looks.</span></li>
-<li id="st-playerdata" data-if="save=yes"><b>Player data (optional).</b> To save health, inventory and the like, add the interface <code>AlfBerht Save Player Data Provider</code> to the character and fill its two functions. See <a href="#save-playerdata">Player data</a>. If you skip this step, the Output Log shows the warning <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code> on every save. That's fine: the save keeps where the player stands and looks.</li>
+<li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Character.</b> Open the Blueprint of your character</span><span data-if="view=car"><b>Vehicle.</b> Open the Blueprint of the vehicle the player drives</span><span data-if="view=td|car"> (in the template it's the class in <b>Default Pawn Class</b>, next to Player Controller Class)</span><span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonCharacter</code>)</span>. In the <b>Components</b> panel press <b>Add</b> and add <code>AlfBerht Save Player Persistence</code>. Press <b>Compile</b> and <b>Save</b>.
+<span class="result">Saves now remember where the <span data-if="view=tp|fp|td">player stands and looks</span><span data-if="view=car">vehicle stands and which way it faces</span>.</span></li>
+<li id="st-playerdata" data-if="save=yes"><b>Player data (optional).</b> To save health, inventory and the like, add the interface <code>AlfBerht Save Player Data Provider</code> to the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span> and fill its two functions. See <a href="#save-playerdata">Player data</a>. If you skip this step, the Output Log shows the warning <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code> on every save. That's fine: the save keeps where the player stands and looks.</li>
 <li id="st-gamemode"><b>Game Mode.</b> This is where the game learns about your controller.
 <ol>
 <li>Open the Game Mode of your game<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonGameMode</code>)</span>.</li>
-<li>In <b>Class Defaults</b> set <b>Player Controller Class</b> to the controller from step 1.</li>
-<li>Check that <b>Default Pawn Class</b> is your character.</li>
+<li>In <b>Class Defaults</b> <span data-if="view=tp|fp">set <b>Player Controller Class</b> to the controller from step 1</span><span data-if="view=td|car">check that <b>Player Controller Class</b> is the controller from step 1. The template should have set it already</span>.</li>
+<li>Check that <b>Default Pawn Class</b> is your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>.</li>
 <li>Press <b>Compile</b> and <b>Save</b>.</li>
 </ol></li>
 </ol>
 
 <h2 id="install-camera" data-if="menu=yes" data-num="VI">Camera and sound</h2>
 <ol class="steps" data-if="menu=yes">
-<li id="st-fov" data-if="menu=yes"><b>Field of view.</b> <b>Menu System &gt; Settings Menu &gt; Base Field Of View</b>: the Field of View of the camera component of your character<span data-if="view=tp"> (<code>FollowCamera</code> in the template)</span><span data-if="view=fp"> (<code>FirstPersonCamera</code> in the template)</span>. The Field of View row of the settings starts from this value.
+<li id="st-fov" data-if="menu=yes"><b>Field of view.</b> <b>Menu System &gt; Settings Menu &gt; Base Field Of View</b>: the Field of View of the camera component of your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span><span data-if="view=tp"> (<code>FollowCamera</code> in the template)</span><span data-if="view=fp"> (<code>FirstPersonCamera</code> in the template)</span>. The Field of View row of the settings starts from this value.<span data-if="view=td|car"> The setting takes 70 to 110. Is your camera below 70? Leave it at 90: the plugin changes the camera only by the difference between the choice of the player and this number.</span><span data-if="view=car"> Are there several cameras? Take the one that is on when the game starts.</span>
 <span class="result">With Field of View at its default in the settings, the camera looks exactly as without the plugin.</span></li>
 <li id="st-side" data-if="menu=yes,view=tp"><b>Camera side.</b> The Invert Camera row of the Game tab moves the camera to the other shoulder: it mirrors the Socket Offset of the Spring Arm of the character. Nothing to set up.
 <span class="result">Turn Invert Camera on in the settings: the camera moves to the other shoulder.</span></li>
 <li id="st-side-fp" data-if="menu=yes,view=fp"><b>Camera side.</b> The Invert Camera row of the Game tab works through a Spring Arm. A first person character usually has none, so the row changes nothing there.</li>
+<li id="st-side-center" data-if="menu=yes,view=td|car"><b>Camera side.</b> The Invert Camera row of the Game tab mirrors the Socket Offset of the Spring Arm. If the camera is centered (the Y of Socket Offset is 0), the row changes nothing. Nothing to set up.</li>
 <li id="st-sound" data-if="menu=yes"><b>Sound classes.</b> In <b>Menu System &gt; Sounds</b> press <b>Use Plugin Sound Classes</b>. It makes the sound classes of the plugin the project default ones, so the volume sliders reach every sound of the game.
 <span class="result">Project Settings &gt; Audio: Default Sound Class is <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class is <code>SC_AlfBerht_Core_Music</code>.</span></li>
 <li id="st-music" data-if="menu=yes"><b>Music (optional).</b> The Level Music Table moves to <code>/Game/AlfBerhtsStuff/Data</code> by itself, like the Level Info Table. Replace the demo rows in the copy with your maps. See <a href="#menu-music">Music</a>.</li>
@@ -326,26 +334,36 @@
 <li id="st-test" data-if="save=yes"><b>Press Play and check everything in order.</b>
 <ol>
 <li>Open the map <code>L_AlfBerht_Core_MainMenu</code> if it isn't open yet, and press <b>Play</b>. The main menu appears.</li>
-<li>Choose <b>New Game</b>. <span data-if="edition=full">After a fade your map opens</span><span data-if="edition=lite">Your map opens</span>, the character walks and the camera turns.</li>
-<li>Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
+<li>Choose <b>New Game</b>. <span data-if="edition=full">After a fade your map opens</span><span data-if="edition=lite">Your map opens</span>, <span data-if="view=tp|fp">the character walks and the camera turns.</span><span data-if="view=td">and the cursor is visible. Click the floor quickly several times in different places: the character reacts to every click. Then hold the left button and move the mouse: the character follows the cursor.</span><span data-if="view=car">and the vehicle drives, brakes and steers.</span></li>
+<li data-if="view=tp|fp">Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
+<li data-if="view=td">Press <kbd>Esc</kbd>. The pause menu opens. Click outside the menu buttons: the character doesn't move.</li>
+<li data-if="view=car">Pick up speed and, still holding <kbd>W</kbd>, press <kbd>Esc</kbd>. The pause menu opens and the vehicle stops where it is. Now let go of <kbd>W</kbd>. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the vehicle and the camera don't move.</li>
 <li>Choose <b>Save</b> and save to a new slot. A save notice appears.</li>
 <li>If you have a gamepad, connect it and press any button on it while the pause menu is open. The key hints in the menu change to gamepad buttons. Connecting it alone doesn't change them.</li>
-<li>Close the pause menu. The character walks again. Move to another place.</li>
+<li data-if="view=tp|fp">Close the pause menu. The character walks again. Move to another place.</li>
+<li data-if="view=td">Close the pause menu. The cursor is visible. Click several times again, then hold the button and move the mouse: everything works as before the pause. Move to another place.</li>
+<li data-if="view=car">Close the pause menu without pressing <kbd>W</kbd>. The vehicle rolls on, but doesn't accelerate by itself. Press <kbd>W</kbd>: it drives again. Drive to another place.</li>
 <li>Press <kbd>Esc</kbd> again and go back to the main menu.</li>
-<li>Choose <b>Continue</b>. The character stands where you saved.</li>
+<li data-if="view=tp|fp">Choose <b>Continue</b>. The character stands where you saved.</li>
+<li data-if="view=td">Choose <b>Continue</b>. The character stands where you saved and walks where you click.</li>
+<li data-if="view=car">Choose <b>Continue</b>. The vehicle stands on its wheels where you saved, faces the same way and drives.</li>
 </ol></li>
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Press Play and check everything in order.</b>
 <ol>
 <li>Open the map <code>L_AlfBerht_Core_MainMenu</code> if it isn't open yet, and press <b>Play</b>. The main menu appears.</li>
-<li>Choose <b>New Game</b>. After a fade your map opens, the character walks and the camera turns.</li>
-<li>Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
+<li>Choose <b>New Game</b>. After a fade your map opens, <span data-if="view=tp|fp">the character walks and the camera turns.</span><span data-if="view=td">and the cursor is visible. Click the floor quickly several times in different places: the character reacts to every click. Then hold the left button and move the mouse: the character follows the cursor.</span><span data-if="view=car">and the vehicle drives, brakes and steers.</span></li>
+<li data-if="view=tp|fp">Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
+<li data-if="view=td">Press <kbd>Esc</kbd>. The pause menu opens. Click outside the menu buttons: the character doesn't move.</li>
+<li data-if="view=car">Pick up speed and, still holding <kbd>W</kbd>, press <kbd>Esc</kbd>. The pause menu opens and the vehicle stops where it is. Now let go of <kbd>W</kbd>. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the vehicle and the camera don't move.</li>
 <li>If you have a gamepad, connect it and press any button on it while the pause menu is open. The key hints in the menu change to gamepad buttons. Connecting it alone doesn't change them.</li>
-<li>Close the pause menu. The character walks again.</li>
+<li data-if="view=tp|fp">Close the pause menu. The character walks again.</li>
+<li data-if="view=td">Close the pause menu. The cursor is visible. Click several times again, then hold the button and move the mouse: everything works as before the pause.</li>
+<li data-if="view=car">Close the pause menu without pressing <kbd>W</kbd>. The vehicle rolls on, but doesn't accelerate by itself. Press <kbd>W</kbd>: it drives again.</li>
 <li>The menu has no Continue, Save or Load: they come with the Save System.</li>
 </ol></li>
 <li id="st-test-travel" data-if="save=no,menu=no"><b>Your map.</b> Open a gameplay map and press Play.
 <span class="result">The game starts as it did before, and the Output Log has no errors of AlfBerht's Stuff. The plugins bring no main menu and no pause menu here: those come with the Save System or the Menu System.</span></li>
-<li id="st-travel" data-if="travel=yes"><b>Travel.</b> Place <code>BP_AlfBerht_Travel_Teleport</code> on two maps, or two <code>BP_AlfBerht_Travel_Transition</code> actors pointing at each other, and save the maps. See <a href="#travel-setup">Travel System: setup</a>.<span data-if="save=no,menu=no"> Then press Play, open the teleport menu, move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</span></li>
+<li id="st-travel" data-if="travel=yes"><b>Travel.</b> Place <code>BP_AlfBerht_Travel_Teleport</code> on two maps, or two <code>BP_AlfBerht_Travel_Transition</code> actors pointing at each other, and save the maps. See <a href="#travel-setup">Travel System: setup</a>.<span data-if="save=no,menu=no"> Then press Play, open the teleport menu, move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span> and the camera don't move.</span><span data-if="view=car"> <b>For a vehicle</b>, set up the arrival point: it is made for a character and sits above the floor. Lower it to the floor and leave enough room around it for the vehicle. After the travel the vehicle should stand on its wheels, not fall. Check a travel within one map too: the vehicle may keep its speed there. <span class="pill chk">to do</span></span></li>
 </ol>
 
 <h2 id="install-own">When to connect your own things</h2>
@@ -406,6 +424,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tbody>
 <tr><td>Third Person, Blueprint, all three systems</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>First Person, Blueprint, all three systems</td><td><span class="pill chk">to do</span></td></tr>
+<tr><td>Top Down, Blueprint, all three systems</td><td><span class="pill chk">to do</span></td></tr>
+<tr><td>Vehicle, Blueprint, all three systems</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>A project with C++, all three systems</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>With Demo Content</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>The Save System only</td><td><span class="pill chk">to do</span></td></tr>
@@ -414,8 +434,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>The Save System and the Travel System</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>The Save System and the Menu System</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>The Travel System and the Menu System</td><td><span class="pill chk">to do</span></td></tr>
-<tr><td>Save System Lite</td><td>Checked</td></tr>
-<tr><td>Lite replaced with the full Save System</td><td><span class="pill chk">to do</span></td></tr>
+<tr><td>Save System Lite, Third Person</td><td>Checked</td></tr>
+<tr><td>Save System Lite, Top Down</td><td><span class="pill chk">to do</span></td></tr>
+<tr><td>Save System Lite, Vehicle</td><td><span class="pill chk">to do</span></td></tr>
+<tr><td>Lite replaced with the full Save System</td><td>Checked</td></tr>
 </tbody></table></div>
 
 <h2 id="install-split" data-if="edition=full">Several players on one machine</h2>
@@ -1423,7 +1445,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 <h2 id="lite-replace">Moving to the full version</h2>
-<p>Your settings, tables, Blueprints and the saves of your players stay: they live in the project, and only the plugin folders change. <span class="pill chk">to do</span></p>
+<p>Your settings, tables, Blueprints and the saves of your players stay: they live in the project, and only the plugin folders change.</p>
 <div class="box warn"><span class="t">Don't use the removal steps here</span><a href="#remove-lite">Removing Save System Lite</a> is for taking Lite out for good. After it, the old saves won't open. Here, take nothing out of the Player Controller, the character or the maps, and leave the <code>/Game/AlfBerhtsStuff</code> folder alone.</div>
 <ol class="steps">
 <li id="lr-backup"><b>Back up the project</b> or commit it. Close the editor and don't open the project until step 6.
@@ -1431,14 +1453,15 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li id="lr-delete"><b>Delete Lite completely.</b> It's the <code>AlfBerhtsStuffSaveSystem</code> folder in <code>Plugins</code> of your project. Did you use <b>Install to Engine</b>? Then it's in <code>Engine/Plugins</code> of your engine version, and that's where to remove it. <span class="pill chk">to do</span></li>
 <li id="lr-copy"><b>Install the full plugins.</b> Copy the <code>AlfBerhtsStuffCore</code> folder and the folders of the systems you bought into <code>Plugins</code>. Take them from the archive for your Unreal Engine version.
 <span class="result">The full Save System has the same folder name, <code>AlfBerhtsStuffSaveSystem</code>. It's a different plugin now: there is no <code>Core</code> folder in its <code>Content</code>.</span></li>
-<li id="lr-paths"><b>Fix the paths in Config.</b> Core has moved to a plugin of its own. Open <code>DefaultEngine.ini</code> and <code>DefaultGame.ini</code> from the <code>Config</code> folder of your project in Notepad. In each one press <kbd>Ctrl</kbd> + <kbd>H</kbd>, replace every <code>/AlfBerhtsStuffSaveSystem/Core/</code> with <code>/AlfBerhtsStuffCore/</code> and save the file. If a file has no such text, just go on. <span class="pill chk">to do</span></li>
-<li id="lr-redirect"><b>Redirect the asset references.</b> Only after the replacement in the step above, add two lines to the end of <code>DefaultEngine.ini</code>. If it already has a <code>[CoreRedirects]</code> section, add only the second line to it: <span class="pill chk">to do</span>
+<li id="lr-paths"><b>Fix the paths in Config.</b> Core has moved to a plugin of its own. Open <code>DefaultEngine.ini</code> and <code>DefaultGame.ini</code> from the <code>Config</code> folder of your project in Notepad. In each one press <kbd>Ctrl</kbd> + <kbd>H</kbd>, replace every <code>/AlfBerhtsStuffSaveSystem/Core/</code> with <code>/AlfBerhtsStuffCore/</code> and save the file. If a file has no such text, just go on.</li>
+<li id="lr-redirect"><b>Redirect the asset references.</b> Only after the replacement in the step above, add two lines to the end of <code>DefaultEngine.ini</code>. If it already has a <code>[CoreRedirects]</code> section, add only the second line to it:
 <pre><code>[CoreRedirects]
-+PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre></li>
-<li id="lr-open"><b>Open the project and check it.</b> The engine turns the new plugins on by itself. Open your Player Controller and your character and press <b>Compile</b>. Then open the main menu map, press <b>Play</b> and choose <b>Continue</b>. <span class="pill chk">to do</span>
-<span class="result">The components are in place and the Blueprints compile. The save made in Lite loads, and the character stands where it was.</span></li>
-<li id="lr-resave"><b>Resave your assets.</b> In the Content Browser, right-click the <b>Content</b> folder and choose <b>Resave All</b>. Close the editor and delete the <code>+PackageRedirects</code> line of step 5 from <code>DefaultEngine.ini</code>: it's temporary. Open the project once more. <span class="pill chk">to do</span>
-<span class="result">The project opens without errors. If there are any, put the line back: some assets were not resaved.</span></li>
++PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre>
+<span class="result">From Unreal Engine 5.6 on, the Output Log says <code>'MatchSubstring=' is deprecated</code> about this line. It's not an error: the line works, and the warning goes away together with it.</span></li>
+<li id="lr-open"><b>Open the project and check it.</b> The engine turns the new plugins on by itself. Open the main menu map, press <b>Play</b> and choose <b>Continue</b>. Then press <kbd>Esc</kbd> and save to a new slot.
+<span class="result">The save made in Lite loads, the character stands where it was, and the pause menu opens. If not, close the editor without saving anything and check steps 4 and 5.</span></li>
+<li id="lr-resave"><b>Resave your assets.</b> In the Content Browser, right-click the <b>Content</b> folder and choose <b>Resave All</b> (not Save All, which saves only what has changed). This way the assets remember the new paths. Only then close the editor, delete the <code>+PackageRedirects</code> line of step 5 from <code>DefaultEngine.ini</code> and open the project once more.
+<span class="result">Continue and the pause menu work as before. The pause menu doesn't open, and the Output Log says <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>? Then some assets were not resaved. Close the editor without saving anything, put the line back and run Resave All again.</span></li>
 <li id="lr-test"><b>Go through <a href="#install" data-set="edition=full">Installation</a></b> and add only what isn't there yet: the new components and settings. Leave your own things as they are.</li>
 </ol>
 <p>Only the Travel System or the Menu System, without the full Save System? Then the project will have no saves any more, and these steps don't fit. Take Lite out first: <a href="#remove-lite">Removing Save System Lite</a>. Then add the new plugins with <a href="#install" data-set="edition=full">Installation</a>.</p>
@@ -1464,7 +1487,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <thead><tr><th>Where</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Tools &gt; Rebuild AlfBerht's Stuff Registries</td><td>Rebuilds the registries of maps, Teleports and Transitions by hand. They are rebuilt before every Play anyway.</td></tr>
-<tr><td>Core &gt; Input &gt; Key Bindings: Enable Key Bindings</td><td>Turns on Enable User Settings of Enhanced Input with the plugin class. The Key Bindings screen needs it. The editor also offers it in a notification.</td></tr>
+<tr><td>Core &gt; Input &gt; Key Bindings: Enable Key Bindings</td><td>Turns on Enable User Settings of Enhanced Input with the plugin class. The Key Bindings screen needs it. With the Menu System the editor also offers it in a notification.</td></tr>
 <tr><td>Menu System &gt; Sounds: Use Plugin Sound Classes</td><td>Makes the plugin sound classes the default ones of the project.</td></tr>
 <tr><td>Loading Screen Data asset: Preview</td><td>Shows the loading screen as in the game, with a choice of resolution.</td></tr>
 <tr><td>Default Preview Camera: Capture Default Preview Frame</td><td>Takes the default frame of the settings preview.</td></tr>

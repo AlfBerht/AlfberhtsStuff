@@ -169,7 +169,7 @@
   <div class="q" data-k="engine" data-def="5.5"><span>Unreal Engine</span>
     <button class="opt" data-v="5.5">5.5</button><button class="opt" data-v="5.6">5.6</button><button class="opt" data-v="5.7">5.7</button><button class="opt" data-v="5.8">5.8</button></div>
   <div class="q" data-k="view" data-def="tp"><span>Твой персонаж</span>
-    <button class="opt" data-v="tp">От третьего лица</button><button class="opt" data-v="fp">От первого лица</button></div>
+    <button class="opt" data-v="tp">От третьего лица</button><button class="opt" data-v="fp">От первого лица</button><button class="opt" data-v="td">Вид сверху</button><button class="opt" data-v="car">Машина</button></div>
   <div class="q" data-k="save" data-def="yes" data-lite="yes" data-if="edition=full"><span>Save System</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
   <div class="q" data-k="travel" data-def="yes" data-lite="no" data-if="edition=full"><span>Travel System</span>
@@ -179,14 +179,16 @@
   <div class="q" data-k="demo" data-def="no" data-lite="no" data-if="edition=full"><span>Demo Content</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
 </div>
-<p>Персонаж устроен иначе? Есть Spring Arm — выбери «От третьего лица», нет — «От первого лица». Имена карт и ассетов бери свои.</p>
+<p>Проект не из шаблона? Персонаж ходит по щелчку мыши — выбери «Вид сверху». Игрок управляет машиной — «Машина». В остальных случаях: есть Spring Arm — «От третьего лица», нет — «От первого лица». Имена карт и ассетов бери свои.</p>
 <p>Выбор и отметки сохраняются в этом браузере: можно закрыть страницу и вернуться. <button class="reset" type="button"></button></p>
 <div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
 <div class="box note" data-if="edition=lite"><span class="t">Lite — это один плагин</span>Core уже внутри. Рядом с полными Save System, Travel System и Menu System она не ставится.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выбери «Да» у всех трёх или убери Demo.</div>
 <div class="box todo"><span class="t">Уточнить до публикации</span>Save System Lite проверена на 5.5, основной версии, и на 5.6. Полные плагины ещё проверяются. Что уже готово — <a href="#install-tested">в таблице ниже</a>.</div>
 
-<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Шаблоны с 5.6</span>В 5.6 Epic обновила шаблоны и добавила в них варианты игры (Variants). Имена карт, контекстов и персонажа в шагах ниже даны для обычного шаблона: при создании проекта в <b>Variant</b> выбрано <b>None</b>. Если у тебя они называются иначе, бери свои. <span class="pill chk">проверить</span></div>
+<div class="box todo" data-if="view=td|car"><span class="t">Уточнить до публикации</span>Шаги для «Вида сверху» и «Машины» составлены по шаблонам Top Down и Vehicle. В редакторе их ещё никто не проходил.</div>
+
+<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Шаблоны с 5.6</span>В 5.6 Epic обновила шаблоны и добавила в них варианты игры (Variants). Имена карт, контекстов и персонажа в шагах ниже даны для обычного шаблона: при создании проекта в <b>Variant</b> выбрано <b>None</b>. Если у тебя они называются иначе, бери свои. <span data-if="engine=5.7|5.8+view=fp"><span class="pill chk">проверить</span></span></div>
 
 <h2 id="install-plugins" data-num="I">Добавь плагины</h2>
 <ol class="steps">
@@ -223,7 +225,7 @@
 
 <h2 id="install-maps" data-num="III">Расскажи плагинам о своих картах</h2>
 <ol class="steps">
-<li id="st-roots"><b>Игровые карты.</b> Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> найди <b>Gameplay Maps Root Paths</b>, нажми <b>+</b>, потом <b>…</b> и выбери папку со своими игровыми картами. <span data-if="view=tp,engine=5.5">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">Если проект создан из шаблона First Person, выбери папку, в которой лежит карта шаблона.</span> Подпапки учитываются. Карту главного меню туда не клади.
+<li id="st-roots"><b>Игровые карты.</b> Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> найди <b>Gameplay Maps Root Paths</b>, нажми <b>+</b>, потом <b>…</b> и выбери папку со своими игровыми картами. <span data-if="view=tp,engine=5.5">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">Если проект создан из шаблона First Person, выбери папку, в которой лежит карта шаблона.</span><span data-if="view=td,engine=5.5">Если проект создан из шаблона Top Down, выбери папку, в которой лежит карта шаблона.</span><span data-if="view=td,engine=5.6|5.7|5.8">Если проект создан из шаблона Top Down, это <code>/Game/TopDown</code>. <span class="pill chk">проверить</span></span><span data-if="view=car,engine=5.5">Если проект создан из шаблона Vehicle, выбери папку, в которой лежит карта шаблона.</span><span data-if="view=car,engine=5.6|5.7|5.8">Если проект создан из шаблона Vehicle, это <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">проверить</span></span> Подпапки учитываются. Карту главного меню туда не клади.
 <span class="result">Путь точно совпадает с папкой в Content Browser. Даже одна пропущенная буква<span data-if="engine=5.5">, например <code>Map</code> вместо <code>Maps</code></span>, и плагин не найдёт карты.</span>
 <details class="simply"><summary>Если совсем просто</summary><p>Плагины работают только с «настоящими» игровыми картами. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт<span data-if="edition=full">, уровней Demo</span>.</p></details></li>
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Карта главного меню.</b> В плагине есть готовая карта <code>L_AlfBerht_Core_MainMenu</code>. С неё будет начинаться игра.
@@ -245,7 +247,7 @@
 <li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта игры.</b> Вернись в <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> выбери в <b>New Game Start Level ID</b> карту, которая откроется, когда игрок нажмёт New Game.</li>
 <li id="st-firstplay" data-if="save=yes+menu=yes"><b>Rebuild ещё раз.</b> Снова выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Play пока не нажимай: сначала настрой ввод и контроллер в следующих разделах.
 <span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b> Настройки карт в порядке. В Output Log может остаться жёлтое предупреждение <code>DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code> Оно об имени карты для игрока, это следующий шаг.</span></li>
-<li id="st-levelinfo"><b>Имена карт (по желанию).</b> Без этого шага игрок видит имя файла карты, например <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span>. Чтобы дать карте красивое имя:
+<li id="st-levelinfo"><b>Имена карт (по желанию).</b> Без этого шага игрок видит имя файла карты<span data-if="view=tp|fp">, например <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=td,engine=5.6|5.7|5.8">, например <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, например <code>Lvl_VehicleBasic</code></span>. Чтобы дать карте красивое имя:
 <ul>
 <li>открой таблицу <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. Это твоя копия, редактор сделал её при первом Rebuild<span data-if="edition=lite">, сначала она пустая</span>;</li>
 <li data-if="edition=full">удали строки Demo;</li>
@@ -258,24 +260,28 @@
 
 <h2 id="install-input" data-num="IV">Ввод</h2>
 <ol class="steps">
-<li id="st-imc"><b>Клавиши твоей игры.</b> Пока открыто меню, персонаж должен стоять на месте. Для этого плагину нужно знать, где записаны клавиши игры: ходьба, камера, прыжок. Они лежат в ассетах, которые называются Mapping Context. Их имена обычно начинаются с <code>IMC_</code>.
+<li id="st-imc"><b>Клавиши твоей игры.</b> Пока открыто меню, <span data-if="view=tp|fp|td">персонаж должен</span><span data-if="view=car">машина должна</span> стоять на месте. Для этого плагину нужно знать, где записаны клавиши игры: <span data-if="view=tp|fp">ходьба, камера, прыжок</span><span data-if="view=td">например, ходьба по щелчку мыши</span><span data-if="view=car">газ, тормоз, руль, камера</span>. Они лежат в ассетах, которые называются Mapping Context. Их имена обычно начинаются с <code>IMC_</code>.
 <ol>
 <li>Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> и раскрой группу <b>Input</b>.</li>
 <li data-if="demo=yes">Удали из <b>Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts</b> все строки с <code>IMC_AlfBerht_Example</code>: это клавиши Demo.</li>
 <li>Рядом с <b>Gameplay Mapping Contexts</b> нажми <b>+</b>. Появится пустая строка.</li>
-<li>Нажми на неё и выбери <code>IMC_Default</code>. Этот контекст уже есть в шаблоне <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span>, в нём все клавиши персонажа.</li>
-<li data-if="engine=5.6|5.7|5.8">Есть в списке ещё и <code>IMC_MouseLook</code>? Нажми <b>+</b> ещё раз и выбери его.</li>
+<li data-if="view=tp|fp">Нажми на неё и выбери <code>IMC_Default</code>. Этот контекст уже есть в шаблоне <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span>, в нём все клавиши персонажа.</li>
+<li data-if="view=td|car">Нажми на неё и выбери контекст шаблона. Как его найти: в Content Browser открой папку <b>Content</b> и напиши в поиске <code>IMC_</code>. <span class="pill chk">проверить</span></li>
+<li data-if="view=td|car">Нашлось несколько контекстов? Добавь каждый отдельной строкой.</li>
+<li data-if="view=tp|fp,engine=5.6|5.7|5.8">Есть в списке ещё и <code>IMC_MouseLook</code>? Нажми <b>+</b> ещё раз и выбери его.</li>
 </ol>
-<span class="result">В <b>Gameplay Mapping Contexts</b> стоит <code>IMC_Default</code>. Больше ничего в группе Input менять не нужно: клавиши меню плагина уже настроены.</span>
+<span class="result">В <b>Gameplay Mapping Contexts</b> <span data-if="view=tp|fp">стоит <code>IMC_Default</code></span><span data-if="view=td|car">стоят все контексты шаблона</span>. <span data-if="view=tp|fp|car">Больше ничего в группе Input менять не нужно</span><span data-if="view=td">В группе Input осталась одна настройка, она в следующем шаге</span>: клавиши меню плагина уже настроены.</span>
 <details class="simply"><summary>У меня свои клавиши, а не из шаблона</summary>
 <ul>
 <li><b>Когда добавлять.</b> Сразу, если твой контекст уже есть, или потом, когда он появится. Вернись к этой настройке и добавь его ещё одной строкой.</li>
 <li><b>Как найти.</b> В Content Browser открой папку <b>Content</b> и напиши в поиске <code>IMC_</code>. Всё, что нашлось там, — контексты твоей игры.</li>
-<li><b>Что добавлять.</b> Контексты, которые работают в игре всё время. Плагин включает весь этот список сразу. Если контекст нужен только иногда, например в машине, не добавляй его сюда, а включай и выключай в своём Blueprint.</li>
+<li><b>Что добавлять.</b> Контексты, которые работают в игре всё время. Плагин включает весь этот список сразу. Если контекст нужен только иногда<span data-if="view=tp|fp|td">, например в машине</span>, не добавляй его сюда, а включай и выключай в своём Blueprint.</li>
 <li><b>Что убрать.</b> Если твоя игра не использует <code>IMC_Default</code>, удали его строку.</li>
 <li><b>Геймпад.</b> Кнопки геймпада лежат в том же контексте, что и клавиатура? Ничего делать не нужно. Для геймпада есть отдельный контекст? Добавь его в <b>Gameplay Gamepad Mapping Contexts</b>.</li>
 <li><b>Имена с <code>AlfBerht_Core</code> и <code>AlfBerht_Save</code>.</b> Они тоже видны в списке выбора, но это клавиши меню плагина. Не выбирай их.</li>
 </ul></details></li>
+<li id="st-inputmode" data-if="view=td"><b>Режим ввода.</b> В этой же группе <b>Input</b> поставь <b>Gameplay Input Mode</b> = <b>Game and UI</b>. В игре с видом сверху курсор виден всё время, и персонаж ходит по щелчку. В режиме Game Only, который стоит по умолчанию, часть щелчков может пропадать. <span class="pill chk">проверить</span>
+<span class="result">В <b>Gameplay Input Mode</b> стоит <b>Game and UI</b>. Курсор в игре включает твой Player Controller, плагин его не меняет.</span></li>
 <li id="st-keytable" data-if="menu=yes"><b>Твои действия на экране Key Bindings.</b> Создай DataTable со структурой строк <code>KeyBindingEntry</code> (или продублируй <code>DT_AlfBerht_Example_KeyBindings</code> из Demo и поменяй). Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажи таблицу в <b>Core &gt; Input &gt; Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Без них строка показана закрытой.</span></li>
 </ol>
@@ -284,7 +290,8 @@
 <ol class="steps">
 <li id="st-pc"><b>Player Controller.</b> На нём держатся клавиши меню<span data-if="save=yes+menu=yes"> и пауза</span>.
 <ol>
-<li>Если у твоей игры нет своего Player Controller, создай его: в Content Browser нажми <b>Add &gt; Blueprint Class &gt; Player Controller</b> и назови, например, <code>BP_MyPlayerController</code>. Если твой контроллер написан на C++, создай его Blueprint-наследника.</li>
+<li data-if="view=td|car">Новый Player Controller не создавай: в шаблоне он уже есть<span data-if="view=td">, и на нём держится ходьба по щелчку</span>. Найди его: открой карту шаблона, потом <b>Window &gt; World Settings</b>. В группе <b>Game Mode</b> раскрой <b>Selected GameMode</b> и нажми на лупу рядом с <b>Player Controller Class</b>. Там пусто? Посмотри то же самое в <b>Project Settings &gt; Maps &amp; Modes</b>.<span data-if="engine=5.6|5.7|5.8"> Он лежит в папке <span data-if="view=td"><code>/Game/TopDown/Blueprints</code></span><span data-if="view=car"><code>/Game/VehicleTemplate/Blueprints</code></span>.</span> <span class="pill chk">проверить</span></li>
+<li data-if="view=tp|fp">Если у твоей игры нет своего Player Controller, создай его: в Content Browser нажми <b>Add &gt; Blueprint Class &gt; Player Controller</b> и назови, например, <code>BP_MyPlayerController</code>. Если твой контроллер написан на C++, создай его Blueprint-наследника.</li>
 <li>Открой его. На панели <b>Components</b> нажми <b>Add</b> и добавь:
 <ul>
 <li><code>BP_AlfBerht_Core_MenuNavigationComponent</code>: клавиши меню<span data-if="save=yes+menu=yes">, пауза, экран главного меню</span>;</li>
@@ -295,27 +302,28 @@
 </ul></li>
 <li>Нажми <b>Compile</b> и <b>Save</b>.</li>
 </ol>
-<span data-if="menu=yes">Или короткий путь: поставь родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавь <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавь</span> <code>AlfBerht Travel Interaction</code></span>.</span>
+<span data-if="menu=yes,view=tp|fp">Или короткий путь: поставь родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавь <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавь</span> <code>AlfBerht Travel Interaction</code></span>.</span>
 <span class="result">Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</span></li>
-<li id="st-pawn" data-if="save=yes"><b>Персонаж.</b> Открой Blueprint своего персонажа<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonCharacter</code>)</span>. На панели <b>Components</b> нажми <b>Add</b> и добавь <code>AlfBerht Save Player Persistence</code>. Нажми <b>Compile</b> и <b>Save</b>.
-<span class="result">Теперь сохранение помнит, где стоит игрок и куда смотрит.</span></li>
-<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Чтобы сохранять здоровье, инвентарь и прочее, добавь персонажу интерфейс <code>AlfBerht Save Player Data Provider</code> и заполни две его функции. Подробнее — <a href="#save-playerdata">Данные игрока</a>. Если пропустить этот шаг, при сохранении в Output Log будет предупреждение <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code>. Это нормально: сохраняются место игрока и направление взгляда.</li>
+<li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Персонаж.</b> Открой Blueprint своего персонажа</span><span data-if="view=car"><b>Машина.</b> Открой Blueprint машины, которой управляет игрок</span><span data-if="view=td|car"> (в шаблоне это класс из <b>Default Pawn Class</b>, рядом с Player Controller Class)</span><span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonCharacter</code>)</span>. На панели <b>Components</b> нажми <b>Add</b> и добавь <code>AlfBerht Save Player Persistence</code>. Нажми <b>Compile</b> и <b>Save</b>.
+<span class="result">Теперь сохранение помнит, где стоит <span data-if="view=tp|fp|td">игрок и куда смотрит</span><span data-if="view=car">машина и куда она повёрнута</span>.</span></li>
+<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Чтобы сохранять здоровье, инвентарь и прочее, добавь <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> интерфейс <code>AlfBerht Save Player Data Provider</code> и заполни две его функции. Подробнее — <a href="#save-playerdata">Данные игрока</a>. Если пропустить этот шаг, при сохранении в Output Log будет предупреждение <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code>. Это нормально: сохраняются место игрока и направление взгляда.</li>
 <li id="st-gamemode"><b>Game Mode.</b> Здесь игра узнаёт о твоём контроллере.
 <ol>
 <li>Открой Game Mode своей игры<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonGameMode</code>)</span>.</li>
-<li>В <b>Class Defaults</b> поставь <b>Player Controller Class</b>: контроллер из шага 1.</li>
-<li>Проверь, что в <b>Default Pawn Class</b> стоит твой персонаж.</li>
+<li>В <b>Class Defaults</b> <span data-if="view=tp|fp">поставь <b>Player Controller Class</b>: контроллер из шага 1</span><span data-if="view=td|car">проверь, что в <b>Player Controller Class</b> стоит контроллер из шага 1. Шаблон уже должен был его поставить</span>.</li>
+<li>Проверь, что в <b>Default Pawn Class</b> стоит <span data-if="view=tp|fp|td">твой персонаж</span><span data-if="view=car">твоя машина</span>.</li>
 <li>Нажми <b>Compile</b> и <b>Save</b>.</li>
 </ol></li>
 </ol>
 
 <h2 id="install-camera" data-if="menu=yes" data-num="VI">Камера и звук</h2>
 <ol class="steps" data-if="menu=yes">
-<li id="st-fov" data-if="menu=yes"><b>Поле зрения.</b> <b>Menu System &gt; Settings Menu &gt; Base Field Of View</b>: Field of View компонента камеры твоего персонажа<span data-if="view=tp"> (в шаблоне — <code>FollowCamera</code>)</span><span data-if="view=fp"> (в шаблоне — <code>FirstPersonCamera</code>)</span>. Строка Field of View в настройках отсчитывается от этого значения.
+<li id="st-fov" data-if="menu=yes"><b>Поле зрения.</b> <b>Menu System &gt; Settings Menu &gt; Base Field Of View</b>: Field of View компонента камеры <span data-if="view=tp|fp|td">твоего персонажа</span><span data-if="view=car">твоей машины</span><span data-if="view=tp"> (в шаблоне — <code>FollowCamera</code>)</span><span data-if="view=fp"> (в шаблоне — <code>FirstPersonCamera</code>)</span>. Строка Field of View в настройках отсчитывается от этого значения.<span data-if="view=td|car"> Настройка принимает от 70 до 110. У камеры меньше 70? Оставь 90: плагин меняет камеру только на разницу между выбором игрока и этим числом.</span><span data-if="view=car"> Камер несколько? Возьми ту, что включена в начале игры.</span>
 <span class="result">Со значением Field of View по умолчанию камера выглядит так же, как без плагина.</span></li>
 <li id="st-side" data-if="menu=yes,view=tp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game переносит камеру на другое плечо: она зеркалит Socket Offset у Spring Arm персонажа. Настраивать ничего не нужно.
 <span class="result">Включи Invert Camera в настройках — камера перейдёт на другое плечо.</span></li>
 <li id="st-side-fp" data-if="menu=yes,view=fp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game работает через Spring Arm. У персонажа от первого лица его обычно нет, поэтому там эта строка ничего не меняет.</li>
+<li id="st-side-center" data-if="menu=yes,view=td|car"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game зеркалит Socket Offset у Spring Arm. Если камера стоит по центру (Socket Offset по Y равен 0), эта строка ничего не меняет. Настраивать ничего не нужно.</li>
 <li id="st-sound" data-if="menu=yes"><b>Классы звука.</b> В <b>Menu System &gt; Sounds</b> нажми <b>Use Plugin Sound Classes</b>. Классы звука плагина станут классами проекта по умолчанию, и ползунки громкости дотянутся до каждого звука игры.
 <span class="result">Project Settings &gt; Audio: Default Sound Class — <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class — <code>SC_AlfBerht_Core_Music</code>.</span></li>
 <li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. Замени в копии строки демо своими картами. Подробнее — <a href="#menu-music">Музыка</a>.</li>
@@ -326,26 +334,36 @@
 <li id="st-test" data-if="save=yes"><b>Нажми Play и проверь всё по порядку.</b>
 <ol>
 <li>Открой карту <code>L_AlfBerht_Core_MainMenu</code>, если она ещё не открыта, и нажми <b>Play</b>. Появится главное меню.</li>
-<li>Выбери <b>New Game</b>. <span data-if="edition=full">После затемнения откроется</span><span data-if="edition=lite">Откроется</span> твоя карта, персонаж ходит и камера вращается.</li>
-<li>Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
+<li>Выбери <b>New Game</b>. <span data-if="edition=full">После затемнения откроется</span><span data-if="edition=lite">Откроется</span> твоя карта, <span data-if="view=tp|fp">персонаж ходит и камера вращается.</span><span data-if="view=td">курсор виден. Быстро щёлкни по полу несколько раз в разных местах: персонаж идёт на каждый щелчок. Потом зажми левую кнопку и веди мышью: он идёт за курсором.</span><span data-if="view=car">машина едет, тормозит и поворачивает.</span></li>
+<li data-if="view=tp|fp">Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
+<li data-if="view=td">Нажми <kbd>Esc</kbd>. Откроется пауза. Пощёлкай мышью мимо кнопок меню: персонаж стоит на месте.</li>
+<li data-if="view=car">Разгонись и, не отпуская <kbd>W</kbd>, нажми <kbd>Esc</kbd>. Откроется пауза, машина стоит на месте. Теперь отпусти <kbd>W</kbd>. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: машина и камера не двигаются.</li>
 <li>Выбери <b>Save</b> и сохранись в новый слот. Появится уведомление о сохранении.</li>
 <li>Если есть геймпад, подключи его и нажми на нём любую кнопку, пока открыта пауза. Подсказки клавиш в меню сменятся на кнопки геймпада. От одного подключения они не меняются.</li>
-<li>Закрой паузу. Персонаж снова ходит. Отойди в другое место.</li>
+<li data-if="view=tp|fp">Закрой паузу. Персонаж снова ходит. Отойди в другое место.</li>
+<li data-if="view=td">Закрой паузу. Курсор виден. Снова щёлкни несколько раз, потом зажми кнопку и веди мышью: всё работает как до паузы. Отойди в другое место.</li>
+<li data-if="view=car">Закрой паузу, не нажимая <kbd>W</kbd>. Машина катится по инерции, но сама не газует. Нажми <kbd>W</kbd>: она снова едет. Отъедь в другое место.</li>
 <li>Снова нажми <kbd>Esc</kbd> и выйди в главное меню.</li>
-<li>Выбери <b>Continue</b>. Персонаж стоит там, где было сохранение.</li>
+<li data-if="view=tp|fp">Выбери <b>Continue</b>. Персонаж стоит там, где было сохранение.</li>
+<li data-if="view=td">Выбери <b>Continue</b>. Персонаж стоит там, где было сохранение, и ходит по щелчку.</li>
+<li data-if="view=car">Выбери <b>Continue</b>. Машина стоит на колёсах там, где было сохранение, повёрнута так же и едет.</li>
 </ol></li>
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Нажми Play и проверь всё по порядку.</b>
 <ol>
 <li>Открой карту <code>L_AlfBerht_Core_MainMenu</code>, если она ещё не открыта, и нажми <b>Play</b>. Появится главное меню.</li>
-<li>Выбери <b>New Game</b>. После затемнения откроется твоя карта, персонаж ходит и камера вращается.</li>
-<li>Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
+<li>Выбери <b>New Game</b>. После затемнения откроется твоя карта, <span data-if="view=tp|fp">персонаж ходит и камера вращается.</span><span data-if="view=td">курсор виден. Быстро щёлкни по полу несколько раз в разных местах: персонаж идёт на каждый щелчок. Потом зажми левую кнопку и веди мышью: он идёт за курсором.</span><span data-if="view=car">машина едет, тормозит и поворачивает.</span></li>
+<li data-if="view=tp|fp">Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
+<li data-if="view=td">Нажми <kbd>Esc</kbd>. Откроется пауза. Пощёлкай мышью мимо кнопок меню: персонаж стоит на месте.</li>
+<li data-if="view=car">Разгонись и, не отпуская <kbd>W</kbd>, нажми <kbd>Esc</kbd>. Откроется пауза, машина стоит на месте. Теперь отпусти <kbd>W</kbd>. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: машина и камера не двигаются.</li>
 <li>Если есть геймпад, подключи его и нажми на нём любую кнопку, пока открыта пауза. Подсказки клавиш в меню сменятся на кнопки геймпада. От одного подключения они не меняются.</li>
-<li>Закрой паузу. Персонаж снова ходит.</li>
+<li data-if="view=tp|fp">Закрой паузу. Персонаж снова ходит.</li>
+<li data-if="view=td">Закрой паузу. Курсор виден. Снова щёлкни несколько раз, потом зажми кнопку и веди мышью: всё работает как до паузы.</li>
+<li data-if="view=car">Закрой паузу, не нажимая <kbd>W</kbd>. Машина катится по инерции, но сама не газует. Нажми <kbd>W</kbd>: она снова едет.</li>
 <li>Continue, Save и Load в меню нет: они приходят с Save System.</li>
 </ol></li>
 <li id="st-test-travel" data-if="save=no,menu=no"><b>Твоя карта.</b> Открой игровую карту и нажми Play.
 <span class="result">Игра запускается как раньше, и в Output Log нет ошибок AlfBerht's Stuff. Главного меню и паузы плагины здесь не добавляют: они приходят с Save System или Menu System.</span></li>
-<li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставь <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохрани карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.<span data-if="save=no,menu=no"> Потом нажми Play, открой меню телепортов, подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</span></li>
+<li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставь <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохрани карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.<span data-if="save=no,menu=no"> Потом нажми Play, открой меню телепортов, подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: <span data-if="view=tp|fp|td">персонаж</span><span data-if="view=car">машина</span> и камера стоят на месте.</span><span data-if="view=car"> <b>Для машины</b> настрой точку прибытия: она рассчитана на персонажа и поднята над полом. Опусти её к полу и оставь вокруг место по размеру машины. После перехода машина должна стоять на колёсах, а не падать. Проверь и переход внутри одной карты: на нём машина может сохранить скорость. <span class="pill chk">проверить</span></span></li>
 </ol>
 
 <h2 id="install-own">Когда подключать своё</h2>
@@ -406,6 +424,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tbody>
 <tr><td>Third Person, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>First Person, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Top Down, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Vehicle, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Проект с C++, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>С Demo Content</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Только Save System</td><td><span class="pill chk">проверить</span></td></tr>
@@ -414,8 +434,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Save System и Travel System</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Save System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Travel System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
-<tr><td>Save System Lite</td><td>Проверено</td></tr>
-<tr><td>Замена Lite на полную Save System</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Save System Lite, Third Person</td><td>Проверено</td></tr>
+<tr><td>Save System Lite, Top Down</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Save System Lite, Vehicle</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Замена Lite на полную Save System</td><td>Проверено</td></tr>
 </tbody></table></div>
 
 <h2 id="install-split" data-if="edition=full">Несколько игроков на одной машине</h2>
@@ -1422,7 +1444,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 <h2 id="lite-replace">Переход на полную версию</h2>
-<p>Настройки, таблицы, Blueprint и сохранения игроков остаются: они лежат в проекте, а меняются только папки плагинов. <span class="pill chk">проверить</span></p>
+<p>Настройки, таблицы, Blueprint и сохранения игроков остаются: они лежат в проекте, а меняются только папки плагинов.</p>
 <div class="box warn"><span class="t">Не удаляй Lite по шагам удаления</span><a href="#remove-lite">Удаление: Save System Lite</a> нужно, когда Lite уходит совсем. После него старые сохранения не откроются. Здесь ничего не убирай ни из Player Controller, ни из персонажа, ни с карт и не трогай папку <code>/Game/AlfBerhtsStuff</code>.</div>
 <ol class="steps">
 <li id="lr-backup"><b>Сделай копию проекта</b> или commit. Закрой редактор и не открывай проект до шага 6.
@@ -1430,14 +1452,15 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li id="lr-delete"><b>Удали Lite целиком.</b> Это папка <code>AlfBerhtsStuffSaveSystem</code> в <code>Plugins</code> твоего проекта. Lite установлена через <b>Install to Engine</b>? Тогда она лежит в <code>Engine/Plugins</code> твоей версии движка, удалить её нужно оттуда. <span class="pill chk">проверить</span></li>
 <li id="lr-copy"><b>Поставь полные плагины.</b> Скопируй в <code>Plugins</code> папку <code>AlfBerhtsStuffCore</code> и папки купленных систем. Возьми их из архива для своей версии Unreal Engine.
 <span class="result">Полная Save System лежит в папке с тем же именем, <code>AlfBerhtsStuffSaveSystem</code>. Это уже другой плагин: внутри неё нет папки <code>Core</code> в <code>Content</code>.</span></li>
-<li id="lr-paths"><b>Исправь пути в Config.</b> Core переехал в отдельный плагин. Открой в Блокноте <code>DefaultEngine.ini</code> и <code>DefaultGame.ini</code> из папки <code>Config</code> своего проекта. В каждом нажми <kbd>Ctrl</kbd> + <kbd>H</kbd>, замени всё <code>/AlfBerhtsStuffSaveSystem/Core/</code> на <code>/AlfBerhtsStuffCore/</code> и сохрани файл. Если в файле такого текста нет, иди дальше. <span class="pill chk">проверить</span></li>
-<li id="lr-redirect"><b>Перенаправь ссылки ассетов.</b> Только после замены из прошлого шага добавь в конец <code>DefaultEngine.ini</code> две строки. Если раздел <code>[CoreRedirects]</code> там уже есть, добавь в него только вторую: <span class="pill chk">проверить</span>
+<li id="lr-paths"><b>Исправь пути в Config.</b> Core переехал в отдельный плагин. Открой в Блокноте <code>DefaultEngine.ini</code> и <code>DefaultGame.ini</code> из папки <code>Config</code> своего проекта. В каждом нажми <kbd>Ctrl</kbd> + <kbd>H</kbd>, замени всё <code>/AlfBerhtsStuffSaveSystem/Core/</code> на <code>/AlfBerhtsStuffCore/</code> и сохрани файл. Если в файле такого текста нет, иди дальше.</li>
+<li id="lr-redirect"><b>Перенаправь ссылки ассетов.</b> Только после замены из прошлого шага добавь в конец <code>DefaultEngine.ini</code> две строки. Если раздел <code>[CoreRedirects]</code> там уже есть, добавь в него только вторую:
 <pre><code>[CoreRedirects]
-+PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre></li>
-<li id="lr-open"><b>Открой проект и проверь его.</b> Движок сам включит новые плагины. Открой свой Player Controller и персонажа, нажми <b>Compile</b>. Потом открой карту главного меню, нажми <b>Play</b> и выбери <b>Continue</b>. <span class="pill chk">проверить</span>
-<span class="result">Компоненты на месте, Blueprint компилируются. Загрузилось сохранение, сделанное в Lite, и персонаж стоит там, где был.</span></li>
-<li id="lr-resave"><b>Пересохрани ассеты.</b> В Content Browser щёлкни правой кнопкой по папке <b>Content</b> и выбери <b>Resave All</b>. Закрой редактор, удали из <code>DefaultEngine.ini</code> строку <code>+PackageRedirects</code> из шага 5: она временная. Открой проект ещё раз. <span class="pill chk">проверить</span>
-<span class="result">Проект открывается без ошибок. Если они появились, верни строку: значит, пересохранились не все ассеты.</span></li>
++PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre>
+<span class="result">Начиная с Unreal Engine 5.6 Output Log пишет про эту строку <code>'MatchSubstring=' is deprecated</code>. Это не ошибка: строка работает, а предупреждение исчезнет вместе с ней.</span></li>
+<li id="lr-open"><b>Открой проект и проверь его.</b> Движок сам включит новые плагины. Открой карту главного меню, нажми <b>Play</b> и выбери <b>Continue</b>. Потом нажми <kbd>Esc</kbd> и сохранись в новый слот.
+<span class="result">Загрузилось сохранение, сделанное в Lite, персонаж стоит там, где был, и пауза открывается. Если нет, закрой редактор, ничего не сохраняя, и проверь шаги 4 и 5.</span></li>
+<li id="lr-resave"><b>Пересохрани ассеты.</b> В Content Browser щёлкни правой кнопкой по папке <b>Content</b> и выбери <b>Resave All</b> (не Save All: он сохраняет только изменённое). Так ассеты запомнят новые пути. Только после этого закрой редактор, удали из <code>DefaultEngine.ini</code> строку <code>+PackageRedirects</code> из шага 5 и открой проект ещё раз.
+<span class="result">Continue и пауза работают, как раньше. Пауза не открывается, а Output Log пишет <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>? Значит, пересохранились не все ассеты. Закрой редактор, ничего не сохраняя, верни строку и повтори Resave All.</span></li>
 <li id="lr-test"><b>Пройди <a href="#install" data-set="edition=full">Установку</a></b> и добавь только то, чего ещё нет: новые компоненты и настройки. Своё не меняй.</li>
 </ol>
 <p>Есть только Travel System или Menu System, без полной Save System? Тогда сохранений в проекте больше не будет, и эти шаги не подходят. Сначала убери Lite совсем: <a href="#remove-lite">Удаление: Save System Lite</a>. Потом поставь новые плагины по <a href="#install" data-set="edition=full">Установке</a>.</p>
@@ -1463,7 +1486,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <thead><tr><th>Где</th><th>Что делает</th></tr></thead>
 <tbody>
 <tr><td>Tools &gt; Rebuild AlfBerht's Stuff Registries</td><td>Пересобирает реестры карт, телепортов и переходов вручную. Перед каждым Play они и так пересобираются.</td></tr>
-<tr><td>Core &gt; Input &gt; Key Bindings: Enable Key Bindings</td><td>Включает Enable User Settings у Enhanced Input с классом плагина. Это нужно экрану Key Bindings. Редактор тоже предлагает это в уведомлении.</td></tr>
+<tr><td>Core &gt; Input &gt; Key Bindings: Enable Key Bindings</td><td>Включает Enable User Settings у Enhanced Input с классом плагина. Это нужно экрану Key Bindings. С Menu System редактор тоже предлагает это в уведомлении.</td></tr>
 <tr><td>Menu System &gt; Sounds: Use Plugin Sound Classes</td><td>Делает классы звука плагина классами проекта по умолчанию.</td></tr>
 <tr><td>Ассет Loading Screen Data: Preview</td><td>Показывает экран загрузки как в игре, с выбором разрешения.</td></tr>
 <tr><td>Default Preview Camera: Capture Default Preview Frame</td><td>Снимает кадр превью настроек по умолчанию.</td></tr>
