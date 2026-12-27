@@ -184,11 +184,9 @@
 <div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
 <div class="box note" data-if="edition=lite"><span class="t">Lite — это один плагин</span>Core уже внутри. Рядом с полными Save System, Travel System и Menu System она не ставится.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выбери «Да» у всех трёх или убери Demo.</div>
-<div class="box todo"><span class="t">Уточнить до публикации</span>Save System Lite проверена на 5.5, основной версии, и на 5.6. Полные плагины ещё проверяются. Что уже готово — <a href="#install-tested">в таблице ниже</a>.</div>
+<div class="box todo"><span class="t">Уточнить до публикации</span>Save System Lite проверена на 5.5, основной версии, на 5.6 и 5.7. Полные плагины ещё проверяются. Что уже готово — <a href="#install-tested">в таблице ниже</a>.</div>
 
 <div class="box todo" data-if="view=td|car"><span class="t">Уточнить до публикации</span>Шаги для «Вида сверху» и «Машины» составлены по шаблонам Top Down и Vehicle. В редакторе их ещё никто не проходил.</div>
-
-<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Шаблоны с 5.6</span>В 5.6 Epic обновила шаблоны и добавила в них варианты игры (Variants). Имена карт, контекстов и персонажа в шагах ниже даны для обычного шаблона: при создании проекта в <b>Variant</b> выбрано <b>None</b>. Если у тебя они называются иначе, бери свои. <span data-if="engine=5.7|5.8+view=fp"><span class="pill chk">проверить</span></span></div>
 
 <h2 id="install-plugins" data-num="I">Добавь плагины</h2>
 <ol class="steps">
@@ -228,14 +226,6 @@
 <li id="st-roots"><b>Игровые карты.</b> Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> найди <b>Gameplay Maps Root Paths</b>, нажми <b>+</b>, потом <b>…</b> и выбери папку со своими игровыми картами. <span data-if="view=tp,engine=5.5">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">Если проект создан из шаблона First Person, выбери папку, в которой лежит карта шаблона.</span><span data-if="view=td,engine=5.5">Если проект создан из шаблона Top Down, выбери папку, в которой лежит карта шаблона.</span><span data-if="view=td,engine=5.6|5.7|5.8">Если проект создан из шаблона Top Down, это <code>/Game/TopDown</code>. <span class="pill chk">проверить</span></span><span data-if="view=car,engine=5.5">Если проект создан из шаблона Vehicle, выбери папку, в которой лежит карта шаблона.</span><span data-if="view=car,engine=5.6|5.7|5.8">Если проект создан из шаблона Vehicle, это <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">проверить</span></span> Подпапки учитываются. Карту главного меню туда не клади.
 <span class="result">Путь точно совпадает с папкой в Content Browser. Даже одна пропущенная буква<span data-if="engine=5.5">, например <code>Map</code> вместо <code>Maps</code></span>, и плагин не найдёт карты.</span>
 <details class="simply"><summary>Если совсем просто</summary><p>Плагины работают только с «настоящими» игровыми картами. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт<span data-if="edition=full">, уровней Demo</span>.</p></details></li>
-<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Карта главного меню.</b> В плагине есть готовая карта <code>L_AlfBerht_Core_MainMenu</code>. С неё будет начинаться игра.
-<ol>
-<li>В том же окне Project Settings открой <b>Project &gt; Maps &amp; Modes</b>.</li>
-<li>В <b>Game Default Map</b> выбери <code>L_AlfBerht_Core_MainMenu</code>. Карты нет в списке? Нажми в нём на шестерёнку рядом с поиском и включи <b>Show Plugin Content</b>: карта лежит в папке плагина.</li>
-<li>Рядом с этой настройкой нажми на значок папки с лупой (Browse). Content Browser покажет, где лежит карта.</li>
-<li>Открой карту двойным щелчком.</li>
-</ol>
-<span class="result">В редакторе открыта <code>L_AlfBerht_Core_MainMenu</code>. Она пустая, так и должно быть: меню появится во время игры.</span></li>
 <li id="st-registry"><b>Найди свои карты.</b> В меню редактора выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Плагин найдёт карты в папке из шага 1.
 <div data-if="save=yes+menu=yes">
 <p>Появится уведомление об ошибке. Какая она, видно по его тексту:</p>
@@ -244,18 +234,26 @@
 <li><b>The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</b> Карты не найдены. В Output Log написано почему: <code>Gameplay Maps Root Paths are empty.</code> (путь из шага 1 не добавлен) или <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> (в этой папке нет карт). Исправь путь и выбери Rebuild ещё раз.</li>
 </ul>
 </div><div data-if="save=no,menu=no"><span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b></span></div></li>
-<li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта игры.</b> Вернись в <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> выбери в <b>New Game Start Level ID</b> карту, которая откроется, когда игрок нажмёт New Game.</li>
-<li id="st-firstplay" data-if="save=yes+menu=yes"><b>Rebuild ещё раз.</b> Снова выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Play пока не нажимай: сначала настрой ввод и контроллер в следующих разделах.
-<span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b> Настройки карт в порядке. В Output Log может остаться жёлтое предупреждение <code>DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code> Оно об имени карты для игрока, это следующий шаг.</span></li>
-<li id="st-levelinfo"><b>Имена карт (по желанию).</b> Без этого шага игрок видит имя файла карты<span data-if="view=tp|fp">, например <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=td,engine=5.6|5.7|5.8">, например <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, например <code>Lvl_VehicleBasic</code></span>. Чтобы дать карте красивое имя:
+<li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта игры.</b> Вернись в окно Project Settings, в тот же раздел <b>AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> выбери в <b>New Game Start Level ID</b> карту, которая откроется, когда игрок нажмёт New Game.</li>
+<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Карта главного меню.</b> В плагине есть готовая карта <code>L_AlfBerht_Core_MainMenu</code>. С неё будет начинаться игра.
+<ol>
+<li>В том же окне Project Settings открой <b>Project &gt; Maps &amp; Modes</b>.</li>
+<li>В <b>Game Default Map</b> выбери <code>L_AlfBerht_Core_MainMenu</code>. Карты нет в списке? Нажми в нём на шестерёнку рядом с поиском и включи <b>Show Plugin Content</b>: карта лежит в папке плагина.</li>
+<li>Рядом с этой настройкой нажми на значок папки с лупой (Browse). Content Browser покажет, где лежит карта.</li>
+<li>Открой карту двойным щелчком.</li>
+</ol>
+<span class="result">В редакторе открыта <code>L_AlfBerht_Core_MainMenu</code>. Она пустая, так и должно быть: меню появится во время игры.</span></li>
+<li id="st-levelinfo"><b>Имена карт (по желанию).</b> Без этого шага игрок видит имя файла карты<span data-if="view=tp|fp">, например <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=td,engine=5.6|5.7|5.8">, например <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, например <code>Lvl_VehicleBasic</code></span>. Это не ошибка, но выглядит хуже, и Output Log будет об этом предупреждать. Чтобы дать карте красивое имя:
 <ul>
 <li>открой таблицу <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. Это твоя копия, редактор сделал её при первом Rebuild<span data-if="edition=lite">, сначала она пустая</span>;</li>
 <li data-if="edition=full">удали строки Demo;</li>
 <li>нажми <b>Add</b> и создай по строке на каждую игровую карту. Row Name может быть любым;</li>
 <li>в <b>Level</b> выбери карту, в <b>Display Name</b> напиши имя для игрока. Пиши латиницей: в шрифте плагина нет русских букв, подробнее — <a href="#trouble-font">Вместо букв квадраты</a>;</li>
-<li>сохрани таблицу и ещё раз выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</li>
+<li>сохрани таблицу.</li>
 </ul>
-<span class="result">Предупреждения об этой карте в Output Log больше нет. Игрок видит её имя<span data-if="save=yes"> в слотах сохранений</span><span data-if="save=yes,travel=yes"> и</span><span data-if="travel=yes"> в меню телепортов</span>. Если пропустить этот шаг, предупреждение останется, но игре оно не мешает.</span></li>
+<span class="result">Игрок видит это имя<span data-if="save=yes"> в слотах сохранений</span><span data-if="save=yes,travel=yes"> и</span><span data-if="travel=yes"> в меню телепортов</span>.</span></li>
+<li id="st-firstplay"><b>Rebuild ещё раз.</b> Снова выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>: плагин проверит всё, что настроено в этом разделе. Play пока не нажимай: сначала настрой ввод и контроллер в следующих разделах.
+<span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b> Настройки карт в порядке. Если у карты нет имени из прошлого шага, в Output Log будет жёлтое предупреждение <code>DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code> Игре оно не мешает.</span></li>
 </ol>
 
 <h2 id="install-input" data-num="IV">Ввод</h2>
@@ -306,7 +304,14 @@
 <span class="result">Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</span></li>
 <li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Персонаж.</b> Открой Blueprint своего персонажа</span><span data-if="view=car"><b>Машина.</b> Открой Blueprint машины, которой управляет игрок</span><span data-if="view=td|car"> (в шаблоне это класс из <b>Default Pawn Class</b>, рядом с Player Controller Class)</span><span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonCharacter</code>)</span>. На панели <b>Components</b> нажми <b>Add</b> и добавь <code>AlfBerht Save Player Persistence</code>. Нажми <b>Compile</b> и <b>Save</b>.
 <span class="result">Теперь сохранение помнит, где стоит <span data-if="view=tp|fp|td">игрок и куда смотрит</span><span data-if="view=car">машина и куда она повёрнута</span>.</span></li>
-<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Чтобы сохранять здоровье, инвентарь и прочее, добавь <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> интерфейс <code>AlfBerht Save Player Data Provider</code> и заполни две его функции. Подробнее — <a href="#save-playerdata">Данные игрока</a>. Если пропустить этот шаг, при сохранении в Output Log будет предупреждение <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code>. Это нормально: сохраняются место игрока и направление взгляда.</li>
+<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Этот шаг нужен, чтобы сохранять здоровье, инвентарь и прочее. Для этого <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> добавляют интерфейс:
+<ol>
+<li>Открой тот же Blueprint, что в прошлом шаге, и нажми <b>Class Settings</b> на верхней панели.</li>
+<li>Справа в <b>Details</b> найди <b>Interfaces &gt; Implemented Interfaces</b>, нажми <b>Add</b> и выбери <code>AlfBerht Save Player Data Provider</code>.</li>
+<li>Нажми <b>Compile</b>. В <b>My Blueprint &gt; Interfaces &gt; Player Data</b> появятся две функции: <code>CapturePlayerSaveData</code> и <code>ApplyPlayerSaveData</code>.</li>
+<li>Заполни обе функции: пока они пустые, данные не сохраняются. Готовый пример со здоровьем, по нодам, — <a href="#save-playerdata">Данные игрока</a>.</li>
+</ol>
+<p>Если пропустить этот шаг, при сохранении в Output Log будет предупреждение <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code>. Это нормально: сохраняются место игрока и направление взгляда.</p></li>
 <li id="st-gamemode"><b>Game Mode.</b> Здесь игра узнаёт о твоём контроллере.
 <ol>
 <li>Открой Game Mode своей игры<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonGameMode</code>)</span>.</li>
@@ -435,6 +440,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Save System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Travel System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Save System Lite, Third Person</td><td>Проверено</td></tr>
+<tr><td>Save System Lite, First Person</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Save System Lite, Top Down</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Save System Lite, Vehicle</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Замена Lite на полную Save System</td><td>Проверено</td></tr>
@@ -760,7 +766,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Расставленный на карте</b> и изменённый игроком: вызови <b>Mark Modified by Player</b>, когда игрок его меняет, например при ударе. С этого момента сохранение его помнит.</li>
 <li><b>Расставленный и уничтоженный</b> игроком: после загрузки остаётся уничтоженным.</li>
 </ul>
-<p>Чтобы сохранить больше (сундук открыт, лампа горит), переопредели <b>Capture Persistent State</b> и <b>Restore Persistent State</b> и сначала вызови Parent.</p>
+<p>Крышка сундука или дверь — отдельный компонент? Её положение сохранится само. Собственные переменные актёра, например «лампа горит», сами не сохраняются, их нужно передать сохранению: <a href="#save-owndata">Свои переменные предмета</a>.</p>
 <details class="simply"><summary>Если совсем просто</summary>
 <p>В комнате стоит ящик. Пока его никто не трогает, сохранению до него нет дела: карта всё равно поставит его на место. Игрок пинает ящик в угол, ящик говорит «меня сдвинули», и с этого момента сохранение помнит, где он.</p>
 </details>
@@ -792,6 +798,30 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h4 id="save-ownactor">Твой собственный актёр</h4>
 <p>Актёр уже есть, и ты хочешь его сохранять? Открой его, нажми <b>Class Settings</b> на верхней панели и в <b>Parent Class</b> выбери <code>AlfBerhtSavePersistentActor</code>. Если он стоит на карте, вызови в его Blueprint <b>Mark Modified by Player</b> там, где игрок его меняет.</p>
+
+<h4 id="save-owndata">Свои переменные предмета</h4>
+<p>Лампа включена, сундук обыскан, в аптечке осталось два заряда. Такие переменные есть только в твоём Blueprint, поэтому предмет сам отдаёт их сохранению и забирает обратно. Как это сделать на примере лампы, которая загорается, когда игрок подходит: <span class="pill chk">проверить</span></p>
+<ol class="steps">
+<li><b>Создай структуру.</b> В папке своего проекта щёлкни правой кнопкой по пустому месту, выбери <b>Blueprint &gt; Structure</b> и назови её <code>S_MyLampData</code>. Открой её, переименуй первую переменную в <code>IsOn</code>, выбери тип <b>Boolean</b> и сохрани.</li>
+<li><b>Создай лампу.</b> Щёлкни правой кнопкой по пустому месту и выбери <b>Blueprint Class</b>. Раскрой <b>All Classes</b>, найди <code>AlfBerhtSavePersistentActor</code> и нажми <b>Select</b>. Назови её <code>BP_MyLamp</code> и открой. Добавь компоненты <b>Point Light</b> и <b>Box Collision</b>. У Point Light в <b>Details</b> сними галочку <b>Visible</b>: лампа сначала выключена. В <b>My Blueprint</b> создай переменную <code>IsOn</code> типа <b>Boolean</b> и нажми <b>Compile</b>.</li>
+<li><b>Включи лампу.</b> В <b>Event Graph</b> соедини по белой линии: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> с галочкой, <b>Set Visibility</b> для Point Light с галочкой <b>New Visibility</b> и <b>Mark Modified by Player</b>. Без последней ноды лампа, которая стоит на карте, не сохранится.</li>
+<li><b>Отдай данные сохранению.</b> В <b>My Blueprint</b> наведи курсор на <b>Functions</b>, нажми <b>Override</b> и выбери <b>Capture Persistent State</b>.
+<ul>
+<li>В функции должна быть нода <b>Parent: Capture Persistent State</b>. Её нет? Щёлкни правой кнопкой по входной ноде и выбери <b>Add Call to Parent Function</b>. Она сохраняет положение и всё остальное, что лампа сохраняла и без тебя.</li>
+<li>Потяни от её <b>Return Value</b> и выбери <b>Set members in Alf Berht Save Persistent Item Data</b>. Выбери новую ноду и в <b>Details</b> поставь галочку <b>Custom Data</b>: у ноды появится этот пин.</li>
+<li>Поставь ноды <b>Make S_MyLampData</b> и <b>Make Instanced Struct</b>. Соедини: <code>IsOn</code> лампы в Make S_MyLampData, её выход в <b>Value</b> у Make Instanced Struct, а <b>Return Value</b> в <b>Custom Data</b>.</li>
+<li>Выход ноды Set members соедини с <b>Return Value</b> у Return Node. Белую линию проведи от входа через Make Instanced Struct и Set members к Return Node. Если белые пины есть и у ноды Parent, поставь её первой.</li>
+</ul></li>
+<li><b>Забери данные при загрузке.</b> Снова нажми <b>Override</b> и выбери <b>Restore Persistent State</b>: в <b>Event Graph</b> появится событие.
+<ul>
+<li>Первой после события должна идти нода <b>Parent: Restore Persistent State</b>. Её нет? Добавь её так же, через <b>Add Call to Parent Function</b>. Соедини с ней <b>Data</b> события.</li>
+<li>Потяни от <b>Data</b> события и выбери <b>Break Alf Berht Save Persistent Item Data</b>. Её <b>Custom Data</b> соедини с <b>Instanced Struct</b> у ноды <b>Get Instanced Struct Value</b>, а <b>Value</b> этой ноды — с <b>Break S_MyLampData</b>.</li>
+<li>Белую линию проведи от Parent в Get Instanced Struct Value, а от её выхода <b>Valid</b> в <b>Set IsOn</b> и дальше в <b>Set Visibility</b> для Point Light. <code>IsOn</code> из Break S_MyLampData соедини с Set IsOn и с <b>New Visibility</b>.</li>
+</ul></li>
+<li><b>Нажми Compile и Save</b>, поставь две лампы на игровую карту и сохрани карту.
+<span class="result">Включи одну лампу, отойди от неё, сохранись и загрузись: она горит, а вторая нет.</span></li>
+</ol>
+<p>Нужно сохранить что-то ещё? Добавь переменную в структуру и соедини её так же в обоих местах. У каждого вида предметов может быть своя структура. В сохранении, сделанном до этого, данных предмета нет: он останется таким, каким стоит на карте.</p>
 
 <h3 id="save-playerdata">Данные игрока</h3>
 <p>Две части, обе на твоём персонаже:</p>

@@ -184,11 +184,9 @@
 <div class="box note" data-if="edition=full"><span class="t">Is Lite already in your project?</span><a href="#lite-replace">Remove it completely</a> first: it doesn't work next to the full plugins.</div>
 <div class="box note" data-if="edition=lite"><span class="t">Lite is a single plugin</span>Core is already inside. It can't be installed next to the full Save System, Travel System or Menu System.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">The Demo needs all three systems</span>Without the Save System, the Travel System or the Menu System the Demo Content plugin won't work. Choose Yes for all three, or leave the Demo out.</div>
-<div class="box todo"><span class="t">To confirm before publishing</span>Save System Lite is checked on 5.5, the main version, and on 5.6. The full plugins are still being checked. What is ready is <a href="#install-tested">in the table below</a>.</div>
+<div class="box todo"><span class="t">To confirm before publishing</span>Save System Lite is checked on 5.5, the main version, and on 5.6 and 5.7. The full plugins are still being checked. What is ready is <a href="#install-tested">in the table below</a>.</div>
 
 <div class="box todo" data-if="view=td|car"><span class="t">To confirm before publishing</span>The steps for Top down and Vehicle are written for the Top Down and Vehicle templates. Nobody has gone through them in the editor yet.</div>
-
-<div class="box note" data-if="engine=5.6|5.7|5.8"><span class="t">Templates since 5.6</span>In 5.6 Epic updated the templates and added Variants to them. The names of maps, contexts and characters in the steps below are for the plain template: <b>Variant</b> is set to <b>None</b> when the project is created. If yours are called something else, use your own. <span data-if="engine=5.7|5.8+view=fp"><span class="pill chk">to do</span></span></div>
 
 <h2 id="install-plugins" data-num="I">Add the plugins</h2>
 <ol class="steps">
@@ -228,14 +226,6 @@
 <li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp,engine=5.5">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">In a project made from the Third Person template it's <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">In a project made from the First Person template, choose the folder that holds the template map.</span><span data-if="view=td,engine=5.5">In a project made from the Top Down template, choose the folder that holds the template map.</span><span data-if="view=td,engine=5.6|5.7|5.8">In a project made from the Top Down template it's <code>/Game/TopDown</code>. <span class="pill chk">to do</span></span><span data-if="view=car,engine=5.5">In a project made from the Vehicle template, choose the folder that holds the template map.</span><span data-if="view=car,engine=5.6|5.7|5.8">In a project made from the Vehicle template it's <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">to do</span></span> Subfolders are included. Don't put the main menu map there.
 <span class="result">The path matches the folder in the Content Browser exactly. Even one missing letter<span data-if="engine=5.5">, for example <code>Map</code> instead of <code>Maps</code></span>, and the plugin won't find the maps.</span>
 <details class="simply"><summary>If you put it simply</summary><p>The plugins work only with "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps<span data-if="edition=full">, levels of the Demo</span>.</p></details></li>
-<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>The main menu map.</b> The plugin has a ready map, <code>L_AlfBerht_Core_MainMenu</code>. Your game will start on it.
-<ol>
-<li>In the same Project Settings window open <b>Project &gt; Maps &amp; Modes</b>.</li>
-<li>In <b>Game Default Map</b> choose <code>L_AlfBerht_Core_MainMenu</code>. Is the map not in the list? Press the gear next to the search box there and turn on <b>Show Plugin Content</b>: the map is in the plugin's folder.</li>
-<li>Press the folder icon with a magnifier (Browse) next to this setting. The Content Browser shows where the map is.</li>
-<li>Double-click the map to open it.</li>
-</ol>
-<span class="result"><code>L_AlfBerht_Core_MainMenu</code> is open in the editor. It's empty, as it should be: the menu appears when the game runs.</span></li>
 <li id="st-registry"><b>Find your maps.</b> In the editor menu choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. The plugin finds the maps in the folder from step 1.
 <div data-if="save=yes+menu=yes">
 <p>An error notification appears. Its text tells you which error it is:</p>
@@ -244,18 +234,26 @@
 <li><b>The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</b> No maps were found. The Output Log says why: <code>Gameplay Maps Root Paths are empty.</code> (the path from step 1 is not added) or <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> (there are no maps in that folder). Fix the path and choose Rebuild again.</li>
 </ul>
 </div><div data-if="save=no,menu=no"><span class="result">The notification says <b>The registries of AlfBerht's Stuff are up to date.</b></span></div></li>
-<li id="st-start" data-if="save=yes+menu=yes"><b>The first map of the game.</b> Go back to <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group, set <b>New Game Start Level ID</b> to the map that opens when the player presses New Game.</li>
-<li id="st-firstplay" data-if="save=yes+menu=yes"><b>Rebuild again.</b> Choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b> once more. Don't press Play yet: first set up the input and the controller in the next chapters.
-<span class="result">The notification says <b>The registries of AlfBerht's Stuff are up to date.</b> Your map settings are fine. The Output Log may still show the yellow warning <code>DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code> It is about the name the player sees for the map, and that is the next step.</span></li>
-<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map<span data-if="view=tp|fp">, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=td,engine=5.6|5.7|5.8">, for example <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, for example <code>Lvl_VehicleBasic</code></span>. To give a map a nice name:
+<li id="st-start" data-if="save=yes+menu=yes"><b>The first map of the game.</b> Go back to the Project Settings window, to the same <b>AlfBerht's Stuff: Core</b> section. In the <b>Levels</b> group, set <b>New Game Start Level ID</b> to the map that opens when the player presses New Game.</li>
+<li id="st-mainmenu" data-if="save=yes+menu=yes"><b>The main menu map.</b> The plugin has a ready map, <code>L_AlfBerht_Core_MainMenu</code>. Your game will start on it.
+<ol>
+<li>In the same Project Settings window open <b>Project &gt; Maps &amp; Modes</b>.</li>
+<li>In <b>Game Default Map</b> choose <code>L_AlfBerht_Core_MainMenu</code>. Is the map not in the list? Press the gear next to the search box there and turn on <b>Show Plugin Content</b>: the map is in the plugin's folder.</li>
+<li>Press the folder icon with a magnifier (Browse) next to this setting. The Content Browser shows where the map is.</li>
+<li>Double-click the map to open it.</li>
+</ol>
+<span class="result"><code>L_AlfBerht_Core_MainMenu</code> is open in the editor. It's empty, as it should be: the menu appears when the game runs.</span></li>
+<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map<span data-if="view=tp|fp">, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=td,engine=5.6|5.7|5.8">, for example <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, for example <code>Lvl_VehicleBasic</code></span>. It isn't an error, but it looks worse, and the Output Log will warn about it. To give a map a nice name:
 <ul>
 <li>open the table <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. It's your own copy, the editor made it on the first Rebuild<span data-if="edition=lite">, and it starts out empty</span>;</li>
 <li data-if="edition=full">delete the Demo rows;</li>
 <li>press <b>Add</b> and make one row for each gameplay map. The Row Name can be anything;</li>
 <li>choose the map in <b>Level</b> and type the name for the player in <b>Display Name</b>. Use Latin letters: the plugin font has no Cyrillic, for example. See <a href="#trouble-font">Boxes instead of letters</a>;</li>
-<li>save the table and choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b> again.</li>
+<li>save the table.</li>
 </ul>
-<span class="result">The Output Log no longer warns about this map. The player sees its name<span data-if="save=yes"> in the save slots</span><span data-if="save=yes,travel=yes"> and</span><span data-if="travel=yes"> in the teleport menu</span>. If you skip this step, the warning stays, but it does no harm to the game.</span></li>
+<span class="result">The player sees this name<span data-if="save=yes"> in the save slots</span><span data-if="save=yes,travel=yes"> and</span><span data-if="travel=yes"> in the teleport menu</span>.</span></li>
+<li id="st-firstplay"><b>Rebuild again.</b> Choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b> once more: the plugin checks everything you set in this chapter. Don't press Play yet: first set up the input and the controller in the next chapters.
+<span class="result">The notification says <b>The registries of AlfBerht's Stuff are up to date.</b> Your map settings are fine. If a map has no name from the previous step, the Output Log shows the yellow warning <code>DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code> It does no harm to the game.</span></li>
 </ol>
 
 <h2 id="install-input" data-num="IV">Input</h2>
@@ -306,7 +304,14 @@
 <span class="result">These components are not checked before Play. If one is missing, what it does won't work, and for most of them the Output Log says so while you play.</span></li>
 <li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Character.</b> Open the Blueprint of your character</span><span data-if="view=car"><b>Vehicle.</b> Open the Blueprint of the vehicle the player drives</span><span data-if="view=td|car"> (in the template it's the class in <b>Default Pawn Class</b>, next to Player Controller Class)</span><span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonCharacter</code>)</span>. In the <b>Components</b> panel press <b>Add</b> and add <code>AlfBerht Save Player Persistence</code>. Press <b>Compile</b> and <b>Save</b>.
 <span class="result">Saves now remember where the <span data-if="view=tp|fp|td">player stands and looks</span><span data-if="view=car">vehicle stands and which way it faces</span>.</span></li>
-<li id="st-playerdata" data-if="save=yes"><b>Player data (optional).</b> To save health, inventory and the like, add the interface <code>AlfBerht Save Player Data Provider</code> to the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span> and fill its two functions. See <a href="#save-playerdata">Player data</a>. If you skip this step, the Output Log shows the warning <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code> on every save. That's fine: the save keeps where the player stands and looks.</li>
+<li id="st-playerdata" data-if="save=yes"><b>Player data (optional).</b> You need this to save health, inventory and the like. It takes an interface on the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>:
+<ol>
+<li>Open the same Blueprint as in the previous step and press <b>Class Settings</b> on the top toolbar.</li>
+<li>On the right, in <b>Details</b>, find <b>Interfaces &gt; Implemented Interfaces</b>, press <b>Add</b> and choose <code>AlfBerht Save Player Data Provider</code>.</li>
+<li>Press <b>Compile</b>. Two functions appear in <b>My Blueprint &gt; Interfaces &gt; Player Data</b>: <code>CapturePlayerSaveData</code> and <code>ApplyPlayerSaveData</code>.</li>
+<li>Fill both functions: while they are empty, no data is saved. For a ready example with health, node by node, see <a href="#save-playerdata">Player data</a>.</li>
+</ol>
+<p>If you skip this step, the Output Log shows the warning <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code> on every save. That's fine: the save keeps where the player stands and looks.</p></li>
 <li id="st-gamemode"><b>Game Mode.</b> This is where the game learns about your controller.
 <ol>
 <li>Open the Game Mode of your game<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonGameMode</code>)</span>.</li>
@@ -435,6 +440,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>The Save System and the Menu System</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>The Travel System and the Menu System</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Save System Lite, Third Person</td><td>Checked</td></tr>
+<tr><td>Save System Lite, First Person</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Save System Lite, Top Down</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Save System Lite, Vehicle</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Lite replaced with the full Save System</td><td>Checked</td></tr>
@@ -760,7 +766,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Placed on the map</b> and changed by the player: call <b>Mark Modified by Player</b> when the player changes it, for example on hit. From then on the save keeps it.</li>
 <li><b>Placed and destroyed</b> by the player: stays destroyed after load.</li>
 </ul>
-<p>To save more (a chest is open, a lamp is on), override <b>Capture Persistent State</b> and <b>Restore Persistent State</b>, and call Parent first.</p>
+<p>Is the lid of a chest or a door a separate component? Its position is saved by itself. Your own variables of an actor, for example "the lamp is on", are not saved by themselves, you hand them to the save: <a href="#save-owndata">Your own variables of an item</a>.</p>
 <details class="simply"><summary>If you put it simply</summary>
 <p>A crate stands in a room. As long as nobody touches it, the save doesn't care: the map will put it back anyway. The player kicks it into the corner, the crate says "I've been moved", and from now on the save remembers where it is.</p>
 </details>
@@ -792,6 +798,30 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h4 id="save-ownactor">An actor of your own</h4>
 <p>You already have an actor and want it saved? Open it, press <b>Class Settings</b> in the toolbar and choose <code>AlfBerhtSavePersistentActor</code> in <b>Parent Class</b>. If it's placed on a map, call <b>Mark Modified by Player</b> in its Blueprint where the player changes it.</p>
+
+<h4 id="save-owndata">Your own variables of an item</h4>
+<p>The lamp is on, the chest is looted, the medkit has two charges left. Only your Blueprint knows these variables, so the item itself hands them to the save and takes them back. Here is how, with a lamp that lights up when the player comes near: <span class="pill chk">to do</span></p>
+<ol class="steps">
+<li><b>Create a structure.</b> In a folder of your project right-click an empty spot, choose <b>Blueprint &gt; Structure</b> and name it <code>S_MyLampData</code>. Open it, rename the first variable to <code>IsOn</code>, choose the type <b>Boolean</b> and save.</li>
+<li><b>Create the lamp.</b> Right-click an empty spot and choose <b>Blueprint Class</b>. Expand <b>All Classes</b>, find <code>AlfBerhtSavePersistentActor</code> and press <b>Select</b>. Name it <code>BP_MyLamp</code> and open it. Add the components <b>Point Light</b> and <b>Box Collision</b>. Select Point Light and untick <b>Visible</b> in <b>Details</b>: the lamp starts switched off. In <b>My Blueprint</b> create a variable <code>IsOn</code> of the type <b>Boolean</b> and press <b>Compile</b>.</li>
+<li><b>Switch the lamp on.</b> In the <b>Event Graph</b> connect along the white line: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> ticked, <b>Set Visibility</b> of Point Light with <b>New Visibility</b> ticked, and <b>Mark Modified by Player</b>. Without the last node a lamp placed on the map is not saved.</li>
+<li><b>Hand the data to the save.</b> In <b>My Blueprint</b> hover over <b>Functions</b>, press <b>Override</b> and choose <b>Capture Persistent State</b>.
+<ul>
+<li>The function needs the node <b>Parent: Capture Persistent State</b>. It isn't there? Right-click the entry node and choose <b>Add Call to Parent Function</b>. It saves the position and everything else the lamp saved without you.</li>
+<li>Drag from its <b>Return Value</b> and choose <b>Set members in Alf Berht Save Persistent Item Data</b>. Select the new node and tick <b>Custom Data</b> in <b>Details</b>: the node gets this pin.</li>
+<li>Add the nodes <b>Make S_MyLampData</b> and <b>Make Instanced Struct</b>. Connect <code>IsOn</code> of the lamp to Make S_MyLampData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to <b>Custom Data</b>.</li>
+<li>Connect the output of Set members to <b>Return Value</b> of the Return Node. Draw the white line from the entry through Make Instanced Struct and Set members to the Return Node. If the Parent node has white pins too, put it first.</li>
+</ul></li>
+<li><b>Take the data back on load.</b> Press <b>Override</b> again and choose <b>Restore Persistent State</b>: an event appears in the <b>Event Graph</b>.
+<ul>
+<li>The first node after the event must be <b>Parent: Restore Persistent State</b>. It isn't there? Add it the same way, with <b>Add Call to Parent Function</b>. Connect <b>Data</b> of the event to it.</li>
+<li>Drag from <b>Data</b> of the event and choose <b>Break Alf Berht Save Persistent Item Data</b>. Connect its <b>Custom Data</b> to <b>Instanced Struct</b> of the node <b>Get Instanced Struct Value</b>, and <b>Value</b> of that node to <b>Break S_MyLampData</b>.</li>
+<li>Draw the white line from Parent to Get Instanced Struct Value, and from its <b>Valid</b> output to <b>Set IsOn</b> and on to <b>Set Visibility</b> of Point Light. Connect <code>IsOn</code> of Break S_MyLampData to Set IsOn and to <b>New Visibility</b>.</li>
+</ul></li>
+<li><b>Press Compile and Save</b>, place two lamps on a gameplay map and save the map.
+<span class="result">Switch one lamp on, step away from it, save and load: it is lit, the other one is not.</span></li>
+</ol>
+<p>Want to save something else? Add a variable to the structure and connect it the same way in both places. Every kind of item can have its own structure. A save made before this has no data of the item: it stays the way it is on the map.</p>
 
 <h3 id="save-playerdata">Player data</h3>
 <p>Two parts, both on your character:</p>
