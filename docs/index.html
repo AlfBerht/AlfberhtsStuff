@@ -107,7 +107,7 @@
 <thead><tr><th>Folder</th><th>What's there</th></tr></thead>
 <tbody>
 <tr><td>Maps</td><td>Three test maps: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> and <code>_03</code>. The player sees them as Kuro-Kiri, Second Map and Third Map.</td></tr>
-<tr><td>Blueprints</td><td>The character <code>BP_AlfBerht_Example_Character</code>, the controller <code>BP_AlfBerht_Example_PlayerController</code>, the game mode <code>BP_AlfBerht_Example_GameMode</code>, two saved cubes, an example of your own settings (<code>DA_AlfBerht_Example_CustomSettings</code>) and the structure of the player data (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
+<tr><td>Blueprints</td><td>The character <code>BP_AlfBerht_Example_Character</code>, the controller <code>BP_AlfBerht_Example_PlayerController</code>, the game mode <code>BP_AlfBerht_Example_GameMode</code>, two saved cubes, a lamp that remembers it was switched on (<code>BP_AlfBerht_Example_Lamp</code> and its structure <code>S_AlfBerht_Example_LampSaveData</code>), an example of your own settings (<code>DA_AlfBerht_Example_CustomSettings</code>) and the structure of the player data (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
 <tr><td>Input</td><td>Input Actions and Mapping Contexts of the demo, and its key table <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
 <tr><td>LevelPrototyping, Materials</td><td>Meshes and materials of the test maps. LevelPrototyping is the standard set from the Unreal Engine templates.</td></tr>
 </tbody></table></div>
@@ -117,6 +117,7 @@
 <li><b>A full game loop.</b> Main menu, New Game, a fade, the first map, pause, saving and loading, back to the main menu, Continue.</li>
 <li><b>Player data in the save.</b> The character keeps its health in the save through the <code>AlfBerht Save Player Data Provider</code> interface. Change it with a key, save, load, and the health comes back.</li>
 <li><b>Saved objects.</b> Cubes spawned during play stay after loading. A cube you destroy stays destroyed.</li>
+<li><b>Your own variables of an item.</b> Walk up to a lamp on the first map and it lights up. Save and load: it is still lit. How it is made: <a href="#save-owndata">Your own variables of an item</a>.</li>
 <li><b>Travel.</b> Teleports with the teleport menu and Transitions between the three maps, a locked door you can unlock and lock again.</li>
 <li><b>Key bindings.</b> Every action of the demo is on the Key Bindings screen. Sprint can be switched between Press and Hold, so you can try the action modes.</li>
 <li><b>Your own settings.</b> An extra Accessibility tab with Subtitles and Subtitle Size, and Difficulty on the Game tab. No code, all in one Data Asset.</li>
@@ -800,10 +801,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>You already have an actor and want it saved? Open it, press <b>Class Settings</b> in the toolbar and choose <code>AlfBerhtSavePersistentActor</code> in <b>Parent Class</b>. If it's placed on a map, call <b>Mark Modified by Player</b> in its Blueprint where the player changes it.</p>
 
 <h4 id="save-owndata">Your own variables of an item</h4>
-<p>The lamp is on, the chest is looted, the medkit has two charges left. Only your Blueprint knows these variables, so the item itself hands them to the save and takes them back. Here is how, with a lamp that lights up when the player comes near: <span class="pill chk">to do</span></p>
+<p>The lamp is on, the chest is looted, the medkit has two charges left. Only your Blueprint knows these variables, so the item itself hands them to the save and takes them back. Here is how, with a lamp that lights up when the player comes near. The Demo has this lamp ready: <code>BP_AlfBerht_Example_Lamp</code>.</p>
 <ol class="steps">
 <li><b>Create a structure.</b> In a folder of your project right-click an empty spot, choose <b>Blueprint &gt; Structure</b> and name it <code>S_MyLampData</code>. Open it, rename the first variable to <code>IsOn</code>, choose the type <b>Boolean</b> and save.</li>
-<li><b>Create the lamp.</b> Right-click an empty spot and choose <b>Blueprint Class</b>. Expand <b>All Classes</b>, find <code>AlfBerhtSavePersistentActor</code> and press <b>Select</b>. Name it <code>BP_MyLamp</code> and open it. Add the components <b>Point Light</b> and <b>Box Collision</b>. Select Point Light and untick <b>Visible</b> in <b>Details</b>: the lamp starts switched off. In <b>My Blueprint</b> create a variable <code>IsOn</code> of the type <b>Boolean</b> and press <b>Compile</b>.</li>
+<li><b>Create the lamp.</b> Right-click an empty spot and choose <b>Blueprint Class</b>. Expand <b>All Classes</b>, find <code>AlfBerhtSavePersistentActor</code> and press <b>Select</b>. Name it <code>BP_MyLamp</code> and open it. Add the components <b>Point Light</b> and <b>Box Collision</b>. Select Box Collision and set each value of <b>Box Extent</b> in <b>Details</b> to 150: this is the area where the lamp notices the player. Select Point Light, raise it to 150 on Z in <b>Location</b> and untick <b>Visible</b>: the lamp starts switched off, so you see no light in the viewport either. Does it have a model? Keep the light outside it, or the model blocks it. In <b>My Blueprint</b> create a variable <code>IsOn</code> of the type <b>Boolean</b> and press <b>Compile</b>.</li>
 <li><b>Switch the lamp on.</b> In the <b>Event Graph</b> connect along the white line: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> ticked, <b>Set Visibility</b> of Point Light with <b>New Visibility</b> ticked, and <b>Mark Modified by Player</b>. Without the last node a lamp placed on the map is not saved.</li>
 <li><b>Hand the data to the save.</b> In <b>My Blueprint</b> hover over <b>Functions</b>, press <b>Override</b> and choose <b>Capture Persistent State</b>.
 <ul>

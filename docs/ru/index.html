@@ -107,7 +107,7 @@
 <thead><tr><th>Папка</th><th>Что там</th></tr></thead>
 <tbody>
 <tr><td>Maps</td><td>Три тестовые карты: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> и <code>_03</code>. Игрок видит их как Kuro-Kiri, Second Map и Third Map.</td></tr>
-<tr><td>Blueprints</td><td>Персонаж <code>BP_AlfBerht_Example_Character</code>, контроллер <code>BP_AlfBerht_Example_PlayerController</code>, режим игры <code>BP_AlfBerht_Example_GameMode</code>, два сохраняемых куба, пример своих настроек (<code>DA_AlfBerht_Example_CustomSettings</code>) и структура данных игрока (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
+<tr><td>Blueprints</td><td>Персонаж <code>BP_AlfBerht_Example_Character</code>, контроллер <code>BP_AlfBerht_Example_PlayerController</code>, режим игры <code>BP_AlfBerht_Example_GameMode</code>, два сохраняемых куба, лампа, которая помнит, что её включили (<code>BP_AlfBerht_Example_Lamp</code> и её структура <code>S_AlfBerht_Example_LampSaveData</code>), пример своих настроек (<code>DA_AlfBerht_Example_CustomSettings</code>) и структура данных игрока (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
 <tr><td>Input</td><td>Input Actions и Mapping Contexts демо и его таблица клавиш <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
 <tr><td>LevelPrototyping, Materials</td><td>Меши и материалы тестовых карт. LevelPrototyping — стандартный набор из шаблонов Unreal Engine.</td></tr>
 </tbody></table></div>
@@ -117,6 +117,7 @@
 <li><b>Полный игровой цикл.</b> Главное меню, New Game, затемнение, первая карта, пауза, сохранение и загрузка, возврат в главное меню, Continue.</li>
 <li><b>Данные игрока в сохранении.</b> Персонаж хранит здоровье в сохранении через интерфейс <code>AlfBerht Save Player Data Provider</code>. Поменяй его клавишей, сохранись, загрузись — здоровье вернётся.</li>
 <li><b>Сохраняемые объекты.</b> Кубы, созданные во время игры, остаются после загрузки. Уничтоженный куб остаётся уничтоженным.</li>
+<li><b>Свои переменные предмета.</b> Подойди к лампе на первой карте, и она загорится. Сохранись и загрузись: она всё ещё горит. Как это сделано — <a href="#save-owndata">Свои переменные предмета</a>.</li>
 <li><b>Перемещения.</b> Телепорты с меню телепортов и переходы между тремя картами, дверь, которую можно открыть и снова закрыть.</li>
 <li><b>Переназначение клавиш.</b> Все действия демо есть на экране Key Bindings. Бег (Sprint) переключается между Press и Hold — можно попробовать режимы действий.</li>
 <li><b>Свои настройки.</b> Дополнительная вкладка Accessibility с Subtitles и Subtitle Size и Difficulty на вкладке Game. Без кода, всё в одном Data Asset.</li>
@@ -800,10 +801,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Актёр уже есть, и ты хочешь его сохранять? Открой его, нажми <b>Class Settings</b> на верхней панели и в <b>Parent Class</b> выбери <code>AlfBerhtSavePersistentActor</code>. Если он стоит на карте, вызови в его Blueprint <b>Mark Modified by Player</b> там, где игрок его меняет.</p>
 
 <h4 id="save-owndata">Свои переменные предмета</h4>
-<p>Лампа включена, сундук обыскан, в аптечке осталось два заряда. Такие переменные есть только в твоём Blueprint, поэтому предмет сам отдаёт их сохранению и забирает обратно. Как это сделать на примере лампы, которая загорается, когда игрок подходит: <span class="pill chk">проверить</span></p>
+<p>Лампа включена, сундук обыскан, в аптечке осталось два заряда. Такие переменные есть только в твоём Blueprint, поэтому предмет сам отдаёт их сохранению и забирает обратно. Как это сделать на примере лампы, которая загорается, когда игрок подходит. Готовая такая лампа есть в Demo: <code>BP_AlfBerht_Example_Lamp</code>.</p>
 <ol class="steps">
 <li><b>Создай структуру.</b> В папке своего проекта щёлкни правой кнопкой по пустому месту, выбери <b>Blueprint &gt; Structure</b> и назови её <code>S_MyLampData</code>. Открой её, переименуй первую переменную в <code>IsOn</code>, выбери тип <b>Boolean</b> и сохрани.</li>
-<li><b>Создай лампу.</b> Щёлкни правой кнопкой по пустому месту и выбери <b>Blueprint Class</b>. Раскрой <b>All Classes</b>, найди <code>AlfBerhtSavePersistentActor</code> и нажми <b>Select</b>. Назови её <code>BP_MyLamp</code> и открой. Добавь компоненты <b>Point Light</b> и <b>Box Collision</b>. У Point Light в <b>Details</b> сними галочку <b>Visible</b>: лампа сначала выключена. В <b>My Blueprint</b> создай переменную <code>IsOn</code> типа <b>Boolean</b> и нажми <b>Compile</b>.</li>
+<li><b>Создай лампу.</b> Щёлкни правой кнопкой по пустому месту и выбери <b>Blueprint Class</b>. Раскрой <b>All Classes</b>, найди <code>AlfBerhtSavePersistentActor</code> и нажми <b>Select</b>. Назови её <code>BP_MyLamp</code> и открой. Добавь компоненты <b>Point Light</b> и <b>Box Collision</b>. Выбери Box Collision и в <b>Details</b> поставь в <b>Box Extent</b> по 150: это зона, в которой лампа замечает игрока. Выбери Point Light, подними его на 150 по Z в <b>Location</b> и сними галочку <b>Visible</b>: лампа сначала выключена, поэтому и во вьюпорте света не видно. Есть модель? Свет должен быть снаружи неё, иначе она его закроет. В <b>My Blueprint</b> создай переменную <code>IsOn</code> типа <b>Boolean</b> и нажми <b>Compile</b>.</li>
 <li><b>Включи лампу.</b> В <b>Event Graph</b> соедини по белой линии: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> с галочкой, <b>Set Visibility</b> для Point Light с галочкой <b>New Visibility</b> и <b>Mark Modified by Player</b>. Без последней ноды лампа, которая стоит на карте, не сохранится.</li>
 <li><b>Отдай данные сохранению.</b> В <b>My Blueprint</b> наведи курсор на <b>Functions</b>, нажми <b>Override</b> и выбери <b>Capture Persistent State</b>.
 <ul>
