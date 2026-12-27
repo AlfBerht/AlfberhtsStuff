@@ -123,7 +123,6 @@
 <li><b>Your own settings.</b> An extra Accessibility tab with Subtitles and Subtitle Size, and Difficulty on the Game tab. No code, all in one Data Asset.</li>
 <li><b>Music.</b> The first two maps share a playlist, so the music keeps playing when you travel between them. The third map has no plugin music.</li>
 </ul>
-<div class="box todo"><span class="t">To confirm before publishing</span>How buyers get the demo: as a ready project, or as a plugin to add to their own project. The steps below are written for the plugin.</div>
 
 <h2 id="demo-keys">Demo keys</h2>
 <div class="tw"><table class="filterable">
@@ -185,7 +184,6 @@
 <div class="box note" data-if="edition=full"><span class="t">Is Lite already in your project?</span><a href="#lite-replace">Remove it completely</a> first: it doesn't work next to the full plugins.</div>
 <div class="box note" data-if="edition=lite"><span class="t">Lite is a single plugin</span>Core is already inside. It can't be installed next to the full Save System, Travel System or Menu System.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">The Demo needs all three systems</span>Without the Save System, the Travel System or the Menu System the Demo Content plugin won't work. Choose Yes for all three, or leave the Demo out.</div>
-<div class="box todo"><span class="t">To confirm before publishing</span>Save System Lite is checked on 5.5, the main version, and on 5.6 and 5.7. The full plugins are still being checked. What is ready is <a href="#install-tested">in the table below</a>.</div>
 
 <div class="box todo" data-if="view=td|car"><span class="t">To confirm before publishing</span>The steps for Top down and Vehicle are written for the Top Down and Vehicle templates. Nobody has gone through them in the editor yet.</div>
 
@@ -200,7 +198,7 @@
 <li data-if="demo=yes"><code>AlfBerhtsStuffDemo</code>: examples, the systems work without them.</li>
 </ul>
 <span class="result">Each of these folders lies right in <code>Plugins</code>, with its <code>.uplugin</code> file inside.</span></li>
-<li id="st-enable" data-if="edition=full"><b>Open the project.</b> The engine enables plugins from the <code>Plugins</code> folder by itself. <span data-if="engine=5.5">The engine may show a notification that the project file is out of date. This is its usual message about a new plugin: you can press <b>Update</b> or close it.</span><span data-if="engine=5.6|5.7|5.8">There may be no notification about the new plugin, and that is fine. If the engine offers to update the project file, you can press <b>Update</b> or close the message.</span> Want to make sure everything is in place? Take a look at <b>Edit &gt; Plugins</b>: these are on: <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>.
+<li id="st-enable" data-if="edition=full"><b>Open the project.</b> The engine enables plugins from the <code>Plugins</code> folder by itself. <span data-if="engine=5.5">The engine may show a notification that the project file is out of date. This is its usual message about a new plugin: you can press <b>Update</b> or close it.</span><span data-if="engine=5.6|5.7|5.8">There is no notification about the new plugin, and that is fine: it is already on.</span> Want to make sure everything is in place? Take a look at <b>Edit &gt; Plugins</b>: these are on: <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>.
 <span class="result">Project Settings &gt; Plugins has the sections AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
 <li id="lt-copy" data-if="edition=lite"><b>Add the plugin.</b> There are two ways:
 <ul>
@@ -208,7 +206,7 @@
 <li><b>From an archive.</b> Take the archive for Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: each engine version has its own. Close the editor and copy the <code>AlfBerhtsStuffSaveSystem</code> folder into the <code>Plugins</code> folder of your project (create it next to the <code>.uproject</code> file if there is none).
 <span class="result">The folder lies right in <code>Plugins</code>, with its <code>.uplugin</code> file inside.</span></li>
 </ul></li>
-<li id="lt-enable" data-if="edition=lite"><b>Open the project.</b> The engine enables a plugin from the <code>Plugins</code> folder by itself. <span data-if="engine=5.5">The engine may show a notification that the project file is out of date. This is its usual message about a new plugin: you can press <b>Update</b> or close it.</span><span data-if="engine=5.6|5.7|5.8">There may be no notification about the new plugin, and that is fine. If the engine offers to update the project file, you can press <b>Update</b> or close the message.</span> Want to make sure everything is in place? Take a look at <b>Edit &gt; Plugins</b>: <b>AlfBerht's Stuff: Save System</b> is on. After installing from Fab you may need to enable it by hand and restart the editor. <span class="pill chk">to do</span>
+<li id="lt-enable" data-if="edition=lite"><b>Open the project.</b> The engine enables a plugin from the <code>Plugins</code> folder by itself. <span data-if="engine=5.5">The engine may show a notification that the project file is out of date. This is its usual message about a new plugin: you can press <b>Update</b> or close it.</span><span data-if="engine=5.6|5.7|5.8">There is no notification about the new plugin, and that is fine: it is already on.</span> Want to make sure everything is in place? Take a look at <b>Edit &gt; Plugins</b>: <b>AlfBerht's Stuff: Save System</b> is on. After installing from Fab you may need to enable it by hand and restart the editor. <span class="pill chk">to do</span>
 <span class="result">Project Settings &gt; Plugins has the sections AlfBerht's Stuff: Core and AlfBerht's Stuff: Save System.</span></li>
 <li id="st-usersettings" data-if="menu=yes"><b>Turn on the player keys.</b> The Key Bindings screen stores the keys the player picks with Enhanced Input, and the engine keeps them only with <b>Enable User Settings</b> on. When the editor opens, it offers to turn this on in a notification. Accept it, or press <b>Enable Key Bindings</b> in <b>Core &gt; Input &gt; Key Bindings</b>.
 <span class="result">Project Settings &gt; Engine &gt; Enhanced Input: Enable User Settings is on, User Settings Class is AlfBerht Core Input User Settings.</span></li>
@@ -224,7 +222,7 @@
 
 <h2 id="install-maps" data-num="III">Tell the plugins about your maps</h2>
 <ol class="steps">
-<li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp,engine=5.5">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">In a project made from the Third Person template it's <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">In a project made from the First Person template, choose the folder that holds the template map.</span><span data-if="view=td,engine=5.5">In a project made from the Top Down template, choose the folder that holds the template map.</span><span data-if="view=td,engine=5.6|5.7|5.8">In a project made from the Top Down template it's <code>/Game/TopDown</code>. <span class="pill chk">to do</span></span><span data-if="view=car,engine=5.5">In a project made from the Vehicle template, choose the folder that holds the template map.</span><span data-if="view=car,engine=5.6|5.7|5.8">In a project made from the Vehicle template it's <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">to do</span></span> Subfolders are included. Don't put the main menu map there.
+<li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp,engine=5.5">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">In a project made from the Third Person template it's <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">In a project made from the First Person template it's <code>/Game/FirstPerson</code>.</span><span data-if="view=td,engine=5.5">In a project made from the Top Down template, choose the folder that holds the template map.</span><span data-if="view=td,engine=5.6|5.7|5.8">In a project made from the Top Down template it's <code>/Game/TopDown</code>. <span class="pill chk">to do</span></span><span data-if="view=car,engine=5.5">In a project made from the Vehicle template, choose the folder that holds the template map.</span><span data-if="view=car,engine=5.6|5.7|5.8">In a project made from the Vehicle template it's <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">to do</span></span> Subfolders are included. Don't put the main menu map there.
 <span class="result">The path matches the folder in the Content Browser exactly. Even one missing letter<span data-if="engine=5.5">, for example <code>Map</code> instead of <code>Maps</code></span>, and the plugin won't find the maps.</span>
 <details class="simply"><summary>If you put it simply</summary><p>The plugins work only with "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps<span data-if="edition=full">, levels of the Demo</span>.</p></details></li>
 <li id="st-registry"><b>Find your maps.</b> In the editor menu choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. The plugin finds the maps in the folder from step 1.
@@ -239,12 +237,12 @@
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>The main menu map.</b> The plugin has a ready map, <code>L_AlfBerht_Core_MainMenu</code>. Your game will start on it.
 <ol>
 <li>In the same Project Settings window open <b>Project &gt; Maps &amp; Modes</b>.</li>
-<li>In <b>Game Default Map</b> choose <code>L_AlfBerht_Core_MainMenu</code>. Is the map not in the list? Press the gear next to the search box there and turn on <b>Show Plugin Content</b>: the map is in the plugin's folder.</li>
+<li>In <b>Game Default Map</b> choose <code>L_AlfBerht_Core_MainMenu</code>. <span data-if="engine=5.5">Is the map not in the list? Press</span><span data-if="engine=5.6|5.7">To see the map in the list, press</span><span data-if="engine=5.8">It is usually in the list right away. If it isn't, press</span> the gear next to the search box there and turn on <b>Show Plugin Content</b>: the map is in the plugin's folder.</li>
 <li>Press the folder icon with a magnifier (Browse) next to this setting. The Content Browser shows where the map is.</li>
 <li>Double-click the map to open it.</li>
 </ol>
 <span class="result"><code>L_AlfBerht_Core_MainMenu</code> is open in the editor. It's empty, as it should be: the menu appears when the game runs.</span></li>
-<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map<span data-if="view=tp|fp">, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=td,engine=5.6|5.7|5.8">, for example <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, for example <code>Lvl_VehicleBasic</code></span>. It isn't an error, but it looks worse, and the Output Log will warn about it. To give a map a nice name:
+<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map<span data-if="view=tp">, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=fp,engine=5.6|5.7|5.8">, for example <code>Lvl_FirstPerson</code></span><span data-if="view=td,engine=5.6|5.7|5.8">, for example <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, for example <code>Lvl_VehicleBasic</code></span>. It isn't an error, but it looks worse, and the Output Log will warn about it. To give a map a nice name:
 <ul>
 <li>open the table <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. It's your own copy, the editor made it on the first Rebuild<span data-if="edition=lite">, and it starts out empty</span>;</li>
 <li data-if="edition=full">delete the Demo rows;</li>
@@ -264,12 +262,12 @@
 <li>Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b> and expand the <b>Input</b> group.</li>
 <li data-if="demo=yes">In <b>Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts</b>, delete every row with <code>IMC_AlfBerht_Example</code>: those are the keys of the Demo.</li>
 <li>Next to <b>Gameplay Mapping Contexts</b> press <b>+</b>. An empty row appears.</li>
-<li data-if="view=tp|fp">Click it and choose <code>IMC_Default</code>. This context comes with the <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span> template and holds all the keys of the character.</li>
+<li data-if="view=tp|fp">Click it and choose <code>IMC_Default</code>. This context comes with the <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span> template and holds the keys of the character.</li>
 <li data-if="view=td|car">Click it and choose the context of the template. To find it, open the <b>Content</b> folder in the Content Browser and type <code>IMC_</code> in the search box. <span class="pill chk">to do</span></li>
 <li data-if="view=td|car">Did you find several contexts? Add each one as a row of its own.</li>
-<li data-if="view=tp|fp,engine=5.6|5.7|5.8">Is there an <code>IMC_MouseLook</code> in the list too? Press <b>+</b> again and choose it.</li>
+<li data-if="view=tp|fp,engine=5.6|5.7|5.8">Press <b>+</b> again and choose <code>IMC_MouseLook</code>. It turns the camera with the mouse.</li>
 </ol>
-<span class="result"><b>Gameplay Mapping Contexts</b> has <span data-if="view=tp|fp"><code>IMC_Default</code></span><span data-if="view=td|car">all the contexts of the template</span>. <span data-if="view=tp|fp|car">Nothing else in the Input group needs changing</span><span data-if="view=td">One setting is left in the Input group, and it comes in the next step</span>: the menu keys of the plugin are already set up.</span>
+<span class="result"><b>Gameplay Mapping Contexts</b> has <span data-if="view=tp|fp"><code>IMC_Default</code><span data-if="engine=5.6|5.7|5.8"> and <code>IMC_MouseLook</code></span></span><span data-if="view=td|car">all the contexts of the template</span>. <span data-if="view=tp|fp|car">Nothing else in the Input group needs changing</span><span data-if="view=td">One setting is left in the Input group, and it comes in the next step</span>: the menu keys of the plugin are already set up.</span>
 <details class="simply"><summary>I have my own keys, not the ones from the template</summary>
 <ul>
 <li><b>When to add them.</b> Now, if your context already exists, or later, once you make it. Come back to this setting and add it as one more row.</li>
@@ -316,7 +314,7 @@
 <li id="st-gamemode"><b>Game Mode.</b> This is where the game learns about your controller.
 <ol>
 <li>Open the Game Mode of your game<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonGameMode</code>)</span>.</li>
-<li>In <b>Class Defaults</b> <span data-if="view=tp|fp">set <b>Player Controller Class</b> to the controller from step 1</span><span data-if="view=td|car">check that <b>Player Controller Class</b> is the controller from step 1. The template should have set it already</span>.</li>
+<li>In <b>Class Defaults</b> <span data-if="view=tp|fp">set <b>Player Controller Class</b> to your own controller from step 1, for example <code>BP_MyPlayerController</code>. The controller of the template won't do: with it the pause menu doesn't open, and the camera turns only while a mouse button is held</span><span data-if="view=td|car">check that <b>Player Controller Class</b> is the controller from step 1. The template should have set it already</span>.</li>
 <li>Check that <b>Default Pawn Class</b> is your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>.</li>
 <li>Press <b>Compile</b> and <b>Save</b>.</li>
 </ol></li>
@@ -441,7 +439,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>The Save System and the Menu System</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>The Travel System and the Menu System</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Save System Lite, Third Person</td><td>Checked</td></tr>
-<tr><td>Save System Lite, First Person</td><td><span class="pill chk">to do</span></td></tr>
+<tr><td>Save System Lite, First Person</td><td>Checked</td></tr>
 <tr><td>Save System Lite, Top Down</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Save System Lite, Vehicle</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Lite replaced with the full Save System</td><td>Checked</td></tr>
@@ -801,24 +799,24 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>You already have an actor and want it saved? Open it, press <b>Class Settings</b> in the toolbar and choose <code>AlfBerhtSavePersistentActor</code> in <b>Parent Class</b>. If it's placed on a map, call <b>Mark Modified by Player</b> in its Blueprint where the player changes it.</p>
 
 <h4 id="save-owndata">Your own variables of an item</h4>
-<p>The lamp is on, the chest is looted, the medkit has two charges left. Only your Blueprint knows these variables, so the item itself hands them to the save and takes them back. Here is how, with a lamp that lights up when the player comes near. The Demo has this lamp ready: <code>BP_AlfBerht_Example_Lamp</code>.</p>
+<p>The lamp is on, the chest is looted, the medkit has two charges left. Only your Blueprint knows these variables, so the item itself hands them to the save and takes them back. Here is how, with a lamp that lights up when the player comes near. In the full version, the Demo has this lamp ready: <code>BP_AlfBerht_Example_Lamp</code>. Lite has no Demo, so build the lamp with the steps below.</p>
 <ol class="steps">
 <li><b>Create a structure.</b> In a folder of your project right-click an empty spot, choose <b>Blueprint &gt; Structure</b> and name it <code>S_MyLampData</code>. Open it, rename the first variable to <code>IsOn</code>, choose the type <b>Boolean</b> and save.</li>
 <li><b>Create the lamp.</b> Right-click an empty spot and choose <b>Blueprint Class</b>. Expand <b>All Classes</b>, find <code>AlfBerhtSavePersistentActor</code> and press <b>Select</b>. Name it <code>BP_MyLamp</code> and open it. Add the components <b>Point Light</b> and <b>Box Collision</b>. Select Box Collision and set each value of <b>Box Extent</b> in <b>Details</b> to 150: this is the area where the lamp notices the player. Select Point Light, raise it to 150 on Z in <b>Location</b> and untick <b>Visible</b>: the lamp starts switched off, so you see no light in the viewport either. Does it have a model? Keep the light outside it, or the model blocks it. In <b>My Blueprint</b> create a variable <code>IsOn</code> of the type <b>Boolean</b> and press <b>Compile</b>.</li>
-<li><b>Switch the lamp on.</b> In the <b>Event Graph</b> connect along the white line: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> ticked, <b>Set Visibility</b> of Point Light with <b>New Visibility</b> ticked, and <b>Mark Modified by Player</b>. Without the last node a lamp placed on the map is not saved.</li>
-<li><b>Hand the data to the save.</b> In <b>My Blueprint</b> hover over <b>Functions</b>, press <b>Override</b> and choose <b>Capture Persistent State</b>.
+<li><b>Switch the lamp on.</b> In the <b>Event Graph</b> connect along the white line: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> ticked, <b>Set Visibility</b> of Point Light with <b>New Visibility</b> ticked, and after it <b>Mark Modified by Player</b>. Without the last node a lamp placed on the map is not saved.</li>
+<li><b>Hand the data to the save.</b> In <b>My Blueprint</b> hover over <b>Functions</b>, press <b>Override</b> and choose <code>CapturePersistentState</code>. Type the name in the search as one word: with spaces it finds nothing.
 <ul>
 <li>The function needs the node <b>Parent: Capture Persistent State</b>. It isn't there? Right-click the entry node and choose <b>Add Call to Parent Function</b>. It saves the position and everything else the lamp saved without you.</li>
 <li>Drag from its <b>Return Value</b> and choose <b>Set members in Alf Berht Save Persistent Item Data</b>. Select the new node and tick <b>Custom Data</b> in <b>Details</b>: the node gets this pin.</li>
-<li>Add the nodes <b>Make S_MyLampData</b> and <b>Make Instanced Struct</b>. Connect <code>IsOn</code> of the lamp to Make S_MyLampData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to <b>Custom Data</b>.</li>
-<li>Connect the output of Set members to <b>Return Value</b> of the Return Node. Draw the white line from the entry through Make Instanced Struct and Set members to the Return Node. The Parent node has no white pins here, that is normal.</li>
+<li>Add the nodes <b>Make S MyLampData</b> and <b>Make Instanced Struct</b>. Type the name of the structure in the search without the underscore: with it the node is not found. Connect <b>Get IsOn</b> of the lamp to Make S MyLampData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to <b>Custom Data</b>.</li>
+<li>Connect the <b>Struct Out</b> output of Set members to <b>Return Value</b> of the Return Node. Draw the white line from the entry through Make Instanced Struct and Set members to the Return Node. The Parent node has no white pins here, that is normal.</li>
 </ul></li>
-<li><b>Take the data back on load.</b> Press <b>Override</b> again and choose <b>Restore Persistent State</b>: an event appears in the <b>Event Graph</b>.
+<li><b>Take the data back on load.</b> Press <b>Override</b> again and choose <code>RestorePersistentState</code>, also as one word: an event appears in the <b>Event Graph</b>.
 <ul>
 <li><b>Parent first.</b> Right-click the event and choose <b>Add Call to Parent Function</b>. Connect the white line of the event to the node <b>Parent: Restore Persistent State</b>, and <b>Data</b> of the event to its <b>Data</b>. It gives the lamp back its position and everything else.</li>
 <li><b>Get Custom Data.</b> Drag from <b>Data</b> of the event once more and choose <b>Break Alf Berht Save Persistent Item Data</b>. Add the node <b>Get Instanced Struct Value</b> and connect <b>Custom Data</b> to its <b>Instanced Struct</b> pin.</li>
-<li><b>Get your variable.</b> Right-click an empty spot and find <b>Break S_MyLampData</b>. Connect <b>Value</b> of Get Instanced Struct Value to it.</li>
-<li><b>Give the lamp its state back.</b> Add <b>Set IsOn</b> and <b>Set Visibility</b> of Point Light. Connect <code>IsOn</code> of Break S_MyLampData to Set IsOn and to <b>New Visibility</b>.</li>
+<li><b>Get your variable.</b> Right-click an empty spot and find <b>Break S MyLampData</b>, also without the underscore. Connect <b>Value</b> of Get Instanced Struct Value to it.</li>
+<li><b>Give the lamp its state back.</b> Add <b>Set IsOn</b> and <b>Set Visibility</b> of Point Light. Connect <code>IsOn</code> of Break S MyLampData to the input of Set IsOn, and the output of Set IsOn to <b>New Visibility</b>.</li>
 <li><b>Draw the white line:</b> the event, Parent, Get Instanced Struct Value, from its <b>Valid</b> output to Set IsOn and on to Set Visibility.</li>
 </ul></li>
 <li><b>Press Compile and Save</b>, place two lamps on a gameplay map and save the map.
@@ -837,13 +835,13 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Create a structure.</b> It's the list of what to save. In a folder of your project right-click an empty spot, choose <b>Blueprint &gt; Structure</b> and name it, for example <code>S_MyPlayerData</code>. Open it, rename the first variable to <code>Health</code>, choose the type <b>Float</b> and save.</li>
 <li><b>Give the character health.</b> Open the Blueprint of your character. In <b>My Blueprint</b> press <b>+</b> next to <b>Variables</b>, name the variable <code>Health</code> and choose the type <b>Float</b>. Press <b>Compile</b> and set the default value, for example 100. You already have health? Use your own variable.</li>
 <li><b>Add the interface.</b> Press <b>Class Settings</b> in the toolbar. On the right, in <b>Interfaces &gt; Implemented Interfaces</b>, press <b>Add</b> and choose <code>AlfBerht Save Player Data Provider</code>. Press <b>Compile</b>.</li>
-<li><b>Hand the data to the save.</b> In <b>My Blueprint &gt; Interfaces</b> expand <b>Player Data</b> and double-click <code>CapturePlayerSaveData</code>. Add the nodes <b>Make S_MyPlayerData</b> and <b>Make Instanced Struct</b>. Connect <code>Health</code> of the character to Make S_MyPlayerData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to the Return Node. Run the white line from the entry through Make Instanced Struct to the Return Node.</li>
-<li><b>Take the data back on load.</b> In the same place right-click <code>ApplyPlayerSaveData</code> and choose <b>Implement event</b>: <b>Event Apply Player Save Data</b> appears in the <b>Event Graph</b>. Add the nodes <b>Get Instanced Struct Value</b> and <b>Break S_MyPlayerData</b>. Connect <b>Data</b> to <b>Instanced Struct</b>, <b>Value</b> to Break S_MyPlayerData, and its <code>Health</code> to a <b>Set Health</b> node. Run the white line from the event to Get Instanced Struct Value, and from its <b>Valid</b> output to Set Health.</li>
+<li><b>Hand the data to the save.</b> In <b>My Blueprint &gt; Interfaces</b> expand <b>Player Data</b> and double-click <code>CapturePlayerSaveData</code>. Add the nodes <b>Make S MyPlayerData</b> and <b>Make Instanced Struct</b>. Type the name of the structure in the search without the underscore: with it the node is not found. Connect <b>Get Health</b> of the character to Make S MyPlayerData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to the Return Node. Run the white line from the entry through Make Instanced Struct to the Return Node.</li>
+<li><b>Take the data back on load.</b> In the same place right-click <code>ApplyPlayerSaveData</code> and choose <b>Implement event</b>: <b>Event Apply Player Save Data</b> appears in the <b>Event Graph</b>. Add the nodes <b>Get Instanced Struct Value</b> and <b>Break S MyPlayerData</b>. Connect <b>Data</b> to <b>Instanced Struct</b>, <b>Value</b> to Break S MyPlayerData, and its <code>Health</code> to a <b>Set Health</b> node. Run the white line from the event to Get Instanced Struct Value, and from its <b>Valid</b> output to Set Health.</li>
 <li><b>Press Compile and Save.</b>
 <span class="result">After loading, the character has the health it had when you saved.</span></li>
 </ol>
 <p>Something else to save? Add a variable to the structure and connect it the same way in both places.</p>
-<p>The structure is yours: health, inventory, quest flags, anything. The Demo keeps its data in <code>S_AlfBerht_Example_PlayerSaveData</code>. Every player is kept separately, so split screen works out of the box.</p>
+<p>The structure is yours: health, inventory, quest flags, anything. The full version has an example in the Demo, <code>S_AlfBerht_Example_PlayerSaveData</code>, and keeps every player separately, so split screen works out of the box. Lite has neither the Demo nor split screen: it saves one player.</p>
 
 <h3 id="save-checkpoints">Checkpoints</h3>
 <p>Place <code>BP_AlfBerht_Save_Checkpoint</code> on a map. When the player walks into its sphere, the game autosaves, if an autosave is allowed at that moment. <a class="maplink" data-n="save-checkpoint"></a></p>
@@ -1483,7 +1481,11 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <ol class="steps">
 <li id="lr-backup"><b>Back up the project</b> or commit it. Close the editor and don't open the project until step 6.
 <span class="result">This matters for the saves: if you open the project without the plugin and save a map, the map loses its ID, and the old saves can't find it.</span></li>
-<li id="lr-delete"><b>Delete Lite completely.</b> It's the <code>AlfBerhtsStuffSaveSystem</code> folder in <code>Plugins</code> of your project. Did you use <b>Install to Engine</b>? Then it's in <code>Engine/Plugins</code> of your engine version, and that's where to remove it. <span class="pill chk">to do</span></li>
+<li id="lr-delete"><b>Delete Lite completely.</b> Always do this: Lite and the full version don't work together. The folder is called <code>AlfBerhtsStuffSaveSystem</code>. Where it is depends on where the plugin came from:
+<ul>
+<li><b>From the archive:</b> in the <code>Plugins</code> folder of your project.</li>
+<li><b>From Fab, with Install to Engine:</b> in the <code>Engine/Plugins</code> folder of your engine version. <span class="pill chk">to do</span></li>
+</ul></li>
 <li id="lr-copy"><b>Install the full plugins.</b> Copy the <code>AlfBerhtsStuffCore</code> folder and the folders of the systems you bought into <code>Plugins</code>. Take them from the archive for your Unreal Engine version.
 <span class="result">The full Save System has the same folder name, <code>AlfBerhtsStuffSaveSystem</code>. It's a different plugin now: there is no <code>Core</code> folder in its <code>Content</code>.</span></li>
 <li id="lr-paths"><b>Fix the paths in Config.</b> Core has moved to a plugin of its own. Open <code>DefaultEngine.ini</code> and <code>DefaultGame.ini</code> from the <code>Config</code> folder of your project in Notepad. In each one press <kbd>Ctrl</kbd> + <kbd>H</kbd>, replace every <code>/AlfBerhtsStuffSaveSystem/Core/</code> with <code>/AlfBerhtsStuffCore/</code> and save the file. If a file has no such text, just go on.</li>
@@ -1495,7 +1497,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <span class="result">The save made in Lite loads, the character stands where it was, and the pause menu opens. If not, close the editor without saving anything and check steps 4 and 5.</span></li>
 <li id="lr-resave"><b>Resave your assets.</b> In the Content Browser, right-click the <b>Content</b> folder and choose <b>Resave All</b> (not Save All, which saves only what has changed). This way the assets remember the new paths. Only then close the editor, delete the <code>+PackageRedirects</code> line of step 5 from <code>DefaultEngine.ini</code> and open the project once more.
 <span class="result">Continue and the pause menu work as before. The pause menu doesn't open, and the Output Log says <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>? Then some assets were not resaved. Close the editor without saving anything, put the line back and run Resave All again.</span></li>
-<li id="lr-test"><b>Go through <a href="#install" data-set="edition=full">Installation</a></b> and add only what isn't there yet: the new components and settings. Leave your own things as they are.</li>
+<li id="lr-test"><b>Go through <a href="#install" data-set="edition=full">Installation</a></b> and add only what isn't there yet: the new components and settings. Leave your own things as they are. Did you add the Travel System? Open every gameplay map and save it once: this is how the plugin learns its Teleports and Transitions.</li>
 </ol>
 <p>Only the Travel System or the Menu System, without the full Save System? Then the project will have no saves any more, and these steps don't fit. Take Lite out first: <a href="#remove-lite">Removing Save System Lite</a>. Then add the new plugins with <a href="#install" data-set="edition=full">Installation</a>.</p>
 </section>
@@ -1744,7 +1746,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <details class="issue"><summary>The project doesn't build or open after adding a system</summary>
 <p>Check two things. There is only one <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. And <code>VersionName</code> in the <code>.uplugin</code> files of Core and every system is the same. If it isn't, update everything to one version.</p></details>
 <details class="issue"><summary>Play doesn't start: "The configuration of AlfBerht's Stuff is invalid"</summary>
-<p>That's the check before Play. Open the Output Log: each error line names the setting, the asset or the map to fix. Fix them, and Play starts. Right after installation the log names New Game Start Level: until you choose your own first map, this setting points to a map of the Demo. Choose the map in <b>Core &gt; Levels &gt; New Game Start Level ID</b>.</p></details>
+<p>That's the check before Play. Open the Output Log: each error line names the setting, the asset or the map to fix. Fix them, and Play starts. Until you choose your own first map, the log names New Game Start Level: in Lite this setting is empty, and in the full version it points to a map of the Demo. Choose the map in <b>Core &gt; Levels &gt; New Game Start Level ID</b>.</p></details>
 <details class="issue"><summary>My changes to a plugin table disappeared after an update</summary>
 <p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and change the copy. See <a href="#update">Updates and your own copies</a>.</p></details>
 <details class="issue" id="trouble-saved-inside"><summary>The log says "was saved inside the plugin AlfBerht's Stuff"</summary>
@@ -1788,8 +1790,12 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <h2 id="trouble-core">Core</h2>
 <details class="issue"><summary>The project doesn't open: the plugin AlfBerhtsStuffCore is not found</summary>
 <p>There is no <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. It is in the same archive as the system. Copy it and open the project again.</p></details>
-<details class="issue"><summary>The menus ignore the keys, or the pause menu doesn't open</summary>
-<p>Your Player Controller probably has no <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Add it, and check that the Game Mode of this map uses this very controller.</p></details>
+<details class="issue"><summary>The pause menu doesn't open, the menus ignore the keys, or the camera turns only while a mouse button is held</summary>
+<p>The map runs a controller without <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Check two places:</p>
+<ul>
+<li>the Game Mode of this map has your controller in <b>Player Controller Class</b>, not the one of the template;</li>
+<li>your controller has this component.</li>
+</ul></details>
 <details class="issue"><summary>The character moves or the camera turns while a menu is open</summary>
 <p>The plugin switches off only the contexts it knows. Add all your contexts to <b>Gameplay Mapping Contexts</b> (and the gamepad ones to <b>Gameplay Gamepad Mapping Contexts</b>). Check the Add Mapping Context node in your character and controller: every context it adds must be in these lists.</p></details>
 <details class="issue"><summary>The gamepad is connected, but the menus show keyboard keys</summary>
@@ -1817,6 +1823,8 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <h2 id="trouble-travel">Travel System</h2>
 <details class="issue"><summary>Interact does nothing at a Teleport or a Transition</summary>
 <p>Your Player Controller probably has no <code>AlfBerht Travel Interaction</code>. Add it.</p></details>
+<details class="issue"><summary>Teleports of gameplay map … could not be read: the map was saved by an older version of the plugin</summary>
+<p>The same warning can appear for Transitions. The map was last saved without the Travel System, for example in Lite, so the plugin does not know its Teleports and Transitions yet. It does not block Play. Open the map and save it once, and the warning goes away.</p></details>
 
 <h2 id="trouble-menu">Menu System</h2>
 <details class="issue"><summary>Rebound keys are forgotten</summary>
