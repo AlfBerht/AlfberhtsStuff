@@ -810,13 +810,15 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>В функции должна быть нода <b>Parent: Capture Persistent State</b>. Её нет? Щёлкни правой кнопкой по входной ноде и выбери <b>Add Call to Parent Function</b>. Она сохраняет положение и всё остальное, что лампа сохраняла и без тебя.</li>
 <li>Потяни от её <b>Return Value</b> и выбери <b>Set members in Alf Berht Save Persistent Item Data</b>. Выбери новую ноду и в <b>Details</b> поставь галочку <b>Custom Data</b>: у ноды появится этот пин.</li>
 <li>Поставь ноды <b>Make S_MyLampData</b> и <b>Make Instanced Struct</b>. Соедини: <code>IsOn</code> лампы в Make S_MyLampData, её выход в <b>Value</b> у Make Instanced Struct, а <b>Return Value</b> в <b>Custom Data</b>.</li>
-<li>Выход ноды Set members соедини с <b>Return Value</b> у Return Node. Белую линию проведи от входа через Make Instanced Struct и Set members к Return Node. Если белые пины есть и у ноды Parent, поставь её первой.</li>
+<li>Выход ноды Set members соедини с <b>Return Value</b> у Return Node. Белую линию проведи от входа через Make Instanced Struct и Set members к Return Node. У ноды Parent здесь белых пинов нет, это нормально.</li>
 </ul></li>
 <li><b>Забери данные при загрузке.</b> Снова нажми <b>Override</b> и выбери <b>Restore Persistent State</b>: в <b>Event Graph</b> появится событие.
 <ul>
-<li>Первой после события должна идти нода <b>Parent: Restore Persistent State</b>. Её нет? Добавь её так же, через <b>Add Call to Parent Function</b>. Соедини с ней <b>Data</b> события.</li>
-<li>Потяни от <b>Data</b> события и выбери <b>Break Alf Berht Save Persistent Item Data</b>. Её <b>Custom Data</b> соедини с <b>Instanced Struct</b> у ноды <b>Get Instanced Struct Value</b>, а <b>Value</b> этой ноды — с <b>Break S_MyLampData</b>.</li>
-<li>Белую линию проведи от Parent в Get Instanced Struct Value, а от её выхода <b>Valid</b> в <b>Set IsOn</b> и дальше в <b>Set Visibility</b> для Point Light. <code>IsOn</code> из Break S_MyLampData соедини с Set IsOn и с <b>New Visibility</b>.</li>
+<li><b>Сначала Parent.</b> Щёлкни правой кнопкой по событию и выбери <b>Add Call to Parent Function</b>. Соедини белую линию события с нодой <b>Parent: Restore Persistent State</b>, а <b>Data</b> события с её <b>Data</b>. Она возвращает лампе положение и всё остальное.</li>
+<li><b>Достань Custom Data.</b> Ещё раз потяни от <b>Data</b> события и выбери <b>Break Alf Berht Save Persistent Item Data</b>. Поставь ноду <b>Get Instanced Struct Value</b> и соедини <b>Custom Data</b> с её пином <b>Instanced Struct</b>.</li>
+<li><b>Достань свою переменную.</b> Щёлкни правой кнопкой по пустому месту и найди <b>Break S_MyLampData</b>. Соедини с ней <b>Value</b> у Get Instanced Struct Value.</li>
+<li><b>Верни лампе её состояние.</b> Поставь <b>Set IsOn</b> и <b>Set Visibility</b> для Point Light. <code>IsOn</code> из Break S_MyLampData соедини с Set IsOn и с <b>New Visibility</b>.</li>
+<li><b>Проведи белую линию:</b> событие, Parent, Get Instanced Struct Value, от её выхода <b>Valid</b> в Set IsOn и дальше в Set Visibility.</li>
 </ul></li>
 <li><b>Нажми Compile и Save</b>, поставь две лампы на игровую карту и сохрани карту.
 <span class="result">Включи одну лампу, отойди от неё, сохранись и загрузись: она горит, а вторая нет.</span></li>

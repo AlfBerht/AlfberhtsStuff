@@ -810,13 +810,15 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>The function needs the node <b>Parent: Capture Persistent State</b>. It isn't there? Right-click the entry node and choose <b>Add Call to Parent Function</b>. It saves the position and everything else the lamp saved without you.</li>
 <li>Drag from its <b>Return Value</b> and choose <b>Set members in Alf Berht Save Persistent Item Data</b>. Select the new node and tick <b>Custom Data</b> in <b>Details</b>: the node gets this pin.</li>
 <li>Add the nodes <b>Make S_MyLampData</b> and <b>Make Instanced Struct</b>. Connect <code>IsOn</code> of the lamp to Make S_MyLampData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to <b>Custom Data</b>.</li>
-<li>Connect the output of Set members to <b>Return Value</b> of the Return Node. Draw the white line from the entry through Make Instanced Struct and Set members to the Return Node. If the Parent node has white pins too, put it first.</li>
+<li>Connect the output of Set members to <b>Return Value</b> of the Return Node. Draw the white line from the entry through Make Instanced Struct and Set members to the Return Node. The Parent node has no white pins here, that is normal.</li>
 </ul></li>
 <li><b>Take the data back on load.</b> Press <b>Override</b> again and choose <b>Restore Persistent State</b>: an event appears in the <b>Event Graph</b>.
 <ul>
-<li>The first node after the event must be <b>Parent: Restore Persistent State</b>. It isn't there? Add it the same way, with <b>Add Call to Parent Function</b>. Connect <b>Data</b> of the event to it.</li>
-<li>Drag from <b>Data</b> of the event and choose <b>Break Alf Berht Save Persistent Item Data</b>. Connect its <b>Custom Data</b> to <b>Instanced Struct</b> of the node <b>Get Instanced Struct Value</b>, and <b>Value</b> of that node to <b>Break S_MyLampData</b>.</li>
-<li>Draw the white line from Parent to Get Instanced Struct Value, and from its <b>Valid</b> output to <b>Set IsOn</b> and on to <b>Set Visibility</b> of Point Light. Connect <code>IsOn</code> of Break S_MyLampData to Set IsOn and to <b>New Visibility</b>.</li>
+<li><b>Parent first.</b> Right-click the event and choose <b>Add Call to Parent Function</b>. Connect the white line of the event to the node <b>Parent: Restore Persistent State</b>, and <b>Data</b> of the event to its <b>Data</b>. It gives the lamp back its position and everything else.</li>
+<li><b>Get Custom Data.</b> Drag from <b>Data</b> of the event once more and choose <b>Break Alf Berht Save Persistent Item Data</b>. Add the node <b>Get Instanced Struct Value</b> and connect <b>Custom Data</b> to its <b>Instanced Struct</b> pin.</li>
+<li><b>Get your variable.</b> Right-click an empty spot and find <b>Break S_MyLampData</b>. Connect <b>Value</b> of Get Instanced Struct Value to it.</li>
+<li><b>Give the lamp its state back.</b> Add <b>Set IsOn</b> and <b>Set Visibility</b> of Point Light. Connect <code>IsOn</code> of Break S_MyLampData to Set IsOn and to <b>New Visibility</b>.</li>
+<li><b>Draw the white line:</b> the event, Parent, Get Instanced Struct Value, from its <b>Valid</b> output to Set IsOn and on to Set Visibility.</li>
 </ul></li>
 <li><b>Press Compile and Save</b>, place two lamps on a gameplay map and save the map.
 <span class="result">Switch one lamp on, step away from it, save and load: it is lit, the other one is not.</span></li>
