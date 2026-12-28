@@ -267,7 +267,7 @@
 <ul>
 <li>Вернись в <b class="path">Project Settings ⟶ AlfBerht's Stuff: Core ⟶ Levels ⟶ New Game Start Level ID</b>.</li>
 <li>Выбери стартовую карту, которая будет запускаться после нажатия <b>New Game</b>.
-<img class="shot" src="../assets/img/install-core-levels.png" width="862" height="162" loading="lazy" alt="Группа Levels: New Game Start Level ID и Gameplay Maps Root Paths заполнены"></li>
+<figure class="shot"><img src="../assets/img/install-core-levels.png" width="862" height="162" loading="lazy" alt="Группа Levels: New Game Start Level ID и Gameplay Maps Root Paths заполнены"><figcaption data-if="view=fp|td|car+engine=5.6|5.7|5.8">Пример для Third Person, Unreal Engine 5.5</figcaption></figure></li>
 </ul></li>
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Карта главного меню:</b>
 <p>Теперь следует установить карту главного меню, потому что с неё начинается игра.</p>
@@ -288,7 +288,7 @@
 <li data-if="edition=full">Удали строки Demo.</li>
 <li>Нажми <b>Add</b> столько раз, скольким картам тебе хочется дать имена. Желательно всем. <b>Row Name</b> может быть любым.</li>
 <li>В <b>Level</b> выбери карту, а в <b>Display Name</b> напиши имя для игрока. Пиши латиницей: в шрифте плагина нет русских букв, подробнее — <a href="#trouble-font">Вместо букв квадраты</a>.
-<img class="shot" src="../assets/img/install-level-info-row.png" width="607" height="131" loading="lazy" alt="Row Editor: в Level выбрана карта, в Display Name вписано имя"></li>
+<figure class="shot"><img src="../assets/img/install-level-info-row.png" width="607" height="131" loading="lazy" alt="Row Editor: в Level выбрана карта, в Display Name вписано имя"><figcaption data-if="view=fp|td|car+engine=5.6|5.7|5.8">Пример для Third Person, Unreal Engine 5.5</figcaption></figure></li>
 <li>Сохрани таблицу.</li>
 </ul></li>
 <li id="st-firstplay"><b>Rebuild ещё раз:</b>
@@ -327,46 +327,66 @@
 <li><b>Геймпад.</b> Кнопки геймпада лежат в том же контексте, что и клавиатура? Ничего делать не нужно. Для геймпада есть отдельный контекст? Добавь его в <b>Gameplay Gamepad Mapping Contexts</b>.</li>
 <li><b>Имена с <code>AlfBerht_Core</code> и <code>AlfBerht_Save</code>.</b> Они тоже видны в списке выбора, но это клавиши меню плагина. Не выбирай их.</li>
 </ul></details></li>
-<li id="st-inputmode" data-if="view=td"><b>Режим ввода.</b> В этой же группе <b>Input</b> поставь <b>Gameplay Input Mode</b> = <b>Game and UI</b>. В игре с видом сверху курсор виден всё время, и персонаж ходит по щелчку. В режиме Game Only, который стоит по умолчанию, часть щелчков может пропадать.
-<span class="result">В <b>Gameplay Input Mode</b> стоит <b>Game and UI</b>. Курсор в игре включает твой Player Controller, плагин его не меняет.</span></li>
+<li id="st-inputmode" data-if="view=td"><b>Режим ввода:</b>
+<p>В игре с видом сверху курсор виден всё время, и персонаж ходит по щелчку. В режиме Game Only, который стоит по умолчанию, часть щелчков может пропадать.</p>
+<ul>
+<li><b class="path">Project Settings ⟶ AlfBerht's Stuff: Core ⟶ Input ⟶ Gameplay Input Mode</b></li>
+<li>Выбери <b>Game and UI</b>.</li>
+</ul>
+<p>Курсор в игре включает твой Player Controller, плагин его не меняет.</p></li>
 <li id="st-keytable" data-if="menu=yes"><b>Твои действия на экране Key Bindings.</b> Создай DataTable со структурой строк <code>KeyBindingEntry</code> (или продублируй <code>DT_AlfBerht_Example_KeyBindings</code> из Demo и поменяй). Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажи таблицу в <b class="path">Core ⟶ Input ⟶ Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Без них строка показана закрытой.</span></li>
 </ol>
 
 <h2 id="install-controller" data-num="V">Player Controller и Pawn</h2>
 <ol class="steps">
-<li id="st-pc"><b>Player Controller.</b> На нём держатся клавиши меню<span data-if="save=yes+menu=yes"> и пауза</span>.
-<ol>
-<li data-if="view=td|car">Новый Player Controller не создавай: в шаблоне он уже есть<span data-if="view=td">, и на нём держится ходьба по щелчку</span>.<span data-if="view=td"> Это <code>BP_TopDownController</code> в папке <code>/Game/TopDown/Blueprints</code>.</span><span data-if="view=car"> Это <code><span data-if="engine=5.5">VehiclePlayerController</span><span data-if="engine=5.6|5.7|5.8">BP_VehicleAdvPlayerController</span></code> в папке <code>/Game/VehicleTemplate/Blueprints</code>.</span></li>
-<li data-if="view=tp|fp">Если у твоей игры нет своего Player Controller, создай его: в Content Browser нажми <b class="path">Add ⟶ Blueprint Class ⟶ Player Controller</b> и назови, например, <code class="cp">BP_MyPlayerController</code>. Если твой контроллер написан на C++, создай его Blueprint-наследника.</li>
-<li>Открой его. На панели <b>Components</b> нажми <b>Add</b> и добавь:
+<li id="st-pc"><b>Player Controller:</b>
+<p>На нём держатся клавиши меню<span data-if="save=yes+menu=yes"> и пауза</span>.</p>
 <ul>
-<li><code class="cp">BP_AlfBerht_Core_MenuNavigationComponent</code>: клавиши меню<span data-if="save=yes+menu=yes">, пауза, экран главного меню</span>;</li>
-<li data-if="edition=full"><code class="cp">AlfBerht Core Action State</code>: Press, Hold и Charge твоих действий;</li>
-<li data-if="save=yes"><code class="cp">BP_AlfBerht_Save_FeedbackComponent</code>: уведомления о сохранении;</li>
-<li data-if="travel=yes"><code class="cp">AlfBerht Travel Interaction</code>: Interact у телепортов и переходов;</li>
-<li data-if="menu=yes"><code class="cp">BP_AlfBerht_Menu_MediaComponent</code>, <code class="cp">BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code class="cp">BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code class="cp">BP_AlfBerht_Menu_GameSettingsComponent</code>: настройки, применённые к игре.</li>
+<li data-if="view=td|car">Новый Player Controller не создавай: в шаблоне он уже есть<span data-if="view=td">, и на нём держится ходьба по щелчку</span>.
+<p data-if="view=td">Это <code class="cp">BP_TopDownController</code> в папке <code class="cp">/Game/TopDown/Blueprints</code>.</p>
+<p data-if="view=car">Это <code class="cp" data-if="engine=5.5">VehiclePlayerController</code><code class="cp" data-if="engine=5.6|5.7|5.8">BP_VehicleAdvPlayerController</code> в папке <code class="cp">/Game/VehicleTemplate/Blueprints</code>.</p></li>
+<li data-if="view=tp|fp">Если у твоей игры нет своего Player Controller, создай его в Content Browser:
+<span class="result"><b class="path">Add ⟶ Blueprint Class ⟶ Player Controller</b></span>
+<p>Назови его, например, <code class="cp">BP_MyPlayerController</code>. Если твой контроллер написан на C++, создай его Blueprint-наследника.</p></li>
+<li>Открой его. На панели <b>Components</b> нажми <b>Add</b> и добавь:
+<p><code class="cp">BP_AlfBerht_Core_MenuNavigationComponent</code> — клавиши меню<span data-if="save=yes+menu=yes">, пауза, экран главного меню</span>.</p>
+<p data-if="edition=full"><code class="cp">AlfBerht Core Action State</code> — Press, Hold и Charge твоих действий.</p>
+<p data-if="save=yes"><code class="cp">BP_AlfBerht_Save_FeedbackComponent</code> — уведомления о сохранении.</p>
+<p data-if="travel=yes"><code class="cp">AlfBerht Travel Interaction</code> — Interact у телепортов и переходов.</p>
+<p data-if="menu=yes"><code class="cp">BP_AlfBerht_Menu_MediaComponent</code>, <code class="cp">BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code class="cp">BP_AlfBerht_Menu_KeyBindingsComponent</code>, <code class="cp">BP_AlfBerht_Menu_GameSettingsComponent</code> — настройки, применённые к игре.</p></li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ul>
+<p data-if="menu=yes,view=tp|fp"><span data-if="menu=yes,view=tp|fp">Или короткий путь: поставь родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавь <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавь</span> <code>AlfBerht Travel Interaction</code></span>.</span></p>
+<p>Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</p></li>
+<li id="st-pawn" data-if="save=yes"><b><span data-if="view=tp|fp|td">Персонаж:</span><span data-if="view=car">Машина:</span></b>
+<p>Этот шаг нужен, чтобы сохранение помнило, где стоит <span data-if="view=tp|fp|td">игрок и куда смотрит</span><span data-if="view=car">машина и куда она повёрнута</span>.</p>
+<ul>
+<li>Открой Blueprint <span data-if="view=tp|fp|td">своего персонажа</span><span data-if="view=car">машины, которой управляет игрок</span>. В шаблоне это <code class="cp" data-if="view=tp">BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">SportsCar_Pawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">BP_VehicleAdvPawnBase</code><span data-if="view=car,engine=5.6|5.7|5.8">, общий родитель машин шаблона</span>.</li>
+<li>На панели <b>Components</b> нажми <b>Add</b> и добавь <code class="cp">AlfBerht Save Player Persistence</code>.</li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
 </ul></li>
-<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
-</ol>
-<span data-if="menu=yes,view=tp|fp">Или короткий путь: поставь родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавь <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавь</span> <code>AlfBerht Travel Interaction</code></span>.</span>
-<span class="result">Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</span></li>
-<li id="st-pawn" data-if="save=yes"><b><span data-if="view=tp|fp|td">Персонаж.</span><span data-if="view=car">Машина.</span></b> <span data-if="view=tp|fp|td">Открой Blueprint своего персонажа</span><span data-if="view=car">Открой Blueprint машины, которой управляет игрок</span><span data-if="view=td|car"><span data-if="view=car,engine=5.5"> (в шаблоне это <code>SportsCar_Pawn</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (в шаблоне это <code>BP_VehicleAdvPawnBase</code>, общий родитель машин шаблона)</span><span data-if="view=td"> (в шаблоне это <code>BP_TopDownCharacter</code>)</span></span><span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonCharacter</code>)</span>. На панели <b>Components</b> нажми <b>Add</b> и добавь <code class="cp">AlfBerht Save Player Persistence</code>. Нажми <b>Compile</b> и <b>Save</b>.
-<span class="result">Теперь сохранение помнит, где стоит <span data-if="view=tp|fp|td">игрок и куда смотрит</span><span data-if="view=car">машина и куда она повёрнута</span>.</span></li>
-<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Этот шаг нужен, чтобы сохранять здоровье, инвентарь и прочее. Для этого <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> добавляют интерфейс:
-<ol>
+<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию):</b>
+<p>Этот шаг нужен, чтобы сохранять здоровье, инвентарь и прочее. Для этого <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> добавляют интерфейс.</p>
+<ul>
 <li>Открой тот же Blueprint, что в прошлом шаге, и нажми <b>Class Settings</b> на верхней панели.</li>
-<li>Справа в <b>Details</b> найди <b class="path">Interfaces ⟶ Implemented Interfaces</b>, нажми <b>Add</b> и выбери <code class="cp">AlfBerht Save Player Data Provider</code>.</li>
-<li>Нажми <b>Compile</b>. В <b class="path">My Blueprint ⟶ Interfaces ⟶ Player Data</b> появятся две функции: <code>CapturePlayerSaveData</code> и <code>ApplyPlayerSaveData</code>.</li>
+<li>Справа, на панели <b>Details</b>, найди <b class="path">Interfaces ⟶ Implemented Interfaces</b>, нажми <b>Add</b> и выбери <code class="cp">AlfBerht Save Player Data Provider</code>.</li>
+<li>Нажми <b>Compile</b>. В <b class="path">My Blueprint ⟶ Interfaces ⟶ Player Data</b> появятся две функции: <b>CapturePlayerSaveData</b> и <b>ApplyPlayerSaveData</b>.</li>
 <li>Заполни обе функции: пока они пустые, данные не сохраняются. Готовый пример со здоровьем, по нодам, — <a href="#save-playerdata">Данные игрока</a>.</li>
-</ol>
-<p>Если пропустить этот шаг, при сохранении в Output Log будет предупреждение <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code>. Это нормально: сохраняются место игрока и направление взгляда.</p></li>
-<li id="st-gamemode"><b>Game Mode.</b> Здесь игра узнаёт о твоём контроллере.
-<ol>
-<li>Открой Game Mode своей игры<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonGameMode</code>)</span><span data-if="view=td"> (в шаблоне это <code>BP_TopDownGameMode</code>)</span><span data-if="view=car,engine=5.5"> (в шаблоне это <code>VehicleAdvGameMode</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (в шаблоне это <code>BP_VehicleAdvGameMode</code>)</span>.</li>
-<li>В <b>Class Defaults</b> <span data-if="view=tp|fp">поставь в <b>Player Controller Class</b> свой контроллер из шага 1, например <code class="cp">BP_MyPlayerController</code>. Контроллер шаблона не подходит: с ним не откроется пауза, а камера будет вращаться только с зажатой мышью</span><span data-if="view=td|car">проверь, что в <b>Player Controller Class</b> стоит контроллер из шага 1. Шаблон уже должен был его поставить</span>.</li>
-<li>Проверь, что в <b>Default Pawn Class</b> стоит <span data-if="view=tp|fp|td">твой персонаж</span><span data-if="view=car">твоя машина</span><span data-if="view=car,engine=5.5"> (в шаблоне это <code>SportsCar_Pawn</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (в шаблоне это <code>BP_VehicleAdvSportsCar</code>)</span>.</li>
+</ul>
+<details class="simply grey"><summary>Предупреждения</summary>
+<p><b>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</b></p>
+<p>Данное предупреждение появляется при сохранении, если этот шаг был пропущен. Это нормально: <span data-if="view=tp|fp|td">место игрока и направление взгляда</span><span data-if="view=car">место и поворот машины</span> всё равно сохраняются.</p></details></li>
+<li id="st-gamemode"><b>Game Mode:</b>
+<p>Здесь игра узнаёт о твоём контроллере.</p>
+<ul>
+<li>Открой Game Mode своей игры. В шаблоне это <code class="cp" data-if="view=tp">BP_ThirdPersonGameMode</code><code class="cp" data-if="view=fp">BP_FirstPersonGameMode</code><code class="cp" data-if="view=td">BP_TopDownGameMode</code><code class="cp" data-if="view=car,engine=5.5">VehicleAdvGameMode</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">BP_VehicleAdvGameMode</code>.</li>
+<li data-if="view=tp|fp"><b class="path">Class Defaults ⟶ Player Controller Class</b>: поставь свой контроллер из шага 1, например <code class="cp">BP_MyPlayerController</code>.
+<p>Контроллер шаблона не подходит: с ним не откроется пауза, а камера будет вращаться только с зажатой мышью.</p></li>
+<li data-if="view=td|car"><b class="path">Class Defaults ⟶ Player Controller Class</b>: проверь, что стоит контроллер из шага 1. Шаблон уже должен был его поставить.</li>
+<li><b class="path">Class Defaults ⟶ Default Pawn Class</b>: проверь, что стоит <span data-if="view=tp|fp|td">твой персонаж</span><span data-if="view=car">твоя машина. В шаблоне это <code class="cp" data-if="engine=5.5">SportsCar_Pawn</code><code class="cp" data-if="engine=5.6|5.7|5.8">BP_VehicleAdvSportsCar</code></span>.</li>
 <li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ul></li>
 </ol></li>
 </ol>
 
@@ -389,7 +409,7 @@
 <ul>
 <li>Открой карту <code class="cp">L_AlfBerht_Core_MainMenu</code>, если она ещё не открыта, и нажми <b>Play</b>. Появится главное меню.</li>
 <li>Выбери <b>New Game</b>. Откроется твоя карта.</li>
-<li>Нажми <kbd>Esc</kbd>, сохранись, выйди в главное меню и выбери <b>Continue</b>. <span data-if="view=tp|fp|td">Персонаж</span><span data-if="view=car">Машина</span> появится там, где было сохранение.</li>
+<li>Нажми <b>Esc</b> и сохранись через <b>Save</b>. Потом выйди в главное меню: <b class="path">Quit ⟶ Menu</b>, и выбери <b>Continue</b>. <span data-if="view=tp|fp|td">Персонаж</span><span data-if="view=car">Машина</span> появится там, где было сохранение.</li>
 </ul>
 <details class="simply grey"><summary>Что-то не работает?</summary>
 <p>Посмотри раздел <a href="#trouble">Ошибки и решения</a>.</p></details></li>
@@ -434,21 +454,26 @@
 <p data-if="edition=full">Все параметры с объяснениями: <a href="#core-settings">Core</a><span data-if="save=yes">, <a href="#save-settings">Save System</a></span><span data-if="travel=yes">, <a href="#travel-settings">Travel System</a></span><span data-if="menu=yes">, <a href="#menu-settings">Menu System</a></span>.</p>
 
 <details class="simply" id="install-code"><summary>Необязательно: если ты пишешь код на C++</summary>
-<p>Плагины одинаково работают в проекте на Blueprint и в проекте с C++. Этот раздел нужен, только если ты хочешь обращаться к плагинам из своего кода. Иначе пропусти его.</p>
+<p>Этот раздел нужен, только если ты хочешь обращаться к плагину из своего кода.</p>
 <ul>
-<li id="st-buildcs"><b>Модули.</b> В <code>Build.cs</code> своего модуля добавь модули, чьи классы ты используешь: <code>"AlfBerhtsStuffCore"</code><span data-if="save=yes">, <code>"AlfBerhtsStuffSave"</code></span><span data-if="travel=yes">, <code>"AlfBerhtsStuffTravel"</code></span><span data-if="menu=yes">, <code>"AlfBerhtsStuffMenu"</code></span>. Если в коде используешь Input Actions, добавь и <code>"EnhancedInput"</code>.
+<li id="st-buildcs"><b>Модули для Build.cs:</b>
 <pre><code>PublicDependencyModuleNames.AddRange(new string[] { "AlfBerhtsStuffCore"<span data-if="save=yes">, "AlfBerhtsStuffSave"</span><span data-if="travel=yes">, "AlfBerhtsStuffTravel"</span><span data-if="menu=yes">, "AlfBerhtsStuffMenu"</span> });</code></pre></li>
-<li id="st-cppcomp"><b>Компоненты в C++.</b> C++ компоненты можно создать в конструкторе: <span data-if="edition=full"><code>UAlfBerhtCoreActionStateComponent</code></span><span data-if="edition=full,save=yes">, </span><span data-if="save=yes"><code>UAlfBerhtSavePlayerPersistenceComponent</code></span><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>. Компоненты с <code>BP_</code> в имени — это Blueprint: добавляй их в Blueprint-наследнике своего класса.</li>
-<li id="st-cppdata" data-if="save=yes"><b>Данные игрока в C++.</b> Добавь классу персонажа интерфейс <code>IAlfBerhtSavePlayerDataProvider</code> и напиши две функции. Окончание <code>_Implementation</code> обязательно: эти функции можно переопределить и в Blueprint.
-<ul>
-<li><code>CapturePlayerSaveData_Implementation</code> упаковывает твою структуру в <code>FInstancedStruct</code>.</li>
-<li><code>ApplyPlayerSaveData_Implementation</code> распаковывает её при загрузке.</li>
-</ul>
+<li id="st-cppcomp" data-if="save=yes"><b>Компонент сохранения для персонажа:</b>
+<pre><code>#include "AlfBerhtSavePlayerPersistenceComponent.h"
+
+UAlfBerhtSavePlayerPersistenceComponent</code></pre>
+<p>Если он уже добавлен в Blueprint, в коде его создавать не нужно.</p></li>
+<li id="st-cppdata" data-if="save=yes"><b>Данные игрока, интерфейс IAlfBerhtSavePlayerDataProvider:</b>
 <pre><code>#include "AlfBerhtSavePlayerDataProvider.h"
 
+// On save: pack your structure.
 virtual FInstancedStruct CapturePlayerSaveData_Implementation() const override;
+
+// On load: unpack it and give the data back to the character.
 virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data) override;</code></pre></li>
 </ul>
+<p data-if="edition=full">Другие компоненты на C++: <code>UAlfBerhtCoreActionStateComponent</code><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>.</p>
+<p>Компоненты с <code>BP_</code> в имени сделаны в Blueprint. Добавляй их в Blueprint-наследнике своего класса.</p>
 </details>
 
 <h2 id="install-more" data-if="edition=full">Добавить ещё одну систему</h2>

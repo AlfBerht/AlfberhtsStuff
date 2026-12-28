@@ -156,7 +156,9 @@ ol.steps > li.closed > :not(.check,b.toggle){display:none}
 b.toggle{cursor:pointer}
 b.toggle::before{content:"\2212";display:inline-block;width:1ch;margin:0 1ch 0 -2ch;font-family:var(--mono);font-weight:400;color:var(--soft)}
 ol.steps > li.closed > b.toggle::before{content:"+"}
-b.toggle:focus-visible{outline:2px solid var(--sys);outline-offset:2px;border-radius:var(--round)}
+/* The focus ring goes around the whole step, not around the title. */
+b.toggle:focus-visible{outline:none}
+ol.steps > li:has(> b.toggle:focus-visible){outline:2px solid var(--sys);outline-offset:2px}
 ol.steps > li.done{opacity:.6}
 ol.steps > li.done::before{content:"\2713";color:var(--sys)}
 ol.steps li.hide{display:none}
@@ -172,6 +174,7 @@ details.fold > p,details.fold > ul{margin:0 0 12px}
 /* The title and the "Done" mark line up with the text inside the boxes; the number stays where it is. */
 ol.steps > li:has(> details.fold) > b:first-of-type{margin-left:calc(15px + 2 * 9.63px)}
 ol.steps > li:has(> details.fold) > .check{margin-right:15px}
+ol.steps > li > .check{height:27px;margin-bottom:0}
 /* The same empty space on both sides of the boxes. On a phone the right side stays narrow, there is no room for it. */
 @media (min-width:901px){ol.steps > li:has(> details.fold){padding-right:58px}}
 /* A grey frame inside a step, the same look as the folds of the first step. */
@@ -191,6 +194,13 @@ details.simply.grey > summary::before{color:var(--soft)}
   section.page ol.steps > li > details.simply > ul{margin:0 0 6px;padding-left:calc(2 * 9.63px)}
   ol.steps > li > details.simply > p + ul{margin-top:20px}
 }
+/* The same empty space (--end) under the last line or picture of every open step and frame.
+   A line of text already has 3.4px of its own below the letters. */
+section.page :is(ol.steps > li:not(.closed),details[open]:is(.fold,.simply,.issue)){--end:22px;padding-bottom:calc(var(--end) - 3.4px)}
+section.page :is(ol.steps > li:not(.closed),details[open]:is(.fold,.simply,.issue)):is(:has(> :is(details,.tw,pre,.shot,ol.steps):last-child),:has(> :is(ul,ol):last-child > li:last-child > :is(.shot,pre):last-child)){padding-bottom:var(--end)}
+section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child,
+section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child > :last-child,
+section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child > li:last-child > :last-child{margin-bottom:0}
 /* Lists use the same star as the comparison tables. */
 section.page ul{padding-left:26px}
 details.fold > p{padding-left:calc(2 * 9.63px)}
@@ -204,8 +214,15 @@ section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";
 b.path{color:var(--travel)}
 ol.steps .result{font-size:inherit}
 section.page ol.steps > li > ul > li > p{margin:6px 0}
+/* The C++ block: the text lines up with the title of the frame, the code stays close to its line. */
+section.page #install-code > :is(p,ul){padding-left:calc(2 * 9.63px)}
+section.page #install-code > ul > li{margin:20px 0}
+#install-code li > p{margin:8px 0}
+#install-code li > pre{margin:10px 0 14px}
 /* A screenshot from the editor. */
-.shot{display:block;max-width:100%;height:auto;margin:12px 0 6px;border:1px solid var(--line);border-radius:var(--corner)}
+.shot{display:block;margin:14px 0}
+.shot img,img.shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--corner)}
+.shot figcaption{margin:6px 0 -3px;font-size:14px;color:var(--soft)}
 /* Looks like a chosen option above. */
 .reset{border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);background:color-mix(in srgb,var(--sys) 7%,transparent);border-radius:var(--round);padding:4px 14px;font-size:14px;font-weight:600;color:var(--sys)}
 
@@ -259,3 +276,5 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 }
 @media print{#top,#nav,.pager,.filter{display:none} #wrap{display:block} section.page{display:block}}
 
+
+@media (min-width:900px){#install code.cp{white-space:nowrap}#install code.cp wbr{display:none}}
