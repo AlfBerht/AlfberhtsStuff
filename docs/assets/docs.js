@@ -68,7 +68,9 @@
     $$('#nav > a').forEach(a => a.classList.toggle('on', a.dataset.page === page.id));
     document.title = `${page.dataset.title || $('h1', page).textContent} · AlfBerht's Stuff`;
     document.body.classList.remove('navOpen');
-    if (el && el !== page) { const d = el.closest('details'); if (d) d.open = true; el.scrollIntoView(); }
+    if (el && el !== page) { const d = el.closest('details'); if (d) d.open = true;
+      const step = el.closest('#install ol.steps > li[id]'); if (step) setStep(step, true);
+      el.scrollIntoView(); }
     else window.scrollTo(0, 0);
     const other = $('#lang'); if (other) other.href = other.dataset.base + location.hash;
   }
@@ -114,6 +116,18 @@
     pre.append(b);
   });
 
+  // Names to copy into the editor: a click or Enter copies the name, and the frame turns green for a moment.
+  $$('code.cp').forEach(c => {
+    const name = c.textContent;
+    c.tabIndex = 0; c.setAttribute('role', 'button'); c.title = T.copy;
+    const copy = () => navigator.clipboard.writeText(name).then(() => {
+      c.classList.add('ok'); c.title = T.copied;
+      setTimeout(() => { c.classList.remove('ok'); c.title = T.copy; }, 1200);
+    });
+    c.onclick = copy;
+    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); } };
+  });
+
   // Installation wizard: the choices hide the steps that do not apply; checkmarks are kept in this browser.
   const choice = JSON.parse(store('abs-install') || '{}');
   const opts = $$('.wizard .opt');
@@ -134,6 +148,11 @@
         return vs.split('|').includes(answer(k));
       }));
       el.classList.toggle('hide', !ok); if (el.tagName !== 'LI') el.hidden = !ok;
+    });
+    // A heading can have its own text for Lite.
+    $$('#install > h2[data-lite]').forEach(h => {
+      h.dataset.full ??= h.firstChild.textContent;
+      h.firstChild.textContent = answer('edition') === 'lite' ? h.dataset.lite : h.dataset.full;
     });
     // The choices hide whole parts, so the parts that are left are numbered again.
     $$('#install > h2[data-num]').filter(h => !h.hidden).forEach((h, i) => h.dataset.num = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i]);
@@ -156,6 +175,26 @@
     c.onchange = () => { ticks[li.id] = c.checked; li.classList.toggle('done', c.checked); store('abs-ticks', JSON.stringify(ticks)); };
     li.prepend(l);
   });
+  // Installation steps are folded to their titles; a click on the title opens the step.
+  function setStep(li, open) {
+    li.classList.toggle('closed', !open);
+    $(':scope > b', li).setAttribute('aria-expanded', String(open));
+  }
+  $$('#install ol.steps > li[id]').forEach(li => {
+    const title = $(':scope > b', li);
+    // Loose text gets its own element, so that it can be hidden together with the rest of the step.
+    [...li.childNodes].filter(n => n.nodeType === Node.TEXT_NODE && n.data.trim()).forEach(n => {
+      const text = document.createElement('span'); n.replaceWith(text); text.append(n);
+    });
+    title.classList.add('toggle'); title.tabIndex = 0; title.setAttribute('role', 'button');
+    setStep(li, false);
+    li.addEventListener('click', e => {
+      if (e.target.closest('.check')) return;
+      if (li.classList.contains('closed')) setStep(li, true);
+      else if (e.target.closest('b.toggle')) setStep(li, false);
+    });
+    title.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStep(li, li.classList.contains('closed')); } };
+  });
   $$('button.reset').forEach(b => { b.textContent = T.reset; b.onclick = () => { store('abs-ticks', '{}'); $$('ol.steps .check input').forEach(c => { c.checked = false; c.closest('li').classList.remove('done'); }); }; });
 
   // Search over headings, table rows, questions of the troubleshooting section and boxes.
@@ -176,7 +215,7 @@
   const markHit = i => { sel = i; $$('a', hits).forEach((a, k) => a.classList.toggle('on', k === i)); };
   hits.onpointermove = e => { const i = $$('a', hits).indexOf(e.target.closest('a')); if (i >= 0 && i !== sel) markHit(i); };
   q.oninput = () => {
-    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean); sel = -1;
+    const words = q.value.replace(/>/g, '⟶').toLowerCase().split(/\s+/).filter(Boolean); sel = -1;
     if (!words.length) { hits.style.display = 'none'; return; }
     const found = index.map(e => {
       const t = e.t.toLowerCase(), all = (e.t + ' ' + e.x + ' ' + e.w).toLowerCase();
