@@ -185,7 +185,6 @@
 <div class="box note" data-if="edition=lite"><span class="t">Lite — это один плагин</span>Core уже внутри. Рядом с полными Save System, Travel System и Menu System она не ставится.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выбери «Да» у всех трёх или убери Demo.</div>
 
-<div class="box todo" data-if="view=car"><span class="t">Уточнить до публикации</span>Шаги для «Машины» составлены по шаблону Vehicle. В редакторе их ещё никто не проходил.</div>
 
 <h2 id="install-plugins" data-num="I">Добавь плагины</h2>
 <ol class="steps">
@@ -222,7 +221,7 @@
 
 <h2 id="install-maps" data-num="III">Расскажи плагинам о своих картах</h2>
 <ol class="steps">
-<li id="st-roots"><b>Игровые карты.</b> Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> найди <b>Gameplay Maps Root Paths</b>, нажми <b>+</b>, потом <b>…</b> и выбери папку со своими игровыми картами. <span data-if="view=tp,engine=5.5">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson</code>.</span><span data-if="view=td,engine=5.5">Если проект создан из шаблона Top Down, это <code>/Game/TopDown/Maps</code>.</span><span data-if="view=td,engine=5.6|5.7|5.8">Если проект создан из шаблона Top Down, это <code>/Game/TopDown</code>.</span><span data-if="view=car,engine=5.5">Если проект создан из шаблона Vehicle, выбери папку, в которой лежит карта шаблона.</span><span data-if="view=car,engine=5.6|5.7|5.8">Если проект создан из шаблона Vehicle, это <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">проверить</span></span> Подпапки учитываются. Карту главного меню туда не клади.
+<li id="st-roots"><b>Игровые карты.</b> Открой <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. В группе <b>Levels</b> найди <b>Gameplay Maps Root Paths</b>, нажми <b>+</b>, потом <b>…</b> и выбери папку со своими игровыми картами. <span data-if="view=tp,engine=5.5">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">Если проект создан из шаблона Third Person, это <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">Если проект создан из шаблона First Person, это <code>/Game/FirstPerson</code>.</span><span data-if="view=td,engine=5.5">Если проект создан из шаблона Top Down, это <code>/Game/TopDown/Maps</code>.</span><span data-if="view=td,engine=5.6|5.7|5.8">Если проект создан из шаблона Top Down, это <code>/Game/TopDown</code>.</span><span data-if="view=car">Если проект создан из шаблона Vehicle, это <code>/Game/VehicleTemplate/Maps</code>.</span> Подпапки учитываются. Карту главного меню туда не клади.
 <span class="result">Путь точно совпадает с папкой в Content Browser. Даже одна пропущенная буква<span data-if="engine=5.5">, например <code>Map</code> вместо <code>Maps</code></span>, и плагин не найдёт карты.</span>
 <details class="simply"><summary>Если совсем просто</summary><p>Плагины работают только с «настоящими» игровыми картами. По этой настройке они отличают игровую карту от всего остального: главного меню, тестовых карт<span data-if="edition=full">, уровней Demo</span>.</p></details></li>
 <li id="st-registry"><b>Найди свои карты.</b> В меню редактора выбери <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. Плагин найдёт карты в папке из шага 1.
@@ -237,12 +236,12 @@
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>Карта главного меню.</b> В плагине есть готовая карта <code>L_AlfBerht_Core_MainMenu</code>. С неё будет начинаться игра.
 <ol>
 <li>В том же окне Project Settings открой <b>Project &gt; Maps &amp; Modes</b>.</li>
-<li>В <b>Game Default Map</b> выбери <code>L_AlfBerht_Core_MainMenu</code>. <span data-if="engine=5.5">Карты нет в списке? Нажми</span><span data-if="engine=5.6|5.7">Чтобы карта появилась в списке, нажми</span><span data-if="engine=5.8">Обычно она в списке сразу. Если её нет, нажми</span> в нём на шестерёнку рядом с поиском и включи <b>Show Plugin Content</b>: карта лежит в папке плагина.</li>
+<li>В <b>Game Default Map</b> выбери <code>L_AlfBerht_Core_MainMenu</code>. Карты нет в списке? Нажми в нём на шестерёнку рядом с поиском и включи <b>Show Plugin Content</b>: карта лежит в папке плагина.</li>
 <li>Рядом с этой настройкой нажми на значок папки с лупой (Browse). Content Browser покажет, где лежит карта.</li>
 <li>Открой карту двойным щелчком.</li>
 </ol>
 <span class="result">В редакторе открыта <code>L_AlfBerht_Core_MainMenu</code>. Она пустая, так и должно быть: меню появится во время игры.</span></li>
-<li id="st-levelinfo"><b>Имена карт (по желанию).</b> Без этого шага игрок видит имя файла карты<span data-if="view=tp">, например <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=fp,engine=5.6|5.7|5.8">, например <code>Lvl_FirstPerson</code></span><span data-if="view=td,engine=5.5">, например <code>TopDownMap</code></span><span data-if="view=td,engine=5.6|5.7|5.8">, например <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, например <code>Lvl_VehicleBasic</code></span>. Это не ошибка, но выглядит хуже, и Output Log будет об этом предупреждать. Чтобы дать карте красивое имя:
+<li id="st-levelinfo"><b>Имена карт (по желанию).</b> Без этого шага игрок видит имя файла карты<span data-if="view=tp">, например <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=fp,engine=5.6|5.7|5.8">, например <code>Lvl_FirstPerson</code></span><span data-if="view=td,engine=5.5">, например <code>TopDownMap</code></span><span data-if="view=td,engine=5.6|5.7|5.8">, например <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.5">, например <code>VehicleExampleMap</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, например <code>Lvl_VehicleBasic</code></span>. Это не ошибка, но выглядит хуже, и Output Log будет об этом предупреждать. Чтобы дать карте красивое имя:
 <ul>
 <li>открой таблицу <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. Это твоя копия, редактор сделал её при первом Rebuild<span data-if="edition=lite">, сначала она пустая</span>;</li>
 <li data-if="edition=full">удали строки Demo;</li>
@@ -263,11 +262,14 @@
 <li data-if="demo=yes">Удали из <b>Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts</b> все строки с <code>IMC_AlfBerht_Example</code>: это клавиши Demo.</li>
 <li>Рядом с <b>Gameplay Mapping Contexts</b> нажми <b>+</b>. Появится пустая строка.</li>
 <li data-if="view=tp|fp|td">Нажми на неё и выбери <code>IMC_Default</code>. Этот контекст уже есть в шаблоне <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span><span data-if="view=td">Top Down</span>, в нём клавиши персонажа.</li>
-<li data-if="view=car">Нажми на неё и выбери контекст шаблона. Как его найти: в Content Browser открой папку <b>Content</b> и напиши в поиске <code>IMC_</code>.<span data-if="view=car"> <span class="pill chk">проверить</span></span></li>
-<li data-if="view=car">Нашлось несколько контекстов? Добавь каждый отдельной строкой.</li>
+<li data-if="view=car,engine=5.6|5.7|5.8">Нажми на неё и выбери <code>IMC_Vehicle_Default</code>. Этот контекст уже есть в шаблоне Vehicle, в нём клавиши машины.</li>
+<li data-if="view=car,engine=5.6|5.7|5.8">Нажми <b>+</b> ещё раз и выбери <code>IMC_Vehicle_MouseLook</code>. В нём поворот камеры мышью.</li>
+<li data-if="view=car,engine=5.6|5.7|5.8">Другие контексты шаблона не добавляй. <code>IMC_SteeringWheel</code> нужен, только если в игре есть управление игровым рулём.</li>
+<li data-if="view=car,engine=5.5">Нажми на неё и выбери <code>IMC_Default</code>. Этот контекст уже есть в шаблоне Vehicle, в нём клавиши машины.</li>
+<li data-if="view=car,engine=5.5">Другие контексты шаблона не добавляй. <code>IMC_SteeringWheel</code> нужен, только если в игре есть управление игровым рулём.</li>
 <li data-if="view=tp|fp,engine=5.6|5.7|5.8">Нажми <b>+</b> ещё раз и выбери <code>IMC_MouseLook</code>. В нём поворот камеры мышью.</li>
 </ol>
-<span class="result">В <b>Gameplay Mapping Contexts</b> <span data-if="view=tp|fp,engine=5.5">стоит <code>IMC_Default</code></span><span data-if="view=tp|fp,engine=5.6|5.7|5.8">стоят <code>IMC_Default</code> и <code>IMC_MouseLook</code></span><span data-if="view=td">стоит <code>IMC_Default</code></span><span data-if="view=car">стоят все контексты шаблона</span>. <span data-if="view=tp|fp|car">Больше ничего в группе Input менять не нужно</span><span data-if="view=td">В группе Input осталась одна настройка, она в следующем шаге</span>: клавиши меню плагина уже настроены.</span>
+<span class="result">В <b>Gameplay Mapping Contexts</b> <span data-if="view=tp|fp,engine=5.5">стоит <code>IMC_Default</code></span><span data-if="view=tp|fp,engine=5.6|5.7|5.8">стоят <code>IMC_Default</code> и <code>IMC_MouseLook</code></span><span data-if="view=td">стоит <code>IMC_Default</code></span><span data-if="view=car,engine=5.5">стоит <code>IMC_Default</code></span><span data-if="view=car,engine=5.6|5.7|5.8">стоят <code>IMC_Vehicle_Default</code> и <code>IMC_Vehicle_MouseLook</code></span>. <span data-if="view=tp|fp|car">Больше ничего в группе Input менять не нужно</span><span data-if="view=td">В группе Input осталась одна настройка, она в следующем шаге</span>: клавиши меню плагина уже настроены.</span>
 <details class="simply"><summary>У меня свои клавиши, а не из шаблона</summary>
 <ul>
 <li><b>Когда добавлять.</b> Сразу, если твой контекст уже есть, или потом, когда он появится. Вернись к этой настройке и добавь его ещё одной строкой.</li>
@@ -287,7 +289,7 @@
 <ol class="steps">
 <li id="st-pc"><b>Player Controller.</b> На нём держатся клавиши меню<span data-if="save=yes+menu=yes"> и пауза</span>.
 <ol>
-<li data-if="view=td|car">Новый Player Controller не создавай: в шаблоне он уже есть<span data-if="view=td">, и на нём держится ходьба по щелчку</span>.<span data-if="view=car"> Найди его: открой карту шаблона, потом <b>Window &gt; World Settings</b>. В группе <b>Game Mode</b> раскрой <b>Selected GameMode</b> и нажми на лупу рядом с <b>Player Controller Class</b>. Там пусто? Посмотри то же самое в <b>Project Settings &gt; Maps &amp; Modes</b>.</span><span data-if="view=td"> Это <code>BP_TopDownController</code> в папке <code>/Game/TopDown/Blueprints</code>.</span><span data-if="view=car,engine=5.6|5.7|5.8"> Он лежит в папке <code>/Game/VehicleTemplate/Blueprints</code>.</span><span data-if="view=car"> <span class="pill chk">проверить</span></span></li>
+<li data-if="view=td|car">Новый Player Controller не создавай: в шаблоне он уже есть<span data-if="view=td">, и на нём держится ходьба по щелчку</span>.<span data-if="view=td"> Это <code>BP_TopDownController</code> в папке <code>/Game/TopDown/Blueprints</code>.</span><span data-if="view=car"> Это <code><span data-if="engine=5.5">VehiclePlayerController</span><span data-if="engine=5.6|5.7|5.8">BP_VehicleAdvPlayerController</span></code> в папке <code>/Game/VehicleTemplate/Blueprints</code>.</span></li>
 <li data-if="view=tp|fp">Если у твоей игры нет своего Player Controller, создай его: в Content Browser нажми <b>Add &gt; Blueprint Class &gt; Player Controller</b> и назови, например, <code>BP_MyPlayerController</code>. Если твой контроллер написан на C++, создай его Blueprint-наследника.</li>
 <li>Открой его. На панели <b>Components</b> нажми <b>Add</b> и добавь:
 <ul>
@@ -301,7 +303,7 @@
 </ol>
 <span data-if="menu=yes,view=tp|fp">Или короткий путь: поставь родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавь <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавь</span> <code>AlfBerht Travel Interaction</code></span>.</span>
 <span class="result">Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</span></li>
-<li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Персонаж.</b> Открой Blueprint своего персонажа</span><span data-if="view=car"><b>Машина.</b> Открой Blueprint машины, которой управляет игрок</span><span data-if="view=td|car"><span data-if="view=car"> (в шаблоне это класс из <b>Default Pawn Class</b>, рядом с Player Controller Class)</span><span data-if="view=td"> (в шаблоне это <code>BP_TopDownCharacter</code>)</span></span><span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonCharacter</code>)</span>. На панели <b>Components</b> нажми <b>Add</b> и добавь <code>AlfBerht Save Player Persistence</code>. Нажми <b>Compile</b> и <b>Save</b>.
+<li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Персонаж.</b> Открой Blueprint своего персонажа</span><span data-if="view=car"><b>Машина.</b> Открой Blueprint машины, которой управляет игрок</span><span data-if="view=td|car"><span data-if="view=car,engine=5.5"> (в шаблоне это <code>SportsCar_Pawn</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (в шаблоне это <code>BP_VehicleAdvPawnBase</code>, общий родитель машин шаблона)</span><span data-if="view=td"> (в шаблоне это <code>BP_TopDownCharacter</code>)</span></span><span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonCharacter</code>)</span>. На панели <b>Components</b> нажми <b>Add</b> и добавь <code>AlfBerht Save Player Persistence</code>. Нажми <b>Compile</b> и <b>Save</b>.
 <span class="result">Теперь сохранение помнит, где стоит <span data-if="view=tp|fp|td">игрок и куда смотрит</span><span data-if="view=car">машина и куда она повёрнута</span>.</span></li>
 <li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию).</b> Этот шаг нужен, чтобы сохранять здоровье, инвентарь и прочее. Для этого <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> добавляют интерфейс:
 <ol>
@@ -313,9 +315,9 @@
 <p>Если пропустить этот шаг, при сохранении в Output Log будет предупреждение <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code>. Это нормально: сохраняются место игрока и направление взгляда.</p></li>
 <li id="st-gamemode"><b>Game Mode.</b> Здесь игра узнаёт о твоём контроллере.
 <ol>
-<li>Открой Game Mode своей игры<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonGameMode</code>)</span><span data-if="view=td"> (в шаблоне это <code>BP_TopDownGameMode</code>)</span>.</li>
+<li>Открой Game Mode своей игры<span data-if="view=tp"> (в шаблоне это <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (в шаблоне это <code>BP_FirstPersonGameMode</code>)</span><span data-if="view=td"> (в шаблоне это <code>BP_TopDownGameMode</code>)</span><span data-if="view=car,engine=5.5"> (в шаблоне это <code>VehicleAdvGameMode</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (в шаблоне это <code>BP_VehicleAdvGameMode</code>)</span>.</li>
 <li>В <b>Class Defaults</b> <span data-if="view=tp|fp">поставь в <b>Player Controller Class</b> свой контроллер из шага 1, например <code>BP_MyPlayerController</code>. Контроллер шаблона не подходит: с ним не откроется пауза, а камера будет вращаться только с зажатой мышью</span><span data-if="view=td|car">проверь, что в <b>Player Controller Class</b> стоит контроллер из шага 1. Шаблон уже должен был его поставить</span>.</li>
-<li>Проверь, что в <b>Default Pawn Class</b> стоит <span data-if="view=tp|fp|td">твой персонаж</span><span data-if="view=car">твоя машина</span>.</li>
+<li>Проверь, что в <b>Default Pawn Class</b> стоит <span data-if="view=tp|fp|td">твой персонаж</span><span data-if="view=car">твоя машина</span><span data-if="view=car,engine=5.5"> (в шаблоне это <code>SportsCar_Pawn</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (в шаблоне это <code>BP_VehicleAdvSportsCar</code>)</span>.</li>
 <li>Нажми <b>Compile</b> и <b>Save</b>.</li>
 </ol></li>
 </ol>
@@ -338,7 +340,7 @@
 <li id="st-test" data-if="save=yes"><b>Нажми Play и проверь всё по порядку.</b>
 <ol>
 <li>Открой карту <code>L_AlfBerht_Core_MainMenu</code>, если она ещё не открыта, и нажми <b>Play</b>. Появится главное меню.</li>
-<li>Выбери <b>New Game</b>. <span data-if="edition=full">После затемнения откроется</span><span data-if="edition=lite">Откроется</span> твоя карта, <span data-if="view=tp|fp">персонаж ходит и камера вращается.</span><span data-if="view=td">курсор виден. Быстро щёлкни по полу несколько раз в разных местах: персонаж идёт на каждый щелчок. Потом зажми левую кнопку и веди мышью: он идёт за курсором.</span><span data-if="view=car">машина едет, тормозит и поворачивает.</span></li>
+<li>Выбери <b>New Game</b>. <span data-if="edition=full">После затемнения откроется</span><span data-if="edition=lite">Откроется</span> твоя карта, <span data-if="view=tp|fp">персонаж ходит и камера вращается.</span><span data-if="view=td">курсор виден. Быстро щёлкни по полу несколько раз в разных местах: персонаж идёт на каждый щелчок. Потом зажми левую кнопку и веди мышью: он идёт за курсором.</span><span data-if="view=car">машина едет, тормозит и поворачивает.</span><span data-if="view=car,engine=5.6|5.7|5.8"> Камера едет за машиной. Чтобы повернуть её, веди мышью с зажатой левой кнопкой: так сделано в шаблоне.</span></li>
 <li data-if="view=tp|fp">Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
 <li data-if="view=td">Нажми <kbd>Esc</kbd>. Откроется пауза. Пощёлкай мышью мимо кнопок меню: персонаж стоит на месте.</li>
 <li data-if="view=car">Разгонись и, не отпуская <kbd>W</kbd>, нажми <kbd>Esc</kbd>. Откроется пауза, машина стоит на месте. Теперь отпусти <kbd>W</kbd>. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: машина и камера не двигаются.</li>
@@ -355,7 +357,7 @@
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Нажми Play и проверь всё по порядку.</b>
 <ol>
 <li>Открой карту <code>L_AlfBerht_Core_MainMenu</code>, если она ещё не открыта, и нажми <b>Play</b>. Появится главное меню.</li>
-<li>Выбери <b>New Game</b>. После затемнения откроется твоя карта, <span data-if="view=tp|fp">персонаж ходит и камера вращается.</span><span data-if="view=td">курсор виден. Быстро щёлкни по полу несколько раз в разных местах: персонаж идёт на каждый щелчок. Потом зажми левую кнопку и веди мышью: он идёт за курсором.</span><span data-if="view=car">машина едет, тормозит и поворачивает.</span></li>
+<li>Выбери <b>New Game</b>. После затемнения откроется твоя карта, <span data-if="view=tp|fp">персонаж ходит и камера вращается.</span><span data-if="view=td">курсор виден. Быстро щёлкни по полу несколько раз в разных местах: персонаж идёт на каждый щелчок. Потом зажми левую кнопку и веди мышью: он идёт за курсором.</span><span data-if="view=car">машина едет, тормозит и поворачивает.</span><span data-if="view=car,engine=5.6|5.7|5.8"> Камера едет за машиной. Чтобы повернуть её, веди мышью с зажатой левой кнопкой: так сделано в шаблоне.</span></li>
 <li data-if="view=tp|fp">Нажми <kbd>Esc</kbd>. Откроется пауза. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: персонаж и камера стоят на месте.</li>
 <li data-if="view=td">Нажми <kbd>Esc</kbd>. Откроется пауза. Пощёлкай мышью мимо кнопок меню: персонаж стоит на месте.</li>
 <li data-if="view=car">Разгонись и, не отпуская <kbd>W</kbd>, нажми <kbd>Esc</kbd>. Откроется пауза, машина стоит на месте. Теперь отпусти <kbd>W</kbd>. Подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: машина и камера не двигаются.</li>
@@ -384,7 +386,7 @@
 <tr data-if="save=yes"><td>Здоровье, инвентарь и другие данные</td><td><a href="#save-playerdata">Данные игрока</a>.</td></tr>
 <tr data-if="save=yes"><td>Предметы, которые нужно сохранять</td><td><a href="#save-world">Как сохранять вещи в мире</a>.</td></tr>
 <tr data-if="save=yes+menu=yes"><td>Главное меню или пауза</td><td><a href="#core-menus">Главное меню и пауза</a>.</td></tr>
-<tr><td>Своя клавиша паузы, шрифты меню</td><td>Скопируй таблицу или Mapping Context в проект кнопкой <b>Copy to Project</b>: <a href="#update-copy">Copy to Project</a>.</td></tr>
+<tr><td>Своя клавиша паузы, свой UI Style</td><td>Скопируй Data Asset или Mapping Context в проект кнопкой <b>Copy to Project</b>: <a href="#update-copy">Copy to Project</a>.</td></tr>
 <tr data-if="save=yes+menu=yes"><td>Свой вид меню, своя кнопка в меню</td><td><a href="#update-screen">Как сделать свой экран</a>, <a href="#update-button">Своя кнопка в меню</a>.</td></tr>
 <tr><td>HUD и другие твои виджеты</td><td>Можно поставить в них подсказку клавиши и фон плагина: <a href="#core-widgets">Элементы для твоих виджетов</a>.</td></tr>
 <tr><td>Готовая игра для игроков</td><td>В проекте только Blueprint? Перед сборкой нужен один дополнительный шаг: <a href="#trouble-package">Как собрать игру</a>.</td></tr>
@@ -441,7 +443,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Save System Lite, Third Person</td><td>Проверено</td></tr>
 <tr><td>Save System Lite, First Person</td><td>Проверено</td></tr>
 <tr><td>Save System Lite, Top Down</td><td>Проверено</td></tr>
-<tr><td>Save System Lite, Vehicle</td><td><span class="pill chk">проверить</span></td></tr>
+<tr><td>Save System Lite, Vehicle</td><td>Проверено</td></tr>
 <tr><td>Замена Lite на полную Save System</td><td>Проверено</td></tr>
 </tbody></table></div>
 
@@ -464,7 +466,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Работает с вводом и устройствами.</b> Клавиатура, мышь и геймпад; какое устройство сейчас в руках; курсор в меню; иконки клавиш в подсказках.</li>
 <li><b>Ведёт меню.</b> Клавиши меню, простые экраны главного меню и паузы, модальный диалог (вопросы, уведомления, ожидание клавиши).</li>
 <li><b>Даёт действиям режимы.</b> Press, Hold и Charge — для каждого действия и каждого устройства.</li>
-<li><b>Держит внешний вид в одном месте.</b> UI Style с цветами всех меню и Backgrounds — картинка или беззвучное видео за блоком меню.</li>
+<li><b>Держит внешний вид в одном месте.</b> UI Style с цветами и шрифтом всех меню и Backgrounds — картинка или беззвучное видео за блоком меню.</li>
 <li><b>Всё проверяет.</b> Настройки и карты проверяются перед Play и перед сборкой.</li>
 </ul>
 
@@ -511,8 +513,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Charge Duration</td><td>Сколько секунд держать клавишу Charge, пока заполняется кольцо вокруг иконки, прежде чем действие сработает. Одно значение для всех действий. Только с Menu System.</td><td class="def">1</td></tr>
 <tr><td>Gameplay Mapping Contexts</td><td>Контексты клавиатуры и мыши твоей игры. Плагин добавляет их, пока идёт игра, и убирает, пока открыто меню. Экран Key Bindings и подсказки берут из них клавиши твоих действий. Только твои контексты: каждая система добавляет свои сама.</td><td class="def">Пусто</td></tr>
 <tr><td>Gameplay Gamepad Mapping Contexts</td><td>Контексты геймпада твоей игры. Добавляются вместе с предыдущими, если геймпад разрешён.</td><td class="def">Пусто</td></tr>
-<tr class="grp"><td colspan="3">Style</td></tr>
-<tr><td>Rich Text Style Table</td><td>Шрифты меню всех систем. Подробнее — <a href="#core-richtext">Rich Text Styles</a>.</td><td class="def">DT_AlfBerht_Core_RichTextStyles</td></tr>
 <tr class="grp"><td colspan="3">Screens</td></tr>
 <tr id="core-screens"><td>Main Menu Screen Class</td><td>Экран главного меню. Пусто: экран Menu System, если она есть в проекте, иначе простой <code>WB_AlfBerht_Core_MainMenu</code>. Твой экран должен быть наследником <code>WB_AlfBerht_Core_MainMenu</code>. Подробнее — <a href="#update-widgets">Шрифты, цвета и экраны</a>.</td><td class="def">Пусто</td></tr>
 <tr><td>Pause Screen Class</td><td>То же для паузы. Родитель: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Пусто</td></tr>
@@ -551,7 +551,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tbody>
 <tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом удали в копии строки демо и добавь свои карты.</td></tr>
 <tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы поменять иконки или добавить клавиши.</td></tr>
-<tr><td>DT_AlfBerht_Core_RichTextStyles</td><td>Data / DataTables</td><td>Copy to Project, чтобы поменять шрифты. Подробнее — <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
 <tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
 <tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
 <tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Дублировать, только чтобы поменять клавиши меню.</td></tr>
@@ -599,11 +598,11 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h3 id="core-keyicons">Key Icon Table</h3>
 <p>Структура строк <code>RichImageRow</code>. Строка называется по клавише: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Кнопкам геймпада нужны две строки, с <code>PS_</code> и <code>XB_</code> перед именем клавиши, например <code>PS_Gamepad_FaceButton_Bottom</code>. Строки <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> и <code>XB_Gamepad</code> — заголовки колонок экрана Key Bindings. Перед Play редактор перечисляет клавиши твоих Mapping Contexts, у которых нет иконки.</p>
 
-<h3 id="core-richtext">Rich Text Styles</h3>
-<p><code>DT_AlfBerht_Core_RichTextStyles</code>, структура строк <code>RichTextStyleRow</code>. Шрифт меню плагина задаётся здесь один раз, сразу для всех: строка <b>Default</b> с Font Family <code>Font_AlfBerht_Core_AryaBold_Face</code>, размер 24. <span class="pill chk">проверить</span></p>
-<p>Чтобы поставить свои шрифты, нажми <b>Copy to Project</b> рядом с <b>Core &gt; Style &gt; Rich Text Style Table</b> и меняй копию: шрифт, размер, интервал, обводку. Каждый <code>AlfBerht Core Rich Text Block</code> в меню следует за таблицей из этой настройки.</p>
-<p>Текст со своим особым видом: включи <b>Keep Own Text Style Set</b> у его <code>AlfBerht Core Rich Text Block</code>, и он оставит таблицу, заданную в самом виджете. Этот же блок в твоих виджетах тоже следует за настройкой.</p>
-<p>Кнопки меню и слоты сохранений сделаны из обычных Text Block, поэтому за таблицей не следуют: их шрифт задан в самих виджетах плагина. <span class="pill chk">проверить</span></p>
+<h3 id="core-richtext">Текст подсказок клавиш</h3>
+<p>Подсказки клавиш, например «Enter CONFIRM» внизу меню, и клавиши в Key Bindings из Menu System написаны в <code>AlfBerht Core Rich Text Block</code>: он ставит иконку клавиши прямо в строку. Шрифт, размер и цвет заданы в Designer, в <b>Default Text Style Override</b>, размер 24.</p>
+<p><i>В полной версии</i> шрифт и цвет приходят из <a href="#menu-style">UI Style</a>, а размер у каждой подсказки свой, в <b>Hint Size</b>.</p>
+<p>Высота иконки равна высоте текста, поэтому она меняется вместе с размером.</p>
+<p><i>В Lite</i> стиля шрифта нет: каждый виджет показывает шрифт, заданный в нём самом. Вместо иконок в подсказках стоят названия клавиш.</p>
 
 <h3 id="core-editoricons">Editor Icon Table</h3>
 <p>Структура строк <code>EditorIconEntry</code>: Sprite, Scale и Height над актёром. Чтобы показать иконку на своём актёре, добавь компонент <code>AlfBerht Core Editor Icon</code> и выбери строку в его <b>Icon</b>. Иконки есть только в редакторе.</p>
@@ -642,7 +641,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Second Key Action</td><td>Второе действие, если в подсказке две клавиши. Его место в тексте — <code>{Key2}</code>.</td><td class="def">Пусто</td></tr>
 <tr><td>Hint Color</td><td>Цвет подсказки. Прозрачность меняй не здесь, а в Hint Opacity.<br><i>В полной версии цвет берётся из UI Style, а этот работает при включённом Override Style Colors.</i></td><td class="def">Белый</td></tr>
 <tr><td>Hint Opacity</td><td>Прозрачность всей подсказки: 0 — не видна, 1 — непрозрачная.</td><td class="def">0.75</td></tr>
+<tr><td>Hint Size</td><td>Размер подсказки: текст и иконка клавиши. <i>Только полная версия.</i></td><td class="def">24</td></tr>
 <tr><td>Override Style Colors, Hint Color Name</td><td>Взять цвет этого элемента вместо UI Style; имя цвета из UI Style. <i>Только полная версия.</i></td><td class="def">Выкл, White</td></tr>
+<tr><td>Override Style Font</td><td>Взять шрифт этого элемента вместо UI Style. <i>Только полная версия.</i></td><td class="def">Выкл</td></tr>
 <tr><td>Ring Margin, Ring Thickness</td><td>Кольцо вокруг клавиши с режимом Charge: насколько оно шире клавиши и какой толщины. <i>Только полная версия.</i></td><td class="def">10, 0.28</td></tr>
 </tbody></table></div>
 <p>В Designer вместо клавиши виден сам текст <code>{Key}</code>, это нормально. Клавиша появится после Play.</p>
@@ -660,7 +661,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 
 <h3 id="core-w-text">Текст</h3>
-<p><b>AlfBerht Core Rich Text Block</b> — текст, который берёт шрифт из <a href="#core-richtext">Rich Text Style Table</a>, поэтому выглядит как меню плагина. Это не ассет: найди его по имени в <b>Palette</b>, слева в Designer. Поле <b>Keep Own Text Style Set</b> включай, если этому тексту нужен свой шрифт.</p>
+<p><b>AlfBerht Core Rich Text Block</b> — текст, который выглядит как подсказки плагина. Это не ассет: найди его по имени в <b>Palette</b>, слева в Designer, включи <b>Override Default Style</b> и задай шрифт, размер и цвет в <b>Default Text Style Override</b>. <i>В полной версии шрифт UI Style даёт нода <b>Apply Style Font</b>, а свой размер — <b>Set Font Size</b>.</i></p>
 
 <h3 id="core-w-button">Кнопка меню</h3>
 <p><code>WB_AlfBerht_Core_MenuAction</code> — кнопка главного меню и паузы. Ставить её вручную не нужно: экран сам создаёт кнопки по своему списку. Чтобы поменять надписи или добавить кнопку, открой <a href="#update-button">Своя кнопка в меню</a>.</p>
@@ -686,6 +687,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Get Level Display Name</td><td>Имя карты для игрока из Level Info Table.</td></tr>
 <tr><td>Play Menu Sound</td><td>Проигрывает строку Menu Sound Table (Menu System). Строка выбирается из списка.</td></tr>
 <tr><td>Get Style Color, Get Style Custom Color</td><td>Цвет из UI Style для твоих виджетов.</td></tr>
+<tr><td>Set Text Size</td><td>Размер одного текста твоего виджета. <i>Только полная версия.</i></td></tr>
+<tr><td>Apply Style Font, Get Style Font</td><td>Шрифт из UI Style для всех текстов твоего виджета или для одного. Размеры остаются. <i>Только полная версия.</i></td></tr>
 <tr><td>Get Menu Mapping Context</td><td>Контекст движения по меню из настроек. С Gamepad — контекст геймпада.</td></tr>
 <tr><td>Is Gameplay Map, Is Player Pawn</td><td>Игровая ли это карта; пешка ли это игрока.</td></tr>
 <tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
@@ -1038,7 +1041,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Картинка.</b> Яркость, контраст и резкость сразу видны на настоящем кадре твоей игры. HDR с калибровкой.</li>
 <li><b>Музыка и звук.</b> Плейлисты для главного меню, паузы и каждой карты. Шесть громкостей. Звуки меню из одной таблицы.</li>
 <li><b>Экран загрузки.</b> Картинки, советы, индикатор и надпись — всё настраивается в одном Data Asset, с кнопкой Preview.</li>
-<li><b>Внешний вид.</b> Один UI Style с цветами всех меню всех систем.</li>
+<li><b>Внешний вид.</b> Один UI Style с цветами и шрифтом всех меню всех систем.</li>
 </ul>
 
 <h2 id="menu-solved">Что уже решено</h2>
@@ -1080,7 +1083,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="3">Style</td></tr>
-<tr><td>UI Style</td><td>Цвета меню всех систем. Подробнее — <a href="#menu-style">UI Style</a>. Пусто: каждый виджет остаётся со своими цветами.</td><td class="def">DA_AlfBerht_Menu_UIStyle</td></tr>
+<tr><td>UI Style</td><td>Цвета и шрифт меню всех систем. Подробнее — <a href="#menu-style">UI Style</a>. Пусто: каждый виджет остаётся со своими цветами и шрифтами.</td><td class="def">DA_AlfBerht_Menu_UIStyle</td></tr>
 <tr><td>Teleport Entry Background</td><td>Фон записей меню телепортов Travel System. Подробнее — <a href="#core-backgrounds">Backgrounds</a>. Пусто: у каждой записи остаётся фон, заданный в ней самой.</td><td class="def">BG_AlfBerht_Menu_TeleportEntry</td></tr>
 <tr><td>Save Slot Background</td><td>Фон слотов Save System. Чтобы поменять его, продублируй <code>BG_AlfBerht_Menu_Slot</code> в свой проект и укажи копию здесь. Пусто: у каждого слота остаётся фон, заданный в нём самом.</td><td class="def">BG_AlfBerht_Menu_Slot</td></tr>
 <tr class="grp"><td colspan="3">Music</td></tr>
@@ -1178,16 +1181,19 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 
 <h3 id="menu-style">UI Style</h3>
-<p>Ассет <code>AlfBerht Core UI Style</code>. Поменяй здесь цвет — и меню всех систем последуют за ним, включая слоты сохранений и меню телепортов. Виджеты сохраняют свою прозрачность, поэтому полупрозрачные панели остаются полупрозрачными. Шрифты в стиль не входят: они берутся из таблицы <a href="#core-richtext">Rich Text Styles</a>. <a class="maplink" data-n="menu-colors"></a></p>
+<p>Ассет <code>AlfBerht Core UI Style</code>. Поменяй здесь цвет — и меню всех систем последуют за ним, включая слоты сохранений и меню телепортов. Виджеты сохраняют свою прозрачность, поэтому полупрозрачные панели остаются полупрозрачными. Со шрифтом так же: он один на все меню, а размер у каждого текста свой: он задан переменными <b>Text Size</b> в самих виджетах, прозрачность — в цвете. <a class="maplink" data-n="menu-colors"></a></p>
 <div class="tw"><table>
 <thead><tr><th>Поле</th><th>Что это</th></tr></thead>
 <tbody>
 <tr><td>Light Color, Accent Color, Dark Color, Deep Color, White Color</td><td>Пять цветов палитры.</td></tr>
 <tr><td>Custom Colors</td><td>Твои цвета, у каждого своё имя. Виджет читает цвет нодой <b>Get Style Custom Color</b> с тем же именем. В стиле плагина есть цвет «DeeperHa!». Это просто шутливое имя для примера, никакого тайного смысла.</td></tr>
+<tr><td>Main Font, Main Typeface</td><td>Основной шрифт всех меню и его начертание. Пусто: каждый текст остаётся со своим шрифтом.</td></tr>
+<tr><td>Custom Fonts</td><td>Другие шрифты, если одного мало: у каждого своё имя, шрифт и начертание. Имя <code>Main</code> занято основным шрифтом.</td></tr>
 </tbody></table></div>
-<p>Виджет с включённым <b>Override Style Colors</b> остаётся со своими цветами.</p>
+<p>Виджет с включённым <b>Override Style Colors</b> остаётся со своими цветами, с включённым <b>Override Style Font</b> — со своими шрифтами.</p>
+<p>В твоём виджете вызови <b>Apply Style Font</b> первой нодой в <b>Event Pre Construct</b>: все его тексты получат шрифт стиля. В <b>Font Name</b> выбери <code>Main</code> или имя из <b>Custom Fonts</b>. Вложенным виджетам нужна своя нода. Для одного текста возьми <b>Get Style Font</b> и передай результат в <b>Set Font</b>.</p>
 
-<div class="box tip"><span class="t">Сначала таблицы, виджеты — для особых случаев</span>Цвета и шрифты задаются в одном месте сразу для всех меню: цвета — в UI Style, шрифты — в таблице <a href="#core-richtext">Rich Text Styles</a>. Если одному виджету нужно что-то уникальное, задай это в самом виджете (для цветов — с включённым <b>Override Style Colors</b>).</div>
+<div class="box tip"><span class="t">Сначала таблицы, виджеты — для особых случаев</span>Цвета и шрифт задаются в одном месте сразу для всех меню, в UI Style. Если одному виджету нужно что-то уникальное, задай это в самом виджете (с включённым <b>Override Style Colors</b> или <b>Override Style Font</b>).</div>
 
 <h3 id="menu-music">Музыка</h3>
 <p>Плейлист — ассет <code>AlfBerht Menu Music Playlist</code>. <a class="maplink" data-n="menu-playlist"></a></p>
@@ -1232,7 +1238,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Tip Placement</td><td>Anchor (угол, край или центр) и Offset в пикселях экрана 1920×1080.</td><td class="def">Bottom Left, 64×64</td></tr>
 <tr><td>Tip Max Width</td><td>Ширина, после которой текст переносится. 0: на краю экрана.</td><td class="def">900</td></tr>
 <tr><td>Tip Justification</td><td>По левому краю, по центру или по правому.</td><td class="def">Left</td></tr>
-<tr><td>Title Style, Text Style</td><td>Шрифт, цвет и тень заголовка и текста.</td><td class="def">—</td></tr>
+<tr><td>Title Style, Text Style</td><td>Размер, цвет и тень заголовка и текста. Шрифт берётся из <a href="#menu-style">UI Style</a>: другой выбирается в <b>Style Font Name</b>, свой включается в <b>Override Style Font</b>.</td><td class="def">—</td></tr>
 <tr><td>Title Spacing</td><td>Отступ между заголовком и текстом.</td><td class="def">8</td></tr>
 <tr class="grp"><td colspan="3">Индикатор</td></tr>
 <tr><td>Indicator Type</td><td>None, Throbber (точки) или Image (твоя картинка).</td><td class="def">Throbber</td></tr>
@@ -1373,7 +1379,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Меню настроек, переназначение клавиш, музыка, титры</td><td class="no">—</td><td>с Menu System</td></tr>
 <tr><td>Иконки клавиш в подсказках (без них — имя клавиши)</td><td class="no">—</td><td>с Menu System</td></tr>
 <tr><td>Видео на фоне меню</td><td class="no">—</td><td>с Menu System</td></tr>
-<tr><td>Единые цвета всех меню (UI Style)</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Единые цвета и шрифт всех меню (UI Style)</td><td class="no">—</td><td>с Menu System</td></tr>
 <tr><td>Режимы Press / Hold / Charge для твоих действий</td><td class="no">—</td><td>с Menu System</td></tr>
 <tr class="grp"><td colspan="3">Core</td></tr>
 <tr><td>Где находится</td><td>Внутри плагина</td><td>Отдельный плагин</td></tr>
@@ -1420,8 +1426,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Menu Gamepad Mapping Context</td><td>То же для геймпада.</td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
 <tr><td>Gameplay Mapping Contexts</td><td>Контексты клавиатуры и мыши твоей игры. Плагин добавляет их, пока идёт игра, и убирает, пока открыто меню. По шагам — <a href="#st-imc" data-set="edition=lite">Клавиши твоей игры</a>.</td><td class="def">Пусто</td></tr>
 <tr><td>Gameplay Gamepad Mapping Contexts</td><td>Контексты геймпада твоей игры. Добавляются вместе с предыдущими, если геймпад разрешён.</td><td class="def">Пусто</td></tr>
-<tr class="grp"><td colspan="3">Style</td></tr>
-<tr><td>Rich Text Style Table</td><td>Шрифты меню. Подробнее — <a href="#core-richtext">Rich Text Styles</a>.</td><td class="def">DT_AlfBerht_Core_RichTextStyles</td></tr>
 <tr class="grp"><td colspan="3">Screens</td></tr>
 <tr><td>Main Menu Screen Class</td><td>Экран главного меню. Пусто: <code>WB_AlfBerht_Core_MainMenu</code>. Твой экран должен быть его наследником. По шагам — <a href="#update-screen">Как сделать свой экран</a>.</td><td class="def">Пусто</td></tr>
 <tr><td>Pause Screen Class</td><td>То же для паузы. Родитель: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Пусто</td></tr>
@@ -1454,12 +1458,12 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 
 <h2 id="lite-tables">Таблицы и ассеты, которые можно сделать своими</h2>
-<p>Сами ассеты лежат внутри плагина. Менять их там нельзя: обновление вернёт всё назад. Сделай копию в своём проекте и меняй её. Кнопка <b>Copy to Project</b> стоит в конце строки настройки: она копирует ассет в <code>/Game/AlfBerhtsStuff/Data</code> и сразу ставит копию в настройку. Подробнее — <a href="#update-copy">Copy to Project</a>.</p>
+<p>Сами ассеты лежат внутри плагина. Менять их там нельзя: обновление вернёт всё назад. Сделай копию в своём проекте и меняй её. Кнопка <b>Copy to Project</b> стоит рядом с иконками ассета, после стрелки и папки: она копирует ассет в <code>/Game/AlfBerhtsStuff/Data</code> и сразу ставит копию в настройку. Подробнее — <a href="#update-copy">Copy to Project</a>.</p>
 <div class="tw"><table>
 <thead><tr><th>Что поменять</th><th>Настройка</th><th>Как</th></tr></thead>
 <tbody>
 <tr><td>Имена карт для игрока</td><td>Core &gt; Levels &gt; <b>Level Info Table</b></td><td>Копия появляется сама. Добавь строку на каждую карту: <a href="#core-levelinfo">Level Info Table</a>.</td></tr>
-<tr><td>Шрифты меню</td><td>Core &gt; Style &gt; <b>Rich Text Style Table</b></td><td><b>Copy to Project</b>, потом поменяй шрифт в копии: <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
+<tr><td>Шрифт и цвета меню <i>(полная версия)</i></td><td>Menu System &gt; Style &gt; <b>UI Style</b></td><td><b>Copy to Project</b>, потом поменяй шрифт и цвета в копии: <a href="#menu-style">UI Style</a>.</td></tr>
 <tr><td>Клавиша паузы</td><td>Core &gt; Input &gt; <b>Global Mapping Context</b> и <b>Global Gamepad Mapping Context</b></td><td><b>Copy to Project</b>, открой копию и выбери другую клавишу у действия.</td></tr>
 <tr><td>Клавиши движения по меню</td><td>Core &gt; Input &gt; <b>Menu Mapping Context</b> и <b>Menu Gamepad Mapping Context</b></td><td>То же самое. Подсказки в меню сами покажут новые клавиши.</td></tr>
 <tr><td>Картинка за меню или в слоте</td><td>Настраивается в самом экране, не в Project Settings</td><td>Сделай свой ассет Background: <a href="#core-w-background">Фон</a>.</td></tr>
@@ -1553,7 +1557,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <details class="simply"><summary>Если совсем просто</summary><p>Папка плагина — съёмная квартира: хозяин может переделать её в любой момент. Твои вещи в безопасности только у тебя дома, в <code>/Game</code>.</p></details>
 
 <h2 id="update-copy">Copy to Project</h2>
-<p>В <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> у каждой настройки, которая указывает на DataTable или Data Asset плагина (включая Mapping Contexts), в конце строки есть кнопка <b>Copy to Project</b>.</p>
+<p>В <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> у каждой настройки, которая указывает на DataTable или Data Asset плагина (включая Mapping Contexts), есть кнопка <b>Copy to Project</b>. Это иконка с двумя листами и плюсом, сразу после стрелки и папки. Наведи на неё, и подсказка покажет её имя.</p>
 <ul>
 <li>Она копирует ассет в <code>/Game/AlfBerhtsStuff/Data</code>, сохраняет копию и ставит её в строку. Ничего не перезаписывается: если имя занято, копия получает номер.</li>
 <li>Ctrl+Z возвращает ассет плагина.</li>
@@ -1576,7 +1580,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Если ты правда работаешь внутри плагинов, нажми в предупреждении <b>Don't Warn in This Project</b> или выключи <b>Editor Preferences &gt; Plugins &gt; AlfBerht's Stuff &gt; Warn When Saving Plugin Assets</b>. Это хранится только на твоём компьютере.</p>
 
 <h2 id="update-widgets">Шрифты, цвета и экраны</h2>
-<p>Цвета берутся из <a href="#menu-style">UI Style</a>, шрифты — из <a href="#core-richtext">Rich Text Style Table</a>. Скопируй их в проект, и меню всех систем последуют за твоими копиями.</p>
+<p><i>В полной версии</i> цвета и шрифт берутся из <a href="#menu-style">UI Style</a>. Скопируй его в проект, и меню всех систем последуют за твоей копией. <i>В Lite</i> они заданы в самих виджетах.</p>
 <p>Что-то особое для одного экрана делается в своём экране. Укажи его в настройке этого экрана:</p>
 <div class="tw"><table>
 <thead><tr><th>Экран</th><th>Что сделать</th><th>Настройка</th></tr></thead>
@@ -1805,7 +1809,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <details class="issue"><summary>Список карт пустой: «No gameplay maps were found»</summary>
 <p>При Rebuild или Play в Output Log будет <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> В папке из <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b> нет ни одной карты. Чаще всего в пути опечатка, например <code>/Game/ThirdPerson/Map</code> вместо <code>/Game/ThirdPerson/Maps</code>. В шаблоне Third Person 5.6 папки <code>Maps</code> нет: карта лежит прямо в <code>/Game/ThirdPerson</code>. Выбери папку кнопкой <b>…</b> и нажми <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
 <details class="issue" id="trouble-font"><summary>Вместо русских букв в меню квадраты</summary>
-<p>В Output Log будет строка <code>LogSlate: Last resort fallback font was requested.</code>, в ней назван шрифт <code>Font_AlfBerht_Core_AryaBold</code> и буква, которой в нём нет. В шрифте плагина нет кириллицы. Чаще всего это видно в слоте сохранения, если имя карты написано по-русски.</p>
+<p>В Output Log будет строка <code>LogSlate: Last resort fallback font was requested.</code>, в ней назван шрифт <code>Font_AryaBold</code> и буква, которой в нём нет. В шрифте плагина нет кириллицы. Чаще всего это видно в слоте сохранения, если имя карты написано по-русски.</p>
 <p>Открой <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>, напиши <b>Display Name</b> латиницей и сохрани таблицу.</p></details>
 
 <h2 id="trouble-save">Save System</h2>
@@ -1854,7 +1858,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h2 id="limits-core">Core</h2>
 <ul>
 <li><b>Модель геймпада на PC</b> не различить: движок считает любой геймпад геймпадом Xbox.</li>
-<li><b>Шрифты</b> не входят в UI Style. Шрифт меню задаётся в одном месте — в таблице <a href="#core-richtext">Rich Text Styles</a>.</li>
+<li><b>Размер текста</b> не входит в UI Style: он задан у каждого текста отдельно. В Lite нет и общего шрифта, он задан в самих виджетах плагина.</li>
 </ul>
 
 <h2 id="limits-save">Save System</h2>

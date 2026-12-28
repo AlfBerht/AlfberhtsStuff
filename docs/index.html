@@ -185,7 +185,6 @@
 <div class="box note" data-if="edition=lite"><span class="t">Lite is a single plugin</span>Core is already inside. It can't be installed next to the full Save System, Travel System or Menu System.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">The Demo needs all three systems</span>Without the Save System, the Travel System or the Menu System the Demo Content plugin won't work. Choose Yes for all three, or leave the Demo out.</div>
 
-<div class="box todo" data-if="view=car"><span class="t">To confirm before publishing</span>The steps for Vehicle are written for the Vehicle template. Nobody has gone through them in the editor yet.</div>
 
 <h2 id="install-plugins" data-num="I">Add the plugins</h2>
 <ol class="steps">
@@ -222,7 +221,7 @@
 
 <h2 id="install-maps" data-num="III">Tell the plugins about your maps</h2>
 <ol class="steps">
-<li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp,engine=5.5">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">In a project made from the Third Person template it's <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">In a project made from the First Person template it's <code>/Game/FirstPerson</code>.</span><span data-if="view=td,engine=5.5">In a project made from the Top Down template it's <code>/Game/TopDown/Maps</code>.</span><span data-if="view=td,engine=5.6|5.7|5.8">In a project made from the Top Down template it's <code>/Game/TopDown</code>.</span><span data-if="view=car,engine=5.5">In a project made from the Vehicle template, choose the folder that holds the template map.</span><span data-if="view=car,engine=5.6|5.7|5.8">In a project made from the Vehicle template it's <code>/Game/VehicleTemplate/Maps</code>. <span class="pill chk">to do</span></span> Subfolders are included. Don't put the main menu map there.
+<li id="st-roots"><b>Gameplay maps.</b> Open <b>Edit &gt; Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core</b>. In the <b>Levels</b> group find <b>Gameplay Maps Root Paths</b>, press <b>+</b>, then <b>…</b>, and choose the folder with your own gameplay maps. <span data-if="view=tp,engine=5.5">In a project made from the Third Person template it's <code>/Game/ThirdPerson/Maps</code>.</span><span data-if="view=tp,engine=5.6|5.7|5.8">In a project made from the Third Person template it's <code>/Game/ThirdPerson</code>.</span><span data-if="view=fp,engine=5.5">In a project made from the First Person template it's <code>/Game/FirstPerson/Maps</code>.</span><span data-if="view=fp,engine=5.6|5.7|5.8">In a project made from the First Person template it's <code>/Game/FirstPerson</code>.</span><span data-if="view=td,engine=5.5">In a project made from the Top Down template it's <code>/Game/TopDown/Maps</code>.</span><span data-if="view=td,engine=5.6|5.7|5.8">In a project made from the Top Down template it's <code>/Game/TopDown</code>.</span><span data-if="view=car">In a project made from the Vehicle template it's <code>/Game/VehicleTemplate/Maps</code>.</span> Subfolders are included. Don't put the main menu map there.
 <span class="result">The path matches the folder in the Content Browser exactly. Even one missing letter<span data-if="engine=5.5">, for example <code>Map</code> instead of <code>Maps</code></span>, and the plugin won't find the maps.</span>
 <details class="simply"><summary>If you put it simply</summary><p>The plugins work only with "real" game maps. This setting is how they tell a game map from everything else: the main menu, test maps<span data-if="edition=full">, levels of the Demo</span>.</p></details></li>
 <li id="st-registry"><b>Find your maps.</b> In the editor menu choose <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>. The plugin finds the maps in the folder from step 1.
@@ -237,12 +236,12 @@
 <li id="st-mainmenu" data-if="save=yes+menu=yes"><b>The main menu map.</b> The plugin has a ready map, <code>L_AlfBerht_Core_MainMenu</code>. Your game will start on it.
 <ol>
 <li>In the same Project Settings window open <b>Project &gt; Maps &amp; Modes</b>.</li>
-<li>In <b>Game Default Map</b> choose <code>L_AlfBerht_Core_MainMenu</code>. <span data-if="engine=5.5">Is the map not in the list? Press</span><span data-if="engine=5.6|5.7">To see the map in the list, press</span><span data-if="engine=5.8">It is usually in the list right away. If it isn't, press</span> the gear next to the search box there and turn on <b>Show Plugin Content</b>: the map is in the plugin's folder.</li>
+<li>In <b>Game Default Map</b> choose <code>L_AlfBerht_Core_MainMenu</code>. Is the map not in the list? Press the gear next to the search box there and turn on <b>Show Plugin Content</b>: the map is in the plugin's folder.</li>
 <li>Press the folder icon with a magnifier (Browse) next to this setting. The Content Browser shows where the map is.</li>
 <li>Double-click the map to open it.</li>
 </ol>
 <span class="result"><code>L_AlfBerht_Core_MainMenu</code> is open in the editor. It's empty, as it should be: the menu appears when the game runs.</span></li>
-<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map<span data-if="view=tp">, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=fp,engine=5.6|5.7|5.8">, for example <code>Lvl_FirstPerson</code></span><span data-if="view=td,engine=5.5">, for example <code>TopDownMap</code></span><span data-if="view=td,engine=5.6|5.7|5.8">, for example <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, for example <code>Lvl_VehicleBasic</code></span>. It isn't an error, but it looks worse, and the Output Log will warn about it. To give a map a nice name:
+<li id="st-levelinfo"><b>Map names (optional).</b> Without this step the player sees the file name of the map<span data-if="view=tp">, for example <span data-if="engine=5.5"><code>ThirdPersonMap</code></span><span data-if="engine=5.6|5.7|5.8"><code>Lvl_ThirdPerson</code></span></span><span data-if="view=fp,engine=5.6|5.7|5.8">, for example <code>Lvl_FirstPerson</code></span><span data-if="view=td,engine=5.5">, for example <code>TopDownMap</code></span><span data-if="view=td,engine=5.6|5.7|5.8">, for example <code>Lvl_TopDown</code></span><span data-if="view=car,engine=5.5">, for example <code>VehicleExampleMap</code></span><span data-if="view=car,engine=5.6|5.7|5.8">, for example <code>Lvl_VehicleBasic</code></span>. It isn't an error, but it looks worse, and the Output Log will warn about it. To give a map a nice name:
 <ul>
 <li>open the table <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>. It's your own copy, the editor made it on the first Rebuild<span data-if="edition=lite">, and it starts out empty</span>;</li>
 <li data-if="edition=full">delete the Demo rows;</li>
@@ -263,11 +262,14 @@
 <li data-if="demo=yes">In <b>Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts</b>, delete every row with <code>IMC_AlfBerht_Example</code>: those are the keys of the Demo.</li>
 <li>Next to <b>Gameplay Mapping Contexts</b> press <b>+</b>. An empty row appears.</li>
 <li data-if="view=tp|fp|td">Click it and choose <code>IMC_Default</code>. This context comes with the <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span><span data-if="view=td">Top Down</span> template and holds the keys of the character.</li>
-<li data-if="view=car">Click it and choose the context of the template. To find it, open the <b>Content</b> folder in the Content Browser and type <code>IMC_</code> in the search box.<span data-if="view=car"> <span class="pill chk">to do</span></span></li>
-<li data-if="view=car">Did you find several contexts? Add each one as a row of its own.</li>
+<li data-if="view=car,engine=5.6|5.7|5.8">Click it and choose <code>IMC_Vehicle_Default</code>. This context comes with the Vehicle template and holds the keys of the vehicle.</li>
+<li data-if="view=car,engine=5.6|5.7|5.8">Press <b>+</b> again and choose <code>IMC_Vehicle_MouseLook</code>. It turns the camera with the mouse.</li>
+<li data-if="view=car,engine=5.6|5.7|5.8">Don't add the other contexts of the template. You only need <code>IMC_SteeringWheel</code> if your game can be played with a steering wheel.</li>
+<li data-if="view=car,engine=5.5">Click it and choose <code>IMC_Default</code>. This context comes with the Vehicle template and holds the keys of the vehicle.</li>
+<li data-if="view=car,engine=5.5">Don't add the other contexts of the template. You only need <code>IMC_SteeringWheel</code> if your game can be played with a steering wheel.</li>
 <li data-if="view=tp|fp,engine=5.6|5.7|5.8">Press <b>+</b> again and choose <code>IMC_MouseLook</code>. It turns the camera with the mouse.</li>
 </ol>
-<span class="result"><b>Gameplay Mapping Contexts</b> has <span data-if="view=tp|fp"><code>IMC_Default</code><span data-if="engine=5.6|5.7|5.8"> and <code>IMC_MouseLook</code></span></span><span data-if="view=td"><code>IMC_Default</code></span><span data-if="view=car">all the contexts of the template</span>. <span data-if="view=tp|fp|car">Nothing else in the Input group needs changing</span><span data-if="view=td">One setting is left in the Input group, and it comes in the next step</span>: the menu keys of the plugin are already set up.</span>
+<span class="result"><b>Gameplay Mapping Contexts</b> has <span data-if="view=tp|fp"><code>IMC_Default</code><span data-if="engine=5.6|5.7|5.8"> and <code>IMC_MouseLook</code></span></span><span data-if="view=td"><code>IMC_Default</code></span><span data-if="view=car,engine=5.5"><code>IMC_Default</code></span><span data-if="view=car,engine=5.6|5.7|5.8"><code>IMC_Vehicle_Default</code> and <code>IMC_Vehicle_MouseLook</code></span>. <span data-if="view=tp|fp|car">Nothing else in the Input group needs changing</span><span data-if="view=td">One setting is left in the Input group, and it comes in the next step</span>: the menu keys of the plugin are already set up.</span>
 <details class="simply"><summary>I have my own keys, not the ones from the template</summary>
 <ul>
 <li><b>When to add them.</b> Now, if your context already exists, or later, once you make it. Come back to this setting and add it as one more row.</li>
@@ -287,7 +289,7 @@
 <ol class="steps">
 <li id="st-pc"><b>Player Controller.</b> It runs the menu keys<span data-if="save=yes+menu=yes"> and the pause menu</span>.
 <ol>
-<li data-if="view=td|car">Don't create a new Player Controller: the template already has one<span data-if="view=td">, and walking by mouse click depends on it</span>.<span data-if="view=car"> To find it, open the template map, then <b>Window &gt; World Settings</b>. In the <b>Game Mode</b> group expand <b>Selected GameMode</b> and press the magnifying glass next to <b>Player Controller Class</b>. Is it empty there? Look at the same setting in <b>Project Settings &gt; Maps &amp; Modes</b>.</span><span data-if="view=td"> It's <code>BP_TopDownController</code> in the folder <code>/Game/TopDown/Blueprints</code>.</span><span data-if="view=car,engine=5.6|5.7|5.8"> It's in the folder <code>/Game/VehicleTemplate/Blueprints</code>.</span><span data-if="view=car"> <span class="pill chk">to do</span></span></li>
+<li data-if="view=td|car">Don't create a new Player Controller: the template already has one<span data-if="view=td">, and walking by mouse click depends on it</span>.<span data-if="view=td"> It's <code>BP_TopDownController</code> in the folder <code>/Game/TopDown/Blueprints</code>.</span><span data-if="view=car"> It's <code><span data-if="engine=5.5">VehiclePlayerController</span><span data-if="engine=5.6|5.7|5.8">BP_VehicleAdvPlayerController</span></code> in the folder <code>/Game/VehicleTemplate/Blueprints</code>.</span></li>
 <li data-if="view=tp|fp">If your game has no Player Controller of its own, create one: in the Content Browser press <b>Add &gt; Blueprint Class &gt; Player Controller</b> and name it, for example, <code>BP_MyPlayerController</code>. If your controller is written in C++, create a Blueprint child of it.</li>
 <li>Open it. In the <b>Components</b> panel press <b>Add</b> and add:
 <ul>
@@ -301,7 +303,7 @@
 </ol>
 <span data-if="menu=yes,view=tp|fp">Or the short way: set the parent class of your controller to <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. It already has the components of Core and of the Menu System<span data-if="save=yes">, so add <code>BP_AlfBerht_Save_FeedbackComponent</code> by hand</span><span data-if="travel=yes"><span data-if="save=yes"> and</span><span data-if="save=no">, so add by hand</span> <code>AlfBerht Travel Interaction</code></span>.</span>
 <span class="result">These components are not checked before Play. If one is missing, what it does won't work, and for most of them the Output Log says so while you play.</span></li>
-<li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Character.</b> Open the Blueprint of your character</span><span data-if="view=car"><b>Vehicle.</b> Open the Blueprint of the vehicle the player drives</span><span data-if="view=td|car"><span data-if="view=car"> (in the template it's the class in <b>Default Pawn Class</b>, next to Player Controller Class)</span><span data-if="view=td"> (in the template it's <code>BP_TopDownCharacter</code>)</span></span><span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonCharacter</code>)</span>. In the <b>Components</b> panel press <b>Add</b> and add <code>AlfBerht Save Player Persistence</code>. Press <b>Compile</b> and <b>Save</b>.
+<li id="st-pawn" data-if="save=yes"><span data-if="view=tp|fp|td"><b>Character.</b> Open the Blueprint of your character</span><span data-if="view=car"><b>Vehicle.</b> Open the Blueprint of the vehicle the player drives</span><span data-if="view=td|car"><span data-if="view=car,engine=5.5"> (in the template it's <code>SportsCar_Pawn</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (in the template it's <code>BP_VehicleAdvPawnBase</code>, the shared parent of the template's vehicles)</span><span data-if="view=td"> (in the template it's <code>BP_TopDownCharacter</code>)</span></span><span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonCharacter</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonCharacter</code>)</span>. In the <b>Components</b> panel press <b>Add</b> and add <code>AlfBerht Save Player Persistence</code>. Press <b>Compile</b> and <b>Save</b>.
 <span class="result">Saves now remember where the <span data-if="view=tp|fp|td">player stands and looks</span><span data-if="view=car">vehicle stands and which way it faces</span>.</span></li>
 <li id="st-playerdata" data-if="save=yes"><b>Player data (optional).</b> You need this to save health, inventory and the like. It takes an interface on the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>:
 <ol>
@@ -313,9 +315,9 @@
 <p>If you skip this step, the Output Log shows the warning <code>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code> on every save. That's fine: the save keeps where the player stands and looks.</p></li>
 <li id="st-gamemode"><b>Game Mode.</b> This is where the game learns about your controller.
 <ol>
-<li>Open the Game Mode of your game<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonGameMode</code>)</span><span data-if="view=td"> (in the template it's <code>BP_TopDownGameMode</code>)</span>.</li>
+<li>Open the Game Mode of your game<span data-if="view=tp"> (in the template it's <code>BP_ThirdPersonGameMode</code>)</span><span data-if="view=fp"> (in the template it's <code>BP_FirstPersonGameMode</code>)</span><span data-if="view=td"> (in the template it's <code>BP_TopDownGameMode</code>)</span><span data-if="view=car,engine=5.5"> (in the template it's <code>VehicleAdvGameMode</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (in the template it's <code>BP_VehicleAdvGameMode</code>)</span>.</li>
 <li>In <b>Class Defaults</b> <span data-if="view=tp|fp">set <b>Player Controller Class</b> to your own controller from step 1, for example <code>BP_MyPlayerController</code>. The controller of the template won't do: with it the pause menu doesn't open, and the camera turns only while a mouse button is held</span><span data-if="view=td|car">check that <b>Player Controller Class</b> is the controller from step 1. The template should have set it already</span>.</li>
-<li>Check that <b>Default Pawn Class</b> is your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>.</li>
+<li>Check that <b>Default Pawn Class</b> is your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span><span data-if="view=car,engine=5.5"> (in the template it's <code>SportsCar_Pawn</code>)</span><span data-if="view=car,engine=5.6|5.7|5.8"> (in the template it's <code>BP_VehicleAdvSportsCar</code>)</span>.</li>
 <li>Press <b>Compile</b> and <b>Save</b>.</li>
 </ol></li>
 </ol>
@@ -338,7 +340,7 @@
 <li id="st-test" data-if="save=yes"><b>Press Play and check everything in order.</b>
 <ol>
 <li>Open the map <code>L_AlfBerht_Core_MainMenu</code> if it isn't open yet, and press <b>Play</b>. The main menu appears.</li>
-<li>Choose <b>New Game</b>. <span data-if="edition=full">After a fade your map opens</span><span data-if="edition=lite">Your map opens</span>, <span data-if="view=tp|fp">the character walks and the camera turns.</span><span data-if="view=td">and the cursor is visible. Click the floor quickly several times in different places: the character reacts to every click. Then hold the left button and move the mouse: the character follows the cursor.</span><span data-if="view=car">and the vehicle drives, brakes and steers.</span></li>
+<li>Choose <b>New Game</b>. <span data-if="edition=full">After a fade your map opens</span><span data-if="edition=lite">Your map opens</span>, <span data-if="view=tp|fp">the character walks and the camera turns.</span><span data-if="view=td">and the cursor is visible. Click the floor quickly several times in different places: the character reacts to every click. Then hold the left button and move the mouse: the character follows the cursor.</span><span data-if="view=car">and the vehicle drives, brakes and steers.</span><span data-if="view=car,engine=5.6|5.7|5.8"> The camera follows the vehicle. To turn it, move the mouse with the left button held: that's how the template works.</span></li>
 <li data-if="view=tp|fp">Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
 <li data-if="view=td">Press <kbd>Esc</kbd>. The pause menu opens. Click outside the menu buttons: the character doesn't move.</li>
 <li data-if="view=car">Pick up speed and, still holding <kbd>W</kbd>, press <kbd>Esc</kbd>. The pause menu opens and the vehicle stops where it is. Now let go of <kbd>W</kbd>. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the vehicle and the camera don't move.</li>
@@ -355,7 +357,7 @@
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Press Play and check everything in order.</b>
 <ol>
 <li>Open the map <code>L_AlfBerht_Core_MainMenu</code> if it isn't open yet, and press <b>Play</b>. The main menu appears.</li>
-<li>Choose <b>New Game</b>. After a fade your map opens, <span data-if="view=tp|fp">the character walks and the camera turns.</span><span data-if="view=td">and the cursor is visible. Click the floor quickly several times in different places: the character reacts to every click. Then hold the left button and move the mouse: the character follows the cursor.</span><span data-if="view=car">and the vehicle drives, brakes and steers.</span></li>
+<li>Choose <b>New Game</b>. After a fade your map opens, <span data-if="view=tp|fp">the character walks and the camera turns.</span><span data-if="view=td">and the cursor is visible. Click the floor quickly several times in different places: the character reacts to every click. Then hold the left button and move the mouse: the character follows the cursor.</span><span data-if="view=car">and the vehicle drives, brakes and steers.</span><span data-if="view=car,engine=5.6|5.7|5.8"> The camera follows the vehicle. To turn it, move the mouse with the left button held: that's how the template works.</span></li>
 <li data-if="view=tp|fp">Press <kbd>Esc</kbd>. The pause menu opens. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the character and the camera don't move.</li>
 <li data-if="view=td">Press <kbd>Esc</kbd>. The pause menu opens. Click outside the menu buttons: the character doesn't move.</li>
 <li data-if="view=car">Pick up speed and, still holding <kbd>W</kbd>, press <kbd>Esc</kbd>. The pause menu opens and the vehicle stops where it is. Now let go of <kbd>W</kbd>. Move the mouse and press <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: the vehicle and the camera don't move.</li>
@@ -384,7 +386,7 @@
 <tr data-if="save=yes"><td>Health, an inventory and other data</td><td><a href="#save-playerdata">Player data</a>.</td></tr>
 <tr data-if="save=yes"><td>Items that have to be saved</td><td><a href="#save-world">Saving things in the world</a>.</td></tr>
 <tr data-if="save=yes+menu=yes"><td>A main menu or a pause menu</td><td><a href="#core-menus">Main menu and pause</a>.</td></tr>
-<tr><td>Your own pause key, menu fonts</td><td>Copy the table or the Mapping Context into your project with <b>Copy to Project</b>: <a href="#update-copy">Copy to Project</a>.</td></tr>
+<tr><td>Your own pause key, your own UI Style</td><td>Copy the Data Asset or the Mapping Context into your project with <b>Copy to Project</b>: <a href="#update-copy">Copy to Project</a>.</td></tr>
 <tr data-if="save=yes+menu=yes"><td>Your own look of a menu, your own button in a menu</td><td><a href="#update-screen">How to make your own screen</a>, <a href="#update-button">Your own button in a menu</a>.</td></tr>
 <tr><td>A HUD and other widgets of yours</td><td>You can put a key hint and a background of the plugin into them: <a href="#core-widgets">Elements for your widgets</a>.</td></tr>
 <tr><td>A finished game for players</td><td>Is your project Blueprint-only? Packaging needs one extra step: <a href="#trouble-package">How to package the game</a>.</td></tr>
@@ -441,7 +443,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Save System Lite, Third Person</td><td>Checked</td></tr>
 <tr><td>Save System Lite, First Person</td><td>Checked</td></tr>
 <tr><td>Save System Lite, Top Down</td><td>Checked</td></tr>
-<tr><td>Save System Lite, Vehicle</td><td><span class="pill chk">to do</span></td></tr>
+<tr><td>Save System Lite, Vehicle</td><td>Checked</td></tr>
 <tr><td>Lite replaced with the full Save System</td><td>Checked</td></tr>
 </tbody></table></div>
 
@@ -464,7 +466,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Handles input and devices.</b> Keyboard, mouse and gamepad; which one is in use right now; the cursor in menus; the key icons in hints.</li>
 <li><b>Runs the menus.</b> Menu keys, a simple main menu and pause screen, the modal dialog (questions, notices, waiting for a key).</li>
 <li><b>Gives your actions modes.</b> Press, Hold and Charge, chosen per action and per device.</li>
-<li><b>Keeps the look in one place.</b> The UI Style with the colors of every menu, and Backgrounds: a picture or a silent video behind a menu block.</li>
+<li><b>Keeps the look in one place.</b> The UI Style with the colors and the font of every menu, and Backgrounds: a picture or a silent video behind a menu block.</li>
 <li><b>Checks everything.</b> Settings and maps are checked before Play and before the build.</li>
 </ul>
 
@@ -511,8 +513,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Charge Duration</td><td>Seconds a Charge key is held before the action happens, while the ring around its icon fills. One value for all actions. Menu System only.</td><td class="def">1</td></tr>
 <tr><td>Gameplay Mapping Contexts</td><td>The keyboard and mouse contexts of your game. The plugin adds them while the game is played and takes them away while a menu is open. The Key Bindings screen and the key hints read the keys of your actions from them. Only your contexts: each system adds its own.</td><td class="def">Empty</td></tr>
 <tr><td>Gameplay Gamepad Mapping Contexts</td><td>The gamepad contexts of your game. Added together with the ones above when the gamepad is allowed.</td><td class="def">Empty</td></tr>
-<tr class="grp"><td colspan="3">Style</td></tr>
-<tr><td>Rich Text Style Table</td><td>The fonts of the menus of every system. See <a href="#core-richtext">Rich Text Styles</a>.</td><td class="def">DT_AlfBerht_Core_RichTextStyles</td></tr>
 <tr class="grp"><td colspan="3">Screens</td></tr>
 <tr id="core-screens"><td>Main Menu Screen Class</td><td>The main menu screen. Empty: the one of the Menu System when it's in the project, otherwise the simple <code>WB_AlfBerht_Core_MainMenu</code>. Your own screen must be a child of <code>WB_AlfBerht_Core_MainMenu</code>. See <a href="#update-widgets">Fonts, colors and screens</a>.</td><td class="def">Empty</td></tr>
 <tr><td>Pause Screen Class</td><td>The same for the pause menu. Parent: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Empty</td></tr>
@@ -551,7 +551,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tbody>
 <tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Moves to your project by itself</b> before Play. Then delete the demo rows in the copy and add your maps.</td></tr>
 <tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Duplicate only to change icons or add keys.</td></tr>
-<tr><td>DT_AlfBerht_Core_RichTextStyles</td><td>Data / DataTables</td><td>Copy to Project to change the fonts. See <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
 <tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Duplicate only to give your own actors icons in the viewport.</td></tr>
 <tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>moved to /Game/AlfBerhtsStuff/Generated</td><td><b>Don't touch.</b> Filled by the editor.</td></tr>
 <tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Duplicate only to change the menu keys.</td></tr>
@@ -599,11 +598,11 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h3 id="core-keyicons">Key Icon Table</h3>
 <p>Row structure <code>RichImageRow</code>. A row is named after the key: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Gamepad buttons need two rows, with <code>PS_</code> and <code>XB_</code> in front of the key name, for example <code>PS_Gamepad_FaceButton_Bottom</code>. The rows <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> and <code>XB_Gamepad</code> are the column headers of the Key Bindings screen. The editor lists the keys of your Mapping Contexts that have no icon before Play.</p>
 
-<h3 id="core-richtext">Rich Text Styles</h3>
-<p><code>DT_AlfBerht_Core_RichTextStyles</code>, row structure <code>RichTextStyleRow</code>. The font of the plugin menus is set here once, for all of them: the row <b>Default</b> with Font Family <code>Font_AlfBerht_Core_AryaBold_Face</code>, size 24. <span class="pill chk">to do</span></p>
-<p>To use your own fonts, press <b>Copy to Project</b> next to <b>Core &gt; Style &gt; Rich Text Style Table</b> and change the copy: the font, its size, spacing or outline. Every <code>AlfBerht Core Rich Text Block</code> in the menus follows the table of this setting.</p>
-<p>A text with a look of its own: turn on <b>Keep Own Text Style Set</b> on its <code>AlfBerht Core Rich Text Block</code>, and it keeps the table set in the widget. The same block in your own widgets follows the setting too.</p>
-<p>The menu buttons and the save slots use ordinary Text Blocks, so they don't follow the table: their font is set in the plugin widgets. <span class="pill chk">to do</span></p>
+<h3 id="core-richtext">Key hint text</h3>
+<p>The key hints, such as “Enter CONFIRM” at the bottom of a menu, and the keys in Key Bindings of the Menu System are written in an <code>AlfBerht Core Rich Text Block</code>, which puts the icon of the key right in the line. Their font, size and color are set in the Designer, in <b>Default Text Style Override</b>, size 24.</p>
+<p><i>In the full version</i> the font and the color come from the <a href="#menu-style">UI Style</a>, and each hint has its own size in <b>Hint Size</b>.</p>
+<p>An icon is as high as the text, so it changes together with the size.</p>
+<p><i>Lite</i> has no font style: every widget shows the font set in the widget itself. The hints show the names of the keys instead of icons.</p>
 
 <h3 id="core-editoricons">Editor Icon Table</h3>
 <p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and pick the row in its <b>Icon</b>. The icons exist only in the editor.</p>
@@ -642,7 +641,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Second Key Action</td><td>A second action, for a hint with two keys. Its place in the text is <code>{Key2}</code>.</td><td class="def">Empty</td></tr>
 <tr><td>Hint Color</td><td>The color of the hint. For transparency use Hint Opacity, not this color.<br><i>In the full version the color comes from the UI Style, and this one is used when Override Style Colors is on.</i></td><td class="def">White</td></tr>
 <tr><td>Hint Opacity</td><td>The opacity of the whole hint: 0 is invisible, 1 is solid.</td><td class="def">0.75</td></tr>
+<tr><td>Hint Size</td><td>The size of the hint: the text and the key icon. <i>Full version only.</i></td><td class="def">24</td></tr>
 <tr><td>Override Style Colors, Hint Color Name</td><td>Use the color of this element instead of the UI Style; the name of a color in the UI Style. <i>Full version only.</i></td><td class="def">Off, White</td></tr>
+<tr><td>Override Style Font</td><td>Use the font of this element instead of the UI Style. <i>Full version only.</i></td><td class="def">Off</td></tr>
 <tr><td>Ring Margin, Ring Thickness</td><td>The ring around a key in Charge mode: how much wider than the key it is, and how thick. <i>Full version only.</i></td><td class="def">10, 0.28</td></tr>
 </tbody></table></div>
 <p>In the Designer you see the text <code>{Key}</code> instead of a key. That's normal: the key appears after Play.</p>
@@ -660,7 +661,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 
 <h3 id="core-w-text">Text</h3>
-<p><b>AlfBerht Core Rich Text Block</b> is text that takes its font from the <a href="#core-richtext">Rich Text Style Table</a>, so it looks like the plugin menus. It isn't an asset: find it by name in the <b>Palette</b>, on the left of the Designer. Turn on <b>Keep Own Text Style Set</b> when this text needs a font of its own.</p>
+<p><b>AlfBerht Core Rich Text Block</b> is text that looks like the key hints of the plugin. It isn't an asset: find it by name in the <b>Palette</b>, on the left of the Designer, switch on <b>Override Default Style</b>, and set the font, size and color in <b>Default Text Style Override</b>. <i>In the full version, <b>Apply Style Font</b> gives it the font of the UI Style, and <b>Set Font Size</b> a size of its own.</i></p>
 
 <h3 id="core-w-button">Menu button</h3>
 <p><code>WB_AlfBerht_Core_MenuAction</code> is the button of the main menu and the pause menu. You don't place it by hand: the screen creates its buttons from its own list. To change the texts or add a button, see <a href="#update-button">Your own button in a menu</a>.</p>
@@ -686,6 +687,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Get Level Display Name</td><td>The name of a map for the player, from the Level Info Table.</td></tr>
 <tr><td>Play Menu Sound</td><td>Plays a row of the Menu Sound Table (Menu System). Pick the row from the list.</td></tr>
 <tr><td>Get Style Color, Get Style Custom Color</td><td>A color of the UI Style for your own widgets.</td></tr>
+<tr><td>Set Text Size</td><td>The size of one text of your widget. <i>Full version only.</i></td></tr>
+<tr><td>Apply Style Font, Get Style Font</td><td>A font of the UI Style for all the texts of your widget, or for one. The sizes stay. <i>Full version only.</i></td></tr>
 <tr><td>Get Menu Mapping Context</td><td>The context of moving through the menus from the settings. Gamepad on: the gamepad one.</td></tr>
 <tr><td>Is Gameplay Map, Is Player Pawn</td><td>Is this a gameplay map; is this actor a player's pawn.</td></tr>
 <tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
@@ -1039,7 +1042,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Picture.</b> Brightness, contrast and sharpness shown right away on a real frame of your game. HDR with calibration.</li>
 <li><b>Music and sound.</b> Playlists for the main menu, the pause menu and every map. Six volumes. Menu sounds from one table.</li>
 <li><b>Loading screen.</b> Images, tips, an indicator and a label, all set up in one Data Asset, with a Preview button.</li>
-<li><b>Look.</b> One UI Style with the colors of every menu of every system.</li>
+<li><b>Look.</b> One UI Style with the colors and the font of every menu of every system.</li>
 </ul>
 
 <h2 id="menu-solved">What is already solved</h2>
@@ -1081,7 +1084,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="3">Style</td></tr>
-<tr><td>UI Style</td><td>The colors of the menus of every system. See <a href="#menu-style">UI Style</a>. Empty: every widget keeps its own colors.</td><td class="def">DA_AlfBerht_Menu_UIStyle</td></tr>
+<tr><td>UI Style</td><td>The colors and the font of the menus of every system. See <a href="#menu-style">UI Style</a>. Empty: every widget keeps its own colors and fonts.</td><td class="def">DA_AlfBerht_Menu_UIStyle</td></tr>
 <tr><td>Teleport Entry Background</td><td>The background of the entries of the teleport menu of the Travel System. See <a href="#core-backgrounds">Backgrounds</a>. Empty: each entry keeps the background set in the entry itself.</td><td class="def">BG_AlfBerht_Menu_TeleportEntry</td></tr>
 <tr><td>Save Slot Background</td><td>The background of the save slots of the Save System. To change it, duplicate <code>BG_AlfBerht_Menu_Slot</code> into your project and set the copy here. Empty: each slot keeps the background set in the slot itself.</td><td class="def">BG_AlfBerht_Menu_Slot</td></tr>
 <tr class="grp"><td colspan="3">Music</td></tr>
@@ -1179,16 +1182,19 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 
 <h3 id="menu-style">UI Style</h3>
-<p>An <code>AlfBerht Core UI Style</code> asset. Change a color here, and the menus of every system follow, the save slots and the teleport menu included. Widgets keep their own opacity, so semi-transparent panels stay semi-transparent. Fonts are not part of the style: they come from the <a href="#core-richtext">Rich Text Styles</a> table. <a class="maplink" data-n="menu-colors"></a></p>
+<p>An <code>AlfBerht Core UI Style</code> asset. Change a color here, and the menus of every system follow, the save slots and the teleport menu included. Widgets keep their own opacity, so semi-transparent panels stay semi-transparent. The font works the same way: one for every menu, while each text keeps its own size. The size is set in the <b>Text Size</b> variables of the widgets, the opacity in the color. <a class="maplink" data-n="menu-colors"></a></p>
 <div class="tw"><table>
 <thead><tr><th>Field</th><th>What it is</th></tr></thead>
 <tbody>
 <tr><td>Light Color, Accent Color, Dark Color, Deep Color, White Color</td><td>The five colors of the palette.</td></tr>
 <tr><td>Custom Colors</td><td>Colors of your own, each with a name. Your widget reads one with <b>Get Style Custom Color</b> and the same name. In the plugin style there's one called "DeeperHa!". It's just a playful example name, no hidden meaning.</td></tr>
+<tr><td>Main Font, Main Typeface</td><td>The main font of every menu and its typeface. Empty: each text keeps its own font.</td></tr>
+<tr><td>Custom Fonts</td><td>More fonts, when one isn't enough: each has a name, a font and a typeface. The name <code>Main</code> is taken by the main font.</td></tr>
 </tbody></table></div>
-<p>A widget with <b>Override Style Colors</b> on keeps its own colors.</p>
+<p>A widget with <b>Override Style Colors</b> on keeps its own colors, and with <b>Override Style Font</b> on, its own fonts.</p>
+<p>In a widget of your own, call <b>Apply Style Font</b> as the first node of <b>Event Pre Construct</b>: all its texts get the font of the style. In <b>Font Name</b>, choose <code>Main</code> or a name from <b>Custom Fonts</b>. Widgets inside it need a node of their own. For a single text, pass the result of <b>Get Style Font</b> to <b>Set Font</b>.</p>
 
-<div class="box tip"><span class="t">Tables first, widgets for the special cases</span>Colors and fonts are set in one place for every menu: colors in the UI Style, fonts in the <a href="#core-richtext">Rich Text Styles</a> table. When one widget needs something unique, give it to that widget (for colors, with <b>Override Style Colors</b> on).</div>
+<div class="box tip"><span class="t">Tables first, widgets for the special cases</span>The colors and the font are set in one place for every menu, in the UI Style. When one widget needs something unique, give it to that widget (with <b>Override Style Colors</b> or <b>Override Style Font</b> on).</div>
 
 <h3 id="menu-music">Music</h3>
 <p>A playlist is an <code>AlfBerht Menu Music Playlist</code> asset. <a class="maplink" data-n="menu-playlist"></a></p>
@@ -1233,7 +1239,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Tip Placement</td><td>Anchor (a corner, an edge or the middle) and Offset in pixels of a 1920×1080 screen.</td><td class="def">Bottom Left, 64×64</td></tr>
 <tr><td>Tip Max Width</td><td>The width after which the text wraps. 0: at the edge of the screen.</td><td class="def">900</td></tr>
 <tr><td>Tip Justification</td><td>Left, center or right.</td><td class="def">Left</td></tr>
-<tr><td>Title Style, Text Style</td><td>Font, color and shadow of the title and the text.</td><td class="def">—</td></tr>
+<tr><td>Title Style, Text Style</td><td>Size, color and shadow of the title and the text. The font comes from the <a href="#menu-style">UI Style</a>: choose another one in <b>Style Font Name</b>, or turn on <b>Override Style Font</b> to use your own.</td><td class="def">—</td></tr>
 <tr><td>Title Spacing</td><td>The space between the title and the text.</td><td class="def">8</td></tr>
 <tr class="grp"><td colspan="3">Indicator</td></tr>
 <tr><td>Indicator Type</td><td>None, Throbber (dots) or Image (your own picture).</td><td class="def">Throbber</td></tr>
@@ -1374,7 +1380,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Settings menu, key rebinding, music, credits</td><td class="no">—</td><td>with the Menu System</td></tr>
 <tr><td>Key icons in the hints (without them, the name of the key)</td><td class="no">—</td><td>with the Menu System</td></tr>
 <tr><td>Video behind the menus</td><td class="no">—</td><td>with the Menu System</td></tr>
-<tr><td>One set of colors for all menus (UI Style)</td><td class="no">—</td><td>with the Menu System</td></tr>
+<tr><td>One set of colors and one font for all menus (UI Style)</td><td class="no">—</td><td>with the Menu System</td></tr>
 <tr><td>Press / Hold / Charge modes for your actions</td><td class="no">—</td><td>with the Menu System</td></tr>
 <tr class="grp"><td colspan="3">Core</td></tr>
 <tr><td>Where it is</td><td>Inside the plugin</td><td>A separate plugin</td></tr>
@@ -1421,8 +1427,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Menu Gamepad Mapping Context</td><td>The same for the gamepad.</td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
 <tr><td>Gameplay Mapping Contexts</td><td>The keyboard and mouse contexts of your game. The plugin adds them while the game is played and takes them away while a menu is open. Step by step: <a href="#st-imc" data-set="edition=lite">The keys of your game</a>.</td><td class="def">Empty</td></tr>
 <tr><td>Gameplay Gamepad Mapping Contexts</td><td>The gamepad contexts of your game. Added together with the ones above when the gamepad is allowed.</td><td class="def">Empty</td></tr>
-<tr class="grp"><td colspan="3">Style</td></tr>
-<tr><td>Rich Text Style Table</td><td>The fonts of the menus. See <a href="#core-richtext">Rich Text Styles</a>.</td><td class="def">DT_AlfBerht_Core_RichTextStyles</td></tr>
 <tr class="grp"><td colspan="3">Screens</td></tr>
 <tr><td>Main Menu Screen Class</td><td>The main menu screen. Empty: <code>WB_AlfBerht_Core_MainMenu</code>. Your own screen must be a child of it. Step by step: <a href="#update-screen">How to make your own screen</a>.</td><td class="def">Empty</td></tr>
 <tr><td>Pause Screen Class</td><td>The same for the pause menu. Parent: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Empty</td></tr>
@@ -1455,12 +1459,12 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 
 <h2 id="lite-tables">Tables and assets you can make your own</h2>
-<p>The assets themselves are inside the plugin. Don't change them there: an update would undo it all. Make a copy in your project and change that. The <b>Copy to Project</b> button is at the end of the setting's row: it copies the asset to <code>/Game/AlfBerhtsStuff/Data</code> and sets the copy right away. See <a href="#update-copy">Copy to Project</a>.</p>
+<p>The assets themselves are inside the plugin. Don't change them there: an update would undo it all. Make a copy in your project and change that. The <b>Copy to Project</b> button is next to the asset icons, after the arrow and the folder: it copies the asset to <code>/Game/AlfBerhtsStuff/Data</code> and sets the copy right away. See <a href="#update-copy">Copy to Project</a>.</p>
 <div class="tw"><table>
 <thead><tr><th>What to change</th><th>Setting</th><th>How</th></tr></thead>
 <tbody>
 <tr><td>The names of the maps</td><td>Core &gt; Levels &gt; <b>Level Info Table</b></td><td>The copy is made for you. Add a row for every map: <a href="#core-levelinfo">Level Info Table</a>.</td></tr>
-<tr><td>The fonts of the menus</td><td>Core &gt; Style &gt; <b>Rich Text Style Table</b></td><td><b>Copy to Project</b>, then change the font in the copy: <a href="#core-richtext">Rich Text Styles</a>.</td></tr>
+<tr><td>The font and colors of the menus <i>(full version)</i></td><td>Menu System &gt; Style &gt; <b>UI Style</b></td><td><b>Copy to Project</b>, then change the font and the colors in the copy: <a href="#menu-style">UI Style</a>.</td></tr>
 <tr><td>The pause key</td><td>Core &gt; Input &gt; <b>Global Mapping Context</b> and <b>Global Gamepad Mapping Context</b></td><td><b>Copy to Project</b>, open the copy and choose another key for the action.</td></tr>
 <tr><td>The keys of moving through the menus</td><td>Core &gt; Input &gt; <b>Menu Mapping Context</b> and <b>Menu Gamepad Mapping Context</b></td><td>The same way. The hints in the menus show the new keys by themselves.</td></tr>
 <tr><td>The picture behind a menu or in a slot</td><td>Set in the screen, not in the project</td><td>Make a Background asset of your own: <a href="#core-w-background">Background</a>.</td></tr>
@@ -1554,7 +1558,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <details class="simply"><summary>If you put it simply</summary><p>The plugin folder is a rented flat: the owner can redo it any time. Your things are safe only in your own home, <code>/Game</code>.</p></details>
 
 <h2 id="update-copy">Copy to Project</h2>
-<p>In <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> every setting that points to a DataTable or a Data Asset of a plugin (Mapping Contexts included) has a <b>Copy to Project</b> button at the end of its row.</p>
+<p>In <b>Project Settings &gt; Plugins &gt; AlfBerht's Stuff</b> every setting that points to a DataTable or a Data Asset of a plugin (Mapping Contexts included) has a <b>Copy to Project</b> button. It's the icon with two sheets and a plus, right after the arrow and the folder. Hover over it, and the tooltip shows its name.</p>
 <ul>
 <li>It copies the asset to <code>/Game/AlfBerhtsStuff/Data</code>, saves the copy and sets it in the row. Nothing is overwritten: if the name is taken, the copy gets a number.</li>
 <li>Ctrl+Z puts the plugin asset back.</li>
@@ -1577,7 +1581,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>If you really work inside the plugins, press <b>Don't Warn in This Project</b> in the warning, or turn off <b>Editor Preferences &gt; Plugins &gt; AlfBerht's Stuff &gt; Warn When Saving Plugin Assets</b>. It is stored only on your machine.</p>
 
 <h2 id="update-widgets">Fonts, colors and screens</h2>
-<p>Colors come from the <a href="#menu-style">UI Style</a>, fonts from the <a href="#core-richtext">Rich Text Style Table</a>. Copy them to your project, and the menus of every system follow your copies.</p>
+<p><i>In the full version</i> the colors and the font come from the <a href="#menu-style">UI Style</a>. Copy it to your project, and the menus of every system follow your copy. <i>In Lite</i> they are set in the widgets themselves.</p>
 <p>Something unique for one screen goes into a screen of your own. Set it in the setting of that screen:</p>
 <div class="tw"><table>
 <thead><tr><th>Screen</th><th>What to make</th><th>Setting</th></tr></thead>
@@ -1806,7 +1810,7 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <details class="issue"><summary>The list of maps is empty: "No gameplay maps were found"</summary>
 <p>On Rebuild or Play the Output Log says <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> The folder in <b>Core &gt; Levels &gt; Gameplay Maps Root Paths</b> has no maps. Most often it's a typo in the path, for example <code>/Game/ThirdPerson/Map</code> instead of <code>/Game/ThirdPerson/Maps</code>. The Third Person template in 5.6 has no <code>Maps</code> folder: the map is right in <code>/Game/ThirdPerson</code>. Choose the folder with the <b>…</b> button and press <b>Tools &gt; Rebuild AlfBerht's Stuff Registries</b>.</p></details>
 <details class="issue" id="trouble-font"><summary>The menus show boxes instead of letters</summary>
-<p>The Output Log says <code>LogSlate: Last resort fallback font was requested.</code> and names the font <code>Font_AlfBerht_Core_AryaBold</code> and the letter it doesn't have. The plugin font has Latin letters but, for example, no Cyrillic. You usually notice it in a save slot, when the name of a map uses other letters.</p>
+<p>The Output Log says <code>LogSlate: Last resort fallback font was requested.</code> and names the font <code>Font_AryaBold</code> and the letter it doesn't have. The plugin font has Latin letters but, for example, no Cyrillic. You usually notice it in a save slot, when the name of a map uses other letters.</p>
 <p>Open <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>, type the <b>Display Name</b> in Latin letters and save the table.</p></details>
 
 <h2 id="trouble-save">Save System</h2>
@@ -1855,7 +1859,7 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <h2 id="limits-core">Core</h2>
 <ul>
 <li><b>The gamepad model on PC</b> can't be told apart: the engine reports every gamepad as an Xbox one.</li>
-<li><b>Fonts</b> are not part of the UI Style. The font of the menus is set in one place, the <a href="#core-richtext">Rich Text Styles</a> table.</li>
+<li><b>Text sizes</b> are not part of the UI Style: each text has its own. Lite has no shared font either, the font is set in the plugin widgets.</li>
 </ul>
 
 <h2 id="limits-save">Save System</h2>
