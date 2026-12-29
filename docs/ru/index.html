@@ -403,17 +403,45 @@
 <figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="../assets/img/install-vehicle-components-5-5.png" width="386" height="273" loading="lazy" alt="Панель Components машины с добавленным компонентом AlfBerhtSavePlayerPersistence"><span class="mark" style="left:6.74%;top:78.75%;width:56.99%;height:10.26%"></span></span></figure></li>
 <li>Нажми <b>Compile</b> и <b>Save</b>.</li>
 </ul></li>
-<li id="st-playerdata" data-if="save=yes"><b>Данные игрока (по желанию):</b>
-<p>Этот шаг нужен, чтобы сохранять здоровье, инвентарь и прочее. Для этого <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> добавляют интерфейс.</p>
+<li id="st-playerdata" data-if="save=yes"><b>Данные игрока:</b>
+<p>Данный шаг необходимо сделать в том случае, если ты хочешь сразу подключить сохранение здоровья <span data-if="view=tp|fp|td">персонажа</span><span data-if="view=car">машины</span>, инвентаря и прочего. Прежде всего <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> нужно подключить интерфейс.</p>
 <ul>
-<li>Открой тот же Blueprint, что в прошлом шаге, и нажми <b>Class Settings</b> на верхней панели.</li>
-<li>Справа, на панели <b>Details</b>, найди <b class="path">Interfaces ⟶ Implemented Interfaces</b>, нажми <b>Add</b> и выбери <code class="cp">AlfBerht Save Player Data Provider</code>.</li>
+<li>Открой Blueprint <span data-if="view=tp|fp|td">своего персонажа</span><span data-if="view=car">своей машины</span> или <code class="cp" data-if="view=tp">BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">BP_VehicleAdvPawnBase</code>.</li>
+<li><b class="path">Class Settings ⟶ Details ⟶ Interfaces ⟶ Implemented Interfaces</b>: <code class="cp">AlfBerht Save Player Data Provider</code>
+<figure class="shot"><span class="pic"><img src="../assets/img/install-playerdata-interfaces.png" width="381" height="110" loading="lazy" alt="Class Settings: в Implemented Interfaces добавлен AlfBerht Save Player Data Provider"><span class="mark" style="left:4.72%;top:73.64%;width:89.24%;height:23.64%"></span></span></figure></li>
 <li>Нажми <b>Compile</b>. В <b class="path">My Blueprint ⟶ Interfaces ⟶ Player Data</b> появятся две функции: <b>CapturePlayerSaveData</b> и <b>ApplyPlayerSaveData</b>.</li>
-<li>Заполни обе функции: пока они пустые, данные не сохраняются. Готовый пример со здоровьем, по нодам, — <a href="#save-playerdata">Данные игрока</a>.</li>
 </ul>
+<details class="simply"><summary>Пример: здоровье <span data-if="view=tp|fp|td">персонажа</span><span data-if="view=car">машины</span></summary>
+<ul>
+<li>Создай структуру с именем <code class="cp">S_PlayerSaveData</code>.</li>
+<li>В ней уже есть переменная типа <b>Boolean</b>. Измени тип на <b>Float</b> и назови её <code class="cp">Health</code>. Сохрани структуру.</li>
+<li>Вернись к <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span>. В <span data-if="view=tp|fp|td">нём</span><span data-if="view=car">ней</span> также создай переменную типа <b>Float</b> с именем <code class="cp">Health</code>. Нажми <b>Compile</b> и установи значение по умолчанию.</li>
+</ul>
+<p><b>Настраиваем возможность восстановления сохранённого здоровья после загрузки:</b></p>
+<ul>
+<li>Дважды кликни по <b>ApplyPlayerSaveData</b>. В <b>Event Graph</b> появится нужный Event.</li>
+<li>Добавь новые ноды: <code class="cp">Get Instanced Struct Value</code>, <code class="cp">Break S Player Save Data</code>, <code class="cp">Set Health</code>.</li>
+<li>Соедини ноды так, как показано на примере:
+<figure class="shot"><span class="pic"><img src="../assets/img/install-playerdata-apply.png" width="850" height="256" loading="lazy" alt="Event ApplyPlayerSaveData: здоровье берётся из сохранения и записывается в Health"></span></figure></li>
+</ul>
+<p><b>Настраиваем отдачу текущего здоровья для сохранения:</b></p>
+<ul>
+<li>Открой <b>CapturePlayerSaveData</b>.</li>
+<li>Добавь новые ноды: <code class="cp">Make Instanced Struct</code>, <code class="cp">Make S Player Save Data</code>, <code class="cp">Get Health</code>.</li>
+<li>Соедини ноды так, как показано на примере:
+<figure class="shot"><span class="pic"><img src="../assets/img/install-playerdata-capture.png" width="740" height="240" loading="lazy" alt="CapturePlayerSaveData: Health упаковывается в структуру и отдаётся сохранению"></span></figure></li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ul>
+<p>Это всё. Но важно понимать, что плагин теперь знает, как сохранять и возвращать <b>Health</b>. Сама система изменения здоровья и её механика настраиваются тобой там, где тебе удобно.</p>
+<p>В сохранение попадёт текущее значение <b>Health</b>. Если здоровье в твоей игре уже есть, используй свою переменную.</p>
+<p><b>Как получить здоровье вне <span data-if="view=tp|fp|td">персонажа</span><span data-if="view=car">машины</span>?</b></p>
+<ul>
+<li>В Player Controller: <code class="cp">Get Controlled Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> или <code class="cp">Set Health</code>.</li>
+<li>В любом другом Blueprint: <code class="cp">Get Player Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> или <code class="cp">Set Health</code>.</li>
+</ul></details>
 <details class="simply grey"><summary>Предупреждения</summary>
 <p><b>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</b></p>
-<p>Данное предупреждение появляется при сохранении, если этот шаг был пропущен. Это нормально: <span data-if="view=tp|fp|td">место игрока и направление взгляда</span><span data-if="view=car">место и поворот машины</span> всё равно сохраняются.</p></details></li>
+<p>Данное предупреждение появляется в логе при сохранениях, если пропустить этот шаг. То есть <span data-if="view=tp|fp|td">о персонаже сохраняются только его направление взгляда и позиция</span><span data-if="view=car">о машине сохраняются только её поворот и позиция</span>.</p></details></li>
 <li id="st-gamemode"><b>Game Mode:</b>
 <p>Даём твоей игре возможность узнать о твоём контроллере. Финишная прямая.</p>
 <ul>
@@ -426,7 +454,7 @@
 <figure class="shot" data-if="view=fp,engine=5.5"><span class="pic"><img src="../assets/img/install-game-mode-classes-first-person-5-5.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
 <figure class="shot" data-if="view=tp,engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-game-mode-classes-lvl-third-person.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
 <figure class="shot" data-if="view=car,view=tp|fp|td+engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-vehicle-classes.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит BP_VehicleAdvPlayerController, в Default Pawn Class стоит BP_VehicleAdvSportsCar"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="../assets/img/install-vehicle-classes-5-5.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит BP_VehicleAdvPlayerController, в Default Pawn Class стоит BP_VehicleAdvSportsCar"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure></li>
+<figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="../assets/img/install-vehicle-classes-5-5.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит VehiclePlayerController, в Default Pawn Class стоит SportsCar_Pawn"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure></li>
 <li>Нажми <b>Compile</b> и <b>Save</b>.</li>
 </ul></li>
 </ol></li>
@@ -473,29 +501,7 @@
 <li id="st-travel" data-if="travel=yes"><b>Перемещения.</b> Поставь <code>BP_AlfBerht_Travel_Teleport</code> на две карты или два <code>BP_AlfBerht_Travel_Transition</code>, которые ведут друг в друга, и сохрани карты. Подробнее — <a href="#travel-setup">Travel System: настройка</a>.<span data-if="save=no,menu=no"> Потом нажми Play, открой меню телепортов, подвигай мышью и понажимай <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: <span data-if="view=tp|fp|td">персонаж</span><span data-if="view=car">машина</span> и камера стоят на месте.</span><span data-if="view=car"> <b>Для машины</b> настрой точку прибытия: она рассчитана на персонажа и поднята над полом. Опусти её к полу и оставь вокруг место по размеру машины. После перехода машина должна стоять на колёсах, а не падать. Проверь и переход внутри одной карты: на нём машина может сохранить скорость. <span class="pill chk">проверить</span></span></li>
 </ol>
 
-<h2 id="install-own">Когда подключать своё</h2>
-<p>Сначала пройди шаги на карте и персонаже из шаблона и убедись, что всё работает. Своё можно подключить в любой момент, заново ставить плагин не нужно. Что делать, когда в игре появилось что-то новое:</p>
-<div class="tw"><table>
-<thead><tr><th>Появилось</th><th>Что сделать</th></tr></thead>
-<tbody>
-<tr><td>Игровая карта</td><td>Положи её в папку из <b>Gameplay Maps Root Paths</b> или добавь туда её папку. Выбери <b class="path">Tools ⟶ Rebuild AlfBerht's Stuff Registries</b>. Имя для игрока — <a href="#st-levelinfo">Имена карт</a>.</td></tr>
-<tr data-if="save=yes+menu=yes"><td>Другая первая карта</td><td>Выбери её в <b>New Game Start Level ID</b>: <a href="#st-start">Первая карта игры</a>.</td></tr>
-<tr><td>Персонаж</td><td><span data-if="save=yes">Добавь ему <code>AlfBerht Save Player Persistence</code>: <a href="#st-pawn">Персонаж</a>. </span>Поставь его в <b>Default Pawn Class</b> своего Game Mode.</td></tr>
-<tr><td>Player Controller</td><td>Добавь ему компоненты: <a href="#st-pc">Player Controller</a>. Поставь его в <b>Player Controller Class</b> своего Game Mode.</td></tr>
-<tr><td>Game Mode</td><td>Поставь в нём своего персонажа и свой контроллер: <a href="#st-gamemode">Game Mode</a>.</td></tr>
-<tr><td>Клавиши</td><td>Добавь их Mapping Context в <b>Gameplay Mapping Contexts</b>: <a href="#st-imc">Клавиши твоей игры</a>.</td></tr>
-<tr data-if="save=yes"><td>Здоровье, инвентарь и другие данные</td><td><a href="#save-playerdata">Данные игрока</a>.</td></tr>
-<tr data-if="save=yes"><td>Предметы, которые нужно сохранять</td><td><a href="#save-world">Как сохранять вещи в мире</a>.</td></tr>
-<tr data-if="save=yes+menu=yes"><td>Главное меню или пауза</td><td><a href="#core-menus">Главное меню и пауза</a>.</td></tr>
-<tr><td>Своя клавиша паузы, свой UI Style</td><td>Скопируй Data Asset или Mapping Context в проект кнопкой <b>Copy to Project</b>: <a href="#update-copy">Copy to Project</a>.</td></tr>
-<tr data-if="save=yes+menu=yes"><td>Свой вид меню, своя кнопка в меню</td><td><a href="#update-screen">Как сделать свой экран</a>, <a href="#update-button">Своя кнопка в меню</a>.</td></tr>
-<tr><td>HUD и другие твои виджеты</td><td>Можно поставить в них подсказку клавиши и фон плагина: <a href="#core-widgets">Элементы для твоих виджетов</a>.</td></tr>
-<tr><td>Готовая игра для игроков</td><td>В проекте только Blueprint? Перед сборкой нужен один дополнительный шаг: <a href="#trouble-package">Как собрать игру</a>.</td></tr>
-</tbody></table></div>
-<p data-if="edition=lite">Все параметры Lite с объяснениями — <a href="#lite-settings">Save System Lite: Настройки</a>.</p>
-<p data-if="edition=full">Все параметры с объяснениями: <a href="#core-settings">Core</a><span data-if="save=yes">, <a href="#save-settings">Save System</a></span><span data-if="travel=yes">, <a href="#travel-settings">Travel System</a></span><span data-if="menu=yes">, <a href="#menu-settings">Menu System</a></span>.</p>
-
-<details class="simply" id="install-code"><summary>Необязательно: если ты пишешь код на C++</summary>
+<details class="simply" id="install-code"><summary>Если ты пишешь код на C++</summary>
 <p>Этот раздел нужен, только если ты хочешь обращаться к плагину из своего кода.</p>
 <ul>
 <li id="st-buildcs"><b>Модули для Build.cs:</b>
@@ -517,6 +523,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p data-if="edition=full">Другие компоненты на C++: <code>UAlfBerhtCoreActionStateComponent</code><span data-if="travel=yes">, <code>UAlfBerhtTravelInteractionComponent</code></span>.</p>
 <p>Компоненты с <code>BP_</code> в имени сделаны в Blueprint. Добавляй их в Blueprint-наследнике своего класса.</p>
 </details>
+
+<h2 id="install-own">Что дальше?</h2>
+<p>Данный раздел направлен на то, чтобы помочь тебе правильно установить <span data-if="edition=lite">плагин</span><span data-if="edition=full">плагины</span>. Если тебе хочется узнать больше о доступных тебе возможностях или лучше разобраться в том, что есть что, рекомендую ознакомиться <span data-if="edition=lite">с разделом <a href="#lite">Save System Lite</a></span><span data-if="edition=full">с каждым плагином по отдельности: <a href="#core">Core</a><span data-if="save=yes">, <a href="#save">Save System</a></span><span data-if="travel=yes">, <a href="#travel">Travel System</a></span><span data-if="menu=yes">, <a href="#menu">Menu System</a></span></span>.</p>
+<div class="box note"><span class="t">Может быть важно</span>Если твоя игра закончена и проект построен только на Blueprint, обязательно прочитай информацию о том, <a href="#trouble-package">как собрать игру</a>.</div>
 
 <h2 id="install-more" data-if="edition=full">Добавить ещё одну систему</h2>
 <div data-if="edition=full">

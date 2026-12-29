@@ -282,3 +282,5 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 .shot .pic{position:relative;display:block;width:fit-content;max-width:100%}
 .shot .mark{position:absolute;border:1px solid var(--travel);border-radius:var(--round);pointer-events:none}
 @media (max-width:640px){.shot .mark{border-radius:3px}}
+/* A picture that fills the line keeps the same empty space on the right as on the left, where the stars stand. */
+@media (min-width:901px){ol.steps .shot{margin-right:calc(2 * 9.63px)}}
