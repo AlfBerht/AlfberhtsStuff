@@ -4,10 +4,12 @@
   const RU = document.documentElement.lang === 'ru';
   const T = RU ? {
     filter: 'Фильтр по таблице', rows: n => `строк: ${n}`, none: 'Ничего не нашлось.', copy: 'Копировать', copied: 'Скопировано',
-    done: 'Готово', map: 'На схеме', prev: 'Назад', next: 'Дальше', reset: 'Сбросить отметки'
+    done: 'Готово', map: 'На схеме', prev: 'Назад', next: 'Дальше', reset: 'Сбросить отметки',
+    zoom: 'Увеличить', close: 'Закрыть'
   } : {
     filter: 'Filter this table', rows: n => `${n} rows`, none: 'Nothing found.', copy: 'Copy', copied: 'Copied',
-    done: 'Done', map: 'On the map', prev: 'Previous', next: 'Next', reset: 'Clear the checkmarks'
+    done: 'Done', map: 'On the map', prev: 'Previous', next: 'Next', reset: 'Clear the checkmarks',
+    zoom: 'Enlarge', close: 'Close'
   };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -250,7 +252,34 @@
   };
   hits.onclick = e => { if (e.target.closest('a')) hits.style.display = 'none'; };
   document.addEventListener('click', e => { if (!e.target.closest('#search')) hits.style.display = 'none'; });
-  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+  document.addEventListener('keydown', e => { if (e.key === '/' && !viewer.open && document.activeElement !== q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+
+  // Screenshots open in one window of a fixed size. A dialog closes on Escape by itself and keeps the focus inside.
+  const MAX_ZOOM = 1.5; // Small screenshots get blurry when they are enlarged more.
+  const viewer = document.createElement('dialog'); viewer.id = 'viewer';
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button'; closeButton.className = 'close'; closeButton.textContent = '\u00d7'; closeButton.setAttribute('aria-label', T.close);
+  const stage = document.createElement('div'); stage.className = 'stage';
+  viewer.append(closeButton, stage); document.body.append(viewer);
+  closeButton.onclick = () => viewer.close();
+  viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+  const openViewer = pic => {
+    const copy = pic.cloneNode(true), img = $('img', copy);
+    ['role', 'tabindex', 'title'].forEach(name => copy.removeAttribute(name));
+    img.loading = 'eager';
+    // The cross takes the colour of the current page in the menu.
+    viewer.style.setProperty('--sys', getComputedStyle(pic).getPropertyValue('--sys'));
+    viewer.setAttribute('aria-label', img.alt);
+    const width = +img.getAttribute('width'), height = +img.getAttribute('height');
+    stage.replaceChildren(copy); viewer.showModal();
+    const fit = Math.min(stage.clientWidth / width, stage.clientHeight / height, MAX_ZOOM);
+    copy.style.width = `${Math.floor(width * fit)}px`;
+  };
+  $$('.shot .pic').forEach(pic => {
+    pic.tabIndex = 0; pic.title = T.zoom; pic.setAttribute('role', 'button');
+    pic.onclick = () => openViewer(pic);
+    pic.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(pic); } };
+  });
 
   route();
 })();
