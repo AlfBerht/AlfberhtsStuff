@@ -284,3 +284,8 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 @media (max-width:640px){.shot .mark{border-radius:3px}}
 /* A picture that fills the line keeps the same empty space on the right as on the left, where the stars stand. */
 @media (min-width:901px){ol.steps .shot{margin-right:calc(2 * 9.63px)}}
+
+/* A question or a subheading inside a step: closer to the text it opens than to the text before it. */
+section.page p.ask{margin:24px 0 8px !important}
+section.page p.ask + *{margin-top:0 !important}
+section.page p.ask + ul > li:first-child{margin-top:0}

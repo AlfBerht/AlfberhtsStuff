@@ -117,7 +117,7 @@
 <li><b>A full game loop.</b> Main menu, New Game, a fade, the first map, pause, saving and loading, back to the main menu, Continue.</li>
 <li><b>Player data in the save.</b> The character keeps its health in the save through the <code>AlfBerht Save Player Data Provider</code> interface. Change it with a key, save, load, and the health comes back.</li>
 <li><b>Saved objects.</b> Cubes spawned during play stay after loading. A cube you destroy stays destroyed.</li>
-<li><b>Your own variables of an item.</b> Walk up to a lamp on the first map and it lights up. Save and load: it is still lit. How it is made: <a href="#save-owndata">Your own variables of an item</a>.</li>
+<li><b>Your own variables of an item.</b> Walk up to a lamp on the first map and it lights up. Save and load: it is still lit. How it is made: <a href="#st-items">Items on the map</a>.</li>
 <li><b>Travel.</b> Teleports with the teleport menu and Transitions between the three maps, a locked door you can unlock and lock again.</li>
 <li><b>Key bindings.</b> Every action of the demo is on the Key Bindings screen. Sprint can be switched between Press and Hold, so you can try the action modes.</li>
 <li><b>Your own settings.</b> An extra Accessibility tab with Subtitles and Subtitle Size, and Difficulty on the Game tab. No code, all in one Data Asset.</li>
@@ -338,7 +338,7 @@ If the plugin didn't turn on by itself, enable it and restart the editor.</li>
 <p>Add your controls only to <b>Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts</b>. The <b>IMC_</b> assets that are already set are for the menus, so leave them as they are.</p>
 <details class="simply"><summary>I have my own keys, not the ones from the template</summary>
 <p>Then you most likely don't need <span data-if="view=tp|fp|td"><b>IMC_Default</b></span><span data-if="view=car,engine=5.5"><b>IMC_Default</b></span><span data-if="view=car,engine=5.6|5.7|5.8"><b>IMC_Vehicle_Default</b></span>. Add your own instead.</p>
-<p><b>What should you know?</b></p>
+<p class="ask"><b>What should you know?</b></p>
 <ul>
 <li>Add only the <b>IMC_</b> assets that are active all the time in the game. The plugin turns on the whole list at once, so if you have <span data-if="view=tp|fp|td">separate controls for a vehicle</span><span data-if="view=car">controls you only need now and then</span>, don't add them here. Turn such <b>IMC_</b> assets on and off in your own Blueprint.</li>
 <li>It's best to keep the gamepad buttons in a separate <b>IMC_</b> and add it to <b>Gameplay Gamepad Mapping Contexts</b>. If everything is in one <b>IMC_</b>, no worries, it will still work. But splitting them is cleaner.</li>
@@ -417,14 +417,14 @@ If the plugin didn't turn on by itself, enable it and restart the editor.</li>
 <li>It already has a <b>Boolean</b> variable. Change the type to <b>Float</b> and name it <code class="cp">Health</code>. Save the structure.</li>
 <li>Go back to the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>. Create a <b>Float</b> variable named <code class="cp">Health</code> there too. Press <b>Compile</b> and set the default value.</li>
 </ul>
-<p><b>Restoring the saved health after loading:</b></p>
+<p class="ask"><b>Restoring the saved health after loading:</b></p>
 <ul>
 <li>Double-click <b>ApplyPlayerSaveData</b>. The event you need appears in the <b>Event Graph</b>.</li>
 <li>Add new nodes: <code class="cp">Get Instanced Struct Value</code>, <code class="cp">Break S Player Save Data</code>, <code class="cp">Set Health</code>.</li>
 <li>Connect the nodes as shown in the example:
 <figure class="shot"><span class="pic"><img src="assets/img/install-playerdata-apply.png" width="850" height="256" loading="lazy" alt="Event ApplyPlayerSaveData: the health is taken from the save and written to Health"></span></figure></li>
 </ul>
-<p><b>Passing the current health to the save:</b></p>
+<p class="ask"><b>Passing the current health to the save:</b></p>
 <ul>
 <li>Open <b>CapturePlayerSaveData</b>.</li>
 <li>Add new nodes: <code class="cp">Make Instanced Struct</code>, <code class="cp">Make S Player Save Data</code>, <code class="cp">Get Health</code>.</li>
@@ -434,7 +434,7 @@ If the plugin didn't turn on by itself, enable it and restart the editor.</li>
 </ul>
 <p>That's it. Just keep in mind: the plugin now knows how to save and restore <b>Health</b>. What changes the health, and how, is up to you. Set it up wherever it suits you.</p>
 <p>The save keeps the current value of <b>Health</b>. If your game already has health, use your own variable.</p>
-<p><b>How do you get the health outside the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>?</b></p>
+<p class="ask"><b>How do you get the health outside the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>?</b></p>
 <ul>
 <li>In the Player Controller: <code class="cp">Get Controlled Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> or <code class="cp">Set Health</code>.</li>
 <li>In any other Blueprint: <code class="cp">Get Player Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> or <code class="cp">Set Health</code>.</li>
@@ -442,6 +442,70 @@ If the plugin didn't turn on by itself, enable it and restart the editor.</li>
 <details class="simply grey"><summary>Warnings</summary>
 <p><b>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</b></p>
 <p>This warning appears in the log on every save if you skip this step. It means that <span data-if="view=tp|fp|td">only the character's position and view direction are saved</span><span data-if="view=car">only the vehicle's position and rotation are saved</span>.</p></details></li>
+<li id="st-items" data-if="save=yes"><b>Items on the map:</b>
+<p>You need this step if you want the save to remember items: a crate that was pushed, a lamp that was turned on and so on. After loading, an ordinary item goes back to where it stands on the map.</p>
+<details class="simply"><summary>Example: a crate the player can push</summary>
+<ul>
+<li>Create a new Blueprint in the Content Browser: <b class="path">Blueprint Class ⟶ All Classes</b>: <code class="cp">BP_AlfBerht_Save_PlaceableItem</code>. Name it whatever you like, for example <code class="cp">BP_MyCrate</code>, and open it.</li>
+<li>Select the <b>Mesh</b> component in <b>Components</b>. In its settings, choose the model you need and turn on <b>Simulate Physics</b>. Press <b>Compile</b> and <b>Save</b>.
+<figure class="shot"><span class="pic"><img src="assets/img/install-item-details.png" width="431" height="248" loading="lazy" alt="Details of the Mesh component: a model is selected and Simulate Physics is on"><span class="mark" style="left:0.70%;top:12.10%;width:98.38%;height:22.58%"></span><span class="mark" style="left:0.70%;top:89.52%;width:98.38%;height:10.08%"></span></span></figure></li>
+<li>Add your Blueprint to the map, as many times as you like. Save the map.</li>
+<li>Before you start the game, open the main menu map again: <code class="cp">L_AlfBerht_Core_MainMenu</code>.</li>
+</ul>
+<p>That's it. Now, when the player pushes the item, the next save remembers its new position.</p>
+<p class="ask"><b>Something else moved the item?</b></p>
+<p>When the player pushes an item, the plugin remembers it by itself. If something else moved it, an explosion for example, your game has to say so. To do that, call <code class="cp">Mark Modified by Player</code> on the item.</p>
+<p class="ask"><b>Where, and in which case?</b></p>
+<ul>
+<li>If the explosion deals damage, you can do it in the item itself: <code class="cp">Event AnyDamage</code> ⟶ <code class="cp">Mark Modified by Player</code>.</li>
+<li>If the explosion only pushes, do it in the Blueprint of the explosion. Otherwise the item won't know about it.</li>
+</ul>
+<p class="ask"><b>How do you create or remove an item during the game?</b></p>
+<ul>
+<li>To create an item, use <code class="cp">Spawn Actor from Class</code>.</li>
+<li>To remove an item, use <code class="cp">Destroy Actor</code>.</li>
+</ul></details>
+<details class="simply"><summary>Example: a lamp that remembers it was turned on</summary>
+<ul>
+<li>Create a structure named <code class="cp">S_LampData</code>. It already has a <b>Boolean</b> variable. Name it <code class="cp">IsOn</code> and save the structure.</li>
+<li>Create a new Blueprint in the Content Browser: <b class="path">Blueprint Class ⟶ All Classes</b>: <code class="cp">AlfBerhtSavePersistentActor</code>. Name it whatever you like, for example <code class="cp">BP_MyLamp</code>, and open it.</li>
+<li>Already have a Blueprint with your item? You can use it, but only if it's an ordinary <b>Actor</b>. Open it and change its class: <b class="path">Class Settings ⟶ Parent Class</b>: <code class="cp">AlfBerhtSavePersistentActor</code>.</li>
+<li>Add to <b>Components</b>: <b>Point Light</b> and <b>Box Collision</b>.
+<figure class="shot"><span class="pic"><img src="assets/img/install-lamp-components.png" width="344" height="164" loading="lazy" alt="Components of the lamp: Box and PointLight"><span class="mark" style="left:0.87%;top:67.68%;width:98.26%;height:30.49%"></span></span></figure></li>
+<li><b class="path">Point Light ⟶ Details ⟶ Visible</b>: turn it off.
+<figure class="shot"><span class="pic"><img src="assets/img/install-lamp-visible.png" width="430" height="82" loading="lazy" alt="Details of the Point Light: Visible is off"><span class="mark" style="left:0.70%;top:34.15%;width:98.60%;height:31.71%"></span></span></figure></li>
+<li><b class="path">Box Collision ⟶ Details ⟶ Box Extent</b>: 150 for this example. This is the area where the lamp notices the player.
+<figure class="shot"><span class="pic"><img src="assets/img/install-lamp-box-extent.png" width="440" height="82" loading="lazy" alt="Details of the Box: Box Extent is 150"><span class="mark" style="left:0.68%;top:32.93%;width:98.64%;height:34.15%"></span></span></figure></li>
+<li>Create a <b>Boolean</b> variable and name it <code class="cp">IsOn</code>. Press <b>Compile</b>.</li>
+</ul>
+<p class="ask"><b>Now let's turn the lamp on when the player comes close:</b></p>
+<ul>
+<li>Create new nodes in the <b>Event Graph</b>: <code class="cp">Event ActorBeginOverlap</code>, <code class="cp">Set IsOn</code>, <code class="cp">Set Visibility</code> for the Point Light, <code class="cp">Mark Modified by Player</code>.</li>
+<li>Check <b>Is On</b>.</li>
+<li>Connect them as shown in the screenshot.
+<figure class="shot"><span class="pic"><img src="assets/img/install-lamp-turn-on.png" width="1062" height="250" loading="lazy" alt="Event ActorBeginOverlap: IsOn is set, the light becomes visible, the lamp is marked as modified"></span></figure></li>
+</ul>
+<p><b>Keep in mind:</b> this example is only here to show how to use <code class="cp">Mark Modified by Player</code>, because this node is required. Your lamp, or any other item, can and should be set up differently.</p>
+<p class="ask"><b>Passing the item's data to the save:</b></p>
+<ul>
+<li><b class="path">My Blueprint ⟶ Functions ⟶ Override</b>: <code class="cp">CapturePersistentState</code>.</li>
+<li><code class="cp">Parent: CapturePersistentState</code>. If this node isn't in the graph, right-click the entry node and choose <b>Add Call to Parent Function</b>.</li>
+<li><code class="cp">Set members in Alf Berht Save Persistent Item Data</code>. Check <b>Custom Data</b> in <b>Details</b>.</li>
+<li>Add three more nodes: <code class="cp">Get IsOn</code>, <code class="cp">Make S Lamp Data</code>, <code class="cp">Make Instanced Struct</code>.</li>
+<li>Connect the nodes as shown in the screenshot.
+<figure class="shot"><span class="pic"><img src="assets/img/install-lamp-capture.png" width="1144" height="292" loading="lazy" alt="CapturePersistentState: IsOn is packed into the structure and passed to the save"></span></figure></li>
+</ul>
+<p class="ask"><b>Getting the item's data back after loading:</b></p>
+<ul>
+<li><b class="path">My Blueprint ⟶ Functions ⟶ Override</b>: <code class="cp">RestorePersistentState</code>. A new event appears in the <b>Event Graph</b>.</li>
+<li><code class="cp">Parent: RestorePersistentState</code>. If this node isn't in the graph, right-click the event and choose <b>Add Call to Parent Function</b>.</li>
+<li><code class="cp">Break Alf Berht Save Persistent Item Data</code>: drag from <b>Data</b> of the event.</li>
+<li>Add four more nodes: <code class="cp">Get Instanced Struct Value</code>, <code class="cp">Break S Lamp Data</code>, <code class="cp">Set IsOn</code>, <code class="cp">Set Visibility</code> for the Point Light.</li>
+<li>Connect the nodes as shown in the screenshot.
+<figure class="shot"><span class="pic"><img src="assets/img/install-lamp-restore.png" width="1484" height="282" loading="lazy" alt="RestorePersistentState: IsOn is taken from the save and turns the light on"></span></figure></li>
+<li>Press <b>Compile</b> and <b>Save</b>. Add the lamp to the map and save the map.</li>
+</ul>
+<p>And that's it. Now the lamp turns on when the player enters the Box Collision, and the next save remembers it.</p></details></li>
 <li id="st-gamemode"><b>Game Mode:</b>
 <p>Let's tell your game about your controller. You're on the home stretch.</p>
 <ul>
@@ -609,7 +673,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Gameplay Maps Root Paths</td><td>Folders with your gameplay maps, subfolders included. Only these maps are saved, get a LevelID and appear in the registries. Set it in every project.</td><td class="def">Empty</td></tr>
 <tr><td>Level Info Table</td><td>The names of the maps the player sees: in the save slots, in the teleport menu. See <a href="#core-levelinfo">Level Info Table</a>. While it points into the plugin, the editor copies it to <code>/Game/AlfBerhtsStuff/Data</code> before Play and sets the copy here. Empty: every map is shown by its file name.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
 <tr class="grp"><td colspan="3">Input</td></tr>
-<tr><td>Input Devices</td><td>Which devices the menus and the prompts react to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. The plugin then doesn't add its Mapping Contexts for the device that is off. The contexts of your game are not touched.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Input Devices</td><td>Which devices the menus and the prompts react to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. For a device that is off, the plugin adds neither its own Mapping Contexts nor the contexts of your game from <b>Gameplay Mapping Contexts</b> (keyboard and mouse) or <b>Gameplay Gamepad Mapping Contexts</b> (gamepad).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
 <tr><td>Gameplay Input Mode</td><td>How the game takes input while no plugin menu is open. The plugin returns to it every time its menus close, and it can't read it from your game, so set it to what your game uses. Game Only: everything goes to the game, usual for first and third person. Game and UI: the mouse can also click widgets of a HUD, usual for top-down and strategy.</td><td class="def">Game Only</td></tr>
 <tr><td>Menu Mouse Mode</td><td>The cursor in the menus. Auto: shown only while the mouse is in use. Always: shown except while the gamepad is in use. Disabled: never shown, the mouse does nothing in the menus.</td><td class="def">Auto</td></tr>
 <tr><td>Mouse Move Threshold</td><td>How many pixels the mouse has to move before it takes the menus back from the keyboard or the gamepad.</td><td class="def">2</td></tr>
@@ -869,95 +933,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>The map New Game starts on, the main menu and the pause menu are set in <a href="#core-settings">Core</a>: they work without the Save System too.</p>
 
-<h2 id="save-world">Saving things in the world</h2>
-<p>The save keeps only what you ask it to. An ordinary actor on the map is not saved: when a save loads, it is where the map put it.</p>
-
-<h3 id="save-actors">Your actors</h3>
-<p>Make your actor a child of <code>AlfBerhtSavePersistentActor</code>. That's all it takes for the save to keep its class, position and, with <b>Save Component States</b> on, the position, physics and Static Mesh of each of its components. <a class="maplink" data-n="save-actor"></a></p>
-<ul>
-<li><b>Spawned in play</b> (a dropped item, a built wall): saved and spawned again on load.</li>
-<li><b>Placed on the map</b> and changed by the player: call <b>Mark Modified by Player</b> when the player changes it, for example on hit. From then on the save keeps it.</li>
-<li><b>Placed and destroyed</b> by the player: stays destroyed after load.</li>
-</ul>
-<p>Is the lid of a chest or a door a separate component? Its position is saved by itself. Your own variables of an actor, for example "the lamp is on", are not saved by themselves, you hand them to the save: <a href="#save-owndata">Your own variables of an item</a>.</p>
-<details class="simply"><summary>In other words</summary>
-<p>A crate stands in a room. As long as nobody touches it, the save doesn't care: the map will put it back anyway. The player kicks it into the corner, the crate says "I've been moved", and from now on the save remembers where it is.</p>
-</details>
-<div class="tw"><table>
-<thead><tr><th>Setting of the actor</th><th>What it does</th><th>Default</th></tr></thead>
-<tbody>
-<tr><td>Save Component States</td><td>Keeps the position, physics (velocity, sleep) and Static Mesh of every component. Turn it off for an actor whose components never change.</td><td class="def">On</td></tr>
-</tbody></table></div>
-
-<h4 id="save-item">An item the player can push</h4>
-<p>The plugin has a ready base for this, <code>BP_AlfBerht_Save_PlaceableItem</code>. It already remembers that the player moved it, but it has no model. You don't need to copy or change it: make your own item from it. <a class="maplink" data-n="save-item"></a></p>
-<ol class="steps">
-<li><b>Create your item.</b> Open a folder of your project in the Content Browser, right-click an empty spot and choose <b>Blueprint Class</b>. Expand <b>All Classes</b>, find <code>BP_AlfBerht_Save_PlaceableItem</code> and press <b>Select</b>. Give the item a name, for example <code>BP_MyCrate</code>.</li>
-<li><b>Set the model.</b> Open <code>BP_MyCrate</code>. In the <b>Components</b> panel select the Static Mesh component, and in <b>Details</b> on the right set your model in <b>Static Mesh</b>. The model needs collision.</li>
-<li><b>Turn on physics.</b> On the same component, tick <b>Simulate Physics</b> in the <b>Physics</b> section. Press <b>Compile</b> and <b>Save</b>.</li>
-<li><b>Place the item on a map.</b> Drag <code>BP_MyCrate</code> onto a gameplay map and save the map.
-<span class="result">Push the item in the game, save and load: it stands where you pushed it.</span></li>
-</ol>
-<p><b>Need another item?</b> Make a child like this one with its own model for every kind of item. Items of the same kind can be placed on the map as many times as you like.</p>
-<p><b>The item doesn't move?</b> It's probably too heavy. Make it smaller or set a lower mass in <b class="path">Physics ⟶ Mass (kg)</b>.</p>
-<p><b>Important:</b> the item is remembered when the character itself pushes it. If another item, an explosion or your own logic moves it, call <b>Mark Modified by Player</b> on it.</p>
-
-<h4 id="save-spawn">Creating or removing an item during the game</h4>
-<p>Use the ordinary Unreal nodes. Saving needs nothing else:</p>
-<ul>
-<li><b>Spawn Actor from Class</b> with your item in <b>Class</b>. In <b>Spawn Transform</b> say where it appears. Leave the <b>Persistent ID</b> pin empty: the item gets its ID by itself. After loading it appears again.</li>
-<li><b>Destroy Actor</b> removes an item. After loading it doesn't come back, even if it was on the map from the start.</li>
-</ul>
-
-<h4 id="save-ownactor">An actor of your own</h4>
-<p>You already have an actor and want it saved? Open it, press <b>Class Settings</b> in the toolbar and choose <code>AlfBerhtSavePersistentActor</code> in <b>Parent Class</b>. If it's placed on a map, call <b>Mark Modified by Player</b> in its Blueprint where the player changes it.</p>
-
-<h4 id="save-owndata">Your own variables of an item</h4>
-<p>The lamp is on, the chest is looted, the medkit has two charges left. Only your Blueprint knows these variables, so the item itself hands them to the save and takes them back. Here is how, with a lamp that lights up when the player comes near. In the full version, the Demo has this lamp ready: <code>BP_AlfBerht_Example_Lamp</code>. Lite has no Demo, so build the lamp with the steps below.</p>
-<ol class="steps">
-<li><b>Create a structure.</b> In a folder of your project right-click an empty spot, choose <b class="path">Blueprint ⟶ Structure</b> and name it <code>S_MyLampData</code>. Open it, rename the first variable to <code>IsOn</code>, choose the type <b>Boolean</b> and save.</li>
-<li><b>Create the lamp.</b> Right-click an empty spot and choose <b>Blueprint Class</b>. Expand <b>All Classes</b>, find <code>AlfBerhtSavePersistentActor</code> and press <b>Select</b>. Name it <code>BP_MyLamp</code> and open it. Add the components <b>Point Light</b> and <b>Box Collision</b>. Select Box Collision and set each value of <b>Box Extent</b> in <b>Details</b> to 150: this is the area where the lamp notices the player. Select Point Light, raise it to 150 on Z in <b>Location</b> and untick <b>Visible</b>: the lamp starts switched off, so you see no light in the viewport either. Does it have a model? Keep the light outside it, or the model blocks it. In <b>My Blueprint</b> create a variable <code>IsOn</code> of the type <b>Boolean</b> and press <b>Compile</b>.</li>
-<li><b>Switch the lamp on.</b> In the <b>Event Graph</b> connect along the white line: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> ticked, <b>Set Visibility</b> of Point Light with <b>New Visibility</b> ticked, and after it <b>Mark Modified by Player</b>. Without the last node a lamp placed on the map is not saved.</li>
-<li><b>Hand the data to the save.</b> In <b>My Blueprint</b> hover over <b>Functions</b>, press <b>Override</b> and choose <code>CapturePersistentState</code>. Type the name in the search as one word: with spaces it finds nothing.
-<ul>
-<li>The function needs the node <b>Parent: Capture Persistent State</b>. It isn't there? Right-click the entry node and choose <b>Add Call to Parent Function</b>. It saves the position and everything else the lamp saved without you.</li>
-<li>Drag from its <b>Return Value</b> and choose <b>Set members in Alf Berht Save Persistent Item Data</b>. Select the new node and tick <b>Custom Data</b> in <b>Details</b>: the node gets this pin.</li>
-<li>Add the nodes <b>Make S MyLampData</b> and <b>Make Instanced Struct</b>. Type the name of the structure in the search without the underscore: with it the node is not found. Connect <b>Get IsOn</b> of the lamp to Make S MyLampData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to <b>Custom Data</b>.</li>
-<li>Connect the <b>Struct Out</b> output of Set members to <b>Return Value</b> of the Return Node. Draw the white line from the entry through Make Instanced Struct and Set members to the Return Node. The Parent node has no white pins here, that is normal.</li>
-</ul></li>
-<li><b>Take the data back on load.</b> Press <b>Override</b> again and choose <code>RestorePersistentState</code>, also as one word: an event appears in the <b>Event Graph</b>.
-<ul>
-<li><b>Parent first.</b> Right-click the event and choose <b>Add Call to Parent Function</b>. Connect the white line of the event to the node <b>Parent: Restore Persistent State</b>, and <b>Data</b> of the event to its <b>Data</b>. It gives the lamp back its position and everything else.</li>
-<li><b>Get Custom Data.</b> Drag from <b>Data</b> of the event once more and choose <b>Break Alf Berht Save Persistent Item Data</b>. Add the node <b>Get Instanced Struct Value</b> and connect <b>Custom Data</b> to its <b>Instanced Struct</b> pin.</li>
-<li><b>Get your variable.</b> Right-click an empty spot and find <b>Break S MyLampData</b>, also without the underscore. Connect <b>Value</b> of Get Instanced Struct Value to it.</li>
-<li><b>Give the lamp its state back.</b> Add <b>Set IsOn</b> and <b>Set Visibility</b> of Point Light. Connect <code>IsOn</code> of Break S MyLampData to the input of Set IsOn, and the output of Set IsOn to <b>New Visibility</b>.</li>
-<li><b>Draw the white line:</b> the event, Parent, Get Instanced Struct Value, from its <b>Valid</b> output to Set IsOn and on to Set Visibility.</li>
-</ul></li>
-<li><b>Press Compile and Save</b>, place two lamps on a gameplay map and save the map.
-<span class="result">Switch one lamp on, step away from it, save and load: it is lit, the other one is not.</span></li>
-</ol>
-<p>Want to save something else? Add a variable to the structure and connect it the same way in both places. Every kind of item can have its own structure. A save made before this has no data of the item: it stays the way it is on the map.</p>
-
-<h3 id="save-playerdata">Player data</h3>
-<p>Two parts, both on your character:</p>
-<ol>
-<li>The component <code>AlfBerht Save Player Persistence</code>. It saves where the player stands and looks on each level. <a class="maplink" data-n="save-position"></a></li>
-<li>The interface <code>AlfBerht Save Player Data Provider</code>, if you have data of your own. <b>Capture Player Save Data</b> packs your structure into an Instanced Struct, <b>Apply Player Save Data</b> takes it back when a save loads. <a class="maplink" data-n="save-data"></a></li>
-</ol>
-<p>How to do it, with health as an example:</p>
-<ol class="steps">
-<li><b>Create a structure.</b> It's the list of what to save. In a folder of your project right-click an empty spot, choose <b class="path">Blueprint ⟶ Structure</b> and name it, for example <code>S_MyPlayerData</code>. Open it, rename the first variable to <code>Health</code>, choose the type <b>Float</b> and save.</li>
-<li><b>Give the character health.</b> Open the Blueprint of your character. In <b>My Blueprint</b> press <b>+</b> next to <b>Variables</b>, name the variable <code>Health</code> and choose the type <b>Float</b>. Press <b>Compile</b> and set the default value, for example 100. You already have health? Use your own variable.</li>
-<li><b>Add the interface.</b> Press <b>Class Settings</b> in the toolbar. On the right, in <b class="path">Interfaces ⟶ Implemented Interfaces</b>, press <b>Add</b> and choose <code>AlfBerht Save Player Data Provider</code>. Press <b>Compile</b>.</li>
-<li><b>Hand the data to the save.</b> In <b class="path">My Blueprint ⟶ Interfaces</b> expand <b>Player Data</b> and double-click <code>CapturePlayerSaveData</code>. Add the nodes <b>Make S MyPlayerData</b> and <b>Make Instanced Struct</b>. Type the name of the structure in the search without the underscore: with it the node is not found. Connect <b>Get Health</b> of the character to Make S MyPlayerData, its output to <b>Value</b> of Make Instanced Struct, and <b>Return Value</b> to the Return Node. Run the white line from the entry through Make Instanced Struct to the Return Node.</li>
-<li><b>Take the data back on load.</b> In the same place right-click <code>ApplyPlayerSaveData</code> and choose <b>Implement event</b>: <b>Event Apply Player Save Data</b> appears in the <b>Event Graph</b>. Add the nodes <b>Get Instanced Struct Value</b> and <b>Break S MyPlayerData</b>. Connect <b>Data</b> to <b>Instanced Struct</b>, <b>Value</b> to Break S MyPlayerData, and its <code>Health</code> to a <b>Set Health</b> node. Run the white line from the event to Get Instanced Struct Value, and from its <b>Valid</b> output to Set Health.</li>
-<li><b>Press Compile and Save.</b>
-<span class="result">After loading, the character has the health it had when you saved.</span></li>
-</ol>
-<p>Something else to save? Add a variable to the structure and connect it the same way in both places.</p>
-<p>The structure is yours: health, inventory, quest flags, anything. The full version has an example in the Demo, <code>S_AlfBerht_Example_PlayerSaveData</code>, and keeps every player separately, so split screen works out of the box. Lite has neither the Demo nor split screen: it saves one player.</p>
-
-<h3 id="save-checkpoints">Checkpoints</h3>
+<h2 id="save-checkpoints">Checkpoints</h2>
 <p>Place <code>BP_AlfBerht_Save_Checkpoint</code> on a map. When the player walks into its sphere, the game autosaves, if an autosave is allowed at that moment. <a class="maplink" data-n="save-checkpoint"></a></p>
 
 <h2 id="save-screens">Screens and keys</h2>
@@ -1462,7 +1438,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 <h2 id="lite-diff">How it differs from the full version</h2>
-<p>“With the Menu System” and “with the Travel System” mean that the Save System alone is not enough: that system has to be in the project too.</p>
 <div class="tw"><table class="cmp">
 <thead><tr><th></th><th>Lite</th><th>Save System</th></tr></thead>
 <tbody>
@@ -1473,48 +1448,27 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Safe writing and backup copies</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Saved actors and player data</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>World Partition: unloaded parts of the map are not lost</td><td class="star">★</td><td class="star">★</td></tr>
-<tr><td>Moving old saves to a new version of your game</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Support for moving old saves over when your game changes</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Timed autosaves</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>The player chooses the autosave interval</td><td class="no">—</td><td>with the Menu System</td></tr>
 <tr><td>Checkpoints</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>A separate limit of autosaves</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Split screen: each player is kept separately</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>A base for a network game: the server autosaves</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Found teleports and transition locks in the save</td><td class="no">—</td><td>with the Travel System</td></tr>
-<tr class="grp"><td colspan="3">Menus and input</td></tr>
+<tr><td>An icon on screen while the game autosaves</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Split screen: each player is saved separately</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>A base for a network game (multiplayer itself is not included)</td><td class="no">—</td><td class="star">★</td></tr>
+<tr class="grp"><td colspan="3">Menus and level changes</td></tr>
 <tr><td>Simple main menu and pause</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>A menu with the list of saves (Save and Load)</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Your own screens instead of these menus</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Menus work with keyboard, mouse and gamepad</td><td class="star">★</td><td class="star">★</td></tr>
-<tr><td>A screen fade when the level changes</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Loading screen</td><td class="no">—</td><td>with the Menu System</td></tr>
-<tr><td>Settings menu, key rebinding, music, credits</td><td class="no">—</td><td>with the Menu System</td></tr>
-<tr><td>Key icons in the hints (without them, the name of the key)</td><td class="no">—</td><td>with the Menu System</td></tr>
-<tr><td>Video behind the menus</td><td class="no">—</td><td>with the Menu System</td></tr>
-<tr><td>One set of colors and one font for all menus (UI Style)</td><td class="no">—</td><td>with the Menu System</td></tr>
-<tr><td>Press / Hold / Charge modes for your actions</td><td class="no">—</td><td>with the Menu System</td></tr>
+<tr><td>A screen fade on New Game, Continue and Load, with a color and times you can set</td><td class="no">—</td><td class="star">★</td></tr>
 <tr class="grp"><td colspan="3">Core</td></tr>
 <tr><td>Where it is</td><td>Inside the plugin</td><td>A separate plugin</td></tr>
 <tr><td>Gameplay maps, their names and stable IDs</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Checks before Play and before the build</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Icons of your actors in the editor viewport</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Shared by several systems</td><td class="no">—</td><td class="star">★</td></tr>
-<tr class="grp"><td colspan="3">Room to grow</td></tr>
-<tr><td>The Travel System can be added</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>The Menu System can be added</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Systems find each other by themselves</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>The Travel System and the Menu System can be added</td><td class="no">—</td><td class="star">★</td></tr>
 </tbody></table></div>
 <div class="box note"><span class="t">Where to get them</span>Lite is free on Fab and Patreon. The full plugins are on Patreon, each one with Core.</div>
-<h3 id="lite-core">How its Core differs</h3>
-<p>In Lite, Core is a part of the plugin and works for saves only. In the full version it's <a href="#core">a plugin of its own</a> that every system connects to: buy a new one, put it next to the others, and what it brings appears by itself.</p>
-<details class="simply"><summary>In other words</summary>
-<p>The full Core is a power strip with sockets for three systems. In Lite the cable is soldered in: saves work, but there is nowhere to plug in anything else.</p>
-</details>
-
-<h2 id="lite-install">Installing Lite</h2>
-<p>Lite is installed with the same steps as the full version, there are just fewer of them. The link opens Installation with Lite already selected: everything that doesn't apply to it is hidden.</p>
-<p><a href="#install" data-set="edition=lite"><b>Install Lite</b></a></p>
-
 <h2 id="lite-settings">Settings</h2>
 <p>These are all the settings of Lite. You find them in <b class="path">Edit ⟶ Project Settings</b>, at the bottom left, in the <b>Plugins</b> group. There are two sections: <b>AlfBerht's Stuff: Core</b> and <b>AlfBerht's Stuff: Save System</b>. To get started you only need what <a href="#install" data-set="edition=lite">Installation</a> asks for. The rest is already set.</p>
 <h3 id="lite-set-core">AlfBerht's Stuff: Core</h3>
@@ -1528,7 +1482,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Gameplay Maps Root Paths</td><td>Folders with your gameplay maps, subfolders included. Only these maps are saved, get a LevelID and appear in the registries. Set it in every project.</td><td class="def">Empty</td></tr>
 <tr><td>Level Info Table</td><td>The names of the maps the player sees in the save slots. See <a href="#core-levelinfo">Level Info Table</a>. While it points into the plugin, the editor copies it to <code>/Game/AlfBerhtsStuff/Data</code> before Play and sets the copy here. Empty: every map is shown by its file name.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
 <tr class="grp"><td colspan="3">Input</td></tr>
-<tr><td>Input Devices</td><td>Which devices the menus and the prompts react to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. The plugin then doesn't add its Mapping Contexts for the device that is off. The contexts of your game are not touched.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Input Devices</td><td>Which devices the menus and the prompts react to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. For a device that is off, the plugin adds neither its own Mapping Contexts nor the contexts of your game from <b>Gameplay Mapping Contexts</b> (keyboard and mouse) or <b>Gameplay Gamepad Mapping Contexts</b> (gamepad).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
 <tr><td>Gameplay Input Mode</td><td>How the game takes input while no plugin menu is open. The plugin returns to it every time its menus close, and it can't read it from your game, so set it to what your game uses. Game Only: everything goes to the game, usual for first and third person. Game and UI: the mouse can also click widgets of a HUD, usual for top-down and strategy.</td><td class="def">Game Only</td></tr>
 <tr><td>Menu Mouse Mode</td><td>The cursor in the menus. Auto: shown only while the mouse is in use. Always: shown except while the gamepad is in use. Disabled: never shown, the mouse does nothing in the menus.</td><td class="def">Auto</td></tr>
 <tr><td>Mouse Move Threshold</td><td>How many pixels the mouse has to move before it takes the menus back from the keyboard or the gamepad.</td><td class="def">2</td></tr>
@@ -1575,7 +1529,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <thead><tr><th>What to change</th><th>Setting</th><th>How</th></tr></thead>
 <tbody>
 <tr><td>The names of the maps</td><td>Core ⟶ Levels ⟶ <b>Level Info Table</b></td><td>The copy is made for you. Add a row for every map: <a href="#core-levelinfo">Level Info Table</a>.</td></tr>
-<tr><td>The font and colors of the menus <i>(full version)</i></td><td>Menu System ⟶ Style ⟶ <b>UI Style</b></td><td><b>Copy to Project</b>, then change the font and the colors in the copy: <a href="#menu-style">UI Style</a>.</td></tr>
 <tr><td>The pause key</td><td>Core ⟶ Input ⟶ <b>Global Mapping Context</b> and <b>Global Gamepad Mapping Context</b></td><td><b>Copy to Project</b>, open the copy and choose another key for the action.</td></tr>
 <tr><td>The keys of moving through the menus</td><td>Core ⟶ Input ⟶ <b>Menu Mapping Context</b> and <b>Menu Gamepad Mapping Context</b></td><td>The same way. The hints in the menus show the new keys by themselves.</td></tr>
 <tr><td>The picture behind a menu or in a slot</td><td>Set in the screen, not in the project</td><td>Make a Background asset of your own: <a href="#core-w-background">Background</a>.</td></tr>
@@ -1866,7 +1819,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and change the copy. See <a href="#update">Updates and your own copies</a>.</p></details>
 <details class="issue" id="trouble-saved-inside"><summary>The log says "was saved inside the plugin AlfBerht's Stuff"</summary>
 <p>The Output Log has the warning <code>… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> You saved an asset of the plugin itself, not your own. Everything works in the game, but an update of the plugin removes this change.</p>
-<p>Put the asset back: close the project and replace this file in <code>Plugins</code> with the same file from the downloaded archive. Then make the change on your side: for an item create <a href="#save-item">your own child</a>, and for tables, screens and the rest use <a href="#update-copy">Copy to Project</a>.</p></details>
+<p>Put the asset back: close the project and replace this file in <code>Plugins</code> with the same file from the downloaded archive. Then make the change on your side: for an item create <a href="#st-items">your own child</a>, and for tables, screens and the rest use <a href="#update-copy">Copy to Project</a>.</p></details>
 <details class="issue" id="trouble-package"><summary>How to package the game when the project is Blueprint-only</summary>
 <p>In the editor the plugins work in any project, with C++ or without it. The difference appears only when you package the game. The plugins are written in C++, and the engine builds them together with the game. For that it needs Visual Studio and some code in the project. A Blueprint-only project has no code, so you create one empty class. There is no programming to do. A project with C++ already has code, so it doesn't need the empty class.</p>
 <ol>
@@ -1962,7 +1915,7 @@ The full list of components is <a href="https://dev.epicgames.com/documentation/
 <h2 id="limits-all">General</h2>
 <ul>
 <li><b>Multiplayer is not supported.</b> There is only a base to build it on. The network game itself is up to you.</li>
-<li><b>Split screen works</b>, but you have to set it up: <a href="#install-split">Several players on one machine</a>.</li>
+<li><b>Split screen is supported</b>, but you have to set it up: <a href="#install-split">Several players on one machine</a>.</li>
 <li><b>VR is not supported.</b> The menus and prompts of the plugins are made for a regular screen.</li>
 <li><b>Engine versions:</b> 5.5 is the main one; builds for 5.6, 5.7 and 5.8 are available.</li>
 </ul>

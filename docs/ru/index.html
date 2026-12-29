@@ -117,7 +117,7 @@
 <li><b>Полный игровой цикл.</b> Главное меню, New Game, затемнение, первая карта, пауза, сохранение и загрузка, возврат в главное меню, Continue.</li>
 <li><b>Данные игрока в сохранении.</b> Персонаж хранит здоровье в сохранении через интерфейс <code>AlfBerht Save Player Data Provider</code>. Поменяй его клавишей, сохранись, загрузись — здоровье вернётся.</li>
 <li><b>Сохраняемые объекты.</b> Кубы, созданные во время игры, остаются после загрузки. Уничтоженный куб остаётся уничтоженным.</li>
-<li><b>Свои переменные предмета.</b> Подойди к лампе на первой карте, и она загорится. Сохранись и загрузись: она всё ещё горит. Как это сделано — <a href="#save-owndata">Свои переменные предмета</a>.</li>
+<li><b>Свои переменные предмета.</b> Подойди к лампе на первой карте, и она загорится. Сохранись и загрузись: она всё ещё горит. Как это сделано — <a href="#st-items">Предметы на карте</a>.</li>
 <li><b>Перемещения.</b> Телепорты с меню телепортов и переходы между тремя картами, дверь, которую можно открыть и снова закрыть.</li>
 <li><b>Переназначение клавиш.</b> Все действия демо есть на экране Key Bindings. Бег (Sprint) переключается между Press и Hold — можно попробовать режимы действий.</li>
 <li><b>Свои настройки.</b> Дополнительная вкладка Accessibility с Subtitles и Subtitle Size и Difficulty на вкладке Game. Без кода, всё в одном Data Asset.</li>
@@ -338,7 +338,7 @@
 <p>Добавлять управление нужно только в <b>Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts</b>. Установленные изначально <b>IMC_</b> предназначены для меню, и их трогать не нужно.</p>
 <details class="simply"><summary>У меня свои клавиши, а не из шаблона</summary>
 <p>В таком случае тебе, скорее всего, не нужно ставить <span data-if="view=tp|fp|td"><b>IMC_Default</b></span><span data-if="view=car,engine=5.5"><b>IMC_Default</b></span><span data-if="view=car,engine=5.6|5.7|5.8"><b>IMC_Vehicle_Default</b></span>. Тебе следует добавить свои.</p>
-<p><b>О чём важно знать?</b></p>
+<p class="ask"><b>О чём важно знать?</b></p>
 <ul>
 <li>Добавлять нужно только те <b>IMC_</b>, которые активны всё время в игре. Плагин включает весь добавленный список сразу, поэтому, если <span data-if="view=tp|fp|td">у тебя есть отдельное управление для машины</span><span data-if="view=car">какое-то управление нужно только иногда</span>, не включай его здесь. Настраивай активацию таких <b>IMC_</b> отдельно в своём Blueprint.</li>
 <li>Клавиши геймпада лучше всего держать в отдельном <b>IMC_</b> и добавить его в <b>Gameplay Gamepad Mapping Contexts</b>. Если всё лежит в одном <b>IMC_</b>, ничего страшного, всё будет работать. Но разделить их будет чище и правильнее.</li>
@@ -417,14 +417,14 @@
 <li>В ней уже есть переменная типа <b>Boolean</b>. Измени тип на <b>Float</b> и назови её <code class="cp">Health</code>. Сохрани структуру.</li>
 <li>Вернись к <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span>. В <span data-if="view=tp|fp|td">нём</span><span data-if="view=car">ней</span> также создай переменную типа <b>Float</b> с именем <code class="cp">Health</code>. Нажми <b>Compile</b> и установи значение по умолчанию.</li>
 </ul>
-<p><b>Настраиваем возможность восстановления сохранённого здоровья после загрузки:</b></p>
+<p class="ask"><b>Настраиваем возможность восстановления сохранённого здоровья после загрузки:</b></p>
 <ul>
 <li>Дважды кликни по <b>ApplyPlayerSaveData</b>. В <b>Event Graph</b> появится нужный Event.</li>
 <li>Добавь новые ноды: <code class="cp">Get Instanced Struct Value</code>, <code class="cp">Break S Player Save Data</code>, <code class="cp">Set Health</code>.</li>
 <li>Соедини ноды так, как показано на примере:
 <figure class="shot"><span class="pic"><img src="../assets/img/install-playerdata-apply.png" width="850" height="256" loading="lazy" alt="Event ApplyPlayerSaveData: здоровье берётся из сохранения и записывается в Health"></span></figure></li>
 </ul>
-<p><b>Настраиваем отдачу текущего здоровья для сохранения:</b></p>
+<p class="ask"><b>Настраиваем отдачу текущего здоровья для сохранения:</b></p>
 <ul>
 <li>Открой <b>CapturePlayerSaveData</b>.</li>
 <li>Добавь новые ноды: <code class="cp">Make Instanced Struct</code>, <code class="cp">Make S Player Save Data</code>, <code class="cp">Get Health</code>.</li>
@@ -434,7 +434,7 @@
 </ul>
 <p>Это всё. Но важно понимать, что плагин теперь знает, как сохранять и возвращать <b>Health</b>. Сама система изменения здоровья и её механика настраиваются тобой там, где тебе удобно.</p>
 <p>В сохранение попадёт текущее значение <b>Health</b>. Если здоровье в твоей игре уже есть, используй свою переменную.</p>
-<p><b>Как получить здоровье вне <span data-if="view=tp|fp|td">персонажа</span><span data-if="view=car">машины</span>?</b></p>
+<p class="ask"><b>Как получить здоровье вне <span data-if="view=tp|fp|td">персонажа</span><span data-if="view=car">машины</span>?</b></p>
 <ul>
 <li>В Player Controller: <code class="cp">Get Controlled Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> или <code class="cp">Set Health</code>.</li>
 <li>В любом другом Blueprint: <code class="cp">Get Player Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> или <code class="cp">Set Health</code>.</li>
@@ -442,6 +442,70 @@
 <details class="simply grey"><summary>Предупреждения</summary>
 <p><b>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</b></p>
 <p>Данное предупреждение появляется в логе при сохранениях, если пропустить этот шаг. То есть <span data-if="view=tp|fp|td">о персонаже сохраняются только его направление взгляда и позиция</span><span data-if="view=car">о машине сохраняются только её поворот и позиция</span>.</p></details></li>
+<li id="st-items" data-if="save=yes"><b>Предметы на карте:</b>
+<p>Данный шаг необходимо сделать в том случае, если ты хочешь, чтобы сохранение запоминало предметы: сдвинутый ящик, включённую лампу и прочее. Обычный предмет после загрузки вернётся туда, где он стоит на карте.</p>
+<details class="simply"><summary>Пример: ящик, который можно толкать</summary>
+<ul>
+<li>Создай в Content Browser новый Blueprint: <b class="path">Blueprint Class ⟶ All Classes</b>: <code class="cp">BP_AlfBerht_Save_PlaceableItem</code>. Назови его так, как нравится, например <code class="cp">BP_MyCrate</code>, и открой.</li>
+<li>Выбери в <b>Components</b> компонент <b>Mesh</b>. В его настройках выбери нужную модель и включи <b>Simulate Physics</b>. Нажми <b>Compile</b> и <b>Save</b>.
+<figure class="shot"><span class="pic"><img src="../assets/img/install-item-details.png" width="431" height="248" loading="lazy" alt="Details компонента Mesh: выбрана модель и включена Simulate Physics"><span class="mark" style="left:0.70%;top:12.10%;width:98.38%;height:22.58%"></span><span class="mark" style="left:0.70%;top:89.52%;width:98.38%;height:10.08%"></span></span></figure></li>
+<li>Добавь созданный Blueprint на карту. Количество значения не имеет. Сохрани карту.</li>
+<li>Перед запуском игры снова открой карту главного меню: <code class="cp">L_AlfBerht_Core_MainMenu</code>.</li>
+</ul>
+<p>Это всё. Теперь, если игрок толкнёт предмет, при сохранении запомнится его новое положение.</p>
+<p class="ask"><b>Предмет сдвинул не игрок?</b></p>
+<p>Когда предмет толкает игрок, плагин запоминает это сам. Если его сдвинуло что-то другое, например взрыв, об этом нужно сообщить в твоей игре. Для этого вызови у предмета <code class="cp">Mark Modified by Player</code>.</p>
+<p class="ask"><b>Где и при каких условиях?</b></p>
+<ul>
+<li>Если взрыв наносит урон, то сообщить можно в самом предмете: <code class="cp">Event AnyDamage</code> ⟶ <code class="cp">Mark Modified by Player</code>.</li>
+<li>Если взрыв только толкает, то сообщать нужно в Blueprint самого взрыва. Без этого предмет о взрыве не узнает.</li>
+</ul>
+<p class="ask"><b>Как создать или удалить предмет во время игры?</b></p>
+<ul>
+<li>Для создания предмета используй <code class="cp">Spawn Actor from Class</code>.</li>
+<li>Для удаления предмета используй <code class="cp">Destroy Actor</code>.</li>
+</ul></details>
+<details class="simply"><summary>Пример: лампа, которая помнит, что её включили</summary>
+<ul>
+<li>Создай структуру с именем <code class="cp">S_LampData</code>. В ней уже есть переменная типа <b>Boolean</b>. Назови её <code class="cp">IsOn</code> и сохрани структуру.</li>
+<li>Создай в Content Browser новый Blueprint: <b class="path">Blueprint Class ⟶ All Classes</b>: <code class="cp">AlfBerhtSavePersistentActor</code>. Назови его так, как нравится, например <code class="cp">BP_MyLamp</code>, и открой.</li>
+<li>У тебя уже есть свой Blueprint с предметом? Можно использовать его, но только если это обычный <b>Actor</b>. Открой его и измени его класс на нужный: <b class="path">Class Settings ⟶ Parent Class</b>: <code class="cp">AlfBerhtSavePersistentActor</code>.</li>
+<li>Добавь в <b>Components</b>: <b>Point Light</b> и <b>Box Collision</b>.
+<figure class="shot"><span class="pic"><img src="../assets/img/install-lamp-components.png" width="344" height="164" loading="lazy" alt="Компоненты лампы: Box и PointLight"><span class="mark" style="left:0.87%;top:67.68%;width:98.26%;height:30.49%"></span></span></figure></li>
+<li><b class="path">Point Light ⟶ Details ⟶ Visible</b>: выключи.
+<figure class="shot"><span class="pic"><img src="../assets/img/install-lamp-visible.png" width="430" height="82" loading="lazy" alt="Details компонента Point Light: Visible выключен"><span class="mark" style="left:0.70%;top:34.15%;width:98.60%;height:31.71%"></span></span></figure></li>
+<li><b class="path">Box Collision ⟶ Details ⟶ Box Extent</b>: 150 для примера. Это зона, в которой лампа будет замечать игрока.
+<figure class="shot"><span class="pic"><img src="../assets/img/install-lamp-box-extent.png" width="440" height="82" loading="lazy" alt="Details компонента Box: Box Extent по 150"><span class="mark" style="left:0.68%;top:32.93%;width:98.64%;height:34.15%"></span></span></figure></li>
+<li>Создай переменную типа <b>Boolean</b> и назови её <code class="cp">IsOn</code>. Нажми <b>Compile</b>.</li>
+</ul>
+<p class="ask"><b>Теперь включаем лампу, когда игрок подошёл:</b></p>
+<ul>
+<li>Создай новые ноды в <b>Event Graph</b>: <code class="cp">Event ActorBeginOverlap</code>, <code class="cp">Set IsOn</code>, <code class="cp">Set Visibility</code> для Point Light, <code class="cp">Mark Modified by Player</code>.</li>
+<li>Поставь галочку <b>Is On</b>.</li>
+<li>Соедини их между собой так, как показано на скриншоте.
+<figure class="shot"><span class="pic"><img src="../assets/img/install-lamp-turn-on.png" width="1062" height="250" loading="lazy" alt="Event ActorBeginOverlap: IsOn включается, свет становится видимым, лампа отмечается как изменённая"></span></figure></li>
+</ul>
+<p><b>Важно понять:</b> данный пример создан лишь для демонстрации применения ноды <code class="cp">Mark Modified by Player</code>, поскольку она является обязательной. Твоя лампа или какой-либо другой предмет могут и должны настраиваться иначе.</p>
+<p class="ask"><b>Настраиваем отдачу данных предмета сохранению:</b></p>
+<ul>
+<li><b class="path">My Blueprint ⟶ Functions ⟶ Override</b>: <code class="cp">CapturePersistentState</code>.</li>
+<li><code class="cp">Parent: CapturePersistentState</code>. Если этой ноды в графе нет, щёлкни правой кнопкой по входной ноде и выбери <b>Add Call to Parent Function</b>.</li>
+<li><code class="cp">Set members in Alf Berht Save Persistent Item Data</code>. В <b>Details</b> поставь галочку <b>Custom Data</b>.</li>
+<li>Добавь ещё три ноды: <code class="cp">Get IsOn</code>, <code class="cp">Make S Lamp Data</code>, <code class="cp">Make Instanced Struct</code>.</li>
+<li>Соедини ноды так, как показано на скриншоте.
+<figure class="shot"><span class="pic"><img src="../assets/img/install-lamp-capture.png" width="1144" height="292" loading="lazy" alt="CapturePersistentState: IsOn упаковывается в структуру и отдаётся сохранению"></span></figure></li>
+</ul>
+<p class="ask"><b>Настраиваем получение данных предмета при загрузке:</b></p>
+<ul>
+<li><b class="path">My Blueprint ⟶ Functions ⟶ Override</b>: <code class="cp">RestorePersistentState</code>. В <b>Event Graph</b> появится новое событие.</li>
+<li><code class="cp">Parent: RestorePersistentState</code>. Если этой ноды в графе нет, щёлкни правой кнопкой по событию и выбери <b>Add Call to Parent Function</b>.</li>
+<li><code class="cp">Break Alf Berht Save Persistent Item Data</code>: потяни от <b>Data</b> события.</li>
+<li>Добавь ещё четыре ноды: <code class="cp">Get Instanced Struct Value</code>, <code class="cp">Break S Lamp Data</code>, <code class="cp">Set IsOn</code>, <code class="cp">Set Visibility</code> для Point Light.</li>
+<li>Соедини ноды так, как показано на скриншоте.
+<figure class="shot"><span class="pic"><img src="../assets/img/install-lamp-restore.png" width="1484" height="282" loading="lazy" alt="RestorePersistentState: IsOn берётся из сохранения и включает свет"></span></figure></li>
+<li>Нажми <b>Compile</b> и <b>Save</b>. Добавь лампу на карту и сохрани карту.</li>
+</ul>
+<p>Вот и всё. Теперь, когда игрок войдёт в зону Box Collision, лампа включится, а следующее сохранение игры это запомнит.</p></details></li>
 <li id="st-gamemode"><b>Game Mode:</b>
 <p>Даём твоей игре возможность узнать о твоём контроллере. Финишная прямая.</p>
 <ul>
@@ -609,7 +673,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Gameplay Maps Root Paths</td><td>Папки с твоими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задай в каждом проекте.</td><td class="def">Пусто</td></tr>
 <tr><td>Level Info Table</td><td>Имена карт, которые видит игрок: в слотах сохранений, в меню телепортов. Подробнее — <a href="#core-levelinfo">Level Info Table</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. Пусто: каждая карта показывается по имени файла.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
 <tr class="grp"><td colspan="3">Input</td></tr>
-<tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет свои Mapping Contexts. Контексты твоей игры он не трогает.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет ни свои Mapping Contexts, ни контексты твоей игры из <b>Gameplay Mapping Contexts</b> (клавиатура и мышь) или <b>Gameplay Gamepad Mapping Contexts</b> (геймпад).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
 <tr><td>Gameplay Input Mode</td><td>Как игра принимает ввод, пока меню плагина закрыто. Плагин возвращается к нему каждый раз, когда его меню закрываются, а прочитать его из твоей игры не может — поставь то, что использует игра. Game Only: всё идёт в игру, обычно для первого и третьего лица. Game and UI: мышь ещё и нажимает виджеты HUD, обычно для вида сверху и стратегий.</td><td class="def">Game Only</td></tr>
 <tr><td>Menu Mouse Mode</td><td>Курсор в меню. Auto: виден, только пока используется мышь. Always: виден всегда, кроме игры на геймпаде. Disabled: никогда не виден, мышь в меню ничего не делает.</td><td class="def">Auto</td></tr>
 <tr><td>Mouse Move Threshold</td><td>Сколько пикселей должна пройти мышь, чтобы забрать меню у клавиатуры или геймпада.</td><td class="def">2</td></tr>
@@ -869,95 +933,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>Карта для New Game, главное меню и пауза настраиваются в <a href="#core-settings">Core</a>: они работают и без Save System.</p>
 
-<h2 id="save-world">Как сохранять вещи в мире</h2>
-<p>Сохранение хранит только то, что ты попросишь. Обычный актёр на карте не сохраняется: после загрузки он стоит там, где его поставила карта.</p>
-
-<h3 id="save-actors">Твои актёры</h3>
-<p>Сделай актёра наследником <code>AlfBerhtSavePersistentActor</code>. Больше ничего не нужно: сохранение запомнит его класс, положение и, при включённом <b>Save Component States</b>, положение, физику и Static Mesh каждого компонента. <a class="maplink" data-n="save-actor"></a></p>
-<ul>
-<li><b>Созданный во время игры</b> (выброшенный предмет, построенная стена): сохраняется и создаётся снова при загрузке.</li>
-<li><b>Расставленный на карте</b> и изменённый игроком: вызови <b>Mark Modified by Player</b>, когда игрок его меняет, например при ударе. С этого момента сохранение его помнит.</li>
-<li><b>Расставленный и уничтоженный</b> игроком: после загрузки остаётся уничтоженным.</li>
-</ul>
-<p>Крышка сундука или дверь — отдельный компонент? Её положение сохранится само. Собственные переменные актёра, например «лампа горит», сами не сохраняются, их нужно передать сохранению: <a href="#save-owndata">Свои переменные предмета</a>.</p>
-<details class="simply"><summary>Другими словами</summary>
-<p>В комнате стоит ящик. Пока его никто не трогает, сохранению до него нет дела: карта всё равно поставит его на место. Игрок пинает ящик в угол, ящик говорит «меня сдвинули», и с этого момента сохранение помнит, где он.</p>
-</details>
-<div class="tw"><table>
-<thead><tr><th>Настройка актёра</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
-<tbody>
-<tr><td>Save Component States</td><td>Хранит положение, физику (скорость, сон) и Static Mesh каждого компонента. Выключи у актёра, чьи компоненты никогда не меняются.</td><td class="def">Вкл</td></tr>
-</tbody></table></div>
-
-<h4 id="save-item">Предмет, который игрок может толкать</h4>
-<p>Для этого в плагине есть готовая основа, <code>BP_AlfBerht_Save_PlaceableItem</code>. Она уже умеет запоминать, что игрок её сдвинул, но модели в ней нет. Копировать и менять её не нужно: сделай от неё свой предмет. <a class="maplink" data-n="save-item"></a></p>
-<ol class="steps">
-<li><b>Создай свой предмет.</b> Открой в Content Browser папку своего проекта, щёлкни правой кнопкой по пустому месту и выбери <b>Blueprint Class</b>. Раскрой <b>All Classes</b>, найди <code>BP_AlfBerht_Save_PlaceableItem</code> и нажми <b>Select</b>. Назови предмет, например <code>BP_MyCrate</code>.</li>
-<li><b>Поставь модель.</b> Открой <code>BP_MyCrate</code>. На панели <b>Components</b> выбери компонент Static Mesh, а справа в <b>Details</b> поставь свою модель в <b>Static Mesh</b>. У модели должна быть коллизия.</li>
-<li><b>Включи физику.</b> У того же компонента в разделе <b>Physics</b> поставь галочку <b>Simulate Physics</b>. Нажми <b>Compile</b> и <b>Save</b>.</li>
-<li><b>Поставь предмет на карту.</b> Перетащи <code>BP_MyCrate</code> на игровую карту и сохрани карту.
-<span class="result">Толкни предмет в игре, сохранись и загрузись: он стоит там, куда его сдвинули.</span></li>
-</ol>
-<p><b>Нужен ещё один предмет?</b> Для каждого вида создай такого же наследника со своей моделью. Одинаковые предметы можно просто расставить на карте сколько угодно раз.</p>
-<p><b>Предмет не двигается?</b> Скорее всего, он слишком тяжёлый. Уменьши его или задай меньшую массу в <b class="path">Physics ⟶ Mass (kg)</b>.</p>
-<p><b>Важно:</b> предмет запоминается, когда его толкнул сам персонаж. Если его сдвинул другой предмет, взрыв или твоя логика, вызови у него <b>Mark Modified by Player</b>.</p>
-
-<h4 id="save-spawn">Создать или убрать предмет во время игры</h4>
-<p>Используй обычные ноды Unreal, для сохранения больше ничего не нужно:</p>
-<ul>
-<li><b>Spawn Actor from Class</b> с твоим предметом в <b>Class</b>. В <b>Spawn Transform</b> укажи, где он появится. Пин <b>Persistent ID</b> оставь пустым: номер предмет получит сам. После загрузки он появится снова.</li>
-<li><b>Destroy Actor</b> убирает предмет. После загрузки он не вернётся, даже если стоял на карте с самого начала.</li>
-</ul>
-
-<h4 id="save-ownactor">Твой собственный актёр</h4>
-<p>Актёр уже есть, и ты хочешь его сохранять? Открой его, нажми <b>Class Settings</b> на верхней панели и в <b>Parent Class</b> выбери <code>AlfBerhtSavePersistentActor</code>. Если он стоит на карте, вызови в его Blueprint <b>Mark Modified by Player</b> там, где игрок его меняет.</p>
-
-<h4 id="save-owndata">Свои переменные предмета</h4>
-<p>Лампа включена, сундук обыскан, в аптечке осталось два заряда. Такие переменные есть только в твоём Blueprint, поэтому предмет сам отдаёт их сохранению и забирает обратно. Как это сделать на примере лампы, которая загорается, когда игрок подходит. В полной версии готовая лампа есть в Demo: <code>BP_AlfBerht_Example_Lamp</code>. В Lite нет Demo, поэтому собери её по шагам.</p>
-<ol class="steps">
-<li><b>Создай структуру.</b> В папке своего проекта щёлкни правой кнопкой по пустому месту, выбери <b class="path">Blueprint ⟶ Structure</b> и назови её <code>S_MyLampData</code>. Открой её, переименуй первую переменную в <code>IsOn</code>, выбери тип <b>Boolean</b> и сохрани.</li>
-<li><b>Создай лампу.</b> Щёлкни правой кнопкой по пустому месту и выбери <b>Blueprint Class</b>. Раскрой <b>All Classes</b>, найди <code>AlfBerhtSavePersistentActor</code> и нажми <b>Select</b>. Назови её <code>BP_MyLamp</code> и открой. Добавь компоненты <b>Point Light</b> и <b>Box Collision</b>. Выбери Box Collision и в <b>Details</b> поставь в <b>Box Extent</b> по 150: это зона, в которой лампа замечает игрока. Выбери Point Light, подними его на 150 по Z в <b>Location</b> и сними галочку <b>Visible</b>: лампа сначала выключена, поэтому и во вьюпорте света не видно. Есть модель? Свет должен быть снаружи неё, иначе она его закроет. В <b>My Blueprint</b> создай переменную <code>IsOn</code> типа <b>Boolean</b> и нажми <b>Compile</b>.</li>
-<li><b>Включи лампу.</b> В <b>Event Graph</b> соедини по белой линии: <b>Event ActorBeginOverlap</b>, <b>Set IsOn</b> с галочкой, <b>Set Visibility</b> для Point Light с галочкой <b>New Visibility</b>, и после неё <b>Mark Modified by Player</b>. Без последней ноды лампа, которая стоит на карте, не сохранится.</li>
-<li><b>Отдай данные сохранению.</b> В <b>My Blueprint</b> наведи курсор на <b>Functions</b>, нажми <b>Override</b> и выбери <code>CapturePersistentState</code>. В поиске пиши имя слитно: с пробелами он её не находит.
-<ul>
-<li>В функции должна быть нода <b>Parent: Capture Persistent State</b>. Её нет? Щёлкни правой кнопкой по входной ноде и выбери <b>Add Call to Parent Function</b>. Она сохраняет положение и всё остальное, что лампа сохраняла и без тебя.</li>
-<li>Потяни от её <b>Return Value</b> и выбери <b>Set members in Alf Berht Save Persistent Item Data</b>. Выбери новую ноду и в <b>Details</b> поставь галочку <b>Custom Data</b>: у ноды появится этот пин.</li>
-<li>Поставь ноды <b>Make S MyLampData</b> и <b>Make Instanced Struct</b>. В поиске пиши имя структуры без подчёркивания: с ним нода не находится. Соедини: <b>Get IsOn</b> лампы в Make S MyLampData, её выход в <b>Value</b> у Make Instanced Struct, а <b>Return Value</b> в <b>Custom Data</b>.</li>
-<li>Выход <b>Struct Out</b> ноды Set members соедини с <b>Return Value</b> у Return Node. Белую линию проведи от входа через Make Instanced Struct и Set members к Return Node. У ноды Parent здесь белых пинов нет, это нормально.</li>
-</ul></li>
-<li><b>Забери данные при загрузке.</b> Снова нажми <b>Override</b> и выбери <code>RestorePersistentState</code>, тоже слитно: в <b>Event Graph</b> появится событие.
-<ul>
-<li><b>Сначала Parent.</b> Щёлкни правой кнопкой по событию и выбери <b>Add Call to Parent Function</b>. Соедини белую линию события с нодой <b>Parent: Restore Persistent State</b>, а <b>Data</b> события с её <b>Data</b>. Она возвращает лампе положение и всё остальное.</li>
-<li><b>Достань Custom Data.</b> Ещё раз потяни от <b>Data</b> события и выбери <b>Break Alf Berht Save Persistent Item Data</b>. Поставь ноду <b>Get Instanced Struct Value</b> и соедини <b>Custom Data</b> с её пином <b>Instanced Struct</b>.</li>
-<li><b>Достань свою переменную.</b> Щёлкни правой кнопкой по пустому месту и найди <b>Break S MyLampData</b>, тоже без подчёркивания. Соедини с ней <b>Value</b> у Get Instanced Struct Value.</li>
-<li><b>Верни лампе её состояние.</b> Поставь <b>Set IsOn</b> и <b>Set Visibility</b> для Point Light. <code>IsOn</code> из Break S MyLampData соедини с входом Set IsOn, а выход Set IsOn с <b>New Visibility</b>.</li>
-<li><b>Проведи белую линию:</b> событие, Parent, Get Instanced Struct Value, от её выхода <b>Valid</b> в Set IsOn и дальше в Set Visibility.</li>
-</ul></li>
-<li><b>Нажми Compile и Save</b>, поставь две лампы на игровую карту и сохрани карту.
-<span class="result">Включи одну лампу, отойди от неё, сохранись и загрузись: она горит, а вторая нет.</span></li>
-</ol>
-<p>Нужно сохранить что-то ещё? Добавь переменную в структуру и соедини её так же в обоих местах. У каждого вида предметов может быть своя структура. В сохранении, сделанном до этого, данных предмета нет: он останется таким, каким стоит на карте.</p>
-
-<h3 id="save-playerdata">Данные игрока</h3>
-<p>Две части, обе на твоём персонаже:</p>
-<ol>
-<li>Компонент <code>AlfBerht Save Player Persistence</code>. Сохраняет, где игрок стоит и куда смотрит на каждом уровне. <a class="maplink" data-n="save-position"></a></li>
-<li>Интерфейс <code>AlfBerht Save Player Data Provider</code>, если у тебя есть свои данные. <b>Capture Player Save Data</b> упаковывает твою структуру в Instanced Struct, <b>Apply Player Save Data</b> забирает её обратно при загрузке. <a class="maplink" data-n="save-data"></a></li>
-</ol>
-<p>Как это сделать на примере здоровья:</p>
-<ol class="steps">
-<li><b>Создай структуру.</b> Это список того, что нужно сохранять. В папке своего проекта щёлкни правой кнопкой по пустому месту, выбери <b class="path">Blueprint ⟶ Structure</b> и назови её, например <code>S_MyPlayerData</code>. Открой её, переименуй первую переменную в <code>Health</code>, выбери тип <b>Float</b> и сохрани.</li>
-<li><b>Добавь здоровье персонажу.</b> Открой Blueprint своего персонажа. В <b>My Blueprint</b> нажми <b>+</b> рядом с <b>Variables</b>, назови переменную <code>Health</code>, выбери тип <b>Float</b>. Нажми <b>Compile</b> и поставь значение по умолчанию, например 100. Здоровье у тебя уже есть? Используй свою переменную.</li>
-<li><b>Подключи интерфейс.</b> Нажми <b>Class Settings</b> на верхней панели. Справа в <b class="path">Interfaces ⟶ Implemented Interfaces</b> нажми <b>Add</b> и выбери <code>AlfBerht Save Player Data Provider</code>. Нажми <b>Compile</b>.</li>
-<li><b>Отдай данные сохранению.</b> В <b class="path">My Blueprint ⟶ Interfaces</b> раскрой <b>Player Data</b> и дважды щёлкни по <code>CapturePlayerSaveData</code>. Поставь ноды <b>Make S MyPlayerData</b> и <b>Make Instanced Struct</b>. В поиске пиши имя структуры без подчёркивания: с ним нода не находится. Соедини: <b>Get Health</b> персонажа в Make S MyPlayerData, её выход в <b>Value</b> у Make Instanced Struct, а <b>Return Value</b> в Return Node. Белую линию проведи от входа через Make Instanced Struct к Return Node.</li>
-<li><b>Забери данные при загрузке.</b> Там же щёлкни правой кнопкой по <code>ApplyPlayerSaveData</code> и выбери <b>Implement event</b>: в <b>Event Graph</b> появится <b>Event Apply Player Save Data</b>. Поставь ноды <b>Get Instanced Struct Value</b> и <b>Break S MyPlayerData</b>. Соедини: <b>Data</b> в <b>Instanced Struct</b>, <b>Value</b> в Break S MyPlayerData, а её <code>Health</code> в ноду <b>Set Health</b>. Белую линию проведи от события в Get Instanced Struct Value, а от её выхода <b>Valid</b> в Set Health.</li>
-<li><b>Нажми Compile и Save.</b>
-<span class="result">После загрузки у персонажа то здоровье, которое было при сохранении.</span></li>
-</ol>
-<p>Нужно сохранить что-то ещё? Добавь переменную в структуру и соедини её так же в обоих местах.</p>
-<p>Структура твоя: здоровье, инвентарь, флаги квестов, что угодно. В полной версии есть пример в Demo, <code>S_AlfBerht_Example_PlayerSaveData</code>, и каждый игрок хранится отдельно, поэтому split screen работает сразу. В Lite нет ни Demo, ни split screen: она сохраняет одного игрока.</p>
-
-<h3 id="save-checkpoints">Чекпоинты</h3>
+<h2 id="save-checkpoints">Чекпоинты</h2>
 <p>Поставь на карту <code>BP_AlfBerht_Save_Checkpoint</code>. Когда игрок заходит в его сферу, игра автосохраняется, если автосохранение в этот момент разрешено. <a class="maplink" data-n="save-checkpoint"></a></p>
 
 <h2 id="save-screens">Экраны и клавиши</h2>
@@ -1461,7 +1437,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 <h2 id="lite-diff">Чем отличается от полной версии</h2>
-<p>«С Menu System» и «с Travel System» значит, что одной Save System мало: рядом должна стоять и эта система.</p>
 <div class="tw"><table class="cmp">
 <thead><tr><th></th><th>Lite</th><th>Save System</th></tr></thead>
 <tbody>
@@ -1472,48 +1447,27 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Безопасная запись и резервные копии</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Сохранение актёров и данных игрока</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>World Partition: незагруженные части карты не теряются</td><td class="star">★</td><td class="star">★</td></tr>
-<tr><td>Перенос старых сохранений на новую версию твоей игры</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Поддержка переноса старых сохранений, когда игра меняется</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Автосохранение по таймеру</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Игрок сам выбирает интервал автосохранения</td><td class="no">—</td><td>с Menu System</td></tr>
 <tr><td>Чекпоинты</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Отдельный лимит автосохранений</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Split screen: каждый игрок хранится отдельно</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Основа для сетевой игры: автосохраняет сервер</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Найденные телепорты и замки переходов в сохранении</td><td class="no">—</td><td>с Travel System</td></tr>
-<tr class="grp"><td colspan="3">Меню и ввод</td></tr>
+<tr><td>Значок на экране во время автосохранения</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Split screen: каждый игрок сохраняется отдельно</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>База для сетевой игры (сам мультиплеер не входит)</td><td class="no">—</td><td class="star">★</td></tr>
+<tr class="grp"><td colspan="3">Меню и смена уровня</td></tr>
 <tr><td>Простые главное меню и пауза</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Меню со списком сохранений (Save и Load)</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Свои экраны вместо этих меню</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Меню работают с клавиатуры, мыши и геймпада</td><td class="star">★</td><td class="star">★</td></tr>
-<tr><td>Затемнение при смене уровня</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Экран загрузки</td><td class="no">—</td><td>с Menu System</td></tr>
-<tr><td>Меню настроек, переназначение клавиш, музыка, титры</td><td class="no">—</td><td>с Menu System</td></tr>
-<tr><td>Иконки клавиш в подсказках (без них — имя клавиши)</td><td class="no">—</td><td>с Menu System</td></tr>
-<tr><td>Видео на фоне меню</td><td class="no">—</td><td>с Menu System</td></tr>
-<tr><td>Единые цвета и шрифт всех меню (UI Style)</td><td class="no">—</td><td>с Menu System</td></tr>
-<tr><td>Режимы Press / Hold / Charge для твоих действий</td><td class="no">—</td><td>с Menu System</td></tr>
+<tr><td>Затемнение при New Game, Continue и Load: цвет и время настраиваются</td><td class="no">—</td><td class="star">★</td></tr>
 <tr class="grp"><td colspan="3">Core</td></tr>
 <tr><td>Где находится</td><td>Внутри плагина</td><td>Отдельный плагин</td></tr>
 <tr><td>Игровые карты, их имена и стабильные ID</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Проверки перед Play и перед сборкой</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Иконки твоих актёров во вьюпорте редактора</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Общий для нескольких систем</td><td class="no">—</td><td class="star">★</td></tr>
-<tr class="grp"><td colspan="3">Расширение</td></tr>
-<tr><td>Можно добавить Travel System</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Можно добавить Menu System</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Системы находят друг друга сами</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Можно добавить Travel System и Menu System</td><td class="no">—</td><td class="star">★</td></tr>
 </tbody></table></div>
 <div class="box note"><span class="t">Где взять</span>Lite бесплатно лежит на Fab и Patreon. Полные плагины — на Patreon, каждый вместе с Core.</div>
-<h3 id="lite-core">Чем отличается Core</h3>
-<p>В Lite Core — часть самого плагина и работает только на сохранения. В полной версии это <a href="#core">отдельный плагин</a>, к которому подключаются все системы: покупаешь новую, кладёшь рядом, и её возможности появляются сами.</p>
-<details class="simply"><summary>Другими словами</summary>
-<p>Полный Core — удлинитель с розетками для трёх систем. В Lite провод впаян: сохранения работают, но больше в него ничего не включить.</p>
-</details>
-
-<h2 id="lite-install">Установка</h2>
-<p>Lite ставится по тем же шагам, что и полная версия, только их меньше. По ссылке откроется «Установка», где уже выбрана Lite: всё, что к ней не относится, скрыто.</p>
-<p><a href="#install" data-set="edition=lite"><b>Установить Lite</b></a></p>
-
 <h2 id="lite-settings">Настройки</h2>
 <p>Здесь все настройки Lite. Они лежат в <b class="path">Edit ⟶ Project Settings</b>, слева внизу, в группе <b>Plugins</b>. Там два раздела: <b>AlfBerht's Stuff: Core</b> и <b>AlfBerht's Stuff: Save System</b>. Для начала хватит того, что просит <a href="#install" data-set="edition=lite">Установка</a>, остальное уже настроено.</p>
 <h3 id="lite-set-core">AlfBerht's Stuff: Core</h3>
@@ -1527,7 +1481,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Gameplay Maps Root Paths</td><td>Папки с твоими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задай в каждом проекте.</td><td class="def">Пусто</td></tr>
 <tr><td>Level Info Table</td><td>Имена карт, которые видит игрок в слотах сохранений. Подробнее — <a href="#core-levelinfo">Level Info Table</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. Пусто: каждая карта показывается по имени файла.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
 <tr class="grp"><td colspan="3">Input</td></tr>
-<tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет свои Mapping Contexts. Контексты твоей игры он не трогает.</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет ни свои Mapping Contexts, ни контексты твоей игры из <b>Gameplay Mapping Contexts</b> (клавиатура и мышь) или <b>Gameplay Gamepad Mapping Contexts</b> (геймпад).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
 <tr><td>Gameplay Input Mode</td><td>Как игра принимает ввод, пока меню плагина закрыто. Плагин возвращается к нему каждый раз, когда его меню закрываются, а прочитать его из твоей игры не может — поставь то, что использует игра. Game Only: всё идёт в игру, обычно для первого и третьего лица. Game and UI: мышь ещё и нажимает виджеты HUD, обычно для вида сверху и стратегий.</td><td class="def">Game Only</td></tr>
 <tr><td>Menu Mouse Mode</td><td>Курсор в меню. Auto: виден, только пока используется мышь. Always: виден всегда, кроме игры на геймпаде. Disabled: никогда не виден, мышь в меню ничего не делает.</td><td class="def">Auto</td></tr>
 <tr><td>Mouse Move Threshold</td><td>Сколько пикселей должна пройти мышь, чтобы забрать меню у клавиатуры или геймпада.</td><td class="def">2</td></tr>
@@ -1574,7 +1528,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <thead><tr><th>Что поменять</th><th>Настройка</th><th>Как</th></tr></thead>
 <tbody>
 <tr><td>Имена карт для игрока</td><td>Core ⟶ Levels ⟶ <b>Level Info Table</b></td><td>Копия появляется сама. Добавь строку на каждую карту: <a href="#core-levelinfo">Level Info Table</a>.</td></tr>
-<tr><td>Шрифт и цвета меню <i>(полная версия)</i></td><td>Menu System ⟶ Style ⟶ <b>UI Style</b></td><td><b>Copy to Project</b>, потом поменяй шрифт и цвета в копии: <a href="#menu-style">UI Style</a>.</td></tr>
 <tr><td>Клавиша паузы</td><td>Core ⟶ Input ⟶ <b>Global Mapping Context</b> и <b>Global Gamepad Mapping Context</b></td><td><b>Copy to Project</b>, открой копию и выбери другую клавишу у действия.</td></tr>
 <tr><td>Клавиши движения по меню</td><td>Core ⟶ Input ⟶ <b>Menu Mapping Context</b> и <b>Menu Gamepad Mapping Context</b></td><td>То же самое. Подсказки в меню сами покажут новые клавиши.</td></tr>
 <tr><td>Картинка за меню или в слоте</td><td>Настраивается в самом экране, не в Project Settings</td><td>Сделай свой ассет Background: <a href="#core-w-background">Фон</a>.</td></tr>
@@ -1865,7 +1818,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Обновление заменяет всё внутри папок плагина. В следующий раз нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>.</p></details>
 <details class="issue" id="trouble-saved-inside"><summary>В логе «was saved inside the plugin AlfBerht's Stuff»</summary>
 <p>В Output Log будет предупреждение <code>… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> Ты сохраняешь ассет самого плагина, а не свой. В игре всё работает, но при обновлении плагина это изменение пропадёт.</p>
-<p>Верни ассет как был: закрой проект и замени этот файл в <code>Plugins</code> таким же файлом из скачанного архива. Затем сделай изменение у себя: для предмета создай <a href="#save-item">своего наследника</a>, а для таблиц, экранов и остального подойдёт <a href="#update-copy">Copy to Project</a>.</p></details>
+<p>Верни ассет как был: закрой проект и замени этот файл в <code>Plugins</code> таким же файлом из скачанного архива. Затем сделай изменение у себя: для предмета создай <a href="#st-items">своего наследника</a>, а для таблиц, экранов и остального подойдёт <a href="#update-copy">Copy to Project</a>.</p></details>
 <details class="issue" id="trouble-package"><summary>Как собрать игру, если в проекте только Blueprint</summary>
 <p>В редакторе плагины работают в любом проекте, с C++ и без него. Разница появляется только при сборке игры. Плагины написаны на C++, и движок собирает их вместе с игрой. Для этого ему нужны Visual Studio и код в проекте. В проекте только на Blueprint кода нет, поэтому создай один пустой класс. Программировать не нужно. В проекте с C++ код уже есть, поэтому пустой класс там не нужен.</p>
 <ol>
@@ -1961,7 +1914,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h2 id="limits-all">Общие</h2>
 <ul>
 <li><b>Мультиплеер не поддерживается.</b> Есть только база, на которой его можно построить. Сама сетевая игра — на тебе.</li>
-<li><b>Split screen работает</b>, но его нужно настроить: <a href="#install-split">Несколько игроков на одной машине</a>.</li>
+<li><b>Split screen поддерживается</b>, но его нужно настроить: <a href="#install-split">Несколько игроков на одной машине</a>.</li>
 <li><b>VR не поддерживается.</b> Меню и подсказки плагинов сделаны для обычного экрана.</li>
 <li><b>Версии движка:</b> основная — 5.5; есть сборки для 5.6, 5.7 и 5.8.</li>
 </ul>
