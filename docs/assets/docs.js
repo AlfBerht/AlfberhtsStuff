@@ -111,18 +111,25 @@
   });
   $$('pre').forEach(pre => {
     const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = T.copy;
+    let timer;
     b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code')?.innerText ?? pre.innerText)
-      .then(() => { b.textContent = T.copied; setTimeout(() => b.textContent = T.copy, 1500); });
+      .then(() => {
+        b.textContent = T.copied; b.classList.add('ok');
+        clearTimeout(timer);
+        timer = setTimeout(() => { b.textContent = T.copy; b.classList.remove('ok'); }, 1200);
+      });
     pre.append(b);
   });
 
-  // Names to copy into the editor: a click or Enter copies the name, and the frame turns green for a moment.
+  // Names to copy into the editor: a click or Enter copies the name, and the frame turns white for a moment.
   $$('code.cp').forEach(c => {
     const name = c.textContent;
     c.tabIndex = 0; c.setAttribute('role', 'button'); c.title = T.copy;
+    let timer;
     const copy = () => navigator.clipboard.writeText(name).then(() => {
       c.classList.add('ok'); c.title = T.copied;
-      setTimeout(() => { c.classList.remove('ok'); c.title = T.copy; }, 1200);
+      clearTimeout(timer);
+      timer = setTimeout(() => { c.classList.remove('ok'); c.title = T.copy; }, 1200);
     });
     c.onclick = copy;
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); } };

@@ -27,8 +27,8 @@ code,kbd{font-family:var(--mono);font-size:.86em}
 /* Long names and paths break only where docs.js put a break point (after "/" and "_"); mid-word only as a last resort. */
 code{background:var(--chip);padding:.1em .4em;border-radius:var(--round);color:var(--ink);overflow-wrap:break-word}
 /* A name to copy into the editor: a click copies it. */
-code.cp{cursor:pointer;background:color-mix(in srgb,var(--sys) 7%,transparent);border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--round);color:var(--sys);padding:.15em .55em}
-code.cp.ok{border-color:var(--save);color:var(--save)}
+code.cp{cursor:pointer;background:color-mix(in srgb,var(--sys) 7%,transparent);border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--round);color:var(--sys);padding:.15em .55em;transition:color .2s,border-color .2s,background-color .2s}
+code.cp.ok,code.cp.ok:hover{border-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--sys) 18%,transparent)}
 kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--round);padding:.05em .45em;color:var(--ink)}
 pre{position:relative;background:var(--inset);border:1px solid var(--line);border-radius:var(--corner);padding:14px 16px;overflow:auto;font:13.5px/1.5 var(--mono)}
 pre code{background:none;padding:0}
@@ -221,13 +221,15 @@ section.page #install-code > ul > li{margin:20px 0}
 #install-code li > pre{margin:10px 0 14px}
 /* A screenshot from the editor. */
 .shot{display:block;margin:14px 0}
+.shot[hidden],.shot [hidden]{display:none}
 .shot img,img.shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--corner)}
 .shot figcaption{margin:6px 0 -3px;font-size:14px;color:var(--soft)}
 /* Looks like a chosen option above. */
 .reset{border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);background:color-mix(in srgb,var(--sys) 7%,transparent);border-radius:var(--round);padding:4px 14px;font-size:14px;font-weight:600;color:var(--sys)}
 
 /* Copy button */
-.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--panel);border-radius:var(--round);font-size:12px;padding:2px 8px;color:var(--soft)}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--panel);border-radius:var(--round);font-size:12px;padding:2px 8px;color:var(--soft);min-width:100px;text-align:center;transition:color .2s,border-color .2s}
+.copy.ok,.copy.ok:hover{border-color:var(--ink);color:var(--ink)}
 
 /* Troubleshooting */
 details.issue{background:var(--panel);border:1px solid var(--line);border-radius:var(--corner);margin:10px 0;padding:0 16px}
@@ -254,7 +256,7 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
   h2:hover .anchor,h3:hover .anchor,h4:hover .anchor{opacity:1}
   .maplink:hover{border-color:var(--sys);color:var(--ink)}
   .card:hover{border-color:var(--c,var(--accent));color:var(--body);box-shadow:0 0 18px -4px var(--c,var(--accent))}
-  .copy:hover{color:var(--ink)}
+  .copy:hover{border-color:var(--sys);color:var(--sys)}
   .pager a:hover{border-color:var(--sys)}
   .opt:hover,#menuBtn:hover{border-color:var(--ink);color:var(--ink)}
   .opt[aria-pressed=true]:hover,.reset:hover{border-color:var(--sys);color:var(--sys)}
@@ -262,7 +264,7 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
   details.fold:hover,details.simply.grey:hover{border-color:var(--soft)}
   .check:hover{color:var(--ink)}
   ol.steps > li.closed:hover{border-color:var(--soft)}
-  code.cp:hover{border-color:var(--sys)}
+  code.cp:hover{border-color:var(--sys);background:color-mix(in srgb,var(--sys) 14%,transparent)}
 }
 
 @media (max-width:900px){
