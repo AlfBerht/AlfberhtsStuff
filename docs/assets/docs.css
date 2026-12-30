@@ -13,7 +13,8 @@
 *{box-sizing:border-box;min-width:0}
 /* --top-h is the height of the top bar, set by docs.js: on a narrow screen the bar takes several rows. */
 /* The menu, the page and the padding of the page: the top bar uses them to end where the text ends. */
-html{--nav-w:280px;--page-w:1080px;--site-w:calc(var(--nav-w) + var(--page-w));--page-pad:clamp(18px,4vw,56px);--top-h:57px;scroll-padding-top:calc(var(--top-h) + 27px)}
+/* The place of the scroll bar is always kept, so the page does not move sideways between a short and a long section. */
+html{scrollbar-gutter:stable;--nav-w:280px;--page-w:1080px;--site-w:calc(var(--nav-w) + var(--page-w));--page-pad:clamp(18px,4vw,56px);--top-h:57px;scroll-padding-top:calc(var(--top-h) + 27px)}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 "Inter Arrow",Inter,system-ui,sans-serif}
 h1,h2,h3,h4{font-family:"Space Grotesk","Inter Arrow",Inter,sans-serif;color:var(--ink);font-weight:600;line-height:1.2}
 h1{text-shadow:0 0 14px color-mix(in srgb,var(--sys) 45%,transparent)}
@@ -282,6 +283,8 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 /* Marks on a screenshot: drawn by the page, so they stay sharp. */
 .shot .pic{position:relative;display:block;width:fit-content;max-width:100%}
 .shot .mark{position:absolute;border:1px solid var(--travel);border-radius:var(--round);pointer-events:none}
+/* The marks wait for their picture: see docs.js. */
+.shot .pic:not(.ready) .mark{visibility:hidden}
 @media (max-width:640px){.shot .mark{border-radius:3px}}
 /* A picture that fills the line keeps the same empty space on the right as on the left, where the stars stand. */
 @media (min-width:901px){ol.steps .shot{margin-right:calc(2 * 9.63px)}}

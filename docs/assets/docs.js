@@ -41,6 +41,21 @@
   brandWord.setAttribute('role', 'text'); brandWord.setAttribute('aria-label', word);
   brandWord.replaceChildren(...[...word].map(letter => { const box = document.createElement('i'); box.ariaHidden = 'true'; box.textContent = letter; return box; }));
 
+  // The browser loads a font only when a visible text needs it, so the text of a step moved after the step was opened.
+  // All fonts are loaded at once, while the reader is still on the first screen.
+  document.fonts.forEach(font => font.load().catch(() => {}));
+
+  // Pictures are loaded before their step is opened: only those that fit the choice in the installation.
+  const pictures = $$('.shot .pic img');
+  let pageLoaded = false;
+  const loadPictures = () => { if (pageLoaded) pictures.forEach(img => { if (!img.closest('[hidden]')) img.loading = 'eager'; }); };
+  pictures.forEach(img => {
+    img.decoding = 'sync'; // The picture appears together with the text of the step, not a moment later.
+    const ready = () => img.closest('.pic').classList.add('ready');
+    if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready, { once: true });
+  });
+  addEventListener('load', () => { pageLoaded = true; loadPictures(); });
+
   // Navigation, built from the sections.
   const nav = $('#nav');
   let group = null;
@@ -178,6 +193,7 @@
       }));
       el.classList.toggle('hide', !ok); if (el.tagName !== 'LI') el.hidden = !ok;
     });
+    loadPictures();
     // A heading can have its own text for Lite.
     $$('#install > h2[data-lite]').forEach(h => {
       h.dataset.full ??= h.firstChild.textContent;
