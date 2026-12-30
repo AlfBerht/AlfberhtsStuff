@@ -21,7 +21,7 @@
 <main>
 <section class="page" id="start" data-group="С чего начать" data-title="Обзор">
 <h1>AlfBerht's Stuff</h1>
-<p class="lead">Набор плагинов для тех, кто хочет сфокусироваться на создании самой игры и не отвлекаться на другие её части. Ты занимаешься тем, что важно для тебя, а плагины берут на себя менее увлекательное.</p>
+<p class="lead">Набор плагинов, созданный для тех, кто хочет и любит создавать игры.</p>
 <p>Основная версия — Unreal Engine 5.5. Есть сборки для 5.6, 5.7 и 5.8.</p>
 
 <h2 id="start-plugins">Плагины</h2>
@@ -31,21 +31,17 @@
   <a class="card" style="--c:var(--travel)" href="#travel"><b>Travel System</b>Телепорты с меню телепортов, переходы (Transitions) между местами и картами, подсказки взаимодействия.</a>
   <a class="card" style="--c:var(--menu)" href="#menu"><b>Menu System</b>Главное меню, пауза, настройки с пятью вкладками, переназначение клавиш, музыка, экран загрузки, титры.</a>
 </div>
+<div class="box note"><span class="t">Без Save System</span>Прогресс игры не будет сохранён: изменения сбрасываются при каждом закрытии игры. Настройки в Menu System сохраняются всегда, потому что у этого плагина есть для них собственный файл.</div>
 
 <h2 id="start-other">Другое</h2>
 <div class="cards">
   <a class="card" style="--c:var(--core)" href="#core"><b>Core</b>Общая основа всех систем: карты, ввод, навигация по меню. Идёт в комплекте с каждой из них.</a>
-  <a class="card" style="--c:var(--demo)" href="#demo"><b>Demo Content</b>Три тестовые карты, где видно все системы в работе. Бесплатно для покупателей.</a>
   <a class="card" style="--c:var(--lite)" href="#lite"><b>Save System Lite</b>Бесплатная версия с ручными сохранениями и простым меню. Core уже внутри.</a>
 </div>
 
-<h3 id="start-nosave">Без Save System</h3>
-<p>Travel System и Menu System работают и без Save System, включать или выключать ничего не нужно.</p>
-<p><b>Важно:</b> в этом случае прогресс игры на диск не пишется. Найденные телепорты и замки переходов хранятся только до начала новой игры или до её закрытия. Чтобы хранить их постоянно, добавь мою Save System или <a href="#travel-nosave">подключи свою систему сохранений</a>.</p>
-<p>Настройки, которые игрок выбрал в Menu System, сохраняются всегда, потому что у них свой файл.</p>
-<h3 id="start-map">Схема</h3>
-<p>Хочешь увидеть, как всё устроено? <a href="#" data-map-root>Интерактивная схема зависимостей</a> показывает, как системы сочетаются, что умеет каждая и что нужно поставить или настроить самостоятельно.</p>
-<p>В документации встречаются кнопки <a class="maplink" data-n="core"></a>. Они открывают нужное место для быстрой ориентации.</p>
+<h2 id="start-map">Интерактивная схема зависимостей</h2>
+<p><a href="#" data-map-root>Дополнительная страница</a> для наглядной демонстрации того, как устроены плагины и как они взаимодействуют между собой.</p>
+<p>Чтобы открыть нужное место, кликни <a class="maplink" data-n="core"></a>. В документации данная кнопка будет встречаться время от времени.</p>
 
 </section>
 
@@ -67,13 +63,10 @@
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
   <div class="q" data-k="menu" data-def="yes" data-lite="no" data-if="edition=full"><span>Menu System</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
-  <div class="q" data-k="demo" data-def="no" data-lite="no" data-if="edition=full"><span>Demo Content</span>
-    <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
 </div>
 <div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
 <div class="box note" data-if="edition=lite"><span class="t">Lite — независимый плагин системы сохранения</span>Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">переходе на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная.</div>
 <p>Выполненные шаги ниже можно отмечать как готовые. Это сделано для удобства. Выбор и отметки сохраняются в браузере. Если тебе нужно сбросить выполненное, просто нажми эту кнопку: <button class="reset" type="button"></button></p>
-<div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выбери «Да» у всех трёх или убери Demo.</div>
 
 
 <h2 id="install-plugins" data-num="I" data-lite="Добавь плагин">Добавь плагины</h2>
@@ -84,13 +77,12 @@
 <li data-if="save=yes"><code>AlfBerhtsStuffSaveSystem</code>;</li>
 <li data-if="travel=yes"><code>AlfBerhtsStuffTravelSystem</code>;</li>
 <li data-if="menu=yes"><code>AlfBerhtsStuffMenuSystem</code>;</li>
-<li data-if="demo=yes"><code>AlfBerhtsStuffDemo</code>: примеры, для работы систем не нужны.</li>
 </ul>
 <span class="result">Каждая из этих папок лежит прямо в <code>Plugins</code>, внутри неё есть файл <code>.uplugin</code>.</span></li>
-<li id="st-enable" data-if="edition=full"><b>Открой проект.</b> Плагины из папки <code>Plugins</code> движок включает сам. <span data-if="engine=5.5">Движок может показать уведомление, что файл проекта устарел. Это его обычное сообщение о новом плагине: можешь нажать <b>Update</b> или закрыть его.</span><span data-if="engine=5.6|5.7|5.8">Уведомления о новом плагине не будет, это нормально: он уже включён.</span> Хочешь убедиться, что всё на месте? Загляни в <b class="path">Edit ⟶ Plugins</b>: там включены <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>.
+<li id="st-enable" data-if="edition=full"><b>Открой проект.</b> Плагины из папки <code>Plugins</code> движок включает сам. <span data-if="engine=5.5">Движок может показать уведомление, что файл проекта устарел. Это его обычное сообщение о новом плагине: можешь нажать <b>Update</b> или закрыть его.</span><span data-if="engine=5.6|5.7|5.8">Уведомления о новом плагине не будет, это нормально: он уже включён.</span> Хочешь убедиться, что всё на месте? Загляни в <b class="path">Edit ⟶ Plugins</b>: там включены <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span>.
 <span class="result">В Project Settings ⟶ Plugins появились разделы AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
 <li id="lt-copy" data-if="edition=lite"><b>Способ установки:</b>
-<details class="fold"><summary>Установка из Fab <span class="pill chk">проверить</span></summary>
+<details class="fold"><summary>Установка из Fab</summary>
 <ul>
 <li>Сохрани копию проекта или сделай commit.</li>
 <li>В Epic Games Launcher нажми <b>Install to Engine</b> и выбери Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>.</li>
@@ -114,14 +106,6 @@
 </ul></li>
 <li id="st-usersettings" data-if="menu=yes"><b>Включи клавиши игрока.</b> Экран Key Bindings хранит клавиши, которые выбрал игрок, средствами Enhanced Input, а движок держит их только при включённом <b>Enable User Settings</b>. При открытии редактор сам предлагает это включить в уведомлении. Согласись или нажми <b>Enable Key Bindings</b> в <b class="path">Core ⟶ Input ⟶ Key Bindings</b>.
 <span class="result">Project Settings ⟶ Engine ⟶ Enhanced Input: Enable User Settings включено, User Settings Class — AlfBerht Core Input User Settings.</span></li>
-</ol>
-
-<h2 id="install-demo" data-if="demo=yes" data-num="II">Посмотри Demo</h2>
-<ol class="steps" data-if="demo=yes">
-<li id="st-demo-settings"><b>Настройки Demo.</b> Поставь значения из таблицы <a href="#demo-run">Запустить демо</a>.</li>
-<li id="st-demo-play"><b>Запусти.</b> Открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play. Клавиши — <a href="#demo-keys">Клавиши демо</a>.
-<span class="result">Главное меню ⟶ New Game ⟶ затемнение ⟶ карта Kuro-Kiri.</span></li>
-<li id="st-demo-switch"><b>Вернись к своей игре.</b> Следующие шаги меняют те же настройки на твои. Строки Demo из них удали: <code>/AlfBerhtsStuffDemo/Maps</code> и все <code>IMC_AlfBerht_Example</code>. Когда Demo станет не нужно, <a href="#remove-demo">выключи его</a>.</li>
 </ol>
 
 <h2 id="install-maps" data-num="III">Настрой карты</h2>
@@ -177,8 +161,7 @@
 <p>Без этого шага<span data-if="save=yes"> в слотах сохранений</span><span data-if="save=yes,travel=yes"> и</span><span data-if="travel=yes"> в меню телепортов</span> будут оригинальные названия карт<span data-if="view=tp">, например <span data-if="engine=5.5">ThirdPersonMap</span><span data-if="engine=5.6|5.7|5.8">Lvl_ThirdPerson</span></span><span data-if="view=fp,engine=5.5">, например FirstPersonMap</span><span data-if="view=fp,engine=5.6|5.7|5.8">, например Lvl_FirstPerson</span><span data-if="view=td,engine=5.5">, например TopDownMap</span><span data-if="view=td,engine=5.6|5.7|5.8">, например Lvl_TopDown</span><span data-if="view=car,engine=5.5">, например VehicleExampleMap</span><span data-if="view=car,engine=5.6|5.7|5.8">, например Lvl_VehicleBasic</span>. Если хочешь дать картам понятные имена:</p>
 <ul>
 <li>Открой таблицу <code class="cp">DT_AlfBerht_Core_LevelInfo</code>.
-<p>Её копия была создана автоматически по этому пути: <code class="cp">/Game/AlfBerhtsStuff/Data/</code>.<span data-if="edition=lite"> Таблица пустая, поэтому её нужно заполнить.</span></p></li>
-<li data-if="edition=full">Удали строки Demo.</li>
+<p>Её копия была создана автоматически по этому пути: <code class="cp">/Game/AlfBerhtsStuff/Data/</code>. Таблица пустая, поэтому её нужно заполнить.</p></li>
 <li>Нажми <b>Add</b> столько раз, скольким картам тебе хочется дать имена. Желательно всем. <b>Row Name</b> может быть любым.</li>
 <li>В <b>Level</b> выбери карту, а в <b>Display Name</b> напиши имя для игрока. Пиши латиницей: в шрифте плагина нет русских букв, подробнее — <a href="#trouble-font">Вместо букв квадраты</a>.
 <figure class="shot" data-if="view=tp|fp|td+engine=5.5,view=fp|td|car+engine=5.5,view=tp|td|car+engine=5.5,view=tp|fp|car+engine=5.5,view=tp|td|car+engine=5.6|5.7|5.8,view=tp|fp|car+engine=5.6|5.7|5.8,view=tp|fp|td+engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-level-info-row.png" width="607" height="131" loading="lazy" alt="Row Editor: в Level выбрана карта, в Display Name вписано имя"><span class="mark" style="left:0.49%;top:59.54%;width:99.01%;height:38.17%"></span></span></figure>
@@ -209,7 +192,6 @@
 <p>Пока открыто меню паузы или главное меню, управление <span data-if="view=tp|fp|td">персонажем</span><span data-if="view=car">машиной</span> должно отключаться. Именно для этой цели важно указать игровые Mapping Context в настройках проекта.</p>
 <ul>
 <li><b class="path">Edit ⟶ Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core ⟶ Input ⟶ Gameplay Mapping Contexts</b></li>
-<li data-if="demo=yes">Удали из <b>Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts</b> все строки с IMC_AlfBerht_Example: это клавиши Demo.</li>
 <li data-if="view=tp|fp|td">Нажми <b>+</b> и выбери <code class="cp">IMC_Default</code>. Этот контекст уже есть в шаблоне <span data-if="view=tp">Third Person</span><span data-if="view=fp">First Person</span><span data-if="view=td">Top Down</span>.</li>
 <li data-if="view=tp|fp,engine=5.6|5.7|5.8">Нажми <b>+</b> ещё раз и выбери <code class="cp">IMC_MouseLook</code>. В нём поворот камеры мышью.</li>
 <li data-if="view=car,engine=5.5">Нажми <b>+</b> и выбери <code class="cp">IMC_Default</code>. Этот контекст уже есть в шаблоне Vehicle.</li>
@@ -237,7 +219,7 @@
 <li>Выбери <b>Game and UI</b>.</li>
 </ul>
 <p>Курсор в игре включает твой Player Controller, плагин его не меняет.</p></li>
-<li id="st-keytable" data-if="menu=yes"><b>Твои действия на экране Key Bindings.</b> Создай DataTable со структурой строк <code>KeyBindingEntry</code> (или продублируй <code>DT_AlfBerht_Example_KeyBindings</code> из Demo и поменяй). Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажи таблицу в <b class="path">Core ⟶ Input ⟶ Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
+<li id="st-keytable" data-if="menu=yes"><b>Твои действия на экране Key Bindings.</b> Создай DataTable со структурой строк <code>KeyBindingEntry</code>. Одна строка на действие: Input Action, имя для игрока, категория и как работает клавиша. Укажи таблицу в <b class="path">Core ⟶ Input ⟶ Key Bindings Table</b>. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>.
 <span class="result">Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Без них строка показана закрытой.</span></li>
 </ol>
 
@@ -316,7 +298,7 @@
 <li id="st-side-center" data-if="menu=yes,view=td|car"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game зеркалит Socket Offset у Spring Arm. Если камера стоит по центру (Socket Offset по Y равен 0), эта строка ничего не меняет. Настраивать ничего не нужно.</li>
 <li id="st-sound" data-if="menu=yes"><b>Классы звука.</b> В <b class="path">Menu System ⟶ Sounds</b> нажми <b>Use Plugin Sound Classes</b>. Классы звука плагина станут классами проекта по умолчанию, и ползунки громкости дотянутся до каждого звука игры.
 <span class="result">Project Settings ⟶ Audio: Default Sound Class — <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class — <code>SC_AlfBerht_Core_Music</code>.</span></li>
-<li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. Замени в копии строки демо своими картами. Подробнее — <a href="#menu-music">Музыка</a>.</li>
+<li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. Добавь в копию строки для своих карт. Подробнее — <a href="#menu-music">Музыка</a>.</li>
 </ol>
 
 <h2 id="install-saving" data-if="save=yes" data-num="VII">Данные игрока и предметы</h2>
@@ -503,7 +485,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Top Down, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Vehicle, Blueprint, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Проект с C++, все три системы</td><td><span class="pill chk">проверить</span></td></tr>
-<tr><td>С Demo Content</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Только Save System</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Только Travel System</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Только Menu System</td><td><span class="pill chk">проверить</span></td></tr>
@@ -894,9 +875,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="tw"><table class="filterable">
 <thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
 <tbody>
-<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом замени в копии строки демо.</td></tr>
+<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом добавь в копию свои карты.</td></tr>
 <tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои цвета.</td></tr>
-<tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои картинки и советы. Советы демо — про кубы.</td></tr>
+<tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои картинки и советы.</td></tr>
 <tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td><b>Copy to Project</b> рядом с Menu System ⟶ Credits — и напиши титры своей игры. Это титры плагинов.</td></tr>
 <tr><td>DA_AlfBerht_Menu_PlaylistMainMenu, PlaylistPause, PlaylistLevel01, PlaylistLevel02</td><td>Audio / Playlists</td><td>Сделай свои плейлисты. Наши — примеры.</td></tr>
 <tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Дублировать, чтобы поменять звуки или добавить события своей игры.</td></tr>
@@ -992,7 +973,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Поля, которые сейчас ничего не меняют, неактивны, и подсказка объясняет почему.</p>
 
 <h3 id="menu-custom">Твои собственные настройки</h3>
-<p>Создай Data Asset <code>AlfBerht Menu Custom Settings</code> и укажи его в <b class="path">Settings Menu ⟶ Custom Settings</b>. Каждая настройка получает строку в меню настроек и сохраняется, отменяется и сбрасывается вместе с настройками плагина. <code>DA_AlfBerht_Example_CustomSettings</code> в Demo показывает все три вида. <a class="maplink" data-n="menu-custom-settings"></a></p>
+<p>Создай Data Asset <code>AlfBerht Menu Custom Settings</code> и укажи его в <b class="path">Settings Menu ⟶ Custom Settings</b>. Каждая настройка получает строку в меню настроек и сохраняется, отменяется и сбрасывается вместе с настройками плагина. <a class="maplink" data-n="menu-custom-settings"></a></p>
 <div class="tw"><table>
 <thead><tr><th>Поле</th><th>Что это</th></tr></thead>
 <tbody>
@@ -1097,7 +1078,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="3">Levels</td></tr>
-<tr id="core-startlevel"><td>New Game Start Level ID</td><td>Карта, с которой начинается New Game, выбирается из списка игровых карт. Карта попадает в список, когда у неё появляется LevelID: нажми Play один раз или пересобери реестры. В плагине здесь стоит карта Demo, поэтому выбери свою: без этого Play не запустится. В проекте без главного меню не используется.</td><td class="def">Карта Demo</td></tr>
+<tr id="core-startlevel"><td>New Game Start Level ID</td><td>Карта, с которой начинается New Game, выбирается из списка игровых карт. Карта попадает в список, когда у неё появляется LevelID: нажми Play один раз или пересобери реестры. Без выбранной карты Play не запустится. В проекте без главного меню не используется.</td><td class="def">Пусто</td></tr>
 <tr id="core-mainmenulevel"><td>Main Menu Level</td><td>Карта главного меню, её открывает Return to Main Menu. Пусто: <code>L_AlfBerht_Core_MainMenu</code> — пустая карта, которая открывает экран главного меню (см. Screens ниже). Поставь свою карту, если хочешь главное меню со сценой позади. Она должна быть вне Gameplay Maps Root Paths: в главном меню нечего сохранять.</td><td class="def">Пусто</td></tr>
 <tr><td>Main Menu Player Controller Class</td><td>Контроллер карты главного меню. В нём должен быть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Пусто: контроллер Menu System, если она есть в проекте, иначе <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Пусто</td></tr>
 <tr><td>Gameplay Maps Root Paths</td><td>Папки с твоими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задай в каждом проекте.</td><td class="def">Пусто</td></tr>
@@ -1154,7 +1135,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="tw"><table class="filterable">
 <thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
 <tbody>
-<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом удали в копии строки демо и добавь свои карты.</td></tr>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом добавь в копию свои карты.</td></tr>
 <tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы поменять иконки или добавить клавиши.</td></tr>
 <tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
 <tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
@@ -1186,6 +1167,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Allowed Modes</td><td>Режимы, которые игрок может выбрать на экране Key Bindings, отдельно для клавиатуры и геймпада. Если разрешён только Mode, игрок его не поменяет.</td></tr>
 </tbody></table></div>
 <p>Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Остальные строки показаны закрытыми. Без Menu System экрана Key Bindings нет, и все действия работают на нажатие.</p>
+
+<details><summary>Как показать клавиши ходьбы четырьмя строками</summary><p>Действие ходьбы читает целый стик или четыре клавиши как одно значение, поэтому экран Key Bindings не может показать его четырьмя строками. Создай четыре действия-подсказки, которые нужны только для этого экрана: Forward, Backward, Left и Right. Сама ходьба по-прежнему работает на твоём действии ходьбы.</p></details>
 
 <h4 id="core-modes">Press, Hold и Charge</h4>
 <div class="tw"><table>
@@ -1298,71 +1281,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 </section>
 
-<section class="page" id="demo" data-sys="demo" data-title="Demo Content">
-<h1>Demo Content</h1>
-<p class="lead">Маленький играбельный пример, который использует все три системы сразу. Каждый покупатель получает его бесплатно. По нему видно, как всё должно выглядеть и ощущаться, и в него удобно подсмотреть рабочую настройку, когда у тебя что-то ведёт себя иначе.</p>
-<a class="maplink" data-n="demo"></a>
-<div class="box note"><span class="t">Необязательный ресурс</span>Demo — это примеры. Системам оно не нужно, и своей игре тоже. Не нужны примеры — не устанавливай.</div>
-
-<h2 id="demo-inside">Что внутри</h2>
-<p>Плагин <b>AlfBerht's Stuff: Demo Content</b>. В Content Browser его папка называется <code>AlfBerht's Stuff: Demo Content</code> (на диске — <code>AlfBerhtsStuffDemo</code>).</p>
-<div class="tw"><table>
-<thead><tr><th>Папка</th><th>Что там</th></tr></thead>
-<tbody>
-<tr><td>Maps</td><td>Три тестовые карты: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> и <code>_03</code>. Игрок видит их как Kuro-Kiri, Second Map и Third Map.</td></tr>
-<tr><td>Blueprints</td><td>Персонаж <code>BP_AlfBerht_Example_Character</code>, контроллер <code>BP_AlfBerht_Example_PlayerController</code>, режим игры <code>BP_AlfBerht_Example_GameMode</code>, два сохраняемых куба, лампа, которая помнит, что её включили (<code>BP_AlfBerht_Example_Lamp</code> и её структура <code>S_AlfBerht_Example_LampSaveData</code>), пример своих настроек (<code>DA_AlfBerht_Example_CustomSettings</code>) и структура данных игрока (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
-<tr><td>Input</td><td>Input Actions и Mapping Contexts демо и его таблица клавиш <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
-<tr><td>LevelPrototyping, Materials</td><td>Меши и материалы тестовых карт. LevelPrototyping — стандартный набор из шаблонов Unreal Engine.</td></tr>
-</tbody></table></div>
-
-<h2 id="demo-shows">Что оно показывает</h2>
-<ul>
-<li><b>Полный игровой цикл.</b> Главное меню, New Game, затемнение, первая карта, пауза, сохранение и загрузка, возврат в главное меню, Continue.</li>
-<li><b>Данные игрока в сохранении.</b> Персонаж хранит здоровье в сохранении через интерфейс <code>AlfBerht Save Player Data Provider</code>. Поменяй его клавишей, сохранись, загрузись — здоровье вернётся.</li>
-<li><b>Сохраняемые объекты.</b> Кубы, созданные во время игры, остаются после загрузки. Уничтоженный куб остаётся уничтоженным.</li>
-<li><b>Свои переменные предмета.</b> Подойди к лампе на первой карте, и она загорится. Сохранись и загрузись: она всё ещё горит. Как это сделано — <a href="#st-items">Предметы на карте</a>.</li>
-<li><b>Перемещения.</b> Телепорты с меню телепортов и переходы между тремя картами, дверь, которую можно открыть и снова закрыть.</li>
-<li><b>Переназначение клавиш.</b> Все действия демо есть на экране Key Bindings. Бег (Sprint) переключается между Press и Hold — можно попробовать режимы действий.</li>
-<li><b>Свои настройки.</b> Дополнительная вкладка Accessibility с Subtitles и Subtitle Size и Difficulty на вкладке Game. Без кода, всё в одном Data Asset.</li>
-<li><b>Музыка.</b> У первых двух карт общий плейлист, поэтому музыка не прерывается при переходе между ними. На третьей карте музыки плагина нет.</li>
-</ul>
-
-<h2 id="demo-keys">Клавиши демо</h2>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Действие</th><th>Клавиатура и мышь</th><th>Геймпад</th></tr></thead>
-<tbody>
-<tr><td>Ходьба, обзор, прыжок</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки, мышь, <kbd>Space</kbd></td><td>Левый стик, правый стик, Face Button Bottom</td></tr>
-<tr><td>Бег</td><td><kbd>Left Shift</kbd></td><td>Left Thumbstick Button</td></tr>
-<tr><td>Изменить здоровье</td><td><kbd>Z</kbd></td><td>D-pad Up</td></tr>
-<tr><td>Создать куб</td><td><kbd>C</kbd></td><td>Face Button Right</td></tr>
-<tr><td>Создать красный куб</td><td><kbd>V</kbd></td><td>Face Button Top</td></tr>
-<tr><td>Уничтожить сохраняемый объект</td><td><kbd>X</kbd></td><td>Right Shoulder</td></tr>
-<tr><td>Открыть дверь / закрыть</td><td><kbd>U</kbd> / <kbd>L</kbd></td><td>D-pad Right / D-pad Left</td></tr>
-<tr><td>Shift combo (пример клавиши с модификатором)</td><td><kbd>Shift</kbd> + <kbd>E</kbd></td><td>Left Shoulder + D-pad Down</td></tr>
-<tr><td>Interact (Travel System)</td><td><kbd>E</kbd></td><td>Face Button Left</td></tr>
-<tr><td>Пауза</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
-</tbody></table></div>
-
-<h2 id="demo-run">Запустить демо</h2>
-<p>Демо нужны Core и все три системы. Вот настройки проекта, под которые оно сделано:</p>
-<div class="tw"><table>
-<thead><tr><th>Где</th><th>Настройка</th><th>Значение</th></tr></thead>
-<tbody>
-<tr><td>Core ⟶ Levels</td><td>Gameplay Maps Root Paths</td><td><code>/AlfBerhtsStuffDemo/Maps</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
-<tr><td>Core ⟶ Levels</td><td>New Game Start Level ID</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
-<tr><td>Menu System ⟶ Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
-<tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
-</tbody></table></div>
-<p>Потом открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.</p>
-<div class="box note"><span class="t">Почему клавиши ходьбы в демо встречаются дважды</span>Действие ходьбы читает целый стик или четыре клавиши как одно значение, а экран Key Bindings не может показать это четырьмя строками. Поэтому в демо есть четыре действия-подсказки (<code>Input/Hints</code>), которые нужны только для того, чтобы показать на этом экране Forward, Backward, Left и Right. Сама ходьба по-прежнему работает на <code>IA_AlfBerht_Example_Move</code>. Используй тот же приём для своей ходьбы.</div>
-
-<div class="box warn"><span class="t">Не делай игру внутри демо</span>Не правь ассеты демо, чтобы сделать из них свою игру: обновление плагина их заменит. Сначала продублируй нужное в папку своего проекта.</div>
-</section>
-
-<section class="page" id="lite" data-group="Бесплатная версия" data-sys="lite" data-title="Save System Lite">
+<section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
 <p class="lead">Бесплатная система сохранения: игрок сохраняется и загружается вручную. Один самостоятельный плагин, Core уже внутри, больше ничего не нужно.</p>
 <div class="box warn"><span class="t">Не ставится рядом с полными плагинами</span>Теперь у тебя есть Save System, Travel System или Menu System? Lite нужно убрать целиком и поставить полные плагины на её место. Как это сделать — <a href="#lite-replace">Переход на полную версию</a>.</div>
@@ -1502,7 +1421,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li id="lr-delete"><b>Удали Lite целиком.</b> Это нужно сделать всегда: Lite и полная версия вместе не работают. Папка называется <code>AlfBerhtsStuffSaveSystem</code>. Где она лежит, зависит от того, откуда плагин:
 <ul>
 <li><b>Из архива:</b> в папке <code>Plugins</code> твоего проекта.</li>
-<li><b>С Fab, через Install to Engine:</b> в папке <code>Engine/Plugins</code> твоей версии движка. <span class="pill chk">проверить</span></li>
+<li><b>С Fab, через Install to Engine:</b> в папке <code>Engine/Plugins</code> твоей версии движка.</li>
 </ul></li>
 <li id="lr-copy"><b>Поставь полные плагины.</b> Скопируй в <code>Plugins</code> папку <code>AlfBerhtsStuffCore</code> и папки купленных систем. Возьми их из архива для своей версии Unreal Engine.
 <span class="result">Полная Save System лежит в папке с тем же именем, <code>AlfBerhtsStuffSaveSystem</code>. Это уже другой плагин: внутри неё нет папки <code>Core</code> в <code>Content</code>.</span></li>
@@ -1671,21 +1590,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Выключи плагин в <b class="path">Edit ⟶ Plugins</b> и перезапусти редактор.</li>
 <li>Закрой редактор и удали папку плагина из <code>Plugins</code>.</li>
 </ol>
-<p><b>Удаляешь всё?</b> Сначала Demo Content, потом Save System, Travel System и Menu System в любом порядке, последним — Core.</p>
+<p><b>Удаляешь всё?</b> Сначала Save System, Travel System и Menu System в любом порядке, последним — Core.</p>
 <div class="box tip"><span class="t">Как найти, что использует плагин</span>Щёлкни правой кнопкой по папке плагина в Content Browser и выбери <b>Reference Viewer</b>. Всё твоё, что ссылается внутрь плагина, нужно поменять до его удаления.</div>
 <p>В <code>Config/DefaultGame.ini</code> могут остаться разделы с настройками удалённого плагина. Они начинаются с <code>[/Script/AlfBerhtsStuff</code>. Без плагина они ничего не меняют, и их можно удалить. Хочешь потом поставить плагин заново или перейти с Lite на полную версию? Тогда удали их обязательно: иначе новый плагин возьмёт старые настройки, а они указывают на удалённые таблицы и карты.</p>
-
-<h2 id="remove-demo">Demo Content</h2>
-<p>Demo — это примеры, ни одна система от него не зависит. Убери его из настроек до выпуска игры:</p>
-<ol>
-<li><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths:</b> удали <code>/AlfBerhtsStuffDemo/Maps</code>, оставь только папки своих карт.</li>
-<li><b class="path">Core ⟶ Levels ⟶ New Game Start Level ID:</b> выбери свою первую карту.</li>
-<li><b class="path">Core ⟶ Levels ⟶ Level Info Table</b> и <b class="path">Menu System ⟶ Music ⟶ Level Music Table:</b> открой свои копии и удали строки с картами Demo.</li>
-<li><b class="path">Core ⟶ Input ⟶ Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts:</b> удали все <code>IMC_AlfBerht_Example_*</code>, оставь свои.</li>
-<li><b class="path">Core ⟶ Input ⟶ Key Bindings Table:</b> поставь свою таблицу. Если её нет, очисти настройку.</li>
-<li><b class="path">Menu System ⟶ Settings Menu ⟶ Custom Settings:</b> поставь свой ассет. Если его нет, очисти настройку.</li>
-<li>Твои карты, Game Mode и Blueprint: замени всё с <code>AlfBerht_Example</code> в имени на своё.</li>
-</ol>
 
 <h2 id="remove-save">Save System</h2>
 <ol>
@@ -1749,7 +1656,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Удали папку <code>/Game/AlfBerhtsStuff</code>. Есть в ней что-то твоё, например Player Controller? Сначала перетащи это в другую папку проекта. Unreal предлагает только <b>Force Delete</b>? <a href="#trouble-forcedelete">Что делать</a>.</li>
 <li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. При первом открытии в Output Log будет предупреждение <code>Failed to find script package … AlfBerhtsStuffCore</code>, после сохранения оно больше не появится.</li>
 </ol>
-<p>Папка плагина — <code>AlfBerhtsStuffSaveSystem</code>. Если Lite установлена через <b>Install to Engine</b>, она лежит в <code>Engine/Plugins</code> твоей версии движка. Нужна другим проектам? Не удаляй её оттуда, просто выключи в этом. <span class="pill chk">проверить</span></p>
+<p>Папка плагина — <code>AlfBerhtsStuffSaveSystem</code>. Если Lite установлена через <b>Install to Engine</b>, она лежит в <code>Engine/Plugins</code> твоей версии движка. Нужна другим проектам? Не удаляй её оттуда, просто выключи в этом.</p>
 <p>Файлы сохранений игрока остаются на диске, но после полного удаления они уже не откроются, даже если снова поставить плагин: вместе с ним из карт уходят ID, по которым сохранения их находят. Хочешь сохранить их при переходе на полную версию? Не удаляй Lite по этому списку, а пройди <a href="#lite-replace">Переход на полную версию</a>.</p>
 </section>
 
@@ -1763,7 +1670,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <details class="issue"><summary>После новой системы проект не собирается или не открывается</summary>
 <p>Проверь две вещи. В <code>Plugins</code> только одна папка <code>AlfBerhtsStuffCore</code>. И номер <code>VersionName</code> в файлах <code>.uplugin</code> у Core и у всех систем одинаковый. Если нет, обнови всё до одной версии.</p></details>
 <details class="issue"><summary>Play не запускается: «The configuration of AlfBerht's Stuff is invalid»</summary>
-<p>Это проверка перед Play. Открой Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправь — и Play запустится. Пока твоя первая карта не выбрана, в логе будет New Game Start Level: в Lite эта настройка пустая, а в полной версии указывает на карту Demo. Выбери карту в <b class="path">Core ⟶ Levels ⟶ New Game Start Level ID</b>.</p></details>
+<p>Это проверка перед Play. Открой Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправь — и Play запустится. Пока твоя первая карта не выбрана, в логе будет New Game Start Level. Выбери карту в <b class="path">Core ⟶ Levels ⟶ New Game Start Level ID</b>.</p></details>
 <details class="issue"><summary>Мои правки в таблице плагина пропали после обновления</summary>
 <p>Обновление заменяет всё внутри папок плагина. В следующий раз нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>.</p></details>
 <details class="issue" id="trouble-saved-inside"><summary>В логе «was saved inside the plugin AlfBerht's Stuff»</summary>

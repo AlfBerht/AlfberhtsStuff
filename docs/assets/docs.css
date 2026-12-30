@@ -6,7 +6,7 @@
   --bg:#0a0a0a; --inset:#000000; --panel:#111111; --panel2:#181818; --chip:#1e1e1e;
   --line:#2c2c2c; --ink:#f2f5f5; --body:#d6dada; --soft:#8c9393; --dot:#4a4f4f;
   --accent:#c3a6f0; --glow:#c3a6f08c; --todo:#d29922; --round:6px; --corner:10px;
-  --core:#F28B82; --save:#A6D8B4; --travel:#EEE8C8; --menu:#8FC7D6; --demo:#C9D1D1; --lite:#E8A9CF;
+  --core:#F28B82; --save:#A6D8B4; --travel:#EEE8C8; --menu:#8FC7D6; --lite:#E8A9CF;
   --sys:var(--accent);
   --mono:"Inter Arrow",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -82,7 +82,7 @@ section.page h3{font-size:19px;margin:30px 0 8px}
 section.page h4{font-size:16px;margin:22px 0 6px}
 section.page[data-sys] > h1{color:var(--sys)}
 section[data-sys=core]{--sys:var(--core)} section[data-sys=save]{--sys:var(--save)}
-section[data-sys=travel]{--sys:var(--travel)} section[data-sys=menu]{--sys:var(--menu)} section[data-sys=demo]{--sys:var(--demo)} section[data-sys=lite]{--sys:var(--lite)}
+section[data-sys=travel]{--sys:var(--travel)} section[data-sys=menu]{--sys:var(--menu)} section[data-sys=lite]{--sys:var(--lite)}
 .anchor{opacity:0;margin-left:8px;text-decoration:none;color:var(--soft);font-weight:400}
 ul,ol{padding-left:22px}
 li{margin:4px 0}
@@ -103,9 +103,8 @@ details.simply > summary::before{content:"+";display:inline-block;width:1ch;marg
 details.simply[open] > summary::before{content:"\2212"}
 details.simply[open]{padding-bottom:12px}
 details.simply > summary::-webkit-details-marker{display:none}
-.maplink{display:inline-flex;align-items:center;font-size:13px;border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--round);padding:1px 10px;text-decoration:none;color:var(--soft);vertical-align:2px;margin-left:6px;white-space:nowrap}
+.maplink{display:inline-flex;align-items:center;font-size:13px;border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--round);padding:1px 10px;text-decoration:none;color:var(--soft);vertical-align:2px;white-space:nowrap}
 /* On a line of its own the button starts at the text edge. */
-section.page > .maplink{margin-left:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
 /* The same thin see-through frame as the hint boxes, without the color line. */
 .card{position:relative;display:block;background:var(--panel);border:1px solid color-mix(in srgb,var(--c,var(--line)) 50%,transparent);border-radius:var(--corner);padding:14px 16px 16px;text-decoration:none;color:var(--body);transition:border-color .2s,box-shadow .2s}

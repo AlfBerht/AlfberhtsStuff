@@ -1,6 +1,6 @@
 # AlfBerht's Stuff — dependency map
 
-An interactive map of the AlfBerht's Stuff plugins for Unreal Engine: Core, Save System, Travel System, Menu System and Demo.
+An interactive map of the AlfBerht's Stuff plugins for Unreal Engine: Core, Save System, Travel System and Menu System.
 
 The map describes version 1.0 of the plugins.
 
