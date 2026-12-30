@@ -31,6 +31,11 @@
   $$('a[data-map-root]').forEach(a => { a.href = MAP; a.target = '_blank'; a.rel = 'noopener'; });
   $$('a.maplink').forEach(a => { a.href = `${MAP}#${a.dataset.n}`; a.target = '_blank'; a.rel = 'noopener'; if (!a.textContent.trim()) a.textContent = T.map; });
 
+  // Every letter gets its own box, so CSS can spread the word to the width of the name above it.
+  const brandWord = $('#top .brand span'), word = brandWord.textContent;
+  brandWord.setAttribute('role', 'text'); brandWord.setAttribute('aria-label', word);
+  brandWord.replaceChildren(...[...word].map(letter => { const box = document.createElement('i'); box.ariaHidden = 'true'; box.textContent = letter; return box; }));
+
   // Navigation, built from the sections.
   const nav = $('#nav');
   let group = null;
