@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 /* --top-h is the height of the top bar, set by docs.js: on a narrow screen the bar takes several rows. */
 /* The menu, the page and the padding of the page: the top bar uses them to end where the text ends. */
-html{--nav-w:280px;--page-w:1080px;--page-pad:clamp(18px,4vw,56px);--top-h:57px;scroll-padding-top:calc(var(--top-h) + 27px)}
+html{--nav-w:280px;--page-w:1080px;--site-w:calc(var(--nav-w) + var(--page-w));--page-pad:clamp(18px,4vw,56px);--top-h:57px;scroll-padding-top:calc(var(--top-h) + 27px)}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 "Inter Arrow",Inter,system-ui,sans-serif}
 h1,h2,h3,h4{font-family:"Space Grotesk","Inter Arrow",Inter,sans-serif;color:var(--ink);font-weight:600;line-height:1.2}
 h1{text-shadow:0 0 14px color-mix(in srgb,var(--sys) 45%,transparent)}
@@ -35,7 +35,7 @@ pre code{background:none;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Top bar */
-#top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px max(var(--page-pad),100% - var(--nav-w) - var(--page-w) + var(--page-pad)) 10px 20px;background:var(--inset);border-bottom:1px solid var(--panel2)}
+#top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;--side:max(0px,(100% - var(--site-w)) / 2);padding:10px calc(var(--side) + var(--page-pad)) 10px calc(var(--side) + 20px);background:var(--inset);border-bottom:1px solid var(--panel2)}
 #top .brand{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);white-space:nowrap}
 #top .brand b{font:600 20px "Space Grotesk","Inter Arrow",Inter,sans-serif;line-height:1.1}
 /* The letters are spread evenly, so the word is as wide as the name above it. */
@@ -55,8 +55,9 @@ pre code{background:none;padding:0}
 .topLink{white-space:nowrap;border:1px solid var(--ink);background:var(--ink);border-radius:var(--round);height:36px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;color:var(--bg);font-size:14px;font-weight:600}
 
 /* Layout */
-#wrap{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);min-height:calc(100vh - var(--top-h))}
-#nav{position:sticky;top:var(--top-h);height:calc(100vh - var(--top-h));overflow:auto;background:var(--inset);border-right:1px solid var(--panel2);padding:16px 10px 40px}
+/* On a wide screen the menu and the page keep their size and stay in the middle, with equal space on both sides. */
+#wrap{max-width:var(--site-w);margin-inline:auto;display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);min-height:calc(100vh - var(--top-h))}
+#nav{position:sticky;top:var(--top-h);height:calc(100vh - var(--top-h));overflow:auto;background:var(--inset);border-right:1px solid var(--panel2);box-shadow:-1px 0 var(--panel2);padding:16px 10px 40px}
 #nav a{display:block;padding:5px 12px;border-radius:var(--round);text-decoration:none;color:var(--body);font-size:14.5px}
 #nav > a{display:flex;align-items:baseline;gap:10px}
 #nav a.on{color:var(--ink)}

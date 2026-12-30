@@ -178,6 +178,10 @@
       h.dataset.full ??= h.firstChild.textContent;
       h.firstChild.textContent = answer('edition') === 'lite' ? h.dataset.lite : h.dataset.full;
     });
+    // After Installation comes the page of the plugin that was installed.
+    const afterInstall = $('#install .pager .next'), pageAfter = answer('edition') === 'lite' ? $('#lite') : pages[pages.indexOf($('#install')) + 1];
+    afterInstall.href = '#' + pageAfter.id;
+    afterInstall.lastChild.textContent = pageAfter.dataset.title || $('h1', pageAfter).textContent;
     // The choices hide whole parts, so the parts that are left are numbered again.
     $$('#install > h2[data-num]').filter(h => !h.hidden).forEach((h, i) => h.dataset.num = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i]);
     $$('#nav .sub a').forEach(a => {

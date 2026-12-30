@@ -49,312 +49,12 @@
 
 </section>
 
-<section class="page" id="core" data-sys="core" data-title="Core">
-<h1>Core</h1>
-<p class="lead">Основа, на которой стоят все системы. Это отдельный плагин, он идёт в комплекте с каждой системой. Проекту он нужен только один раз, см. <a href="#install-more">Добавить ещё одну систему</a>. Настройки — в <b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>.</p>
-<a class="maplink" data-n="core"></a>
-
-<h2 id="core-does">Что делает</h2>
-<ul>
-<li><b>Знает твои игровые карты.</b> Каждая карта из Gameplay Maps Root Paths получает стабильный LevelID и имя для игрока. Сохранения, телепорты и музыка находят карты по этому ID.</li>
-<li><b>Открывает уровни с затемнением.</b> Экран и музыка гаснут, карта открывается, экран проявляется обратно.</li>
-<li><b>Работает с вводом и устройствами.</b> Клавиатура, мышь и геймпад; какое устройство сейчас в руках; курсор в меню; иконки клавиш в подсказках.</li>
-<li><b>Ведёт меню.</b> Клавиши меню, простые экраны главного меню и паузы, модальный диалог (вопросы, уведомления, ожидание клавиши).</li>
-<li><b>Даёт действиям режимы.</b> Press, Hold и Charge — для каждого действия и каждого устройства.</li>
-<li><b>Держит внешний вид в одном месте.</b> UI Style с цветами и шрифтом всех меню и Backgrounds — картинка или беззвучное видео за блоком меню.</li>
-<li><b>Всё проверяет.</b> Настройки и карты проверяются перед Play и перед сборкой.</li>
-</ul>
-
-<h2 id="core-solved">Что уже решено</h2>
-<ul>
-<li>Переименуй карту или перенеси в другую папку — её LevelID останется прежним.</li>
-<li>Реестр карт пересобирается перед каждым Play. Руками ты его не трогаешь.</li>
-<li>Для ID карты не нужен свой класс World Settings.</li>
-<li>Два перемещения не могут начаться одновременно. Новая карта не мелькает до того, как проявится.</li>
-<li>Затемнение работает на паузе и закрывает весь экран, вместе с меню.</li>
-<li>Мышь, которую задели на столе, не отберёт меню у геймпада: у мыши и стика есть пороги.</li>
-<li>Отключи геймпад, которым играли, — игра попросит подключить его снова. Или просто возьми клавиатуру.</li>
-<li>Когда открывается меню, все зажатые действия отпускаются. Персонаж не продолжит бежать сам.</li>
-<li>Подсказка клавиши сама меняет иконку, когда игрок берёт другое устройство.</li>
-<li>Меню не открывается во время перемещения, затемнения или восстановления игрока.</li>
-<li>Плагин не глотает ввод: все клавиши игры работают как раньше. В редакторе продолжают работать горячие клавиши редактора.</li>
-<li>Перенеси ассет, на который указывает настройка, — настройка последует за ним.</li>
-</ul>
-
-<h2 id="core-settings">Настройки</h2>
-<p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>. Редко нужные — в Advanced.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="3">Levels</td></tr>
-<tr id="core-startlevel"><td>New Game Start Level ID</td><td>Карта, с которой начинается New Game, выбирается из списка игровых карт. Карта попадает в список, когда у неё появляется LevelID: нажми Play один раз или пересобери реестры. В плагине здесь стоит карта Demo, поэтому выбери свою: без этого Play не запустится. В проекте без главного меню не используется.</td><td class="def">Карта Demo</td></tr>
-<tr id="core-mainmenulevel"><td>Main Menu Level</td><td>Карта главного меню, её открывает Return to Main Menu. Пусто: <code>L_AlfBerht_Core_MainMenu</code> — пустая карта, которая открывает экран главного меню (см. Screens ниже). Поставь свою карту, если хочешь главное меню со сценой позади. Она должна быть вне Gameplay Maps Root Paths: в главном меню нечего сохранять.</td><td class="def">Пусто</td></tr>
-<tr><td>Main Menu Player Controller Class</td><td>Контроллер карты главного меню. В нём должен быть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Пусто: контроллер Menu System, если она есть в проекте, иначе <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Пусто</td></tr>
-<tr><td>Gameplay Maps Root Paths</td><td>Папки с твоими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задай в каждом проекте.</td><td class="def">Пусто</td></tr>
-<tr><td>Level Info Table</td><td>Имена карт, которые видит игрок: в слотах сохранений, в меню телепортов. Подробнее — <a href="#core-levelinfo">Level Info Table</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. Пусто: каждая карта показывается по имени файла.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
-<tr class="grp"><td colspan="3">Input</td></tr>
-<tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет ни свои Mapping Contexts, ни контексты твоей игры из <b>Gameplay Mapping Contexts</b> (клавиатура и мышь) или <b>Gameplay Gamepad Mapping Contexts</b> (геймпад).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
-<tr><td>Gameplay Input Mode</td><td>Как игра принимает ввод, пока меню плагина закрыто. Плагин возвращается к нему каждый раз, когда его меню закрываются, а прочитать его из твоей игры не может — поставь то, что использует игра. Game Only: всё идёт в игру, обычно для первого и третьего лица. Game and UI: мышь ещё и нажимает виджеты HUD, обычно для вида сверху и стратегий.</td><td class="def">Game Only</td></tr>
-<tr><td>Menu Mouse Mode</td><td>Курсор в меню. Auto: виден, только пока используется мышь. Always: виден всегда, кроме игры на геймпаде. Disabled: никогда не виден, мышь в меню ничего не делает.</td><td class="def">Auto</td></tr>
-<tr><td>Mouse Move Threshold</td><td>Сколько пикселей должна пройти мышь, чтобы забрать меню у клавиатуры или геймпада.</td><td class="def">2</td></tr>
-<tr><td>Global Mapping Context</td><td>Клавиши клавиатуры для команд меню всех систем, например открытия паузы. Чтобы поменять их, продублируй <code>IMC_AlfBerht_Core_Global</code> в свой проект и укажи копию здесь.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
-<tr><td>Global Gamepad Mapping Context</td><td>То же для геймпада: чтобы поменять, продублируй <code>IMC_AlfBerht_Core_GlobalGamepad</code>.</td><td class="def">IMC_AlfBerht_Core_GlobalGamepad</td></tr>
-<tr id="core-menuimc"><td>Menu Mapping Context</td><td>Клавиши клавиатуры и мыши для движения по меню плагинов: вверх, вниз, подтвердить, назад. Добавляется, пока открыто меню плагина. Подсказки клавиш в меню показывают его клавиши. Чтобы поменять их, нажми <b>Copy to Project</b> и измени копию.</td><td class="def">IMC_AlfBerht_Core_Menu</td></tr>
-<tr><td>Menu Gamepad Mapping Context</td><td>То же для геймпада.</td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
-<tr><td>Key Icon Table</td><td>Иконки клавиш в подсказках и на экране Key Bindings. Подробнее — <a href="#core-keyicons">Key Icon Table</a>. Клавиша без иконки показывается по имени, и игрок не может выбрать её на экране Key Bindings. Работает только с Menu System.</td><td class="def">DT_AlfBerht_Core_InputKeyIcons</td></tr>
-<tr><td>Gamepad Icon Style</td><td>Иконки PlayStation или Xbox. Auto выбирает по платформе. На PC движок считает любой геймпад геймпадом Xbox, поэтому там Auto берёт Fallback Gamepad Icon Style. Игрок тоже может выбрать иконки в настройках. Только с Menu System.</td><td class="def">Auto</td></tr>
-<tr><td>Fallback Gamepad Icon Style</td><td>Иконки, которые Auto берёт на PC и на всех платформах, кроме PlayStation и Xbox. Только с Menu System.</td><td class="def">PlayStation</td></tr>
-<tr><td>Key Bindings Table</td><td>Действия твоей игры для экрана Key Bindings, в том порядке, в каком он их покажет, и как работает клавиша каждого. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>. Пусто: своих действий на этом экране у игры нет.</td><td class="def">Пусто</td></tr>
-<tr><td>Charge Duration</td><td>Сколько секунд держать клавишу Charge, пока заполняется кольцо вокруг иконки, прежде чем действие сработает. Одно значение для всех действий. Только с Menu System.</td><td class="def">1</td></tr>
-<tr><td>Gameplay Mapping Contexts</td><td>Контексты клавиатуры и мыши твоей игры. Плагин добавляет их, пока идёт игра, и убирает, пока открыто меню. Экран Key Bindings и подсказки берут из них клавиши твоих действий. Только твои контексты: каждая система добавляет свои сама.</td><td class="def">Пусто</td></tr>
-<tr><td>Gameplay Gamepad Mapping Contexts</td><td>Контексты геймпада твоей игры. Добавляются вместе с предыдущими, если геймпад разрешён.</td><td class="def">Пусто</td></tr>
-<tr class="grp"><td colspan="3">Screens</td></tr>
-<tr id="core-screens"><td>Main Menu Screen Class</td><td>Экран главного меню. Пусто: экран Menu System, если она есть в проекте, иначе простой <code>WB_AlfBerht_Core_MainMenu</code>. Твой экран должен быть наследником <code>WB_AlfBerht_Core_MainMenu</code>. Подробнее — <a href="#update-widgets">Шрифты, цвета и экраны</a>.</td><td class="def">Пусто</td></tr>
-<tr><td>Pause Screen Class</td><td>То же для паузы. Родитель: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Пусто</td></tr>
-<tr class="grp"><td colspan="3">Level Start Fade</td></tr>
-<tr><td>Level Start Fade</td><td>Затемнение New Game, Continue и Load: экран вместе с меню гаснет в цвет, карта открывается, новая карта проявляется. У музыки свои времена. У телепортов и переходов затемнение своё. Поля описаны в разделе <a href="#core-fade">Fade</a>.</td><td class="def">Экран: 0.15 гаснет, 0.2 проявляется. Музыка: 0.15 затихает, 1 тишина, 2 нарастает.</td></tr>
-<tr class="grp"><td colspan="3">Advanced</td></tr>
-<tr><td>Core Service Class</td><td>Как уровень открывается с затемнением и как игра закрывается. <code>BP_AlfBerht_Core_Service</code> или его Blueprint-наследник.</td><td class="def">BP_AlfBerht_Core_Service</td></tr>
-<tr><td>Modal Dialog Class</td><td>Диалог меню: вопросы, действия со слотом, ожидание клавиши, уведомления. <code>WB_AlfBerht_Core_ModalDialog</code> или его наследник.</td><td class="def">WB_AlfBerht_Core_ModalDialog</td></tr>
-<tr><td>Level Registry Table</td><td>LevelID и файл каждой игровой карты. Заполняется редактором, не правь её. При первой пересборке редактор переносит её в <code>/Game/AlfBerhtsStuff/Generated</code>, чтобы обновление плагина её не заменило.</td><td class="def">создаётся сама</td></tr>
-<tr><td>Editor Icon Table</td><td>Иконки, которые актёры показывают во вьюпорте уровня. Только для редактора: в игру и в сборку не попадают.</td><td class="def">DT_AlfBerht_Core_EditorIcons</td></tr>
-</tbody></table></div>
-<div class="box note"><span class="t">Настройки-классы</span>Каждая настройка-класс принимает класс плагина или его Blueprint-наследника. Всё остальное отклоняется перед Play с сообщением. Так можно поменять внешний вид или поведение экрана, сделав наследника, и не трогать плагин.</div>
-
-<h3 id="core-menus">Главное меню и пауза</h3>
-<p>В Core есть простое главное меню и простая пауза. Они появляются, когда в проекте есть Save System или Menu System, а Menu System заменяет их своими. С одной Travel System главного меню и паузы у плагинов нет: у игры остаются свои. Если простые экраны нужны и там, выбери <code>WB_AlfBerht_Core_MainMenu</code> и <code>WB_AlfBerht_Core_Pause</code> в <a href="#core-screens">Core ⟶ Screens</a>.</p>
-<p>Меню показывают только то, что игра умеет. Без Save System в них нет Continue, Load и Save, а New Game просто начинает игру заново.</p>
-
-<h3 id="core-fade">Fade</h3>
-<p>Один и тот же набор полей у Level Start Fade, у каждого телепорта и каждого перехода. Значения по умолчанию в таблице — для телепортов и переходов.</p>
-<div class="tw"><table>
-<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
-<tbody>
-<tr><td>Use Screen Fade</td><td>Выключено: экран не гаснет, карта открывается, как только затихнет музыка.</td><td class="def">Вкл</td></tr>
-<tr><td>Screen Fade Color</td><td>Цвет, в который гаснет экран.</td><td class="def">Чёрный</td></tr>
-<tr><td>Screen Fade Out Duration</td><td>Сколько секунд гаснет экран.</td><td class="def">0.5</td></tr>
-<tr><td>Screen Fade In Duration</td><td>Сколько секунд экран проявляется по прибытии.</td><td class="def">0.5</td></tr>
-<tr><td>Music Fade Out Duration</td><td>Сколько секунд затихает музыка. Музыка, которая продолжится по прибытии (тот же плейлист), не затихает.</td><td class="def">1</td></tr>
-<tr><td>Music Delay</td><td>Секунды тишины по прибытии, прежде чем начнётся новая музыка. Только если музыка меняется.</td><td class="def">0</td></tr>
-<tr><td>Music Fade In Duration</td><td>Сколько секунд нарастает новая музыка, после Music Delay.</td><td class="def">1.5</td></tr>
-</tbody></table></div>
-
-<h2 id="core-tables">Таблицы и ассеты</h2>
-<p>Какие ассеты копировать в свой проект, а какие оставить как есть. Правило: не правь ассет внутри папки плагина, обновление плагина его заменит. Вместо этого нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>. Папки в таблице — внутри <b>AlfBerht's Stuff: Core</b>.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
-<tbody>
-<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом удали в копии строки демо и добавь свои карты.</td></tr>
-<tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы поменять иконки или добавить клавиши.</td></tr>
-<tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
-<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Дублировать, только чтобы поменять клавиши меню.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td><b>Copy to Project</b> рядом с Core ⟶ Input ⟶ Menu Mapping Context, чтобы поменять клавиши движения по меню.</td></tr>
-<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Делать наследника, только чтобы поменять поведение или вид.</td></tr>
-<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Audio / Classes</td><td>Использовать как есть. Давай своим звукам эти классы.</td></tr>
-</tbody></table></div>
-
-<h3 id="core-levelinfo">Level Info Table</h3>
-<p>Структура строк <code>AlfBerhtCoreLevelInfoEntry</code>. Одна строка на игровую карту.</p>
-<div class="tw"><table>
-<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
-<tbody>
-<tr><td>Level</td><td>Карта, выбирается из списка игровых карт.</td></tr>
-<tr><td>Display Name</td><td>Имя, которое видит игрок. Локализуется.</td></tr>
-</tbody></table></div>
-<p>Её читает нода <b>Get Level Display Name</b>, поэтому все системы показывают одно и то же имя. Карта без строки показывается по имени файла, и редактор предупреждает об этом перед Play.</p>
-
-<h3 id="core-keybindings">Key Bindings Table</h3>
-<p>Структура строк <code>KeyBindingEntry</code>. Одна строка на действие твоей игры. Экран Key Bindings показывает сначала твои действия, потом действия систем (Interact из Travel System, Pause из Menu System). У каждой системы своя таблица, поэтому действие должно быть только в одной.</p>
-<div class="tw"><table>
-<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
-<tbody>
-<tr><td>Action</td><td>Input Action строки.</td></tr>
-<tr><td>Display Name</td><td>Имя действия для игрока, например «Прыжок».</td></tr>
-<tr><td>Category</td><td>Заголовок, под которым показана строка, например «Движение».</td></tr>
-<tr><td>Mode</td><td>Как клавиша работает по умолчанию: Press, Hold или Charge. См. ниже.</td></tr>
-<tr><td>Allowed Modes</td><td>Режимы, которые игрок может выбрать на экране Key Bindings, отдельно для клавиатуры и геймпада. Если разрешён только Mode, игрок его не поменяет.</td></tr>
-</tbody></table></div>
-<p>Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Остальные строки показаны закрытыми. Без Menu System экрана Key Bindings нет, и все действия работают на нажатие.</p>
-
-<h4 id="core-modes">Press, Hold и Charge</h4>
-<div class="tw"><table>
-<thead><tr><th>Режим</th><th>Один раз (On Action Triggered)</th><th>Вкл и выкл (On Action State Changed)</th></tr></thead>
-<tbody>
-<tr><td>Press</td><td>При нажатии</td><td>Каждое нажатие переключает</td></tr>
-<tr><td>Hold</td><td>При нажатии</td><td>Включено, пока клавиша зажата</td></tr>
-<tr><td>Charge</td><td>Когда клавишу продержали Charge Duration. Отпустили раньше — ничего не происходит.</td><td>Каждый полный заряд переключает</td></tr>
-</tbody></table></div>
-<p>Игра слушает события <code>AlfBerht Core Action State</code> или спрашивает <b>Is Action Active</b>. Чтобы выключить действие из игры (здесь персонаж не может присесть), вызови <b>Set Action Active</b>. <a class="maplink" data-n="core-action-state"></a></p>
-
-<h3 id="core-keyicons">Key Icon Table</h3>
-<p>Структура строк <code>RichImageRow</code>. Строка называется по клавише: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Кнопкам геймпада нужны две строки, с <code>PS_</code> и <code>XB_</code> перед именем клавиши, например <code>PS_Gamepad_FaceButton_Bottom</code>. Строки <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> и <code>XB_Gamepad</code> — заголовки колонок экрана Key Bindings. Перед Play редактор перечисляет клавиши твоих Mapping Contexts, у которых нет иконки.</p>
-
-<h3 id="core-richtext">Текст подсказок клавиш</h3>
-<p>Подсказки клавиш, например «Enter CONFIRM» внизу меню, и клавиши в Key Bindings из Menu System написаны в <code>AlfBerht Core Rich Text Block</code>: он ставит иконку клавиши прямо в строку. Шрифт, размер и цвет заданы в Designer, в <b>Default Text Style Override</b>, размер 24.</p>
-<p><i>В полной версии</i> шрифт и цвет приходят из <a href="#menu-style">UI Style</a>, а размер у каждой подсказки свой, в <b>Hint Size</b>.</p>
-<p>Высота иконки равна высоте текста, поэтому она меняется вместе с размером.</p>
-<p><i>В Lite</i> стиля шрифта нет: каждый виджет показывает шрифт, заданный в нём самом. Вместо иконок в подсказках стоят названия клавиш.</p>
-
-<h3 id="core-editoricons">Editor Icon Table</h3>
-<p>Структура строк <code>EditorIconEntry</code>: Sprite, Scale и Height над актёром. Чтобы показать иконку на своём актёре, добавь компонент <code>AlfBerht Core Editor Icon</code> и выбери строку в его <b>Icon</b>. Иконки есть только в редакторе.</p>
-
-<h3 id="core-backgrounds">Backgrounds</h3>
-<p>Ассет Background (<code>BG_</code>) — картинка или беззвучное видео за блоком меню. Без Menu System это всегда картинка.</p>
-<div class="tw"><table>
-<thead><tr><th>Поле</th><th>Что делает</th></tr></thead>
-<tbody>
-<tr><td>Picture</td><td>Твоя картинка. Показывается, пока Picture From Video выключено.</td></tr>
-<tr><td>Video</td><td>По желанию. Играет вместо картинки, без звука. На Windows играет MP4 (H.264).</td></tr>
-<tr><td>Prepare At Game Start</td><td>Видео открывается при запуске игры и остаётся открытым, поэтому появляется сразу. Стоит памяти открытого видео на всю игру.</td></tr>
-<tr><td>Video Speed</td><td>1 — родная скорость, 0.5 — вдвое медленнее, 2 — вдвое быстрее. Скорость, которую платформа не умеет, заменяется на 1, и Output Log об этом пишет.</td></tr>
-<tr><td>Picture From Video</td><td>Картинкой становится первый кадр видео, его сохраняет редактор. После замены самого файла MP4 нажми <b>Update Video Picture</b>: редактор этого заметить не может.</td></tr>
-<tr><td>Video Picture Max Width</td><td>Сохранённый первый кадр не шире этого значения.</td></tr>
-<tr><td>Max Video Size</td><td>Видео крупнее всё равно играет, но ты получишь предупреждение: оно тратит больше памяти, чем нужно.</td></tr>
-</tbody></table></div>
-
-<h2 id="core-widgets">Элементы для твоих виджетов</h2>
-<p>Готовые части меню плагина, которые можно поставить в свой Widget Blueprint, например в HUD. Они необязательны: меню плагина работают и без этого.</p>
-<ol class="steps">
-<li><b>Покажи содержимое плагинов.</b> В <b>Content Browser</b> нажми <b>Settings</b> справа вверху и поставь галочку <b>Show Plugin Content</b>.</li>
-<li><b>Открой свой виджет</b> двойным щелчком. Откроется вкладка <b>Designer</b>.</li>
-<li><b>Добавь элемент.</b> Найди его в Content Browser по имени и перетащи в свой виджет.</li>
-<li><b>Настрой его.</b> Щёлкни по элементу, и его поля появятся справа в <b>Details</b>. Они описаны ниже.</li>
-</ol>
-
-<h3 id="core-w-keyhint">Подсказка клавиши</h3>
-<p><code>WB_AlfBerht_Core_KeyHint</code> показывает клавишу действия, например «E Открыть». Когда игрок берёт геймпад, подсказка сама показывает кнопку геймпада. В Lite это имя клавиши, с Menu System — иконка.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
-<tbody>
-<tr><td>Hint Text</td><td>Текст подсказки. Вместо <code>{Key}</code> игрок увидит клавишу. Напиши, например, <code>{Key} Открыть</code>.</td><td class="def">{Key}</td></tr>
-<tr><td>Key Action</td><td>Input Action, клавишу которого нужно показать: тот самый <code>IA_</code>, на который реагирует твоя игра. Пусто: виден только текст.</td><td class="def">IA_AlfBerht_Core_MenuConfirm</td></tr>
-<tr><td>Mapping Contexts</td><td>Где искать клавишу. Для действия своей игры добавь сюда <code>IMC_</code>, в котором оно назначено; если для геймпада у тебя отдельный <code>IMC_</code>, добавь и его. Пусто: берутся клавиши меню из Project Settings.</td><td class="def">Пусто</td></tr>
-<tr><td>Second Key Action</td><td>Второе действие, если в подсказке две клавиши. Его место в тексте — <code>{Key2}</code>.</td><td class="def">Пусто</td></tr>
-<tr><td>Hint Color</td><td>Цвет подсказки. Прозрачность меняй не здесь, а в Hint Opacity.<br><i>В полной версии цвет берётся из UI Style, а этот работает при включённом Override Style Colors.</i></td><td class="def">Белый</td></tr>
-<tr><td>Hint Opacity</td><td>Прозрачность всей подсказки: 0 — не видна, 1 — непрозрачная.</td><td class="def">0.75</td></tr>
-<tr><td>Hint Size</td><td>Размер подсказки: текст и иконка клавиши. <i>Только полная версия.</i></td><td class="def">24</td></tr>
-<tr><td>Override Style Colors, Hint Color Name</td><td>Взять цвет этого элемента вместо UI Style; имя цвета из UI Style. <i>Только полная версия.</i></td><td class="def">Выкл, White</td></tr>
-<tr><td>Override Style Font</td><td>Взять шрифт этого элемента вместо UI Style. <i>Только полная версия.</i></td><td class="def">Выкл</td></tr>
-<tr><td>Ring Margin, Ring Thickness</td><td>Кольцо вокруг клавиши с режимом Charge: насколько оно шире клавиши и какой толщины. <i>Только полная версия.</i></td><td class="def">10, 0.28</td></tr>
-</tbody></table></div>
-<p>В Designer вместо клавиши виден сам текст <code>{Key}</code>, это нормально. Клавиша появится после Play.</p>
-<p>После Play клавиши нет? Проверь, что <b>Key Action</b> выбран, а в <b>Mapping Contexts</b> стоит контекст, где у этого действия есть клавиша.</p>
-
-<h3 id="core-w-background">Фон</h3>
-<p><code>WB_AlfBerht_Core_Background</code> показывает картинку из ассета Background. Один ассет можно поставить в несколько виджетов: поменяешь картинку в нём, и она сменится везде.</p>
-<p>Сначала сделай свой ассет. Открой в Content Browser папку своего проекта, щёлкни правой кнопкой по пустому месту и выбери <b class="path">Miscellaneous ⟶ Data Asset</b>. В окне выбора класса найди <code>AlfBerhtCoreBackground</code>. Назови ассет, начиная с <code>BG_</code>, открой его, поставь свою картинку в <b>Picture</b> и сохрани. Остальные поля — <a href="#core-backgrounds">Backgrounds</a>.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
-<tbody>
-<tr><td>Background</td><td>Твой ассет <code>BG_</code>.</td><td class="def">Пусто</td></tr>
-<tr><td>Blur Strength</td><td>Размытие картинки. 0 — резкая.</td><td class="def">0</td></tr>
-<tr><td>Video Enabled, Loop</td><td>Показывать ли видео и повторять ли его. Видео играет только с Menu System. <i>Только полная версия.</i></td><td class="def">Вкл</td></tr>
-</tbody></table></div>
-
-<h3 id="core-w-text">Текст</h3>
-<p><b>AlfBerht Core Rich Text Block</b> — текст, который выглядит как подсказки плагина. Это не ассет: найди его по имени в <b>Palette</b>, слева в Designer, включи <b>Override Default Style</b> и задай шрифт, размер и цвет в <b>Default Text Style Override</b>. <i>В полной версии шрифт UI Style даёт нода <b>Apply Style Font</b>, а свой размер — <b>Set Font Size</b>.</i></p>
-
-<h3 id="core-w-button">Кнопка меню</h3>
-<p><code>WB_AlfBerht_Core_MenuAction</code> — кнопка главного меню и паузы. Ставить её вручную не нужно: экран сам создаёт кнопки по своему списку. Чтобы поменять надписи или добавить кнопку, открой <a href="#update-button">Своя кнопка в меню</a>.</p>
-
-<h2 id="core-keys">Клавиши меню по умолчанию</h2>
-<div class="tw"><table>
-<thead><tr><th>Команда</th><th>Клавиатура</th><th>Геймпад</th></tr></thead>
-<tbody>
-<tr><td>Пауза</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
-<tr><td>Движение по меню</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки</td><td>D-pad или левый стик</td></tr>
-<tr><td>Подтвердить</td><td><kbd>Enter</kbd></td><td>Face Button Bottom</td></tr>
-<tr><td>Назад</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
-</tbody></table></div>
-
-<h2 id="core-bp">В твоих Blueprint</h2>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Нода или компонент</th><th>Зачем</th></tr></thead>
-<tbody>
-<tr><td>Begin New Game, Return to Main Menu</td><td>Кнопки твоего собственного главного меню и паузы.</td></tr>
-<tr><td>Continue Game, Open Save Menu, Open Load Menu</td><td>То же для того, что приносит Save System. Без неё ничего не делают.</td></tr>
-<tr><td>Can Continue Game, Can Save Manually</td><td>Показывать ли эти кнопки прямо сейчас. Без Save System всегда false.</td></tr>
-<tr><td>Start New Session</td><td>Игра начинается заново без New Game плагинов: всё, что хранилось только в памяти, забывается. Нужна для <a href="#travel-nosave">своей системы сохранений</a>.</td></tr>
-<tr><td>Get Level Display Name</td><td>Имя карты для игрока из Level Info Table.</td></tr>
-<tr><td>Play Menu Sound</td><td>Проигрывает строку Menu Sound Table (Menu System). Строка выбирается из списка.</td></tr>
-<tr><td>Get Style Color, Get Style Custom Color</td><td>Цвет из UI Style для твоих виджетов.</td></tr>
-<tr><td>Set Text Size</td><td>Размер одного текста твоего виджета. <i>Только полная версия.</i></td></tr>
-<tr><td>Apply Style Font, Get Style Font</td><td>Шрифт из UI Style для всех текстов твоего виджета или для одного. Размеры остаются. <i>Только полная версия.</i></td></tr>
-<tr><td>Get Menu Mapping Context</td><td>Контекст движения по меню из настроек. С Gamepad — контекст геймпада.</td></tr>
-<tr><td>Is Gameplay Map, Is Player Pawn</td><td>Игровая ли это карта; пешка ли это игрока.</td></tr>
-<tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
-<tr><td>AlfBerht Core Editor Icon</td><td>Иконка твоего актёра во вьюпорте.</td></tr>
-</tbody></table></div>
-</section>
-
-<section class="page" id="demo" data-sys="demo" data-title="Demo Content">
-<h1>Demo Content</h1>
-<p class="lead">Маленький играбельный пример, который использует все три системы сразу. Каждый покупатель получает его бесплатно. По нему видно, как всё должно выглядеть и ощущаться, и в него удобно подсмотреть рабочую настройку, когда у тебя что-то ведёт себя иначе.</p>
-<a class="maplink" data-n="demo"></a>
-<div class="box note"><span class="t">Необязательный ресурс</span>Demo — это примеры. Системам оно не нужно, и своей игре тоже. Не нужны примеры — не устанавливай.</div>
-
-<h2 id="demo-inside">Что внутри</h2>
-<p>Плагин <b>AlfBerht's Stuff: Demo Content</b>. В Content Browser его папка называется <code>AlfBerht's Stuff: Demo Content</code> (на диске — <code>AlfBerhtsStuffDemo</code>).</p>
-<div class="tw"><table>
-<thead><tr><th>Папка</th><th>Что там</th></tr></thead>
-<tbody>
-<tr><td>Maps</td><td>Три тестовые карты: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> и <code>_03</code>. Игрок видит их как Kuro-Kiri, Second Map и Third Map.</td></tr>
-<tr><td>Blueprints</td><td>Персонаж <code>BP_AlfBerht_Example_Character</code>, контроллер <code>BP_AlfBerht_Example_PlayerController</code>, режим игры <code>BP_AlfBerht_Example_GameMode</code>, два сохраняемых куба, лампа, которая помнит, что её включили (<code>BP_AlfBerht_Example_Lamp</code> и её структура <code>S_AlfBerht_Example_LampSaveData</code>), пример своих настроек (<code>DA_AlfBerht_Example_CustomSettings</code>) и структура данных игрока (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
-<tr><td>Input</td><td>Input Actions и Mapping Contexts демо и его таблица клавиш <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
-<tr><td>LevelPrototyping, Materials</td><td>Меши и материалы тестовых карт. LevelPrototyping — стандартный набор из шаблонов Unreal Engine.</td></tr>
-</tbody></table></div>
-
-<h2 id="demo-shows">Что оно показывает</h2>
-<ul>
-<li><b>Полный игровой цикл.</b> Главное меню, New Game, затемнение, первая карта, пауза, сохранение и загрузка, возврат в главное меню, Continue.</li>
-<li><b>Данные игрока в сохранении.</b> Персонаж хранит здоровье в сохранении через интерфейс <code>AlfBerht Save Player Data Provider</code>. Поменяй его клавишей, сохранись, загрузись — здоровье вернётся.</li>
-<li><b>Сохраняемые объекты.</b> Кубы, созданные во время игры, остаются после загрузки. Уничтоженный куб остаётся уничтоженным.</li>
-<li><b>Свои переменные предмета.</b> Подойди к лампе на первой карте, и она загорится. Сохранись и загрузись: она всё ещё горит. Как это сделано — <a href="#st-items">Предметы на карте</a>.</li>
-<li><b>Перемещения.</b> Телепорты с меню телепортов и переходы между тремя картами, дверь, которую можно открыть и снова закрыть.</li>
-<li><b>Переназначение клавиш.</b> Все действия демо есть на экране Key Bindings. Бег (Sprint) переключается между Press и Hold — можно попробовать режимы действий.</li>
-<li><b>Свои настройки.</b> Дополнительная вкладка Accessibility с Subtitles и Subtitle Size и Difficulty на вкладке Game. Без кода, всё в одном Data Asset.</li>
-<li><b>Музыка.</b> У первых двух карт общий плейлист, поэтому музыка не прерывается при переходе между ними. На третьей карте музыки плагина нет.</li>
-</ul>
-
-<h2 id="demo-keys">Клавиши демо</h2>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Действие</th><th>Клавиатура и мышь</th><th>Геймпад</th></tr></thead>
-<tbody>
-<tr><td>Ходьба, обзор, прыжок</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки, мышь, <kbd>Space</kbd></td><td>Левый стик, правый стик, Face Button Bottom</td></tr>
-<tr><td>Бег</td><td><kbd>Left Shift</kbd></td><td>Left Thumbstick Button</td></tr>
-<tr><td>Изменить здоровье</td><td><kbd>Z</kbd></td><td>D-pad Up</td></tr>
-<tr><td>Создать куб</td><td><kbd>C</kbd></td><td>Face Button Right</td></tr>
-<tr><td>Создать красный куб</td><td><kbd>V</kbd></td><td>Face Button Top</td></tr>
-<tr><td>Уничтожить сохраняемый объект</td><td><kbd>X</kbd></td><td>Right Shoulder</td></tr>
-<tr><td>Открыть дверь / закрыть</td><td><kbd>U</kbd> / <kbd>L</kbd></td><td>D-pad Right / D-pad Left</td></tr>
-<tr><td>Shift combo (пример клавиши с модификатором)</td><td><kbd>Shift</kbd> + <kbd>E</kbd></td><td>Left Shoulder + D-pad Down</td></tr>
-<tr><td>Interact (Travel System)</td><td><kbd>E</kbd></td><td>Face Button Left</td></tr>
-<tr><td>Пауза</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
-</tbody></table></div>
-
-<h2 id="demo-run">Запустить демо</h2>
-<p>Демо нужны Core и все три системы. Вот настройки проекта, под которые оно сделано:</p>
-<div class="tw"><table>
-<thead><tr><th>Где</th><th>Настройка</th><th>Значение</th></tr></thead>
-<tbody>
-<tr><td>Core ⟶ Levels</td><td>Gameplay Maps Root Paths</td><td><code>/AlfBerhtsStuffDemo/Maps</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
-<tr><td>Core ⟶ Levels</td><td>New Game Start Level ID</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
-<tr><td>Menu System ⟶ Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
-<tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
-</tbody></table></div>
-<p>Потом открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.</p>
-<div class="box note"><span class="t">Почему клавиши ходьбы в демо встречаются дважды</span>Действие ходьбы читает целый стик или четыре клавиши как одно значение, а экран Key Bindings не может показать это четырьмя строками. Поэтому в демо есть четыре действия-подсказки (<code>Input/Hints</code>), которые нужны только для того, чтобы показать на этом экране Forward, Backward, Left и Right. Сама ходьба по-прежнему работает на <code>IA_AlfBerht_Example_Move</code>. Используй тот же приём для своей ходьбы.</div>
-
-<div class="box warn"><span class="t">Не делай игру внутри демо</span>Не правь ассеты демо, чтобы сделать из них свою игру: обновление плагина их заменит. Сначала продублируй нужное в папку своего проекта.</div>
-</section>
-
-<section class="page" id="install" data-group="Настройка" data-title="Установка">
+<section class="page" id="install" data-title="Установка">
 <h1>Установка</h1>
-<p class="lead">Чтобы инструкция была максимально полезной, выбери условия, которые ближе всего к текущему состоянию твоего проекта. Всё, что не важно для твоего случая, будет скрыто.</p>
+<p class="lead">Пошаговая инструкция о том, как добавить <span data-if="edition=full">плагины в проект, настроить их</span><span data-if="edition=lite">плагин в проект, настроить его</span> и убедиться, что всё работает.</p>
+<div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
+<div class="box note" data-if="edition=lite"><span class="t">Lite — независимый плагин системы сохранения</span>Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">переходе на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная.</div>
+<p>Ниже выбери то, что соответствует твоему проекту. Лишние шаги скроются сами.</p>
 
 <div class="wizard">
   <div class="q" data-k="edition" data-def="full"><span>Версия плагинов</span>
@@ -373,8 +73,6 @@
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
 </div>
 <p>Выполненные шаги ниже можно отмечать как готовые. Это сделано для удобства. Выбор и отметки сохраняются в браузере. Если тебе нужно сбросить выполненное, просто нажми эту кнопку: <button class="reset" type="button"></button></p>
-<div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
-<div class="box note" data-if="edition=lite"><span class="t">Lite — независимый плагин системы сохранения</span>Внутри него уже есть собственный Core. Эта версия несовместима с Save System, Travel System и Menu System.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выбери «Да» у всех трёх или убери Demo.</div>
 
 
@@ -588,6 +286,39 @@
 <figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="../assets/img/install-vehicle-components-5-5.png" width="386" height="273" loading="lazy" alt="Панель Components машины с добавленным компонентом AlfBerhtSavePlayerPersistence"><span class="mark" style="left:6.74%;top:78.75%;width:56.99%;height:10.26%"></span></span></figure></li>
 <li>Нажми <b>Compile</b> и <b>Save</b>.</li>
 </ul></li>
+<li id="st-gamemode"><b>Game Mode:</b>
+<p>Даём твоей игре возможность узнать о твоём контроллере. Финишная прямая.</p>
+<ul>
+<li>Открой Game Mode своей игры или <code class="cp" data-if="view=tp">BP_ThirdPersonGameMode</code><code class="cp" data-if="view=fp">BP_FirstPersonGameMode</code><code class="cp" data-if="view=td">BP_TopDownGameMode</code><code class="cp" data-if="view=car,engine=5.5">VehicleAdvGameMode</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">BP_VehicleAdvGameMode</code>.</li>
+<li><b class="path">Class Defaults ⟶ Player Controller Class</b>: <span data-if="view=tp|fp,engine=5.5">поставь свой контроллер из первого шага.</span><span data-if="view=td|car+engine=5.6|5.7|5.8">проверь, что здесь стоит контроллер из первого шага. Шаблон уже должен был его поставить.</span> Без этого меню паузы не будет открываться<span data-if="view=tp|fp|car">, а вращение камеры будет доступно только с зажатой мышью</span>.</li>
+<li><b class="path">Class Defaults ⟶ Default Pawn Class</b>: проверь, что здесь стоит <span data-if="view=tp|fp|td">твой персонаж</span><span data-if="view=car">твоя машина. В шаблоне это <code class="cp" data-if="engine=5.5">SportsCar_Pawn</code><code class="cp" data-if="engine=5.6|5.7|5.8">BP_VehicleAdvSportsCar</code></span>.
+<figure class="shot" data-if="view=tp|fp|td,view=tp|td|car+engine=5.5,view=tp|fp|car,view=tp|td|car+engine=5.6|5.7|5.8,view=fp|td|car+engine=5.5"><span class="pic"><img src="../assets/img/install-game-mode-classes.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=fp,engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-game-mode-classes-first-person.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=td"><span class="pic"><img src="../assets/img/install-game-mode-classes-top-down.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=fp,engine=5.5"><span class="pic"><img src="../assets/img/install-game-mode-classes-first-person-5-5.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=tp,engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-game-mode-classes-lvl-third-person.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=car,view=tp|fp|td+engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-vehicle-classes.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит BP_VehicleAdvPlayerController, в Default Pawn Class стоит BP_VehicleAdvSportsCar"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="../assets/img/install-vehicle-classes-5-5.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит VehiclePlayerController, в Default Pawn Class стоит SportsCar_Pawn"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure></li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ul></li>
+</ol>
+
+<h2 id="install-camera" data-if="menu=yes" data-num="VI">Камера и звук</h2>
+<ol class="steps" data-if="menu=yes">
+<li id="st-fov" data-if="menu=yes"><b>Поле зрения.</b> <b class="path">Menu System ⟶ Settings Menu ⟶ Base Field Of View</b>: Field of View компонента камеры <span data-if="view=tp|fp|td">твоего персонажа</span><span data-if="view=car">твоей машины</span><span data-if="view=tp"> (в шаблоне — <code>FollowCamera</code>)</span><span data-if="view=fp"> (в шаблоне — <code>FirstPersonCamera</code>)</span>. Строка Field of View в настройках отсчитывается от этого значения.<span data-if="view=td|car"> Настройка принимает от 70 до 110. У камеры меньше 70? Оставь 90: плагин меняет камеру только на разницу между выбором игрока и этим числом.</span><span data-if="view=car"> Камер несколько? Возьми ту, что включена в начале игры.</span>
+<span class="result">Со значением Field of View по умолчанию камера выглядит так же, как без плагина.</span></li>
+<li id="st-side" data-if="menu=yes,view=tp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game переносит камеру на другое плечо: она зеркалит Socket Offset у Spring Arm персонажа. Настраивать ничего не нужно.
+<span class="result">Включи Invert Camera в настройках — камера перейдёт на другое плечо.</span></li>
+<li id="st-side-fp" data-if="menu=yes,view=fp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game работает через Spring Arm. У персонажа от первого лица его обычно нет, поэтому там эта строка ничего не меняет.</li>
+<li id="st-side-center" data-if="menu=yes,view=td|car"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game зеркалит Socket Offset у Spring Arm. Если камера стоит по центру (Socket Offset по Y равен 0), эта строка ничего не меняет. Настраивать ничего не нужно.</li>
+<li id="st-sound" data-if="menu=yes"><b>Классы звука.</b> В <b class="path">Menu System ⟶ Sounds</b> нажми <b>Use Plugin Sound Classes</b>. Классы звука плагина станут классами проекта по умолчанию, и ползунки громкости дотянутся до каждого звука игры.
+<span class="result">Project Settings ⟶ Audio: Default Sound Class — <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class — <code>SC_AlfBerht_Core_Music</code>.</span></li>
+<li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. Замени в копии строки демо своими картами. Подробнее — <a href="#menu-music">Музыка</a>.</li>
+</ol>
+
+<h2 id="install-saving" data-if="save=yes" data-num="VII">Данные игрока и предметы</h2>
+<div data-if="save=yes"><p>Положение <span data-if="view=tp|fp|td">персонажа</span><span data-if="view=car">машины</span> уже сохраняется. Здесь можно добавить остальное. Оба шага не являются обязательными в самом начале, ты можешь вернуться к ним позже.</p></div>
+<ol class="steps" data-if="save=yes">
 <li id="st-playerdata" data-if="save=yes"><b>Данные игрока:</b>
 <p>Данный шаг необходимо сделать в том случае, если ты хочешь сразу подключить сохранение здоровья <span data-if="view=tp|fp|td">персонажа</span><span data-if="view=car">машины</span>, инвентаря и прочего. Прежде всего <span data-if="view=tp|fp|td">персонажу</span><span data-if="view=car">машине</span> нужно подключить интерфейс.</p>
 <ul>
@@ -691,34 +422,6 @@
 <li>Нажми <b>Compile</b> и <b>Save</b>. Добавь лампу на карту и сохрани карту.</li>
 </ul>
 <p>Вот и всё. Теперь, когда игрок войдёт в зону Box Collision, лампа включится, а следующее сохранение игры это запомнит.</p></details></li>
-<li id="st-gamemode"><b>Game Mode:</b>
-<p>Даём твоей игре возможность узнать о твоём контроллере. Финишная прямая.</p>
-<ul>
-<li>Открой Game Mode своей игры или <code class="cp" data-if="view=tp">BP_ThirdPersonGameMode</code><code class="cp" data-if="view=fp">BP_FirstPersonGameMode</code><code class="cp" data-if="view=td">BP_TopDownGameMode</code><code class="cp" data-if="view=car,engine=5.5">VehicleAdvGameMode</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">BP_VehicleAdvGameMode</code>.</li>
-<li><b class="path">Class Defaults ⟶ Player Controller Class</b>: <span data-if="view=tp|fp,engine=5.5">поставь свой контроллер из первого шага.</span><span data-if="view=td|car+engine=5.6|5.7|5.8">проверь, что здесь стоит контроллер из первого шага. Шаблон уже должен был его поставить.</span> Без этого меню паузы не будет открываться<span data-if="view=tp|fp|car">, а вращение камеры будет доступно только с зажатой мышью</span>.</li>
-<li><b class="path">Class Defaults ⟶ Default Pawn Class</b>: проверь, что здесь стоит <span data-if="view=tp|fp|td">твой персонаж</span><span data-if="view=car">твоя машина. В шаблоне это <code class="cp" data-if="engine=5.5">SportsCar_Pawn</code><code class="cp" data-if="engine=5.6|5.7|5.8">BP_VehicleAdvSportsCar</code></span>.
-<figure class="shot" data-if="view=tp|fp|td,view=tp|td|car+engine=5.5,view=tp|fp|car,view=tp|td|car+engine=5.6|5.7|5.8,view=fp|td|car+engine=5.5"><span class="pic"><img src="../assets/img/install-game-mode-classes.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=fp,engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-game-mode-classes-first-person.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=td"><span class="pic"><img src="../assets/img/install-game-mode-classes-top-down.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=fp,engine=5.5"><span class="pic"><img src="../assets/img/install-game-mode-classes-first-person-5-5.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=tp,engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-game-mode-classes-lvl-third-person.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит контроллер из первого шага, в Default Pawn Class стоит персонаж"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=car,view=tp|fp|td+engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-vehicle-classes.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит BP_VehicleAdvPlayerController, в Default Pawn Class стоит BP_VehicleAdvSportsCar"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="../assets/img/install-vehicle-classes-5-5.png" width="960" height="269" loading="lazy" alt="Группа Classes: в Player Controller Class стоит VehiclePlayerController, в Default Pawn Class стоит SportsCar_Pawn"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure></li>
-<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
-</ul></li>
-</ol>
-
-<h2 id="install-camera" data-if="menu=yes" data-num="VI">Камера и звук</h2>
-<ol class="steps" data-if="menu=yes">
-<li id="st-fov" data-if="menu=yes"><b>Поле зрения.</b> <b class="path">Menu System ⟶ Settings Menu ⟶ Base Field Of View</b>: Field of View компонента камеры <span data-if="view=tp|fp|td">твоего персонажа</span><span data-if="view=car">твоей машины</span><span data-if="view=tp"> (в шаблоне — <code>FollowCamera</code>)</span><span data-if="view=fp"> (в шаблоне — <code>FirstPersonCamera</code>)</span>. Строка Field of View в настройках отсчитывается от этого значения.<span data-if="view=td|car"> Настройка принимает от 70 до 110. У камеры меньше 70? Оставь 90: плагин меняет камеру только на разницу между выбором игрока и этим числом.</span><span data-if="view=car"> Камер несколько? Возьми ту, что включена в начале игры.</span>
-<span class="result">Со значением Field of View по умолчанию камера выглядит так же, как без плагина.</span></li>
-<li id="st-side" data-if="menu=yes,view=tp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game переносит камеру на другое плечо: она зеркалит Socket Offset у Spring Arm персонажа. Настраивать ничего не нужно.
-<span class="result">Включи Invert Camera в настройках — камера перейдёт на другое плечо.</span></li>
-<li id="st-side-fp" data-if="menu=yes,view=fp"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game работает через Spring Arm. У персонажа от первого лица его обычно нет, поэтому там эта строка ничего не меняет.</li>
-<li id="st-side-center" data-if="menu=yes,view=td|car"><b>Сторона камеры.</b> Строка Invert Camera на вкладке Game зеркалит Socket Offset у Spring Arm. Если камера стоит по центру (Socket Offset по Y равен 0), эта строка ничего не меняет. Настраивать ничего не нужно.</li>
-<li id="st-sound" data-if="menu=yes"><b>Классы звука.</b> В <b class="path">Menu System ⟶ Sounds</b> нажми <b>Use Plugin Sound Classes</b>. Классы звука плагина станут классами проекта по умолчанию, и ползунки громкости дотянутся до каждого звука игры.
-<span class="result">Project Settings ⟶ Audio: Default Sound Class — <code>SC_AlfBerht_Core_Effects</code>, Default Media Sound Class — <code>SC_AlfBerht_Core_Music</code>.</span></li>
-<li id="st-music" data-if="menu=yes"><b>Музыка (по желанию).</b> Level Music Table переезжает в <code>/Game/AlfBerhtsStuff/Data</code> сама, как Level Info Table. Замени в копии строки демо своими картами. Подробнее — <a href="#menu-music">Музыка</a>.</li>
 </ol>
 
 <h2 id="install-test">Запусти игру</h2>
@@ -1351,6 +1054,309 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Get Style Color, Get Style Custom Color</td><td>Цвета UI Style для твоих виджетов.</td></tr>
 <tr><td>Get Settings Screen Class, Get Credits Screen Class</td><td>Экраны из настроек, чтобы открывать их из своих меню.</td></tr>
 </tbody></table></div>
+</section>
+
+<section class="page" id="core" data-group="Другое" data-sys="core" data-title="Core">
+<h1>Core</h1>
+<p class="lead">Основа, на которой стоят все системы. Это отдельный плагин, он идёт в комплекте с каждой системой. Проекту он нужен только один раз, см. <a href="#install-more">Добавить ещё одну систему</a>. Настройки — в <b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>.</p>
+<a class="maplink" data-n="core"></a>
+
+<h2 id="core-does">Что делает</h2>
+<ul>
+<li><b>Знает твои игровые карты.</b> Каждая карта из Gameplay Maps Root Paths получает стабильный LevelID и имя для игрока. Сохранения, телепорты и музыка находят карты по этому ID.</li>
+<li><b>Открывает уровни с затемнением.</b> Экран и музыка гаснут, карта открывается, экран проявляется обратно.</li>
+<li><b>Работает с вводом и устройствами.</b> Клавиатура, мышь и геймпад; какое устройство сейчас в руках; курсор в меню; иконки клавиш в подсказках.</li>
+<li><b>Ведёт меню.</b> Клавиши меню, простые экраны главного меню и паузы, модальный диалог (вопросы, уведомления, ожидание клавиши).</li>
+<li><b>Даёт действиям режимы.</b> Press, Hold и Charge — для каждого действия и каждого устройства.</li>
+<li><b>Держит внешний вид в одном месте.</b> UI Style с цветами и шрифтом всех меню и Backgrounds — картинка или беззвучное видео за блоком меню.</li>
+<li><b>Всё проверяет.</b> Настройки и карты проверяются перед Play и перед сборкой.</li>
+</ul>
+
+<h2 id="core-solved">Что уже решено</h2>
+<ul>
+<li>Переименуй карту или перенеси в другую папку — её LevelID останется прежним.</li>
+<li>Реестр карт пересобирается перед каждым Play. Руками ты его не трогаешь.</li>
+<li>Для ID карты не нужен свой класс World Settings.</li>
+<li>Два перемещения не могут начаться одновременно. Новая карта не мелькает до того, как проявится.</li>
+<li>Затемнение работает на паузе и закрывает весь экран, вместе с меню.</li>
+<li>Мышь, которую задели на столе, не отберёт меню у геймпада: у мыши и стика есть пороги.</li>
+<li>Отключи геймпад, которым играли, — игра попросит подключить его снова. Или просто возьми клавиатуру.</li>
+<li>Когда открывается меню, все зажатые действия отпускаются. Персонаж не продолжит бежать сам.</li>
+<li>Подсказка клавиши сама меняет иконку, когда игрок берёт другое устройство.</li>
+<li>Меню не открывается во время перемещения, затемнения или восстановления игрока.</li>
+<li>Плагин не глотает ввод: все клавиши игры работают как раньше. В редакторе продолжают работать горячие клавиши редактора.</li>
+<li>Перенеси ассет, на который указывает настройка, — настройка последует за ним.</li>
+</ul>
+
+<h2 id="core-settings">Настройки</h2>
+<p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>. Редко нужные — в Advanced.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Настройка</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Levels</td></tr>
+<tr id="core-startlevel"><td>New Game Start Level ID</td><td>Карта, с которой начинается New Game, выбирается из списка игровых карт. Карта попадает в список, когда у неё появляется LevelID: нажми Play один раз или пересобери реестры. В плагине здесь стоит карта Demo, поэтому выбери свою: без этого Play не запустится. В проекте без главного меню не используется.</td><td class="def">Карта Demo</td></tr>
+<tr id="core-mainmenulevel"><td>Main Menu Level</td><td>Карта главного меню, её открывает Return to Main Menu. Пусто: <code>L_AlfBerht_Core_MainMenu</code> — пустая карта, которая открывает экран главного меню (см. Screens ниже). Поставь свою карту, если хочешь главное меню со сценой позади. Она должна быть вне Gameplay Maps Root Paths: в главном меню нечего сохранять.</td><td class="def">Пусто</td></tr>
+<tr><td>Main Menu Player Controller Class</td><td>Контроллер карты главного меню. В нём должен быть <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Пусто: контроллер Menu System, если она есть в проекте, иначе <code>BP_AlfBerht_Core_MainMenuPlayerController</code>.</td><td class="def">Пусто</td></tr>
+<tr><td>Gameplay Maps Root Paths</td><td>Папки с твоими игровыми картами, вместе с подпапками. Только эти карты сохраняются, получают LevelID и попадают в реестры. Задай в каждом проекте.</td><td class="def">Пусто</td></tr>
+<tr><td>Level Info Table</td><td>Имена карт, которые видит игрок: в слотах сохранений, в меню телепортов. Подробнее — <a href="#core-levelinfo">Level Info Table</a>. Пока она указывает в плагин, редактор перед Play копирует её в <code>/Game/AlfBerhtsStuff/Data</code> и ставит копию сюда. Пусто: каждая карта показывается по имени файла.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
+<tr class="grp"><td colspan="3">Input</td></tr>
+<tr><td>Input Devices</td><td>На какие устройства реагируют меню и подсказки: Keyboard, Mouse and Gamepad; Keyboard and Mouse; Gamepad. Для выключенного устройства плагин не добавляет ни свои Mapping Contexts, ни контексты твоей игры из <b>Gameplay Mapping Contexts</b> (клавиатура и мышь) или <b>Gameplay Gamepad Mapping Contexts</b> (геймпад).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Gameplay Input Mode</td><td>Как игра принимает ввод, пока меню плагина закрыто. Плагин возвращается к нему каждый раз, когда его меню закрываются, а прочитать его из твоей игры не может — поставь то, что использует игра. Game Only: всё идёт в игру, обычно для первого и третьего лица. Game and UI: мышь ещё и нажимает виджеты HUD, обычно для вида сверху и стратегий.</td><td class="def">Game Only</td></tr>
+<tr><td>Menu Mouse Mode</td><td>Курсор в меню. Auto: виден, только пока используется мышь. Always: виден всегда, кроме игры на геймпаде. Disabled: никогда не виден, мышь в меню ничего не делает.</td><td class="def">Auto</td></tr>
+<tr><td>Mouse Move Threshold</td><td>Сколько пикселей должна пройти мышь, чтобы забрать меню у клавиатуры или геймпада.</td><td class="def">2</td></tr>
+<tr><td>Global Mapping Context</td><td>Клавиши клавиатуры для команд меню всех систем, например открытия паузы. Чтобы поменять их, продублируй <code>IMC_AlfBerht_Core_Global</code> в свой проект и укажи копию здесь.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
+<tr><td>Global Gamepad Mapping Context</td><td>То же для геймпада: чтобы поменять, продублируй <code>IMC_AlfBerht_Core_GlobalGamepad</code>.</td><td class="def">IMC_AlfBerht_Core_GlobalGamepad</td></tr>
+<tr id="core-menuimc"><td>Menu Mapping Context</td><td>Клавиши клавиатуры и мыши для движения по меню плагинов: вверх, вниз, подтвердить, назад. Добавляется, пока открыто меню плагина. Подсказки клавиш в меню показывают его клавиши. Чтобы поменять их, нажми <b>Copy to Project</b> и измени копию.</td><td class="def">IMC_AlfBerht_Core_Menu</td></tr>
+<tr><td>Menu Gamepad Mapping Context</td><td>То же для геймпада.</td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
+<tr><td>Key Icon Table</td><td>Иконки клавиш в подсказках и на экране Key Bindings. Подробнее — <a href="#core-keyicons">Key Icon Table</a>. Клавиша без иконки показывается по имени, и игрок не может выбрать её на экране Key Bindings. Работает только с Menu System.</td><td class="def">DT_AlfBerht_Core_InputKeyIcons</td></tr>
+<tr><td>Gamepad Icon Style</td><td>Иконки PlayStation или Xbox. Auto выбирает по платформе. На PC движок считает любой геймпад геймпадом Xbox, поэтому там Auto берёт Fallback Gamepad Icon Style. Игрок тоже может выбрать иконки в настройках. Только с Menu System.</td><td class="def">Auto</td></tr>
+<tr><td>Fallback Gamepad Icon Style</td><td>Иконки, которые Auto берёт на PC и на всех платформах, кроме PlayStation и Xbox. Только с Menu System.</td><td class="def">PlayStation</td></tr>
+<tr><td>Key Bindings Table</td><td>Действия твоей игры для экрана Key Bindings, в том порядке, в каком он их покажет, и как работает клавиша каждого. Подробнее — <a href="#core-keybindings">Key Bindings Table</a>. Пусто: своих действий на этом экране у игры нет.</td><td class="def">Пусто</td></tr>
+<tr><td>Charge Duration</td><td>Сколько секунд держать клавишу Charge, пока заполняется кольцо вокруг иконки, прежде чем действие сработает. Одно значение для всех действий. Только с Menu System.</td><td class="def">1</td></tr>
+<tr><td>Gameplay Mapping Contexts</td><td>Контексты клавиатуры и мыши твоей игры. Плагин добавляет их, пока идёт игра, и убирает, пока открыто меню. Экран Key Bindings и подсказки берут из них клавиши твоих действий. Только твои контексты: каждая система добавляет свои сама.</td><td class="def">Пусто</td></tr>
+<tr><td>Gameplay Gamepad Mapping Contexts</td><td>Контексты геймпада твоей игры. Добавляются вместе с предыдущими, если геймпад разрешён.</td><td class="def">Пусто</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr id="core-screens"><td>Main Menu Screen Class</td><td>Экран главного меню. Пусто: экран Menu System, если она есть в проекте, иначе простой <code>WB_AlfBerht_Core_MainMenu</code>. Твой экран должен быть наследником <code>WB_AlfBerht_Core_MainMenu</code>. Подробнее — <a href="#update-widgets">Шрифты, цвета и экраны</a>.</td><td class="def">Пусто</td></tr>
+<tr><td>Pause Screen Class</td><td>То же для паузы. Родитель: <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Пусто</td></tr>
+<tr class="grp"><td colspan="3">Level Start Fade</td></tr>
+<tr><td>Level Start Fade</td><td>Затемнение New Game, Continue и Load: экран вместе с меню гаснет в цвет, карта открывается, новая карта проявляется. У музыки свои времена. У телепортов и переходов затемнение своё. Поля описаны в разделе <a href="#core-fade">Fade</a>.</td><td class="def">Экран: 0.15 гаснет, 0.2 проявляется. Музыка: 0.15 затихает, 1 тишина, 2 нарастает.</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Core Service Class</td><td>Как уровень открывается с затемнением и как игра закрывается. <code>BP_AlfBerht_Core_Service</code> или его Blueprint-наследник.</td><td class="def">BP_AlfBerht_Core_Service</td></tr>
+<tr><td>Modal Dialog Class</td><td>Диалог меню: вопросы, действия со слотом, ожидание клавиши, уведомления. <code>WB_AlfBerht_Core_ModalDialog</code> или его наследник.</td><td class="def">WB_AlfBerht_Core_ModalDialog</td></tr>
+<tr><td>Level Registry Table</td><td>LevelID и файл каждой игровой карты. Заполняется редактором, не правь её. При первой пересборке редактор переносит её в <code>/Game/AlfBerhtsStuff/Generated</code>, чтобы обновление плагина её не заменило.</td><td class="def">создаётся сама</td></tr>
+<tr><td>Editor Icon Table</td><td>Иконки, которые актёры показывают во вьюпорте уровня. Только для редактора: в игру и в сборку не попадают.</td><td class="def">DT_AlfBerht_Core_EditorIcons</td></tr>
+</tbody></table></div>
+<div class="box note"><span class="t">Настройки-классы</span>Каждая настройка-класс принимает класс плагина или его Blueprint-наследника. Всё остальное отклоняется перед Play с сообщением. Так можно поменять внешний вид или поведение экрана, сделав наследника, и не трогать плагин.</div>
+
+<h3 id="core-menus">Главное меню и пауза</h3>
+<p>В Core есть простое главное меню и простая пауза. Они появляются, когда в проекте есть Save System или Menu System, а Menu System заменяет их своими. С одной Travel System главного меню и паузы у плагинов нет: у игры остаются свои. Если простые экраны нужны и там, выбери <code>WB_AlfBerht_Core_MainMenu</code> и <code>WB_AlfBerht_Core_Pause</code> в <a href="#core-screens">Core ⟶ Screens</a>.</p>
+<p>Меню показывают только то, что игра умеет. Без Save System в них нет Continue, Load и Save, а New Game просто начинает игру заново.</p>
+
+<h3 id="core-fade">Fade</h3>
+<p>Один и тот же набор полей у Level Start Fade, у каждого телепорта и каждого перехода. Значения по умолчанию в таблице — для телепортов и переходов.</p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Use Screen Fade</td><td>Выключено: экран не гаснет, карта открывается, как только затихнет музыка.</td><td class="def">Вкл</td></tr>
+<tr><td>Screen Fade Color</td><td>Цвет, в который гаснет экран.</td><td class="def">Чёрный</td></tr>
+<tr><td>Screen Fade Out Duration</td><td>Сколько секунд гаснет экран.</td><td class="def">0.5</td></tr>
+<tr><td>Screen Fade In Duration</td><td>Сколько секунд экран проявляется по прибытии.</td><td class="def">0.5</td></tr>
+<tr><td>Music Fade Out Duration</td><td>Сколько секунд затихает музыка. Музыка, которая продолжится по прибытии (тот же плейлист), не затихает.</td><td class="def">1</td></tr>
+<tr><td>Music Delay</td><td>Секунды тишины по прибытии, прежде чем начнётся новая музыка. Только если музыка меняется.</td><td class="def">0</td></tr>
+<tr><td>Music Fade In Duration</td><td>Сколько секунд нарастает новая музыка, после Music Delay.</td><td class="def">1.5</td></tr>
+</tbody></table></div>
+
+<h2 id="core-tables">Таблицы и ассеты</h2>
+<p>Какие ассеты копировать в свой проект, а какие оставить как есть. Правило: не правь ассет внутри папки плагина, обновление плагина его заменит. Вместо этого нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>. Папки в таблице — внутри <b>AlfBerht's Stuff: Core</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом удали в копии строки демо и добавь свои карты.</td></tr>
+<tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы поменять иконки или добавить клавиши.</td></tr>
+<tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
+<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Дублировать, только чтобы поменять клавиши меню.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td><b>Copy to Project</b> рядом с Core ⟶ Input ⟶ Menu Mapping Context, чтобы поменять клавиши движения по меню.</td></tr>
+<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Делать наследника, только чтобы поменять поведение или вид.</td></tr>
+<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Audio / Classes</td><td>Использовать как есть. Давай своим звукам эти классы.</td></tr>
+</tbody></table></div>
+
+<h3 id="core-levelinfo">Level Info Table</h3>
+<p>Структура строк <code>AlfBerhtCoreLevelInfoEntry</code>. Одна строка на игровую карту.</p>
+<div class="tw"><table>
+<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>Level</td><td>Карта, выбирается из списка игровых карт.</td></tr>
+<tr><td>Display Name</td><td>Имя, которое видит игрок. Локализуется.</td></tr>
+</tbody></table></div>
+<p>Её читает нода <b>Get Level Display Name</b>, поэтому все системы показывают одно и то же имя. Карта без строки показывается по имени файла, и редактор предупреждает об этом перед Play.</p>
+
+<h3 id="core-keybindings">Key Bindings Table</h3>
+<p>Структура строк <code>KeyBindingEntry</code>. Одна строка на действие твоей игры. Экран Key Bindings показывает сначала твои действия, потом действия систем (Interact из Travel System, Pause из Menu System). У каждой системы своя таблица, поэтому действие должно быть только в одной.</p>
+<div class="tw"><table>
+<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>Action</td><td>Input Action строки.</td></tr>
+<tr><td>Display Name</td><td>Имя действия для игрока, например «Прыжок».</td></tr>
+<tr><td>Category</td><td>Заголовок, под которым показана строка, например «Движение».</td></tr>
+<tr><td>Mode</td><td>Как клавиша работает по умолчанию: Press, Hold или Charge. См. ниже.</td></tr>
+<tr><td>Allowed Modes</td><td>Режимы, которые игрок может выбрать на экране Key Bindings, отдельно для клавиатуры и геймпада. Если разрешён только Mode, игрок его не поменяет.</td></tr>
+</tbody></table></div>
+<p>Игрок может переназначить действие, только если у его Input Action есть <b>Player Mappable Key Settings</b>. Остальные строки показаны закрытыми. Без Menu System экрана Key Bindings нет, и все действия работают на нажатие.</p>
+
+<h4 id="core-modes">Press, Hold и Charge</h4>
+<div class="tw"><table>
+<thead><tr><th>Режим</th><th>Один раз (On Action Triggered)</th><th>Вкл и выкл (On Action State Changed)</th></tr></thead>
+<tbody>
+<tr><td>Press</td><td>При нажатии</td><td>Каждое нажатие переключает</td></tr>
+<tr><td>Hold</td><td>При нажатии</td><td>Включено, пока клавиша зажата</td></tr>
+<tr><td>Charge</td><td>Когда клавишу продержали Charge Duration. Отпустили раньше — ничего не происходит.</td><td>Каждый полный заряд переключает</td></tr>
+</tbody></table></div>
+<p>Игра слушает события <code>AlfBerht Core Action State</code> или спрашивает <b>Is Action Active</b>. Чтобы выключить действие из игры (здесь персонаж не может присесть), вызови <b>Set Action Active</b>. <a class="maplink" data-n="core-action-state"></a></p>
+
+<h3 id="core-keyicons">Key Icon Table</h3>
+<p>Структура строк <code>RichImageRow</code>. Строка называется по клавише: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Кнопкам геймпада нужны две строки, с <code>PS_</code> и <code>XB_</code> перед именем клавиши, например <code>PS_Gamepad_FaceButton_Bottom</code>. Строки <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> и <code>XB_Gamepad</code> — заголовки колонок экрана Key Bindings. Перед Play редактор перечисляет клавиши твоих Mapping Contexts, у которых нет иконки.</p>
+
+<h3 id="core-richtext">Текст подсказок клавиш</h3>
+<p>Подсказки клавиш, например «Enter CONFIRM» внизу меню, и клавиши в Key Bindings из Menu System написаны в <code>AlfBerht Core Rich Text Block</code>: он ставит иконку клавиши прямо в строку. Шрифт, размер и цвет заданы в Designer, в <b>Default Text Style Override</b>, размер 24.</p>
+<p><i>В полной версии</i> шрифт и цвет приходят из <a href="#menu-style">UI Style</a>, а размер у каждой подсказки свой, в <b>Hint Size</b>.</p>
+<p>Высота иконки равна высоте текста, поэтому она меняется вместе с размером.</p>
+<p><i>В Lite</i> стиля шрифта нет: каждый виджет показывает шрифт, заданный в нём самом. Вместо иконок в подсказках стоят названия клавиш.</p>
+
+<h3 id="core-editoricons">Editor Icon Table</h3>
+<p>Структура строк <code>EditorIconEntry</code>: Sprite, Scale и Height над актёром. Чтобы показать иконку на своём актёре, добавь компонент <code>AlfBerht Core Editor Icon</code> и выбери строку в его <b>Icon</b>. Иконки есть только в редакторе.</p>
+
+<h3 id="core-backgrounds">Backgrounds</h3>
+<p>Ассет Background (<code>BG_</code>) — картинка или беззвучное видео за блоком меню. Без Menu System это всегда картинка.</p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что делает</th></tr></thead>
+<tbody>
+<tr><td>Picture</td><td>Твоя картинка. Показывается, пока Picture From Video выключено.</td></tr>
+<tr><td>Video</td><td>По желанию. Играет вместо картинки, без звука. На Windows играет MP4 (H.264).</td></tr>
+<tr><td>Prepare At Game Start</td><td>Видео открывается при запуске игры и остаётся открытым, поэтому появляется сразу. Стоит памяти открытого видео на всю игру.</td></tr>
+<tr><td>Video Speed</td><td>1 — родная скорость, 0.5 — вдвое медленнее, 2 — вдвое быстрее. Скорость, которую платформа не умеет, заменяется на 1, и Output Log об этом пишет.</td></tr>
+<tr><td>Picture From Video</td><td>Картинкой становится первый кадр видео, его сохраняет редактор. После замены самого файла MP4 нажми <b>Update Video Picture</b>: редактор этого заметить не может.</td></tr>
+<tr><td>Video Picture Max Width</td><td>Сохранённый первый кадр не шире этого значения.</td></tr>
+<tr><td>Max Video Size</td><td>Видео крупнее всё равно играет, но ты получишь предупреждение: оно тратит больше памяти, чем нужно.</td></tr>
+</tbody></table></div>
+
+<h2 id="core-widgets">Элементы для твоих виджетов</h2>
+<p>Готовые части меню плагина, которые можно поставить в свой Widget Blueprint, например в HUD. Они необязательны: меню плагина работают и без этого.</p>
+<ol class="steps">
+<li><b>Покажи содержимое плагинов.</b> В <b>Content Browser</b> нажми <b>Settings</b> справа вверху и поставь галочку <b>Show Plugin Content</b>.</li>
+<li><b>Открой свой виджет</b> двойным щелчком. Откроется вкладка <b>Designer</b>.</li>
+<li><b>Добавь элемент.</b> Найди его в Content Browser по имени и перетащи в свой виджет.</li>
+<li><b>Настрой его.</b> Щёлкни по элементу, и его поля появятся справа в <b>Details</b>. Они описаны ниже.</li>
+</ol>
+
+<h3 id="core-w-keyhint">Подсказка клавиши</h3>
+<p><code>WB_AlfBerht_Core_KeyHint</code> показывает клавишу действия, например «E Открыть». Когда игрок берёт геймпад, подсказка сама показывает кнопку геймпада. В Lite это имя клавиши, с Menu System — иконка.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Hint Text</td><td>Текст подсказки. Вместо <code>{Key}</code> игрок увидит клавишу. Напиши, например, <code>{Key} Открыть</code>.</td><td class="def">{Key}</td></tr>
+<tr><td>Key Action</td><td>Input Action, клавишу которого нужно показать: тот самый <code>IA_</code>, на который реагирует твоя игра. Пусто: виден только текст.</td><td class="def">IA_AlfBerht_Core_MenuConfirm</td></tr>
+<tr><td>Mapping Contexts</td><td>Где искать клавишу. Для действия своей игры добавь сюда <code>IMC_</code>, в котором оно назначено; если для геймпада у тебя отдельный <code>IMC_</code>, добавь и его. Пусто: берутся клавиши меню из Project Settings.</td><td class="def">Пусто</td></tr>
+<tr><td>Second Key Action</td><td>Второе действие, если в подсказке две клавиши. Его место в тексте — <code>{Key2}</code>.</td><td class="def">Пусто</td></tr>
+<tr><td>Hint Color</td><td>Цвет подсказки. Прозрачность меняй не здесь, а в Hint Opacity.<br><i>В полной версии цвет берётся из UI Style, а этот работает при включённом Override Style Colors.</i></td><td class="def">Белый</td></tr>
+<tr><td>Hint Opacity</td><td>Прозрачность всей подсказки: 0 — не видна, 1 — непрозрачная.</td><td class="def">0.75</td></tr>
+<tr><td>Hint Size</td><td>Размер подсказки: текст и иконка клавиши. <i>Только полная версия.</i></td><td class="def">24</td></tr>
+<tr><td>Override Style Colors, Hint Color Name</td><td>Взять цвет этого элемента вместо UI Style; имя цвета из UI Style. <i>Только полная версия.</i></td><td class="def">Выкл, White</td></tr>
+<tr><td>Override Style Font</td><td>Взять шрифт этого элемента вместо UI Style. <i>Только полная версия.</i></td><td class="def">Выкл</td></tr>
+<tr><td>Ring Margin, Ring Thickness</td><td>Кольцо вокруг клавиши с режимом Charge: насколько оно шире клавиши и какой толщины. <i>Только полная версия.</i></td><td class="def">10, 0.28</td></tr>
+</tbody></table></div>
+<p>В Designer вместо клавиши виден сам текст <code>{Key}</code>, это нормально. Клавиша появится после Play.</p>
+<p>После Play клавиши нет? Проверь, что <b>Key Action</b> выбран, а в <b>Mapping Contexts</b> стоит контекст, где у этого действия есть клавиша.</p>
+
+<h3 id="core-w-background">Фон</h3>
+<p><code>WB_AlfBerht_Core_Background</code> показывает картинку из ассета Background. Один ассет можно поставить в несколько виджетов: поменяешь картинку в нём, и она сменится везде.</p>
+<p>Сначала сделай свой ассет. Открой в Content Browser папку своего проекта, щёлкни правой кнопкой по пустому месту и выбери <b class="path">Miscellaneous ⟶ Data Asset</b>. В окне выбора класса найди <code>AlfBerhtCoreBackground</code>. Назови ассет, начиная с <code>BG_</code>, открой его, поставь свою картинку в <b>Picture</b> и сохрани. Остальные поля — <a href="#core-backgrounds">Backgrounds</a>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td>Background</td><td>Твой ассет <code>BG_</code>.</td><td class="def">Пусто</td></tr>
+<tr><td>Blur Strength</td><td>Размытие картинки. 0 — резкая.</td><td class="def">0</td></tr>
+<tr><td>Video Enabled, Loop</td><td>Показывать ли видео и повторять ли его. Видео играет только с Menu System. <i>Только полная версия.</i></td><td class="def">Вкл</td></tr>
+</tbody></table></div>
+
+<h3 id="core-w-text">Текст</h3>
+<p><b>AlfBerht Core Rich Text Block</b> — текст, который выглядит как подсказки плагина. Это не ассет: найди его по имени в <b>Palette</b>, слева в Designer, включи <b>Override Default Style</b> и задай шрифт, размер и цвет в <b>Default Text Style Override</b>. <i>В полной версии шрифт UI Style даёт нода <b>Apply Style Font</b>, а свой размер — <b>Set Font Size</b>.</i></p>
+
+<h3 id="core-w-button">Кнопка меню</h3>
+<p><code>WB_AlfBerht_Core_MenuAction</code> — кнопка главного меню и паузы. Ставить её вручную не нужно: экран сам создаёт кнопки по своему списку. Чтобы поменять надписи или добавить кнопку, открой <a href="#update-button">Своя кнопка в меню</a>.</p>
+
+<h2 id="core-keys">Клавиши меню по умолчанию</h2>
+<div class="tw"><table>
+<thead><tr><th>Команда</th><th>Клавиатура</th><th>Геймпад</th></tr></thead>
+<tbody>
+<tr><td>Пауза</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
+<tr><td>Движение по меню</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки</td><td>D-pad или левый стик</td></tr>
+<tr><td>Подтвердить</td><td><kbd>Enter</kbd></td><td>Face Button Bottom</td></tr>
+<tr><td>Назад</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
+</tbody></table></div>
+
+<h2 id="core-bp">В твоих Blueprint</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Нода или компонент</th><th>Зачем</th></tr></thead>
+<tbody>
+<tr><td>Begin New Game, Return to Main Menu</td><td>Кнопки твоего собственного главного меню и паузы.</td></tr>
+<tr><td>Continue Game, Open Save Menu, Open Load Menu</td><td>То же для того, что приносит Save System. Без неё ничего не делают.</td></tr>
+<tr><td>Can Continue Game, Can Save Manually</td><td>Показывать ли эти кнопки прямо сейчас. Без Save System всегда false.</td></tr>
+<tr><td>Start New Session</td><td>Игра начинается заново без New Game плагинов: всё, что хранилось только в памяти, забывается. Нужна для <a href="#travel-nosave">своей системы сохранений</a>.</td></tr>
+<tr><td>Get Level Display Name</td><td>Имя карты для игрока из Level Info Table.</td></tr>
+<tr><td>Play Menu Sound</td><td>Проигрывает строку Menu Sound Table (Menu System). Строка выбирается из списка.</td></tr>
+<tr><td>Get Style Color, Get Style Custom Color</td><td>Цвет из UI Style для твоих виджетов.</td></tr>
+<tr><td>Set Text Size</td><td>Размер одного текста твоего виджета. <i>Только полная версия.</i></td></tr>
+<tr><td>Apply Style Font, Get Style Font</td><td>Шрифт из UI Style для всех текстов твоего виджета или для одного. Размеры остаются. <i>Только полная версия.</i></td></tr>
+<tr><td>Get Menu Mapping Context</td><td>Контекст движения по меню из настроек. С Gamepad — контекст геймпада.</td></tr>
+<tr><td>Is Gameplay Map, Is Player Pawn</td><td>Игровая ли это карта; пешка ли это игрока.</td></tr>
+<tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
+<tr><td>AlfBerht Core Editor Icon</td><td>Иконка твоего актёра во вьюпорте.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="demo" data-sys="demo" data-title="Demo Content">
+<h1>Demo Content</h1>
+<p class="lead">Маленький играбельный пример, который использует все три системы сразу. Каждый покупатель получает его бесплатно. По нему видно, как всё должно выглядеть и ощущаться, и в него удобно подсмотреть рабочую настройку, когда у тебя что-то ведёт себя иначе.</p>
+<a class="maplink" data-n="demo"></a>
+<div class="box note"><span class="t">Необязательный ресурс</span>Demo — это примеры. Системам оно не нужно, и своей игре тоже. Не нужны примеры — не устанавливай.</div>
+
+<h2 id="demo-inside">Что внутри</h2>
+<p>Плагин <b>AlfBerht's Stuff: Demo Content</b>. В Content Browser его папка называется <code>AlfBerht's Stuff: Demo Content</code> (на диске — <code>AlfBerhtsStuffDemo</code>).</p>
+<div class="tw"><table>
+<thead><tr><th>Папка</th><th>Что там</th></tr></thead>
+<tbody>
+<tr><td>Maps</td><td>Три тестовые карты: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> и <code>_03</code>. Игрок видит их как Kuro-Kiri, Second Map и Third Map.</td></tr>
+<tr><td>Blueprints</td><td>Персонаж <code>BP_AlfBerht_Example_Character</code>, контроллер <code>BP_AlfBerht_Example_PlayerController</code>, режим игры <code>BP_AlfBerht_Example_GameMode</code>, два сохраняемых куба, лампа, которая помнит, что её включили (<code>BP_AlfBerht_Example_Lamp</code> и её структура <code>S_AlfBerht_Example_LampSaveData</code>), пример своих настроек (<code>DA_AlfBerht_Example_CustomSettings</code>) и структура данных игрока (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
+<tr><td>Input</td><td>Input Actions и Mapping Contexts демо и его таблица клавиш <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
+<tr><td>LevelPrototyping, Materials</td><td>Меши и материалы тестовых карт. LevelPrototyping — стандартный набор из шаблонов Unreal Engine.</td></tr>
+</tbody></table></div>
+
+<h2 id="demo-shows">Что оно показывает</h2>
+<ul>
+<li><b>Полный игровой цикл.</b> Главное меню, New Game, затемнение, первая карта, пауза, сохранение и загрузка, возврат в главное меню, Continue.</li>
+<li><b>Данные игрока в сохранении.</b> Персонаж хранит здоровье в сохранении через интерфейс <code>AlfBerht Save Player Data Provider</code>. Поменяй его клавишей, сохранись, загрузись — здоровье вернётся.</li>
+<li><b>Сохраняемые объекты.</b> Кубы, созданные во время игры, остаются после загрузки. Уничтоженный куб остаётся уничтоженным.</li>
+<li><b>Свои переменные предмета.</b> Подойди к лампе на первой карте, и она загорится. Сохранись и загрузись: она всё ещё горит. Как это сделано — <a href="#st-items">Предметы на карте</a>.</li>
+<li><b>Перемещения.</b> Телепорты с меню телепортов и переходы между тремя картами, дверь, которую можно открыть и снова закрыть.</li>
+<li><b>Переназначение клавиш.</b> Все действия демо есть на экране Key Bindings. Бег (Sprint) переключается между Press и Hold — можно попробовать режимы действий.</li>
+<li><b>Свои настройки.</b> Дополнительная вкладка Accessibility с Subtitles и Subtitle Size и Difficulty на вкладке Game. Без кода, всё в одном Data Asset.</li>
+<li><b>Музыка.</b> У первых двух карт общий плейлист, поэтому музыка не прерывается при переходе между ними. На третьей карте музыки плагина нет.</li>
+</ul>
+
+<h2 id="demo-keys">Клавиши демо</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Действие</th><th>Клавиатура и мышь</th><th>Геймпад</th></tr></thead>
+<tbody>
+<tr><td>Ходьба, обзор, прыжок</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки, мышь, <kbd>Space</kbd></td><td>Левый стик, правый стик, Face Button Bottom</td></tr>
+<tr><td>Бег</td><td><kbd>Left Shift</kbd></td><td>Left Thumbstick Button</td></tr>
+<tr><td>Изменить здоровье</td><td><kbd>Z</kbd></td><td>D-pad Up</td></tr>
+<tr><td>Создать куб</td><td><kbd>C</kbd></td><td>Face Button Right</td></tr>
+<tr><td>Создать красный куб</td><td><kbd>V</kbd></td><td>Face Button Top</td></tr>
+<tr><td>Уничтожить сохраняемый объект</td><td><kbd>X</kbd></td><td>Right Shoulder</td></tr>
+<tr><td>Открыть дверь / закрыть</td><td><kbd>U</kbd> / <kbd>L</kbd></td><td>D-pad Right / D-pad Left</td></tr>
+<tr><td>Shift combo (пример клавиши с модификатором)</td><td><kbd>Shift</kbd> + <kbd>E</kbd></td><td>Left Shoulder + D-pad Down</td></tr>
+<tr><td>Interact (Travel System)</td><td><kbd>E</kbd></td><td>Face Button Left</td></tr>
+<tr><td>Пауза</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
+</tbody></table></div>
+
+<h2 id="demo-run">Запустить демо</h2>
+<p>Демо нужны Core и все три системы. Вот настройки проекта, под которые оно сделано:</p>
+<div class="tw"><table>
+<thead><tr><th>Где</th><th>Настройка</th><th>Значение</th></tr></thead>
+<tbody>
+<tr><td>Core ⟶ Levels</td><td>Gameplay Maps Root Paths</td><td><code>/AlfBerhtsStuffDemo/Maps</code></td></tr>
+<tr><td>Core ⟶ Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
+<tr><td>Core ⟶ Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
+<tr><td>Core ⟶ Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
+<tr><td>Core ⟶ Levels</td><td>New Game Start Level ID</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
+<tr><td>Menu System ⟶ Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
+<tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
+</tbody></table></div>
+<p>Потом открой <code>L_AlfBerht_Core_MainMenu</code> и нажми Play.</p>
+<div class="box note"><span class="t">Почему клавиши ходьбы в демо встречаются дважды</span>Действие ходьбы читает целый стик или четыре клавиши как одно значение, а экран Key Bindings не может показать это четырьмя строками. Поэтому в демо есть четыре действия-подсказки (<code>Input/Hints</code>), которые нужны только для того, чтобы показать на этом экране Forward, Backward, Left и Right. Сама ходьба по-прежнему работает на <code>IA_AlfBerht_Example_Move</code>. Используй тот же приём для своей ходьбы.</div>
+
+<div class="box warn"><span class="t">Не делай игру внутри демо</span>Не правь ассеты демо, чтобы сделать из них свою игру: обновление плагина их заменит. Сначала продублируй нужное в папку своего проекта.</div>
 </section>
 
 <section class="page" id="lite" data-group="Бесплатная версия" data-sys="lite" data-title="Save System Lite">

@@ -49,312 +49,12 @@
 
 </section>
 
-<section class="page" id="core" data-sys="core" data-title="Core">
-<h1>Core</h1>
-<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#install-more">Adding another system later</a>. You'll find its settings in <b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>.</p>
-<a class="maplink" data-n="core"></a>
-
-<h2 id="core-does">What it does</h2>
-<ul>
-<li><b>Keeps track of your gameplay maps.</b> Every map in Gameplay Maps Root Paths gets a permanent LevelID and a name to show the player. Saves, teleports and music use this ID to find the map.</li>
-<li><b>Opens levels with a fade.</b> The screen and music fade out, the map opens, and the screen fades back in.</li>
-<li><b>Handles input and devices.</b> It supports keyboard, mouse and gamepad, detects which one is in use, controls the cursor in menus and shows the right key icons.</li>
-<li><b>Runs the menus.</b> It provides the menu keys, a simple main menu and pause menu, and a dialog for questions, messages and key input.</li>
-<li><b>Adds action modes.</b> Press, Hold and Charge can be set for each action and each device.</li>
-<li><b>Keeps the look in one place.</b> UI Style holds the colors and font for all menus. Backgrounds put a picture or a silent video behind a menu panel.</li>
-<li><b>Checks your setup.</b> Settings and maps are checked before Play and before packaging.</li>
-</ul>
-
-<h2 id="core-solved">Already taken care of</h2>
-<ul>
-<li>You can rename a map or move it to another folder. Its LevelID stays the same.</li>
-<li>The map registry is rebuilt before every Play, so you never have to edit it by hand.</li>
-<li>Map IDs don't require a custom World Settings class.</li>
-<li>Two level changes can't start at once, and the new map never flashes on screen before the fade-in.</li>
-<li>Fades work while the game is paused and cover the whole screen, including menus.</li>
-<li>Bumping the mouse won't take menu control away from the gamepad, because the mouse and the sticks have movement thresholds.</li>
-<li>If the gamepad in use is disconnected, the game asks the player to reconnect it. They can also simply switch to the keyboard.</li>
-<li>All held actions are released when a menu opens, so the character won't keep running.</li>
-<li>Key hints change their icons automatically when the player switches devices.</li>
-<li>Menus can't open during a level change, a fade or while the player is being restored.</li>
-<li>The plugin doesn't block your input. All game keys and editor shortcuts keep working.</li>
-<li>If you move an asset that a setting uses, the setting updates automatically.</li>
-</ul>
-
-<h2 id="core-settings">Settings</h2>
-<p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>. Settings you'll rarely need are under Advanced.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="3">Levels</td></tr>
-<tr id="core-startlevel"><td>New Game Start Level ID</td><td>The map where New Game starts. Choose it from the list of gameplay maps. If your map isn't listed, it doesn't have a LevelID yet: press Play once or rebuild the registries. This is set to a demo map by default, so choose your own, otherwise Play won't start. Not used in projects without a main menu.</td><td class="def">A demo map</td></tr>
-<tr id="core-mainmenulevel"><td>Main Menu Level</td><td>The map that Return to Main Menu opens. If empty, the plugin uses <code>L_AlfBerht_Core_MainMenu</code>, an empty map that opens the main menu screen (see Screens below). Set your own map if you want a scene behind the menu. Keep it outside Gameplay Maps Root Paths, because there is nothing to save in the main menu.</td><td class="def">Empty</td></tr>
-<tr><td>Main Menu Player Controller Class</td><td>The Player Controller used on the main menu map. It must have <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. If empty, the plugin uses the controller from Menu System if you have it, or <code>BP_AlfBerht_Core_MainMenuPlayerController</code> if you don't.</td><td class="def">Empty</td></tr>
-<tr><td>Gameplay Maps Root Paths</td><td>The folders that contain your gameplay maps, including subfolders. Only maps in these folders can be saved, get a LevelID and appear in the registries. Every project needs this setting.</td><td class="def">Empty</td></tr>
-<tr><td>Level Info Table</td><td>The map names the player sees in save slots and in the teleport menu. See <a href="#core-levelinfo">Level Info Table</a>. If this setting still uses the plugin's own table, the editor copies the table to <code>/Game/AlfBerhtsStuff/Data</code> before Play and selects the copy here. If empty, maps are shown by their file names.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
-<tr class="grp"><td colspan="3">Input</td></tr>
-<tr><td>Input Devices</td><td>The devices that menus and prompts respond to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; or Gamepad. If a device is turned off, the plugin doesn't add its own Mapping Contexts for it, or your game's contexts from <b>Gameplay Mapping Contexts</b> (keyboard and mouse) or <b>Gameplay Gamepad Mapping Contexts</b> (gamepad).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
-<tr><td>Gameplay Input Mode</td><td>The input mode your game uses when no plugin menu is open. The plugin switches back to it whenever its menus close. It can't detect your game's mode, so choose the one you use. Game Only sends all input to the game, which is typical for first- and third-person games. Game and UI also lets the mouse click HUD widgets, which is typical for top-down and strategy games.</td><td class="def">Game Only</td></tr>
-<tr><td>Menu Mouse Mode</td><td>Controls the cursor in menus. Auto shows it only while the mouse is in use. Always shows it unless the gamepad is in use. Disabled hides it and turns off the mouse in menus.</td><td class="def">Auto</td></tr>
-<tr><td>Mouse Move Threshold</td><td>How far the mouse must move, in pixels, before menus switch to it from the keyboard or gamepad.</td><td class="def">2</td></tr>
-<tr><td>Global Mapping Context</td><td>The keyboard keys for menu commands in all systems, such as opening the pause menu. To change them, duplicate <code>IMC_AlfBerht_Core_Global</code> into your project and select the copy here.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
-<tr><td>Global Gamepad Mapping Context</td><td>The same for the gamepad. To change the buttons, duplicate <code>IMC_AlfBerht_Core_GlobalGamepad</code>.</td><td class="def">IMC_AlfBerht_Core_GlobalGamepad</td></tr>
-<tr id="core-menuimc"><td>Menu Mapping Context</td><td>The keyboard and mouse controls for plugin menus: up, down, confirm and back. This context is active while a plugin menu is open, and the key hints in menus show its keys. To change them, press <b>Copy to Project</b> and edit the copy.</td><td class="def">IMC_AlfBerht_Core_Menu</td></tr>
-<tr><td>Menu Gamepad Mapping Context</td><td>The same for the gamepad.</td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
-<tr><td>Key Icon Table</td><td>The key icons used in prompts and on the Key Bindings screen. See <a href="#core-keyicons">Key Icon Table</a>. A key without an icon is shown by its name, and the player can't assign it on the Key Bindings screen. Requires Menu System.</td><td class="def">DT_AlfBerht_Core_InputKeyIcons</td></tr>
-<tr><td>Gamepad Icon Style</td><td>PlayStation or Xbox icons. Auto chooses based on the platform. On PC, the engine reports every gamepad as an Xbox one, so Auto uses Fallback Gamepad Icon Style instead. The player can also change the icons in the settings menu. Requires Menu System.</td><td class="def">Auto</td></tr>
-<tr><td>Fallback Gamepad Icon Style</td><td>The icons Auto uses on PC and on any platform other than PlayStation and Xbox. Requires Menu System.</td><td class="def">PlayStation</td></tr>
-<tr><td>Key Bindings Table</td><td>The list of your game's actions for the Key Bindings screen. It sets their order and how each key works. See <a href="#core-keybindings">Key Bindings Table</a>. If empty, your game's actions don't appear on that screen.</td><td class="def">Empty</td></tr>
-<tr><td>Charge Duration</td><td>How many seconds a Charge key must be held before the action happens. The ring around the key icon fills during this time. The value applies to all actions. Requires Menu System.</td><td class="def">1</td></tr>
-<tr><td>Gameplay Mapping Contexts</td><td>Your game's keyboard and mouse contexts. The plugin adds them during gameplay and removes them while a menu is open. The Key Bindings screen and key hints also read your keys from here. Add only your own contexts, because each system adds its own.</td><td class="def">Empty</td></tr>
-<tr><td>Gameplay Gamepad Mapping Contexts</td><td>Your game's gamepad contexts. They are added together with the ones above if the gamepad is enabled.</td><td class="def">Empty</td></tr>
-<tr class="grp"><td colspan="3">Screens</td></tr>
-<tr id="core-screens"><td>Main Menu Screen Class</td><td>The main menu screen. If empty, the plugin uses the one from Menu System if you have it, or the simple <code>WB_AlfBerht_Core_MainMenu</code> if you don't. Your own screen must be a child of <code>WB_AlfBerht_Core_MainMenu</code>. See <a href="#update-widgets">Fonts, colors and screens</a>.</td><td class="def">Empty</td></tr>
-<tr><td>Pause Screen Class</td><td>The same for the pause menu. The parent class is <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Empty</td></tr>
-<tr class="grp"><td colspan="3">Level Start Fade</td></tr>
-<tr><td>Level Start Fade</td><td>The fade used by New Game, Continue and Load. The screen fades to a color, the map opens, and the new map fades in. Music has its own timing. Teleports and Transitions have separate fade settings. For a description of the fields, see <a href="#core-fade">Fade</a>.</td><td class="def">Screen: 0.15 out, 0.2 in. Music: 0.15 out, 1 delay, 2 in.</td></tr>
-<tr class="grp"><td colspan="3">Advanced</td></tr>
-<tr><td>Core Service Class</td><td>Controls how levels open with a fade and how the game quits. Use <code>BP_AlfBerht_Core_Service</code> or its Blueprint child.</td><td class="def">BP_AlfBerht_Core_Service</td></tr>
-<tr><td>Modal Dialog Class</td><td>The dialog that menus use for questions, slot actions, key input and messages. Use <code>WB_AlfBerht_Core_ModalDialog</code> or its child.</td><td class="def">WB_AlfBerht_Core_ModalDialog</td></tr>
-<tr><td>Level Registry Table</td><td>Stores the LevelID and file of every gameplay map. The editor fills it in, so don't edit it. On the first rebuild, the editor moves it to <code>/Game/AlfBerhtsStuff/Generated</code> so that plugin updates don't replace it.</td><td class="def">Generated</td></tr>
-<tr><td>Editor Icon Table</td><td>The actor icons shown in the level viewport. They are visible only in the editor and aren't included in the packaged game.</td><td class="def">DT_AlfBerht_Core_EditorIcons</td></tr>
-</tbody></table></div>
-<div class="box note"><span class="t">Blueprint and class settings</span>Every class setting accepts the plugin's class or its Blueprint child. If you choose anything else, you'll see a message before Play. To change how a screen looks or behaves, create a child of it. You don't need to edit the plugin.</div>
-
-<h3 id="core-menus">Main menu and pause menu</h3>
-<p>Core includes a simple main menu and pause menu. They are used when your project has Save System. If you have Menu System, its own menus replace them. With Travel System alone, the plugins don't add a main menu or a pause menu, and your game keeps its own. If you'd like to use the simple ones anyway, choose <code>WB_AlfBerht_Core_MainMenu</code> and <code>WB_AlfBerht_Core_Pause</code> in <a href="#core-screens">Core ⟶ Screens</a>.</p>
-<p>Menus show only what your setup supports. Without Save System, there are no Continue, Load or Save buttons, and New Game simply restarts the game.</p>
-
-<h3 id="core-fade">Fade</h3>
-<p>Level Start Fade, Teleports and Transitions all use the same fields. The default values below are for Teleports and Transitions.</p>
-<div class="tw"><table>
-<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
-<tbody>
-<tr><td>Use Screen Fade</td><td>If off, the screen doesn't fade, and the map opens as soon as the music has faded out.</td><td class="def">On</td></tr>
-<tr><td>Screen Fade Color</td><td>The color the screen fades to.</td><td class="def">Black</td></tr>
-<tr><td>Screen Fade Out Duration</td><td>How long the screen takes to fade out, in seconds.</td><td class="def">0.5</td></tr>
-<tr><td>Screen Fade In Duration</td><td>How long the screen takes to fade back in on arrival, in seconds.</td><td class="def">0.5</td></tr>
-<tr><td>Music Fade Out Duration</td><td>How long the music takes to fade out, in seconds. If the same playlist continues on arrival, the music doesn't fade.</td><td class="def">1</td></tr>
-<tr><td>Music Delay</td><td>Seconds of silence on arrival before the new music starts. Used only when the music changes.</td><td class="def">0</td></tr>
-<tr><td>Music Fade In Duration</td><td>How long the new music takes to fade in after Music Delay, in seconds.</td><td class="def">1.5</td></tr>
-</tbody></table></div>
-
-<h2 id="core-tables">Tables and assets</h2>
-<p>This table shows which assets to copy into your project and which to leave alone. Don't edit assets inside a plugin folder, because a plugin update will replace them. Press <b>Copy to Project</b> next to the setting and edit the copy instead. See <a href="#update">Updates and your own copies</a>. All folders below are inside <b>AlfBerht's Stuff: Core</b>.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Copied to your project automatically</b> before Play. Delete the demo rows in the copy and add your own maps.</td></tr>
-<tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Duplicate it only if you want to change icons or add keys.</td></tr>
-<tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Duplicate it only if you want viewport icons for your own actors.</td></tr>
-<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>Moved to /Game/AlfBerhtsStuff/Generated</td><td><b>Don't edit.</b> The editor fills it in.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Duplicate them only if you want to change the menu keys.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td>To change the menu navigation keys, press <b>Copy to Project</b> next to Core ⟶ Input ⟶ Menu Mapping Context.</td></tr>
-<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Create a child only if you want to change how they behave or look.</td></tr>
-<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Audio / Classes</td><td>Use them as they are, and assign these classes to your own sounds.</td></tr>
-</tbody></table></div>
-
-<h3 id="core-levelinfo">Level Info Table</h3>
-<p>Row structure <code>AlfBerhtCoreLevelInfoEntry</code>. Add one row for each gameplay map.</p>
-<div class="tw"><table>
-<thead><tr><th>Column</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td>Level</td><td>The map. Choose it from the list of gameplay maps.</td></tr>
-<tr><td>Display Name</td><td>The name the player sees. It can be localized.</td></tr>
-</tbody></table></div>
-<p>The <b>Get Level Display Name</b> node reads this table, so all systems show the same name. If a map has no row, its file name is shown, and the editor warns you before Play.</p>
-
-<h3 id="core-keybindings">Key Bindings Table</h3>
-<p>Row structure <code>KeyBindingEntry</code>. Add one row for each action in your game. The Key Bindings screen lists your actions first, followed by the systems' own actions (Interact from Travel System, Pause from Menu System). Each system has its own table, so add each action to one table only.</p>
-<div class="tw"><table>
-<thead><tr><th>Column</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td>Action</td><td>The Input Action.</td></tr>
-<tr><td>Display Name</td><td>The action name the player sees, for example "Jump".</td></tr>
-<tr><td>Category</td><td>The heading the action appears under, for example "Movement".</td></tr>
-<tr><td>Mode</td><td>How the key works by default: Press, Hold or Charge (see below).</td></tr>
-<tr><td>Allowed Modes</td><td>The modes the player can choose from on the Key Bindings screen, set separately for keyboard and gamepad. If only the default mode is allowed, the player can't change it.</td></tr>
-</tbody></table></div>
-<p>The player can rebind an action only if its Input Action has <b>Player Mappable Key Settings</b>. Other actions appear as locked. Without Menu System, there is no Key Bindings screen, and every action uses Press.</p>
-
-<h4 id="core-modes">Press, Hold and Charge</h4>
-<div class="tw"><table>
-<thead><tr><th>Mode</th><th>Single action (On Action Triggered)</th><th>On/off action (On Action State Changed)</th></tr></thead>
-<tbody>
-<tr><td>Press</td><td>When the key is pressed</td><td>Each press turns it on or off</td></tr>
-<tr><td>Hold</td><td>When the key is pressed</td><td>On while the key is held</td></tr>
-<tr><td>Charge</td><td>When the key has been held for the full Charge Duration. If it's released earlier, nothing happens.</td><td>Each full charge turns it on or off</td></tr>
-</tbody></table></div>
-<p>Your game can use the events from <code>AlfBerht Core Action State</code> or check <b>Is Action Active</b>. If your game needs to turn an action off, for example when the character can't crouch here, call <b>Set Action Active</b>. <a class="maplink" data-n="core-action-state"></a></p>
-
-<h3 id="core-keyicons">Key Icon Table</h3>
-<p>Row structure <code>RichImageRow</code>. Name each row after its key: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Gamepad buttons need two rows, one starting with <code>PS_</code> and one with <code>XB_</code>, for example <code>PS_Gamepad_FaceButton_Bottom</code>. The rows <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> and <code>XB_Gamepad</code> are used as column headers on the Key Bindings screen. Before Play, the editor lists any keys in your Mapping Contexts that don't have an icon.</p>
-
-<h3 id="core-richtext">Key hint text</h3>
-<p>Key hints, such as “Enter CONFIRM” at the bottom of a menu, and the keys on the Key Bindings screen in Menu System use <code>AlfBerht Core Rich Text Block</code>. It places the key icon directly in the line of text. You can set the font, size and color in the Designer, under <b>Default Text Style Override</b>. The default size is 24.</p>
-<p><i>In the full version</i>, the font and color come from <a href="#menu-style">UI Style</a>, and each hint has its own <b>Hint Size</b>.</p>
-<p>The icon is always as tall as the text, so it scales with the text size.</p>
-<p><i>In Lite</i>, there is no shared font style, so each widget uses the font set in that widget. Hints show key names instead of icons.</p>
-
-<h3 id="core-editoricons">Editor Icon Table</h3>
-<p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and choose a row in <b>Icon</b>. These icons are visible only in the editor.</p>
-
-<h3 id="core-backgrounds">Backgrounds</h3>
-<p>A Background asset (<code>BG_</code>) is a picture or a silent video shown behind a menu panel. Without Menu System, it's always a picture.</p>
-<div class="tw"><table>
-<thead><tr><th>Field</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td>Picture</td><td>Your picture. Used when Picture From Video is off.</td></tr>
-<tr><td>Video</td><td>Optional. Plays without sound instead of the picture. On Windows, use MP4 (H.264).</td></tr>
-<tr><td>Prepare At Game Start</td><td>Opens the video when the game starts and keeps it open, so it appears instantly. The video stays in memory for the whole game.</td></tr>
-<tr><td>Video Speed</td><td>1 is normal speed, 0.5 is half and 2 is double. If the platform doesn't support the speed you set, the video plays at 1 and the Output Log tells you.</td></tr>
-<tr><td>Picture From Video</td><td>Uses the first frame of the video as the picture. The editor saves it for you. If you replace the MP4 file itself, press <b>Update Video Picture</b>, because the editor can't detect that change.</td></tr>
-<tr><td>Video Picture Max Width</td><td>The maximum width of the saved first frame.</td></tr>
-<tr><td>Max Video Size</td><td>A larger video still plays, but you'll get a warning that it uses more memory than it needs to.</td></tr>
-</tbody></table></div>
-
-<h2 id="core-widgets">Elements for your widgets</h2>
-<p>These are ready-made parts of the plugin menus that you can use in your own Widget Blueprints, for example in a HUD. They are optional, and the plugin menus work without them.</p>
-<ol class="steps">
-<li><b>Make plugin content visible.</b> In the <b>Content Browser</b>, click <b>Settings</b> at the top right and check <b>Show Plugin Content</b>.</li>
-<li><b>Open your widget</b> by double-clicking it. The <b>Designer</b> tab opens.</li>
-<li><b>Add the element.</b> Find it by name in the Content Browser and drag it into your widget.</li>
-<li><b>Set it up.</b> Click the element to see its fields in <b>Details</b> on the right. They are described below.</li>
-</ol>
-
-<h3 id="core-w-keyhint">Key hint</h3>
-<p><code>WB_AlfBerht_Core_KeyHint</code> shows the key for an action, for example "E Open". It switches to the gamepad button automatically when the player picks up a gamepad. Lite shows the key's name, and Menu System shows an icon.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
-<tbody>
-<tr><td>Hint Text</td><td>The text of the hint. The player sees the key instead of <code>{Key}</code>. For example, enter <code>{Key} Open</code>.</td><td class="def">{Key}</td></tr>
-<tr><td>Key Action</td><td>The Input Action whose key is shown. Use the same <code>IA_</code> your game responds to. If empty, only the text is shown.</td><td class="def">IA_AlfBerht_Core_MenuConfirm</td></tr>
-<tr><td>Mapping Contexts</td><td>Where to look for the key. For your own action, add the <code>IMC_</code> that contains it. If you have a separate <code>IMC_</code> for the gamepad, add it too. If empty, the menu keys from Project Settings are used.</td><td class="def">Empty</td></tr>
-<tr><td>Second Key Action</td><td>A second action for hints with two keys. Use <code>{Key2}</code> in the text to show it.</td><td class="def">Empty</td></tr>
-<tr><td>Hint Color</td><td>The color of the hint. To make it transparent, use Hint Opacity.<br><i>In the full version, the color comes from UI Style. This color is used only if Override Style Colors is on.</i></td><td class="def">White</td></tr>
-<tr><td>Hint Opacity</td><td>The opacity of the whole hint. 0 is invisible and 1 is fully visible.</td><td class="def">0.75</td></tr>
-<tr><td>Hint Size</td><td>The size of the text and the key icon. <i>Full version only.</i></td><td class="def">24</td></tr>
-<tr><td>Override Style Colors, Hint Color Name</td><td>The first uses this element's own color instead of UI Style. The second is the name of a UI Style color. <i>Full version only.</i></td><td class="def">Off, White</td></tr>
-<tr><td>Override Style Font</td><td>Uses this element's own font instead of UI Style. <i>Full version only.</i></td><td class="def">Off</td></tr>
-<tr><td>Ring Margin, Ring Thickness</td><td>The ring around a Charge key: how far it extends beyond the key and how thick it is. <i>Full version only.</i></td><td class="def">10, 0.28</td></tr>
-</tbody></table></div>
-<p>In the Designer you'll see the text <code>{Key}</code> instead of a key. That's normal. The key appears when you press Play.</p>
-<p>Still no key after pressing Play? Make sure <b>Key Action</b> is set and <b>Mapping Contexts</b> includes the context that assigns a key to this action.</p>
-
-<h3 id="core-w-background">Background</h3>
-<p><code>WB_AlfBerht_Core_Background</code> shows the picture from a Background asset. You can use one asset in several widgets. If you change its picture, it changes everywhere.</p>
-<p>First, create your own asset. Open a folder of your project in the Content Browser, right-click an empty area and choose <b class="path">Miscellaneous ⟶ Data Asset</b>. In the class picker, find <code>AlfBerhtCoreBackground</code>. Give the asset a name starting with <code>BG_</code>, open it, choose your picture in <b>Picture</b> and save. The other fields are described in <a href="#core-backgrounds">Backgrounds</a>.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
-<tbody>
-<tr><td>Background</td><td>Your <code>BG_</code> asset.</td><td class="def">Empty</td></tr>
-<tr><td>Blur Strength</td><td>How much the picture is blurred. 0 means no blur.</td><td class="def">0</td></tr>
-<tr><td>Video Enabled, Loop</td><td>Whether the video plays and whether it repeats. Video requires Menu System. <i>Full version only.</i></td><td class="def">On</td></tr>
-</tbody></table></div>
-
-<h3 id="core-w-text">Text</h3>
-<p><b>AlfBerht Core Rich Text Block</b> is a text element that matches the plugin's key hints. It isn't an asset, so look for it by name in the <b>Palette</b> on the left side of the Designer. Turn on <b>Override Default Style</b>, then set the font, size and color in <b>Default Text Style Override</b>. <i>In the full version, <b>Apply Style Font</b> applies the UI Style font, and <b>Set Font Size</b> sets a custom size.</i></p>
-
-<h3 id="core-w-button">Menu button</h3>
-<p><code>WB_AlfBerht_Core_MenuAction</code> is the button used in the main menu and pause menu. You don't need to place it yourself, because each screen creates buttons from its own list. To change the text or add a button, see <a href="#update-button">Your own button in a menu</a>.</p>
-
-<h2 id="core-keys">Default menu keys</h2>
-<div class="tw"><table>
-<thead><tr><th>Command</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
-<tbody>
-<tr><td>Pause</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
-<tr><td>Navigate the menu</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</td><td>D-pad or left stick</td></tr>
-<tr><td>Confirm</td><td><kbd>Enter</kbd></td><td>Face Button Bottom</td></tr>
-<tr><td>Back</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
-</tbody></table></div>
-
-<h2 id="core-bp">In your Blueprints</h2>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Node or component</th><th>What it's for</th></tr></thead>
-<tbody>
-<tr><td>Begin New Game, Return to Main Menu</td><td>For the buttons in your own main menu and pause menu.</td></tr>
-<tr><td>Continue Game, Open Save Menu, Open Load Menu</td><td>The same, for Save System features. They do nothing without Save System.</td></tr>
-<tr><td>Can Continue Game, Can Save Manually</td><td>Tell you whether to show those buttons right now. Always false without Save System.</td></tr>
-<tr><td>Start New Session</td><td>Starts the game over without using the plugins' New Game. Everything stored only in memory is cleared. Use it with <a href="#travel-nosave">your own save system</a>.</td></tr>
-<tr><td>Get Level Display Name</td><td>The map name shown to the player, from Level Info Table.</td></tr>
-<tr><td>Play Menu Sound</td><td>Plays a sound from Menu Sound Table (Menu System). Choose the row from the list.</td></tr>
-<tr><td>Get Style Color, Get Style Custom Color</td><td>Get a UI Style color for your own widgets.</td></tr>
-<tr><td>Set Text Size</td><td>Sets the size of one text element in your widget. <i>Full version only.</i></td></tr>
-<tr><td>Apply Style Font, Get Style Font</td><td>Apply the UI Style font to all the text in your widget, or get it for one element. Text sizes don't change. <i>Full version only.</i></td></tr>
-<tr><td>Get Menu Mapping Context</td><td>Gets the menu navigation context from the settings. Turn Gamepad on to get the gamepad one.</td></tr>
-<tr><td>Is Gameplay Map, Is Player Pawn</td><td>Check whether a map is a gameplay map and whether an actor is a player's pawn.</td></tr>
-<tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
-<tr><td>AlfBerht Core Editor Icon</td><td>Shows an icon for your actor in the viewport.</td></tr>
-</tbody></table></div>
-</section>
-
-<section class="page" id="demo" data-sys="demo" data-title="Demo Content">
-<h1>Demo Content</h1>
-<p class="lead">A small playable example that uses all three systems together. It's free for every customer. Use it to see how everything should look and feel, or as a reference when something behaves differently in your project.</p>
-<a class="maplink" data-n="demo"></a>
-<div class="box note"><span class="t">Optional</span>The demo contains only examples. Neither the systems nor your game depend on it, so you can skip it if you don't need examples.</div>
-
-<h2 id="demo-inside">What's inside</h2>
-<p>The plugin is called <b>AlfBerht's Stuff: Demo Content</b>. In the Content Browser, its folder is <code>AlfBerht's Stuff: Demo Content</code> (<code>AlfBerhtsStuffDemo</code> on disk).</p>
-<div class="tw"><table>
-<thead><tr><th>Folder</th><th>Contents</th></tr></thead>
-<tbody>
-<tr><td>Maps</td><td>Three test maps: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> and <code>_03</code>. In the game, they are called Kuro-Kiri, Second Map and Third Map.</td></tr>
-<tr><td>Blueprints</td><td>The character <code>BP_AlfBerht_Example_Character</code>, the controller <code>BP_AlfBerht_Example_PlayerController</code>, the game mode <code>BP_AlfBerht_Example_GameMode</code>, two saveable cubes, a lamp that remembers it was turned on (<code>BP_AlfBerht_Example_Lamp</code> and its structure <code>S_AlfBerht_Example_LampSaveData</code>), an example of custom settings (<code>DA_AlfBerht_Example_CustomSettings</code>) and the player data structure (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
-<tr><td>Input</td><td>The demo's Input Actions, Mapping Contexts and key bindings table, <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
-<tr><td>LevelPrototyping, Materials</td><td>Meshes and materials for the test maps. LevelPrototyping is the standard set from the Unreal Engine templates.</td></tr>
-</tbody></table></div>
-
-<h2 id="demo-shows">What it shows</h2>
-<ul>
-<li><b>A complete game loop.</b> Main menu, New Game, a fade, the first map, pausing, saving and loading, returning to the main menu, and Continue.</li>
-<li><b>Player data in saves.</b> The character stores its health in the save through the <code>AlfBerht Save Player Data Provider</code> interface. Change the health with a key, save, then load, and you'll get the saved value back.</li>
-<li><b>Saved objects.</b> Cubes you spawn during the game are still there after loading. Cubes you destroy stay destroyed.</li>
-<li><b>Custom item data.</b> Walk up to a lamp on the first map and it turns on. Save, load, and it's still on. To see how it's made, go to <a href="#st-items">Items on the map</a>.</li>
-<li><b>Travel.</b> Teleports with a teleport menu, Transitions between the three maps, and a door you can unlock and lock again.</li>
-<li><b>Key rebinding.</b> All demo actions are on the Key Bindings screen. Sprint can be switched between Press and Hold, so you can try different action modes.</li>
-<li><b>Custom settings.</b> An extra Accessibility tab with Subtitles and Subtitle Size, and a Difficulty setting on the Game tab. They are all set up in one Data Asset, without any code.</li>
-<li><b>Music.</b> The first two maps share a playlist, so the music continues when you travel between them. The third map doesn't use the plugin's music.</li>
-</ul>
-
-<h2 id="demo-keys">Demo keys</h2>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Action</th><th>Keyboard and mouse</th><th>Gamepad</th></tr></thead>
-<tbody>
-<tr><td>Move, look, jump</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows, mouse, <kbd>Space</kbd></td><td>Left stick, right stick, Face Button Bottom</td></tr>
-<tr><td>Sprint</td><td><kbd>Left Shift</kbd></td><td>Left Thumbstick Button</td></tr>
-<tr><td>Change health</td><td><kbd>Z</kbd></td><td>D-pad Up</td></tr>
-<tr><td>Spawn a cube</td><td><kbd>C</kbd></td><td>Face Button Right</td></tr>
-<tr><td>Spawn a red cube</td><td><kbd>V</kbd></td><td>Face Button Top</td></tr>
-<tr><td>Destroy a saved object</td><td><kbd>X</kbd></td><td>Right Shoulder</td></tr>
-<tr><td>Unlock the door / lock it</td><td><kbd>U</kbd> / <kbd>L</kbd></td><td>D-pad Right / D-pad Left</td></tr>
-<tr><td>Shift combo (an example of a key combination)</td><td><kbd>Shift</kbd> + <kbd>E</kbd></td><td>Left Shoulder + D-pad Down</td></tr>
-<tr><td>Interact (Travel System)</td><td><kbd>E</kbd></td><td>Face Button Left</td></tr>
-<tr><td>Pause</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
-</tbody></table></div>
-
-<h2 id="demo-run">Play the demo</h2>
-<p>The demo needs Core and all three systems. It's designed to run with these project settings:</p>
-<div class="tw"><table>
-<thead><tr><th>Where</th><th>Setting</th><th>Value</th></tr></thead>
-<tbody>
-<tr><td>Core ⟶ Levels</td><td>Gameplay Maps Root Paths</td><td><code>/AlfBerhtsStuffDemo/Maps</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
-<tr><td>Core ⟶ Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
-<tr><td>Core ⟶ Levels</td><td>New Game Start Level ID</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
-<tr><td>Menu System ⟶ Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
-<tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
-</tbody></table></div>
-<p>Then open <code>L_AlfBerht_Core_MainMenu</code> and press Play.</p>
-<div class="box note"><span class="t">Why the demo has extra input actions for movement</span>A movement action reads a whole stick or four keys as a single value, and the Key Bindings screen can't show it as four separate rows. That's why the demo has four extra actions (<code>Input/Hints</code>). They only display Forward, Backward, Left and Right on that screen. The movement itself still uses <code>IA_AlfBerht_Example_Move</code>. You can do the same for your own movement.</div>
-
-<div class="box warn"><span class="t">Don't build your game inside the demo</span>Don't turn the demo assets into your own game, because a plugin update will replace them. Duplicate the assets you need into your project folder first.</div>
-</section>
-
-<section class="page" id="install" data-group="Setup" data-title="Installation">
+<section class="page" id="install" data-title="Installation">
 <h1>Installation</h1>
-<p class="lead">Choose the options that best match your project, and this guide will show only the steps you need.</p>
+<p class="lead">A step-by-step guide to adding the <span data-if="edition=full">plugins to your project, setting them up</span><span data-if="edition=lite">plugin to your project, setting it up</span> and making sure everything works.</p>
+<div class="box note" data-if="edition=full"><span class="t">Already have Lite in your project?</span><a href="#lite-replace">Remove it completely</a> first. It can't be used together with the full plugins.</div>
+<div class="box note" data-if="edition=lite"><span class="t">Lite is a standalone save plugin</span>This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">switch to the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins.</div>
+<p>Choose the options below that match your project. Steps you don't need will be hidden automatically.</p>
 
 <div class="wizard">
   <div class="q" data-k="edition" data-def="full"><span>Plugin version</span>
@@ -373,8 +73,6 @@
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
 </div>
 <p>You can check off each step as you go. Your choices and checkmarks are saved in your browser. To clear the checkmarks, click <button class="reset" type="button"></button></p>
-<div class="box note" data-if="edition=full"><span class="t">Already have Lite in your project?</span><a href="#lite-replace">Remove it completely</a> first. It can't be used together with the full plugins.</div>
-<div class="box note" data-if="edition=lite"><span class="t">Lite is a standalone save plugin</span>It has its own Core built in. Lite isn't compatible with Save System, Travel System or Menu System.</div>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">The demo needs all three systems</span>Demo Content won't work without Save System, Travel System and Menu System. Choose Yes for all three, or No for Demo Content.</div>
 
 
@@ -588,6 +286,39 @@ If it isn't, enable it and restart the editor.</li>
 <figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="assets/img/install-vehicle-components-5-5.png" width="386" height="273" loading="lazy" alt="The Components panel of the vehicle with AlfBerhtSavePlayerPersistence added"><span class="mark" style="left:6.74%;top:78.75%;width:56.99%;height:10.26%"></span></span></figure></li>
 <li>Press <b>Compile</b> and <b>Save</b>.</li>
 </ul></li>
+<li id="st-gamemode"><b>Game Mode:</b>
+<p>Almost done. Now tell your game to use your controller.</p>
+<ul>
+<li>Open your Game Mode or <code class="cp" data-if="view=tp">BP_ThirdPersonGameMode</code><code class="cp" data-if="view=fp">BP_FirstPersonGameMode</code><code class="cp" data-if="view=td">BP_TopDownGameMode</code><code class="cp" data-if="view=car,engine=5.5">VehicleAdvGameMode</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">BP_VehicleAdvGameMode</code>.</li>
+<li><b class="path">Class Defaults ⟶ Player Controller Class</b>: <span data-if="view=tp|fp,engine=5.5">choose your controller from the first step.</span><span data-if="view=td|car+engine=5.6|5.7|5.8">make sure it's the controller from the first step. The template should already have it selected.</span> Otherwise, the pause menu won't open<span data-if="view=tp|fp|car">, and the camera will turn only while a mouse button is held</span>.</li>
+<li><b class="path">Class Defaults ⟶ Default Pawn Class</b>: make sure it's <span data-if="view=tp|fp|td">your character</span><span data-if="view=car">your vehicle. In the template it's <code class="cp" data-if="engine=5.5">SportsCar_Pawn</code><code class="cp" data-if="engine=5.6|5.7|5.8">BP_VehicleAdvSportsCar</code></span>.
+<figure class="shot" data-if="view=tp|fp|td,view=tp|td|car+engine=5.5,view=tp|fp|car,view=tp|td|car+engine=5.6|5.7|5.8,view=fp|td|car+engine=5.5"><span class="pic"><img src="assets/img/install-game-mode-classes.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=fp,engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-game-mode-classes-first-person.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=td"><span class="pic"><img src="assets/img/install-game-mode-classes-top-down.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=fp,engine=5.5"><span class="pic"><img src="assets/img/install-game-mode-classes-first-person-5-5.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=tp,engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-game-mode-classes-lvl-third-person.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=car,view=tp|fp|td+engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-vehicle-classes.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is BP_VehicleAdvPlayerController, Default Pawn Class is BP_VehicleAdvSportsCar"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
+<figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="assets/img/install-vehicle-classes-5-5.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is VehiclePlayerController, Default Pawn Class is SportsCar_Pawn"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure></li>
+<li>Press <b>Compile</b> and <b>Save</b>.</li>
+</ul></li>
+</ol>
+
+<h2 id="install-camera" data-if="menu=yes" data-num="VI">Camera and sound</h2>
+<ol class="steps" data-if="menu=yes">
+<li id="st-fov" data-if="menu=yes"><b>Field of view.</b> Set <b class="path">Menu System ⟶ Settings Menu ⟶ Base Field Of View</b> to the same Field of View as your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>'s camera component<span data-if="view=tp"> (<code>FollowCamera</code> in the template)</span><span data-if="view=fp"> (<code>FirstPersonCamera</code> in the template)</span>. The Field of View option in the settings menu starts from this value.<span data-if="view=td|car"> The setting accepts values from 70 to 110. If your camera uses less than 70, leave it at 90. The plugin changes the camera only by the difference between the player's choice and this number.</span><span data-if="view=car"> If there are several cameras, use the one that is active when the game starts.</span>
+<span class="result">With the default Field of View in the settings menu, the camera looks exactly the same as without the plugin.</span></li>
+<li id="st-side" data-if="menu=yes,view=tp"><b>Camera side.</b> The Invert Camera option on the Game tab moves the camera to the other shoulder by mirroring the Socket Offset of the character's Spring Arm. You don't need to set anything up.
+<span class="result">Turn Invert Camera on in the settings menu, and the camera moves to the other shoulder.</span></li>
+<li id="st-side-fp" data-if="menu=yes,view=fp"><b>Camera side.</b> The Invert Camera option on the Game tab needs a Spring Arm. First-person characters usually don't have one, so the option has no effect.</li>
+<li id="st-side-center" data-if="menu=yes,view=td|car"><b>Camera side.</b> The Invert Camera option on the Game tab mirrors the Socket Offset of the Spring Arm. If the camera is centered (Socket Offset Y is 0), the option has no effect. You don't need to set anything up.</li>
+<li id="st-sound" data-if="menu=yes"><b>Sound classes.</b> In <b class="path">Menu System ⟶ Sounds</b>, press <b>Use Plugin Sound Classes</b>. This makes the plugin's sound classes the project defaults, so the volume sliders control every sound in the game.
+<span class="result">Project Settings ⟶ Audio: Default Sound Class is <code>SC_AlfBerht_Core_Effects</code>, and Default Media Sound Class is <code>SC_AlfBerht_Core_Music</code>.</span></li>
+<li id="st-music" data-if="menu=yes"><b>Music (optional).</b> Level Music Table is copied to <code>/Game/AlfBerhtsStuff/Data</code> automatically, just like Level Info Table. In the copy, replace the demo rows with your own maps. See <a href="#menu-music">Music</a>.</li>
+</ol>
+
+<h2 id="install-saving" data-if="save=yes" data-num="VII">Player data and items</h2>
+<div data-if="save=yes"><p>The <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>'s position is already being saved. Here you can add everything else. You don't need either step to get started, and you can come back to them later.</p></div>
+<ol class="steps" data-if="save=yes">
 <li id="st-playerdata" data-if="save=yes"><b>Player data:</b>
 <p>Follow this step if you want to save data such as the <span data-if="view=tp|fp|td">character's</span><span data-if="view=car">vehicle's</span> health or inventory. First, add an interface to the <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>.</p>
 <ul>
@@ -691,34 +422,6 @@ If it isn't, enable it and restart the editor.</li>
 <li>Press <b>Compile</b> and <b>Save</b>. Place the lamp on the map and save the map.</li>
 </ul>
 <p>That's it. The lamp turns on when the player enters the Box Collision area, and the next save will remember it.</p></details></li>
-<li id="st-gamemode"><b>Game Mode:</b>
-<p>Almost done. Now tell your game to use your controller.</p>
-<ul>
-<li>Open your Game Mode or <code class="cp" data-if="view=tp">BP_ThirdPersonGameMode</code><code class="cp" data-if="view=fp">BP_FirstPersonGameMode</code><code class="cp" data-if="view=td">BP_TopDownGameMode</code><code class="cp" data-if="view=car,engine=5.5">VehicleAdvGameMode</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">BP_VehicleAdvGameMode</code>.</li>
-<li><b class="path">Class Defaults ⟶ Player Controller Class</b>: <span data-if="view=tp|fp,engine=5.5">choose your controller from the first step.</span><span data-if="view=td|car+engine=5.6|5.7|5.8">make sure it's the controller from the first step. The template should already have it selected.</span> Otherwise, the pause menu won't open<span data-if="view=tp|fp|car">, and the camera will turn only while a mouse button is held</span>.</li>
-<li><b class="path">Class Defaults ⟶ Default Pawn Class</b>: make sure it's <span data-if="view=tp|fp|td">your character</span><span data-if="view=car">your vehicle. In the template it's <code class="cp" data-if="engine=5.5">SportsCar_Pawn</code><code class="cp" data-if="engine=5.6|5.7|5.8">BP_VehicleAdvSportsCar</code></span>.
-<figure class="shot" data-if="view=tp|fp|td,view=tp|td|car+engine=5.5,view=tp|fp|car,view=tp|td|car+engine=5.6|5.7|5.8,view=fp|td|car+engine=5.5"><span class="pic"><img src="assets/img/install-game-mode-classes.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=fp,engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-game-mode-classes-first-person.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=td"><span class="pic"><img src="assets/img/install-game-mode-classes-top-down.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=fp,engine=5.5"><span class="pic"><img src="assets/img/install-game-mode-classes-first-person-5-5.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=tp,engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-game-mode-classes-lvl-third-person.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is the controller from the first step, Default Pawn Class is the character"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=car,view=tp|fp|td+engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-vehicle-classes.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is BP_VehicleAdvPlayerController, Default Pawn Class is BP_VehicleAdvSportsCar"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure>
-<figure class="shot" data-if="view=car,engine=5.5"><span class="pic"><img src="assets/img/install-vehicle-classes-5-5.png" width="960" height="269" loading="lazy" alt="The Classes group: Player Controller Class is VehiclePlayerController, Default Pawn Class is SportsCar_Pawn"><span class="mark" style="left:0.31%;top:29.74%;width:99.38%;height:10.41%"></span><span class="mark" style="left:0.31%;top:59.85%;width:99.38%;height:10.41%"></span></span></figure></li>
-<li>Press <b>Compile</b> and <b>Save</b>.</li>
-</ul></li>
-</ol>
-
-<h2 id="install-camera" data-if="menu=yes" data-num="VI">Camera and sound</h2>
-<ol class="steps" data-if="menu=yes">
-<li id="st-fov" data-if="menu=yes"><b>Field of view.</b> Set <b class="path">Menu System ⟶ Settings Menu ⟶ Base Field Of View</b> to the same Field of View as your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>'s camera component<span data-if="view=tp"> (<code>FollowCamera</code> in the template)</span><span data-if="view=fp"> (<code>FirstPersonCamera</code> in the template)</span>. The Field of View option in the settings menu starts from this value.<span data-if="view=td|car"> The setting accepts values from 70 to 110. If your camera uses less than 70, leave it at 90. The plugin changes the camera only by the difference between the player's choice and this number.</span><span data-if="view=car"> If there are several cameras, use the one that is active when the game starts.</span>
-<span class="result">With the default Field of View in the settings menu, the camera looks exactly the same as without the plugin.</span></li>
-<li id="st-side" data-if="menu=yes,view=tp"><b>Camera side.</b> The Invert Camera option on the Game tab moves the camera to the other shoulder by mirroring the Socket Offset of the character's Spring Arm. You don't need to set anything up.
-<span class="result">Turn Invert Camera on in the settings menu, and the camera moves to the other shoulder.</span></li>
-<li id="st-side-fp" data-if="menu=yes,view=fp"><b>Camera side.</b> The Invert Camera option on the Game tab needs a Spring Arm. First-person characters usually don't have one, so the option has no effect.</li>
-<li id="st-side-center" data-if="menu=yes,view=td|car"><b>Camera side.</b> The Invert Camera option on the Game tab mirrors the Socket Offset of the Spring Arm. If the camera is centered (Socket Offset Y is 0), the option has no effect. You don't need to set anything up.</li>
-<li id="st-sound" data-if="menu=yes"><b>Sound classes.</b> In <b class="path">Menu System ⟶ Sounds</b>, press <b>Use Plugin Sound Classes</b>. This makes the plugin's sound classes the project defaults, so the volume sliders control every sound in the game.
-<span class="result">Project Settings ⟶ Audio: Default Sound Class is <code>SC_AlfBerht_Core_Effects</code>, and Default Media Sound Class is <code>SC_AlfBerht_Core_Music</code>.</span></li>
-<li id="st-music" data-if="menu=yes"><b>Music (optional).</b> Level Music Table is copied to <code>/Game/AlfBerhtsStuff/Data</code> automatically, just like Level Info Table. In the copy, replace the demo rows with your own maps. See <a href="#menu-music">Music</a>.</li>
 </ol>
 
 <h2 id="install-test">Run the game</h2>
@@ -1352,6 +1055,309 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Get Style Color, Get Style Custom Color</td><td>Get UI Style colors for your own widgets.</td></tr>
 <tr><td>Get Settings Screen Class, Get Credits Screen Class</td><td>Get the screens chosen in the settings, so you can open them from your own menus.</td></tr>
 </tbody></table></div>
+</section>
+
+<section class="page" id="core" data-group="Other" data-sys="core" data-title="Core">
+<h1>Core</h1>
+<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#install-more">Adding another system later</a>. You'll find its settings in <b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>.</p>
+<a class="maplink" data-n="core"></a>
+
+<h2 id="core-does">What it does</h2>
+<ul>
+<li><b>Keeps track of your gameplay maps.</b> Every map in Gameplay Maps Root Paths gets a permanent LevelID and a name to show the player. Saves, teleports and music use this ID to find the map.</li>
+<li><b>Opens levels with a fade.</b> The screen and music fade out, the map opens, and the screen fades back in.</li>
+<li><b>Handles input and devices.</b> It supports keyboard, mouse and gamepad, detects which one is in use, controls the cursor in menus and shows the right key icons.</li>
+<li><b>Runs the menus.</b> It provides the menu keys, a simple main menu and pause menu, and a dialog for questions, messages and key input.</li>
+<li><b>Adds action modes.</b> Press, Hold and Charge can be set for each action and each device.</li>
+<li><b>Keeps the look in one place.</b> UI Style holds the colors and font for all menus. Backgrounds put a picture or a silent video behind a menu panel.</li>
+<li><b>Checks your setup.</b> Settings and maps are checked before Play and before packaging.</li>
+</ul>
+
+<h2 id="core-solved">Already taken care of</h2>
+<ul>
+<li>You can rename a map or move it to another folder. Its LevelID stays the same.</li>
+<li>The map registry is rebuilt before every Play, so you never have to edit it by hand.</li>
+<li>Map IDs don't require a custom World Settings class.</li>
+<li>Two level changes can't start at once, and the new map never flashes on screen before the fade-in.</li>
+<li>Fades work while the game is paused and cover the whole screen, including menus.</li>
+<li>Bumping the mouse won't take menu control away from the gamepad, because the mouse and the sticks have movement thresholds.</li>
+<li>If the gamepad in use is disconnected, the game asks the player to reconnect it. They can also simply switch to the keyboard.</li>
+<li>All held actions are released when a menu opens, so the character won't keep running.</li>
+<li>Key hints change their icons automatically when the player switches devices.</li>
+<li>Menus can't open during a level change, a fade or while the player is being restored.</li>
+<li>The plugin doesn't block your input. All game keys and editor shortcuts keep working.</li>
+<li>If you move an asset that a setting uses, the setting updates automatically.</li>
+</ul>
+
+<h2 id="core-settings">Settings</h2>
+<p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b>. Settings you'll rarely need are under Advanced.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Levels</td></tr>
+<tr id="core-startlevel"><td>New Game Start Level ID</td><td>The map where New Game starts. Choose it from the list of gameplay maps. If your map isn't listed, it doesn't have a LevelID yet: press Play once or rebuild the registries. This is set to a demo map by default, so choose your own, otherwise Play won't start. Not used in projects without a main menu.</td><td class="def">A demo map</td></tr>
+<tr id="core-mainmenulevel"><td>Main Menu Level</td><td>The map that Return to Main Menu opens. If empty, the plugin uses <code>L_AlfBerht_Core_MainMenu</code>, an empty map that opens the main menu screen (see Screens below). Set your own map if you want a scene behind the menu. Keep it outside Gameplay Maps Root Paths, because there is nothing to save in the main menu.</td><td class="def">Empty</td></tr>
+<tr><td>Main Menu Player Controller Class</td><td>The Player Controller used on the main menu map. It must have <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. If empty, the plugin uses the controller from Menu System if you have it, or <code>BP_AlfBerht_Core_MainMenuPlayerController</code> if you don't.</td><td class="def">Empty</td></tr>
+<tr><td>Gameplay Maps Root Paths</td><td>The folders that contain your gameplay maps, including subfolders. Only maps in these folders can be saved, get a LevelID and appear in the registries. Every project needs this setting.</td><td class="def">Empty</td></tr>
+<tr><td>Level Info Table</td><td>The map names the player sees in save slots and in the teleport menu. See <a href="#core-levelinfo">Level Info Table</a>. If this setting still uses the plugin's own table, the editor copies the table to <code>/Game/AlfBerhtsStuff/Data</code> before Play and selects the copy here. If empty, maps are shown by their file names.</td><td class="def">DT_AlfBerht_Core_LevelInfo</td></tr>
+<tr class="grp"><td colspan="3">Input</td></tr>
+<tr><td>Input Devices</td><td>The devices that menus and prompts respond to: Keyboard, Mouse and Gamepad; Keyboard and Mouse; or Gamepad. If a device is turned off, the plugin doesn't add its own Mapping Contexts for it, or your game's contexts from <b>Gameplay Mapping Contexts</b> (keyboard and mouse) or <b>Gameplay Gamepad Mapping Contexts</b> (gamepad).</td><td class="def">Keyboard, Mouse and Gamepad</td></tr>
+<tr><td>Gameplay Input Mode</td><td>The input mode your game uses when no plugin menu is open. The plugin switches back to it whenever its menus close. It can't detect your game's mode, so choose the one you use. Game Only sends all input to the game, which is typical for first- and third-person games. Game and UI also lets the mouse click HUD widgets, which is typical for top-down and strategy games.</td><td class="def">Game Only</td></tr>
+<tr><td>Menu Mouse Mode</td><td>Controls the cursor in menus. Auto shows it only while the mouse is in use. Always shows it unless the gamepad is in use. Disabled hides it and turns off the mouse in menus.</td><td class="def">Auto</td></tr>
+<tr><td>Mouse Move Threshold</td><td>How far the mouse must move, in pixels, before menus switch to it from the keyboard or gamepad.</td><td class="def">2</td></tr>
+<tr><td>Global Mapping Context</td><td>The keyboard keys for menu commands in all systems, such as opening the pause menu. To change them, duplicate <code>IMC_AlfBerht_Core_Global</code> into your project and select the copy here.</td><td class="def">IMC_AlfBerht_Core_Global</td></tr>
+<tr><td>Global Gamepad Mapping Context</td><td>The same for the gamepad. To change the buttons, duplicate <code>IMC_AlfBerht_Core_GlobalGamepad</code>.</td><td class="def">IMC_AlfBerht_Core_GlobalGamepad</td></tr>
+<tr id="core-menuimc"><td>Menu Mapping Context</td><td>The keyboard and mouse controls for plugin menus: up, down, confirm and back. This context is active while a plugin menu is open, and the key hints in menus show its keys. To change them, press <b>Copy to Project</b> and edit the copy.</td><td class="def">IMC_AlfBerht_Core_Menu</td></tr>
+<tr><td>Menu Gamepad Mapping Context</td><td>The same for the gamepad.</td><td class="def">IMC_AlfBerht_Core_MenuGamepad</td></tr>
+<tr><td>Key Icon Table</td><td>The key icons used in prompts and on the Key Bindings screen. See <a href="#core-keyicons">Key Icon Table</a>. A key without an icon is shown by its name, and the player can't assign it on the Key Bindings screen. Requires Menu System.</td><td class="def">DT_AlfBerht_Core_InputKeyIcons</td></tr>
+<tr><td>Gamepad Icon Style</td><td>PlayStation or Xbox icons. Auto chooses based on the platform. On PC, the engine reports every gamepad as an Xbox one, so Auto uses Fallback Gamepad Icon Style instead. The player can also change the icons in the settings menu. Requires Menu System.</td><td class="def">Auto</td></tr>
+<tr><td>Fallback Gamepad Icon Style</td><td>The icons Auto uses on PC and on any platform other than PlayStation and Xbox. Requires Menu System.</td><td class="def">PlayStation</td></tr>
+<tr><td>Key Bindings Table</td><td>The list of your game's actions for the Key Bindings screen. It sets their order and how each key works. See <a href="#core-keybindings">Key Bindings Table</a>. If empty, your game's actions don't appear on that screen.</td><td class="def">Empty</td></tr>
+<tr><td>Charge Duration</td><td>How many seconds a Charge key must be held before the action happens. The ring around the key icon fills during this time. The value applies to all actions. Requires Menu System.</td><td class="def">1</td></tr>
+<tr><td>Gameplay Mapping Contexts</td><td>Your game's keyboard and mouse contexts. The plugin adds them during gameplay and removes them while a menu is open. The Key Bindings screen and key hints also read your keys from here. Add only your own contexts, because each system adds its own.</td><td class="def">Empty</td></tr>
+<tr><td>Gameplay Gamepad Mapping Contexts</td><td>Your game's gamepad contexts. They are added together with the ones above if the gamepad is enabled.</td><td class="def">Empty</td></tr>
+<tr class="grp"><td colspan="3">Screens</td></tr>
+<tr id="core-screens"><td>Main Menu Screen Class</td><td>The main menu screen. If empty, the plugin uses the one from Menu System if you have it, or the simple <code>WB_AlfBerht_Core_MainMenu</code> if you don't. Your own screen must be a child of <code>WB_AlfBerht_Core_MainMenu</code>. See <a href="#update-widgets">Fonts, colors and screens</a>.</td><td class="def">Empty</td></tr>
+<tr><td>Pause Screen Class</td><td>The same for the pause menu. The parent class is <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Empty</td></tr>
+<tr class="grp"><td colspan="3">Level Start Fade</td></tr>
+<tr><td>Level Start Fade</td><td>The fade used by New Game, Continue and Load. The screen fades to a color, the map opens, and the new map fades in. Music has its own timing. Teleports and Transitions have separate fade settings. For a description of the fields, see <a href="#core-fade">Fade</a>.</td><td class="def">Screen: 0.15 out, 0.2 in. Music: 0.15 out, 1 delay, 2 in.</td></tr>
+<tr class="grp"><td colspan="3">Advanced</td></tr>
+<tr><td>Core Service Class</td><td>Controls how levels open with a fade and how the game quits. Use <code>BP_AlfBerht_Core_Service</code> or its Blueprint child.</td><td class="def">BP_AlfBerht_Core_Service</td></tr>
+<tr><td>Modal Dialog Class</td><td>The dialog that menus use for questions, slot actions, key input and messages. Use <code>WB_AlfBerht_Core_ModalDialog</code> or its child.</td><td class="def">WB_AlfBerht_Core_ModalDialog</td></tr>
+<tr><td>Level Registry Table</td><td>Stores the LevelID and file of every gameplay map. The editor fills it in, so don't edit it. On the first rebuild, the editor moves it to <code>/Game/AlfBerhtsStuff/Generated</code> so that plugin updates don't replace it.</td><td class="def">Generated</td></tr>
+<tr><td>Editor Icon Table</td><td>The actor icons shown in the level viewport. They are visible only in the editor and aren't included in the packaged game.</td><td class="def">DT_AlfBerht_Core_EditorIcons</td></tr>
+</tbody></table></div>
+<div class="box note"><span class="t">Blueprint and class settings</span>Every class setting accepts the plugin's class or its Blueprint child. If you choose anything else, you'll see a message before Play. To change how a screen looks or behaves, create a child of it. You don't need to edit the plugin.</div>
+
+<h3 id="core-menus">Main menu and pause menu</h3>
+<p>Core includes a simple main menu and pause menu. They are used when your project has Save System. If you have Menu System, its own menus replace them. With Travel System alone, the plugins don't add a main menu or a pause menu, and your game keeps its own. If you'd like to use the simple ones anyway, choose <code>WB_AlfBerht_Core_MainMenu</code> and <code>WB_AlfBerht_Core_Pause</code> in <a href="#core-screens">Core ⟶ Screens</a>.</p>
+<p>Menus show only what your setup supports. Without Save System, there are no Continue, Load or Save buttons, and New Game simply restarts the game.</p>
+
+<h3 id="core-fade">Fade</h3>
+<p>Level Start Fade, Teleports and Transitions all use the same fields. The default values below are for Teleports and Transitions.</p>
+<div class="tw"><table>
+<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td>Use Screen Fade</td><td>If off, the screen doesn't fade, and the map opens as soon as the music has faded out.</td><td class="def">On</td></tr>
+<tr><td>Screen Fade Color</td><td>The color the screen fades to.</td><td class="def">Black</td></tr>
+<tr><td>Screen Fade Out Duration</td><td>How long the screen takes to fade out, in seconds.</td><td class="def">0.5</td></tr>
+<tr><td>Screen Fade In Duration</td><td>How long the screen takes to fade back in on arrival, in seconds.</td><td class="def">0.5</td></tr>
+<tr><td>Music Fade Out Duration</td><td>How long the music takes to fade out, in seconds. If the same playlist continues on arrival, the music doesn't fade.</td><td class="def">1</td></tr>
+<tr><td>Music Delay</td><td>Seconds of silence on arrival before the new music starts. Used only when the music changes.</td><td class="def">0</td></tr>
+<tr><td>Music Fade In Duration</td><td>How long the new music takes to fade in after Music Delay, in seconds.</td><td class="def">1.5</td></tr>
+</tbody></table></div>
+
+<h2 id="core-tables">Tables and assets</h2>
+<p>This table shows which assets to copy into your project and which to leave alone. Don't edit assets inside a plugin folder, because a plugin update will replace them. Press <b>Copy to Project</b> next to the setting and edit the copy instead. See <a href="#update">Updates and your own copies</a>. All folders below are inside <b>AlfBerht's Stuff: Core</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Copied to your project automatically</b> before Play. Delete the demo rows in the copy and add your own maps.</td></tr>
+<tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Duplicate it only if you want to change icons or add keys.</td></tr>
+<tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Duplicate it only if you want viewport icons for your own actors.</td></tr>
+<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>Moved to /Game/AlfBerhtsStuff/Generated</td><td><b>Don't edit.</b> The editor fills it in.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Duplicate them only if you want to change the menu keys.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td>To change the menu navigation keys, press <b>Copy to Project</b> next to Core ⟶ Input ⟶ Menu Mapping Context.</td></tr>
+<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Create a child only if you want to change how they behave or look.</td></tr>
+<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Audio / Classes</td><td>Use them as they are, and assign these classes to your own sounds.</td></tr>
+</tbody></table></div>
+
+<h3 id="core-levelinfo">Level Info Table</h3>
+<p>Row structure <code>AlfBerhtCoreLevelInfoEntry</code>. Add one row for each gameplay map.</p>
+<div class="tw"><table>
+<thead><tr><th>Column</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>Level</td><td>The map. Choose it from the list of gameplay maps.</td></tr>
+<tr><td>Display Name</td><td>The name the player sees. It can be localized.</td></tr>
+</tbody></table></div>
+<p>The <b>Get Level Display Name</b> node reads this table, so all systems show the same name. If a map has no row, its file name is shown, and the editor warns you before Play.</p>
+
+<h3 id="core-keybindings">Key Bindings Table</h3>
+<p>Row structure <code>KeyBindingEntry</code>. Add one row for each action in your game. The Key Bindings screen lists your actions first, followed by the systems' own actions (Interact from Travel System, Pause from Menu System). Each system has its own table, so add each action to one table only.</p>
+<div class="tw"><table>
+<thead><tr><th>Column</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>Action</td><td>The Input Action.</td></tr>
+<tr><td>Display Name</td><td>The action name the player sees, for example "Jump".</td></tr>
+<tr><td>Category</td><td>The heading the action appears under, for example "Movement".</td></tr>
+<tr><td>Mode</td><td>How the key works by default: Press, Hold or Charge (see below).</td></tr>
+<tr><td>Allowed Modes</td><td>The modes the player can choose from on the Key Bindings screen, set separately for keyboard and gamepad. If only the default mode is allowed, the player can't change it.</td></tr>
+</tbody></table></div>
+<p>The player can rebind an action only if its Input Action has <b>Player Mappable Key Settings</b>. Other actions appear as locked. Without Menu System, there is no Key Bindings screen, and every action uses Press.</p>
+
+<h4 id="core-modes">Press, Hold and Charge</h4>
+<div class="tw"><table>
+<thead><tr><th>Mode</th><th>Single action (On Action Triggered)</th><th>On/off action (On Action State Changed)</th></tr></thead>
+<tbody>
+<tr><td>Press</td><td>When the key is pressed</td><td>Each press turns it on or off</td></tr>
+<tr><td>Hold</td><td>When the key is pressed</td><td>On while the key is held</td></tr>
+<tr><td>Charge</td><td>When the key has been held for the full Charge Duration. If it's released earlier, nothing happens.</td><td>Each full charge turns it on or off</td></tr>
+</tbody></table></div>
+<p>Your game can use the events from <code>AlfBerht Core Action State</code> or check <b>Is Action Active</b>. If your game needs to turn an action off, for example when the character can't crouch here, call <b>Set Action Active</b>. <a class="maplink" data-n="core-action-state"></a></p>
+
+<h3 id="core-keyicons">Key Icon Table</h3>
+<p>Row structure <code>RichImageRow</code>. Name each row after its key: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Gamepad buttons need two rows, one starting with <code>PS_</code> and one with <code>XB_</code>, for example <code>PS_Gamepad_FaceButton_Bottom</code>. The rows <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> and <code>XB_Gamepad</code> are used as column headers on the Key Bindings screen. Before Play, the editor lists any keys in your Mapping Contexts that don't have an icon.</p>
+
+<h3 id="core-richtext">Key hint text</h3>
+<p>Key hints, such as “Enter CONFIRM” at the bottom of a menu, and the keys on the Key Bindings screen in Menu System use <code>AlfBerht Core Rich Text Block</code>. It places the key icon directly in the line of text. You can set the font, size and color in the Designer, under <b>Default Text Style Override</b>. The default size is 24.</p>
+<p><i>In the full version</i>, the font and color come from <a href="#menu-style">UI Style</a>, and each hint has its own <b>Hint Size</b>.</p>
+<p>The icon is always as tall as the text, so it scales with the text size.</p>
+<p><i>In Lite</i>, there is no shared font style, so each widget uses the font set in that widget. Hints show key names instead of icons.</p>
+
+<h3 id="core-editoricons">Editor Icon Table</h3>
+<p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and choose a row in <b>Icon</b>. These icons are visible only in the editor.</p>
+
+<h3 id="core-backgrounds">Backgrounds</h3>
+<p>A Background asset (<code>BG_</code>) is a picture or a silent video shown behind a menu panel. Without Menu System, it's always a picture.</p>
+<div class="tw"><table>
+<thead><tr><th>Field</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Picture</td><td>Your picture. Used when Picture From Video is off.</td></tr>
+<tr><td>Video</td><td>Optional. Plays without sound instead of the picture. On Windows, use MP4 (H.264).</td></tr>
+<tr><td>Prepare At Game Start</td><td>Opens the video when the game starts and keeps it open, so it appears instantly. The video stays in memory for the whole game.</td></tr>
+<tr><td>Video Speed</td><td>1 is normal speed, 0.5 is half and 2 is double. If the platform doesn't support the speed you set, the video plays at 1 and the Output Log tells you.</td></tr>
+<tr><td>Picture From Video</td><td>Uses the first frame of the video as the picture. The editor saves it for you. If you replace the MP4 file itself, press <b>Update Video Picture</b>, because the editor can't detect that change.</td></tr>
+<tr><td>Video Picture Max Width</td><td>The maximum width of the saved first frame.</td></tr>
+<tr><td>Max Video Size</td><td>A larger video still plays, but you'll get a warning that it uses more memory than it needs to.</td></tr>
+</tbody></table></div>
+
+<h2 id="core-widgets">Elements for your widgets</h2>
+<p>These are ready-made parts of the plugin menus that you can use in your own Widget Blueprints, for example in a HUD. They are optional, and the plugin menus work without them.</p>
+<ol class="steps">
+<li><b>Make plugin content visible.</b> In the <b>Content Browser</b>, click <b>Settings</b> at the top right and check <b>Show Plugin Content</b>.</li>
+<li><b>Open your widget</b> by double-clicking it. The <b>Designer</b> tab opens.</li>
+<li><b>Add the element.</b> Find it by name in the Content Browser and drag it into your widget.</li>
+<li><b>Set it up.</b> Click the element to see its fields in <b>Details</b> on the right. They are described below.</li>
+</ol>
+
+<h3 id="core-w-keyhint">Key hint</h3>
+<p><code>WB_AlfBerht_Core_KeyHint</code> shows the key for an action, for example "E Open". It switches to the gamepad button automatically when the player picks up a gamepad. Lite shows the key's name, and Menu System shows an icon.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td>Hint Text</td><td>The text of the hint. The player sees the key instead of <code>{Key}</code>. For example, enter <code>{Key} Open</code>.</td><td class="def">{Key}</td></tr>
+<tr><td>Key Action</td><td>The Input Action whose key is shown. Use the same <code>IA_</code> your game responds to. If empty, only the text is shown.</td><td class="def">IA_AlfBerht_Core_MenuConfirm</td></tr>
+<tr><td>Mapping Contexts</td><td>Where to look for the key. For your own action, add the <code>IMC_</code> that contains it. If you have a separate <code>IMC_</code> for the gamepad, add it too. If empty, the menu keys from Project Settings are used.</td><td class="def">Empty</td></tr>
+<tr><td>Second Key Action</td><td>A second action for hints with two keys. Use <code>{Key2}</code> in the text to show it.</td><td class="def">Empty</td></tr>
+<tr><td>Hint Color</td><td>The color of the hint. To make it transparent, use Hint Opacity.<br><i>In the full version, the color comes from UI Style. This color is used only if Override Style Colors is on.</i></td><td class="def">White</td></tr>
+<tr><td>Hint Opacity</td><td>The opacity of the whole hint. 0 is invisible and 1 is fully visible.</td><td class="def">0.75</td></tr>
+<tr><td>Hint Size</td><td>The size of the text and the key icon. <i>Full version only.</i></td><td class="def">24</td></tr>
+<tr><td>Override Style Colors, Hint Color Name</td><td>The first uses this element's own color instead of UI Style. The second is the name of a UI Style color. <i>Full version only.</i></td><td class="def">Off, White</td></tr>
+<tr><td>Override Style Font</td><td>Uses this element's own font instead of UI Style. <i>Full version only.</i></td><td class="def">Off</td></tr>
+<tr><td>Ring Margin, Ring Thickness</td><td>The ring around a Charge key: how far it extends beyond the key and how thick it is. <i>Full version only.</i></td><td class="def">10, 0.28</td></tr>
+</tbody></table></div>
+<p>In the Designer you'll see the text <code>{Key}</code> instead of a key. That's normal. The key appears when you press Play.</p>
+<p>Still no key after pressing Play? Make sure <b>Key Action</b> is set and <b>Mapping Contexts</b> includes the context that assigns a key to this action.</p>
+
+<h3 id="core-w-background">Background</h3>
+<p><code>WB_AlfBerht_Core_Background</code> shows the picture from a Background asset. You can use one asset in several widgets. If you change its picture, it changes everywhere.</p>
+<p>First, create your own asset. Open a folder of your project in the Content Browser, right-click an empty area and choose <b class="path">Miscellaneous ⟶ Data Asset</b>. In the class picker, find <code>AlfBerhtCoreBackground</code>. Give the asset a name starting with <code>BG_</code>, open it, choose your picture in <b>Picture</b> and save. The other fields are described in <a href="#core-backgrounds">Backgrounds</a>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td>Background</td><td>Your <code>BG_</code> asset.</td><td class="def">Empty</td></tr>
+<tr><td>Blur Strength</td><td>How much the picture is blurred. 0 means no blur.</td><td class="def">0</td></tr>
+<tr><td>Video Enabled, Loop</td><td>Whether the video plays and whether it repeats. Video requires Menu System. <i>Full version only.</i></td><td class="def">On</td></tr>
+</tbody></table></div>
+
+<h3 id="core-w-text">Text</h3>
+<p><b>AlfBerht Core Rich Text Block</b> is a text element that matches the plugin's key hints. It isn't an asset, so look for it by name in the <b>Palette</b> on the left side of the Designer. Turn on <b>Override Default Style</b>, then set the font, size and color in <b>Default Text Style Override</b>. <i>In the full version, <b>Apply Style Font</b> applies the UI Style font, and <b>Set Font Size</b> sets a custom size.</i></p>
+
+<h3 id="core-w-button">Menu button</h3>
+<p><code>WB_AlfBerht_Core_MenuAction</code> is the button used in the main menu and pause menu. You don't need to place it yourself, because each screen creates buttons from its own list. To change the text or add a button, see <a href="#update-button">Your own button in a menu</a>.</p>
+
+<h2 id="core-keys">Default menu keys</h2>
+<div class="tw"><table>
+<thead><tr><th>Command</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
+<tbody>
+<tr><td>Pause</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
+<tr><td>Navigate the menu</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</td><td>D-pad or left stick</td></tr>
+<tr><td>Confirm</td><td><kbd>Enter</kbd></td><td>Face Button Bottom</td></tr>
+<tr><td>Back</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
+</tbody></table></div>
+
+<h2 id="core-bp">In your Blueprints</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Node or component</th><th>What it's for</th></tr></thead>
+<tbody>
+<tr><td>Begin New Game, Return to Main Menu</td><td>For the buttons in your own main menu and pause menu.</td></tr>
+<tr><td>Continue Game, Open Save Menu, Open Load Menu</td><td>The same, for Save System features. They do nothing without Save System.</td></tr>
+<tr><td>Can Continue Game, Can Save Manually</td><td>Tell you whether to show those buttons right now. Always false without Save System.</td></tr>
+<tr><td>Start New Session</td><td>Starts the game over without using the plugins' New Game. Everything stored only in memory is cleared. Use it with <a href="#travel-nosave">your own save system</a>.</td></tr>
+<tr><td>Get Level Display Name</td><td>The map name shown to the player, from Level Info Table.</td></tr>
+<tr><td>Play Menu Sound</td><td>Plays a sound from Menu Sound Table (Menu System). Choose the row from the list.</td></tr>
+<tr><td>Get Style Color, Get Style Custom Color</td><td>Get a UI Style color for your own widgets.</td></tr>
+<tr><td>Set Text Size</td><td>Sets the size of one text element in your widget. <i>Full version only.</i></td></tr>
+<tr><td>Apply Style Font, Get Style Font</td><td>Apply the UI Style font to all the text in your widget, or get it for one element. Text sizes don't change. <i>Full version only.</i></td></tr>
+<tr><td>Get Menu Mapping Context</td><td>Gets the menu navigation context from the settings. Turn Gamepad on to get the gamepad one.</td></tr>
+<tr><td>Is Gameplay Map, Is Player Pawn</td><td>Check whether a map is a gameplay map and whether an actor is a player's pawn.</td></tr>
+<tr><td>AlfBerht Core Action State</td><td>On Action Triggered, On Action State Changed, Is Action Active, Set Action Active, Get Action Charge Progress.</td></tr>
+<tr><td>AlfBerht Core Editor Icon</td><td>Shows an icon for your actor in the viewport.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="page" id="demo" data-sys="demo" data-title="Demo Content">
+<h1>Demo Content</h1>
+<p class="lead">A small playable example that uses all three systems together. It's free for every customer. Use it to see how everything should look and feel, or as a reference when something behaves differently in your project.</p>
+<a class="maplink" data-n="demo"></a>
+<div class="box note"><span class="t">Optional</span>The demo contains only examples. Neither the systems nor your game depend on it, so you can skip it if you don't need examples.</div>
+
+<h2 id="demo-inside">What's inside</h2>
+<p>The plugin is called <b>AlfBerht's Stuff: Demo Content</b>. In the Content Browser, its folder is <code>AlfBerht's Stuff: Demo Content</code> (<code>AlfBerhtsStuffDemo</code> on disk).</p>
+<div class="tw"><table>
+<thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td>Maps</td><td>Three test maps: <code>L_AlfBerht_Example_TestMap_01</code>, <code>_02</code> and <code>_03</code>. In the game, they are called Kuro-Kiri, Second Map and Third Map.</td></tr>
+<tr><td>Blueprints</td><td>The character <code>BP_AlfBerht_Example_Character</code>, the controller <code>BP_AlfBerht_Example_PlayerController</code>, the game mode <code>BP_AlfBerht_Example_GameMode</code>, two saveable cubes, a lamp that remembers it was turned on (<code>BP_AlfBerht_Example_Lamp</code> and its structure <code>S_AlfBerht_Example_LampSaveData</code>), an example of custom settings (<code>DA_AlfBerht_Example_CustomSettings</code>) and the player data structure (<code>S_AlfBerht_Example_PlayerSaveData</code>).</td></tr>
+<tr><td>Input</td><td>The demo's Input Actions, Mapping Contexts and key bindings table, <code>DT_AlfBerht_Example_KeyBindings</code>.</td></tr>
+<tr><td>LevelPrototyping, Materials</td><td>Meshes and materials for the test maps. LevelPrototyping is the standard set from the Unreal Engine templates.</td></tr>
+</tbody></table></div>
+
+<h2 id="demo-shows">What it shows</h2>
+<ul>
+<li><b>A complete game loop.</b> Main menu, New Game, a fade, the first map, pausing, saving and loading, returning to the main menu, and Continue.</li>
+<li><b>Player data in saves.</b> The character stores its health in the save through the <code>AlfBerht Save Player Data Provider</code> interface. Change the health with a key, save, then load, and you'll get the saved value back.</li>
+<li><b>Saved objects.</b> Cubes you spawn during the game are still there after loading. Cubes you destroy stay destroyed.</li>
+<li><b>Custom item data.</b> Walk up to a lamp on the first map and it turns on. Save, load, and it's still on. To see how it's made, go to <a href="#st-items">Items on the map</a>.</li>
+<li><b>Travel.</b> Teleports with a teleport menu, Transitions between the three maps, and a door you can unlock and lock again.</li>
+<li><b>Key rebinding.</b> All demo actions are on the Key Bindings screen. Sprint can be switched between Press and Hold, so you can try different action modes.</li>
+<li><b>Custom settings.</b> An extra Accessibility tab with Subtitles and Subtitle Size, and a Difficulty setting on the Game tab. They are all set up in one Data Asset, without any code.</li>
+<li><b>Music.</b> The first two maps share a playlist, so the music continues when you travel between them. The third map doesn't use the plugin's music.</li>
+</ul>
+
+<h2 id="demo-keys">Demo keys</h2>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Action</th><th>Keyboard and mouse</th><th>Gamepad</th></tr></thead>
+<tbody>
+<tr><td>Move, look, jump</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows, mouse, <kbd>Space</kbd></td><td>Left stick, right stick, Face Button Bottom</td></tr>
+<tr><td>Sprint</td><td><kbd>Left Shift</kbd></td><td>Left Thumbstick Button</td></tr>
+<tr><td>Change health</td><td><kbd>Z</kbd></td><td>D-pad Up</td></tr>
+<tr><td>Spawn a cube</td><td><kbd>C</kbd></td><td>Face Button Right</td></tr>
+<tr><td>Spawn a red cube</td><td><kbd>V</kbd></td><td>Face Button Top</td></tr>
+<tr><td>Destroy a saved object</td><td><kbd>X</kbd></td><td>Right Shoulder</td></tr>
+<tr><td>Unlock the door / lock it</td><td><kbd>U</kbd> / <kbd>L</kbd></td><td>D-pad Right / D-pad Left</td></tr>
+<tr><td>Shift combo (an example of a key combination)</td><td><kbd>Shift</kbd> + <kbd>E</kbd></td><td>Left Shoulder + D-pad Down</td></tr>
+<tr><td>Interact (Travel System)</td><td><kbd>E</kbd></td><td>Face Button Left</td></tr>
+<tr><td>Pause</td><td><kbd>Esc</kbd></td><td>Special Right</td></tr>
+</tbody></table></div>
+
+<h2 id="demo-run">Play the demo</h2>
+<p>The demo needs Core and all three systems. It's designed to run with these project settings:</p>
+<div class="tw"><table>
+<thead><tr><th>Where</th><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Core ⟶ Levels</td><td>Gameplay Maps Root Paths</td><td><code>/AlfBerhtsStuffDemo/Maps</code></td></tr>
+<tr><td>Core ⟶ Input</td><td>Key Bindings Table</td><td><code>DT_AlfBerht_Example_KeyBindings</code></td></tr>
+<tr><td>Core ⟶ Input</td><td>Gameplay Mapping Contexts</td><td><code>IMC_AlfBerht_Example_Actions</code>, <code>IMC_AlfBerht_Example_Movement</code>, <code>IMC_AlfBerht_Example_MovementHints</code></td></tr>
+<tr><td>Core ⟶ Input</td><td>Gameplay Gamepad Mapping Contexts</td><td><code>IMC_AlfBerht_Example_ActionsGamepad</code>, <code>IMC_AlfBerht_Example_MovementGamepad</code>, <code>IMC_AlfBerht_Example_MovementHints_Gamepad</code></td></tr>
+<tr><td>Core ⟶ Levels</td><td>New Game Start Level ID</td><td><code>L_AlfBerht_Example_TestMap_01</code></td></tr>
+<tr><td>Menu System ⟶ Settings Menu</td><td>Custom Settings</td><td><code>DA_AlfBerht_Example_CustomSettings</code></td></tr>
+<tr><td>Maps &amp; Modes</td><td>Game Default Map</td><td><code>L_AlfBerht_Core_MainMenu</code></td></tr>
+</tbody></table></div>
+<p>Then open <code>L_AlfBerht_Core_MainMenu</code> and press Play.</p>
+<div class="box note"><span class="t">Why the demo has extra input actions for movement</span>A movement action reads a whole stick or four keys as a single value, and the Key Bindings screen can't show it as four separate rows. That's why the demo has four extra actions (<code>Input/Hints</code>). They only display Forward, Backward, Left and Right on that screen. The movement itself still uses <code>IA_AlfBerht_Example_Move</code>. You can do the same for your own movement.</div>
+
+<div class="box warn"><span class="t">Don't build your game inside the demo</span>Don't turn the demo assets into your own game, because a plugin update will replace them. Duplicate the assets you need into your project folder first.</div>
 </section>
 
 <section class="page" id="lite" data-group="Free version" data-sys="lite" data-title="Save System Lite">
