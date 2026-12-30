@@ -34,6 +34,9 @@ Replace `index.html` or `en/index.html` with a new version and commit. GitHub Pa
 - [Cytoscape.js](https://js.cytoscape.org) 3.30.2: MIT license, © The Cytoscape Consortium.
 - [Inter](https://rsms.me/inter/): SIL Open Font License 1.1, © The Inter Project Authors.
 - [Space Grotesk](https://github.com/floriankarsten/space-grotesk): SIL Open Font License 1.1, © The Space Grotesk Project Authors.
+- List Star: one star for the lists, drawn for this documentation. © AlfBerht.
+
+The full license texts of Inter and Space Grotesk are in `docs/assets/fonts/`: `OFL-Inter.txt` and `OFL-SpaceGrotesk.txt`.
 
 ## Copyright
 

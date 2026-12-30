@@ -201,11 +201,11 @@ section.page :is(ol.steps > li:not(.closed),details[open]:is(.fold,.simply,.issu
 section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child,
 section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child > :last-child,
 section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child > li:last-child > :last-child{margin-bottom:0}
-/* Lists use the same star as the comparison tables. */
+/* Lists use the same star as the comparison tables. It has its own font: a system star stands lower than the text on Windows. */
 section.page ul{padding-left:26px}
 details.fold > p{padding-left:calc(2 * 9.63px)}
 section.page details.fold > ul{padding-left:calc(2 * 9.63px)}
-section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--part,var(--sys));font-size:.75em}
+section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--part,var(--sys));font-size:.75em;font-family:"List Star","Inter Arrow",Inter,sans-serif}
 .check{float:right;margin:0 0 6px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;cursor:pointer}
 /* The expected result of a step: the same color as the paths. */
 .result{display:block;margin-top:6px;color:var(--part,var(--sys));font-size:14.5px}
