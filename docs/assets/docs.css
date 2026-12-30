@@ -302,3 +302,7 @@ section.page p.ask + ul > li:first-child{margin-top:0}
 #viewer .close:is(:hover,:focus-visible){background:var(--chip);border-color:var(--sys);outline:none}
 body:has(#viewer[open]){overflow:hidden}
 @media (max-width:640px){#viewer{padding:56px 10px 10px}}
+/* A setting that Save System Lite does not have. */
+.nolite{display:block;color:var(--soft);font-weight:400}
+/* The row that a link from another page points to. */
+section.page .tw tbody tr:target > td{background:color-mix(in srgb,var(--sys) 16%,transparent)}
