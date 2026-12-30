@@ -66,6 +66,7 @@ pre code{background:none;padding:0}
 #nav a[hidden]{display:none}
 #nav .sub{margin:2px 0 6px 18px;display:none}
 #nav .sub a{font-size:13.5px;padding:3px 12px;color:var(--soft)}
+#nav .sub a.deep{padding-left:26px}
 #nav a.on + .sub{display:block}
 /* Every section has a gray dot; the dot of the open section lights up in the section color. */
 #nav i.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot);transform:translateY(-1px);transition:background .2s,box-shadow .2s}
@@ -306,3 +307,4 @@ body:has(#viewer[open]){overflow:hidden}
 .nolite{display:block;color:var(--soft);font-weight:400}
 /* The row that a link from another page points to. */
 section.page .tw tbody tr:target > td{background:color-mix(in srgb,var(--sys) 16%,transparent)}
+h2 .nolite,h3 .nolite{display:inline;font-size:13px;margin-left:6px}

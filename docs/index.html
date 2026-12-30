@@ -549,7 +549,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h2 id="save-versions">Changing the save format</h2>
 <p>What your game saves may change from one version to the next. If a change makes old saves unreadable, increase <a href="#set-save-current-save-version"><b>Current Save Version</b></a> by one and add a migration step to your Game Save Class. Saves that can't be migrated are marked as Incompatible and won't break the game.</p>
 
-<h2 id="save-bp">In your Blueprints</h2>
+<h2 id="save-bp">Nodes for your Blueprints</h2>
+<p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or event</th><th>What it's for</th></tr></thead>
 <tbody>
@@ -566,7 +567,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="travel" data-sys="travel" data-title="Travel System">
 <h1>Travel System</h1>
-<p class="lead">Teleports with their own menu, and Transitions such as doors, passages or stairs to another map. It includes prompts like "Press E to enter", locks and fades. You'll find its settings in <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>. The only plugin it needs is <a href="#core">Core</a>.</p>
+<p class="lead">Teleports with their own menu, and Transitions such as doors, passages or stairs to another map. It includes prompts like "Press E to enter", locks and fades. You'll find its settings in <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>, and its assets in <a href="#travel-assets">Tables and assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="travel"></a>
 <div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
 
@@ -638,7 +639,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 
 <h2 id="travel-prompts">Prompts</h2>
-<p><code>DT_AlfBerht_Travel_InteractionPrompts</code>, row structure <code>AlfBerhtTravelPromptEntry</code>. To change or add texts, duplicate the table into your project and select the copy in Interaction Prompt Table.</p>
+<p><code>DT_AlfBerht_Travel_InteractionPrompts</code>, row structure <code>AlfBerhtTravelPromptEntry</code>. To change or add texts, press <b>Copy to Project</b> next to <a href="#set-travel-interaction-prompt-table"><b>Interaction Prompt Table</b></a> and edit the copy.</p>
 <div class="tw"><table>
 <thead><tr><th>Column</th><th>Description</th></tr></thead>
 <tbody>
@@ -681,7 +682,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>In <b>Interact</b>, add what your object should do.</li>
 </ol>
 
-<h2 id="travel-bp">In your Blueprints</h2>
+<h2 id="travel-bp">Nodes for your Blueprints</h2>
+<p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or event</th><th>What it's for</th></tr></thead>
 <tbody>
@@ -696,9 +698,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 </section>
 
-<section class="page" id="menu" data-sys="menu" data-title="Menu System">
+<section class="page" id="menu" data-sys="menu" data-title="Menu System" data-deep-menu>
 <h1>Menu System</h1>
-<p class="lead">Everything the player sees before and around the game: the main menu, pause menu, a settings menu with five tabs, key rebinding, music, a loading screen and credits. You'll find its settings in <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>. The only plugin it needs is <a href="#core">Core</a>.</p>
+<p class="lead">Everything the player sees before and around the game: the main menu, pause menu, a settings menu with five tabs, key rebinding, music, a loading screen and credits. You'll find its settings in <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>, and its assets in <a href="#menu-assets">Tables and assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="menu"></a>
 <div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
 
@@ -706,12 +708,12 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <ul>
 <li><b>Screens.</b> Main menu, pause menu, settings and credits. The main menu and pause menu replace Core's simple ones automatically.</li>
 <li><b>Settings menu.</b> Display, Graphics, Audio, Controls and Game. The player can undo changes before saving them, or reset a tab to its defaults.</li>
-<li><b>Your own settings.</b> Add subtitles, difficulty or anything else as a toggle, a list or a number, on an existing tab or a new one. No code needed.</li>
+<li><a href="#menu-custom"><b>Your own settings</b></a><b>.</b> Add subtitles, difficulty or anything else as a toggle, a list or a number, on an existing tab or a new one. No code needed.</li>
 <li><b>Key rebinding.</b> Covers all actions from your game and the systems, separately for keyboard and gamepad, with Press, Hold and Charge modes.</li>
 <li><b>Picture.</b> Brightness, contrast and sharpness are previewed on a real frame from your game. HDR calibration is included.</li>
-<li><b>Music and sound.</b> Playlists for the main menu, pause menu and each map, six volume sliders, and menu sounds in a single table.</li>
-<li><b>Loading screen.</b> Images, tips, an indicator and a label, all set up in one Data Asset with a Preview button.</li>
-<li><b>Look.</b> A single UI Style controls the colors and font of all menus in all systems.</li>
+<li><a href="#menu-music"><b>Music and sound</b></a><b>.</b> Playlists for the main menu, pause menu and each map, six volume sliders, and menu sounds in a single table.</li>
+<li><a href="#menu-loading"><b>Loading screen</b></a><b>.</b> Images, tips, an indicator and a label, all set up in one Data Asset with a Preview button.</li>
+<li><a href="#menu-style"><b>Look</b></a><b>.</b> A single UI Style controls the colors and font of all menus in all systems.</li>
 </ul>
 
 <h2 id="menu-solved">Already taken care of</h2>
@@ -749,30 +751,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>These settings have their own file (Settings Slot Name), separate from game saves.</p>
 
 
-<h2 id="menu-assets">Tables and assets</h2>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Copied to your project automatically</b> before Play. Then add your own maps to the copy.</td></tr>
-<tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Duplicate it to use your own colors.</td></tr>
-<tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Duplicate it to use your own images and tips.</td></tr>
-<tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td>Press <b>Copy to Project</b> next to Menu System ⟶ Credits and add your game's credits. The original contains the plugin credits.</td></tr>
-<tr><td>DA_AlfBerht_Menu_PlaylistMainMenu, PlaylistPause, PlaylistLevel01, PlaylistLevel02</td><td>Audio / Playlists</td><td>Create your own playlists. These are examples.</td></tr>
-<tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Duplicate it to change sounds or add your game's events.</td></tr>
-<tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Use it as it is.</td></tr>
-<tr><td>DA_AlfBerht_Menu_DefaultPreviewFrame</td><td>Data / DataAssets</td><td>Create your own frame with the preview camera.</td></tr>
-<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Backgrounds for the main menu, save slots and teleport entries. Duplicate them to use your own picture or video. To see where to select the copies, go to <a href="#menu-backgrounds">Menu backgrounds</a>. See also <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
-<tr><td>Custom Settings asset</td><td>—</td><td>Create your own. See <a href="#menu-custom">Your own settings</a>.</td></tr>
-</tbody></table></div>
-<h3 id="menu-backgrounds">Menu backgrounds</h3>
-<p>Duplicate the <code>BG_</code> asset into your project, choose your picture or video in the copy, and select the copy here:</p>
-<div class="tw"><table>
-<thead><tr><th>Background</th><th>Where to set it</th></tr></thead>
-<tbody>
-<tr><td>Main menu</td><td>Create a child of <code>WB_AlfBerht_Menu_MainMenu</code>, set <b>Menu Background</b> in its Class Defaults, and select the child in <a href="#core-screens">Core ⟶ Screens ⟶ Main Menu Screen Class</a>.</td></tr>
-<tr><td>Save slots</td><td><a href="#set-menu-save-slot-background"><b class="path">Menu System ⟶ Style ⟶ Save Slot Background</b></a></td></tr>
-<tr><td>Teleport entries</td><td><a href="#set-menu-teleport-entry-background"><b class="path">Menu System ⟶ Style ⟶ Teleport Entry Background</b></a></td></tr>
-</tbody></table></div>
+<h2 id="menu-custom-look">What you can customize</h2>
+<p>Almost everything here already uses a ready-made asset, so you can start anywhere. To see where they are and which ones to copy, go to <a href="#menu-assets">Tables and assets</a>.</p>
 
 <h3 id="menu-style">UI Style</h3>
 <p>This is an <code>AlfBerht Core UI Style</code> asset. When you change a color here, it changes in the menus of all systems, including save slots and the teleport menu. Widgets keep their own opacity, so semi-transparent panels stay semi-transparent. The font works the same way: all menus share one font, but each text keeps its own size. You can change sizes with the widgets' <b>Text Size</b> variables, and opacity in the color itself. <a class="maplink" data-n="menu-colors"></a></p>
@@ -788,6 +768,16 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>In your own widget, call <b>Apply Style Font</b> as the first node in <b>Event Pre Construct</b> to apply the style font to all its text. In <b>Font Name</b>, choose <code>Main</code> or a name from <b>Custom Fonts</b>. Nested widgets need their own node. For a single text, pass the result of <b>Get Style Font</b> to <b>Set Font</b>.</p>
 
 <div class="box tip"><span class="t">Start with UI Style</span>Set the colors and font for all menus in UI Style. If one widget needs something different, change it in that widget and turn on <b>Override Style Colors</b> or <b>Override Style Font</b>.</div>
+
+<h3 id="menu-backgrounds">Menu backgrounds</h3>
+<p>Duplicate the <code>BG_</code> asset into your project, choose your picture or video in the copy, and select the copy here:</p>
+<div class="tw"><table>
+<thead><tr><th>Background</th><th>Where to set it</th></tr></thead>
+<tbody>
+<tr><td>Main menu</td><td>Create a child of <code>WB_AlfBerht_Menu_MainMenu</code>, set <b>Menu Background</b> in its Class Defaults, and select the child in <a href="#core-screens">Core ⟶ Screens ⟶ Main Menu Screen Class</a>.</td></tr>
+<tr><td>Save slots</td><td><a href="#set-menu-save-slot-background"><b class="path">Menu System ⟶ Style ⟶ Save Slot Background</b></a></td></tr>
+<tr><td>Teleport entries</td><td><a href="#set-menu-teleport-entry-background"><b class="path">Menu System ⟶ Style ⟶ Teleport Entry Background</b></a></td></tr>
+</tbody></table></div>
 
 <h3 id="menu-music">Music</h3>
 <p>A playlist is an <code>AlfBerht Menu Music Playlist</code> asset. <a class="maplink" data-n="menu-playlist"></a></p>
@@ -810,45 +800,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h3 id="menu-loading">Loading screen</h3>
 <p>This is an <code>AlfBerht Menu Loading Screen Data</code> asset. The loading screen appears while a gameplay map loads: after New Game, Continue or Load, or when traveling to another map. It isn't shown when returning to the main menu. Press <b>Preview</b> at the top of the asset to see it exactly as it looks in the game, including animation. <a class="maplink" data-n="menu-loading-look"></a></p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="3">Background and images</td></tr>
-<tr><td>Background Color</td><td>The color behind the images and in any area they don't cover.</td><td class="def">Black</td></tr>
-<tr><td>Images</td><td>Shown one after another and scaled to cover the screen. If empty, only Background Color is shown.</td><td class="def">Empty</td></tr>
-<tr><td>Image Duration</td><td>How long each image is shown, in seconds.</td><td class="def">4</td></tr>
-<tr><td>Image Transition Duration</td><td>How long one image takes to fade into the next, in seconds.</td><td class="def">1</td></tr>
-<tr><td>Image Order</td><td>Random or in order.</td><td class="def">Random</td></tr>
-<tr class="grp"><td colspan="3">Shade</td></tr>
-<tr><td>Use Shade</td><td>Darkens one edge of the screen to keep the text readable on any image.</td><td class="def">On</td></tr>
-<tr><td>Shade Side</td><td>The edge to darken.</td><td class="def">Bottom</td></tr>
-<tr><td>Shade Gradient</td><td>If on, the shade fades out smoothly from the edge. If off, its opacity is the same everywhere.</td><td class="def">On</td></tr>
-<tr><td>Shade Color, Shade Strength, Shade Size</td><td>The shade's color, its opacity at the edge and how much of the screen it covers (0.35 is about a third).</td><td class="def">Black, 0.75, 0.35</td></tr>
-<tr class="grp"><td colspan="3">Tips</td></tr>
-<tr><td>Tips</td><td>Each tip has a Text and an optional Title. Tips are shown in random order, never the same one twice in a row. If there are several images, the tip changes together with the image. If empty, no tips are shown.</td><td class="def">Empty</td></tr>
-<tr><td>Tip Duration</td><td>How long each tip is shown when there is one image or none, in seconds.</td><td class="def">6</td></tr>
-<tr><td>Tip Transition Duration</td><td>Fade-in and fade-out time for tips, in seconds.</td><td class="def">0.5</td></tr>
-<tr><td>Tip Image Gap</td><td>The delay between an image and its tip, in seconds.</td><td class="def">0.5</td></tr>
-<tr><td>Tip Placement</td><td>Anchor (a corner, an edge or the center) and Offset in pixels, based on a 1920×1080 screen.</td><td class="def">Bottom Left, 64×64</td></tr>
-<tr><td>Tip Max Width</td><td>The maximum width before the text wraps. 0 wraps it at the edge of the screen.</td><td class="def">900</td></tr>
-<tr><td>Tip Justification</td><td>Left, center or right.</td><td class="def">Left</td></tr>
-<tr><td>Title Style, Text Style</td><td>The size, color and shadow of the title and text. The font comes from <a href="#menu-style">UI Style</a>. You can choose another one in <b>Style Font Name</b>, or turn on <b>Override Style Font</b> to use your own.</td><td class="def">—</td></tr>
-<tr><td>Title Spacing</td><td>The space between the title and the text.</td><td class="def">8</td></tr>
-<tr class="grp"><td colspan="3">Indicator</td></tr>
-<tr><td>Indicator Type</td><td>None, Throbber (dots) or Image (your own picture).</td><td class="def">Throbber</td></tr>
-<tr><td>Indicator Image, Indicator Animation, Indicator Animation Period</td><td>Your image, its animation (Rotate or Pulse) and the animation speed.</td><td class="def">—, Rotate, 1.5</td></tr>
-<tr><td>Rotate Clockwise, Indicator Pulse Min Opacity</td><td>The rotation direction and the lowest opacity of the pulse.</td><td class="def">On, 0.3</td></tr>
-<tr><td>Throbber Shape</td><td>Circular or Linear (a row of dots).</td><td class="def">Circular</td></tr>
-<tr><td>Throbber Circular Animation, Throbber Clockwise, Throbber Fade Min Opacity, Throbber Period</td><td>How the dots in the circle are animated, their direction and their speed.</td><td class="def">Scale, On, 0.15, 0.75</td></tr>
-<tr><td>Throbber Pieces, Throbber Piece Shape, Throbber Piece Image, Throbber Piece Size</td><td>The number of dots, their shape or your own image, and their size.</td><td class="def">6, Square, —, 8</td></tr>
-<tr><td>Throbber Animate Vertically, Horizontally, Opacity</td><td>How the dots in a row are animated.</td><td class="def">On</td></tr>
-<tr><td>Indicator Size, Indicator Color, Indicator Placement</td><td>The indicator's size, dot color and position.</td><td class="def">48, White, —</td></tr>
-<tr class="grp"><td colspan="3">Label</td></tr>
-<tr><td>Label Text</td><td>Text such as "Loading". If empty, no label is shown.</td><td class="def">Empty</td></tr>
-<tr><td>Label Placement, Label Style</td><td>The label's position and appearance.</td><td class="def">—</td></tr>
-<tr><td>Label Pulse, Label Pulse Period, Label Pulse Min Opacity</td><td>Makes the label fade out and back in repeatedly. If the indicator image also pulses, they pulse together.</td><td class="def">Off, 1.5, 0.3</td></tr>
-</tbody></table></div>
-<p>Fields that have no effect with your current settings are disabled, and their tooltips explain why.</p>
+<p>You can set up the background and images, shading that keeps text readable, tips, an indicator and a label. For all fields and their defaults, see <a href="#menu-loading-fields">Loading screen fields</a>.</p>
 
 <h3 id="menu-custom">Your own settings</h3>
 <p>Create an <code>AlfBerht Menu Custom Settings</code> Data Asset and select it in <a href="#set-menu-custom-settings"><b class="path">Settings Menu ⟶ Custom Settings</b></a>. Each setting appears in the settings menu and is saved, undone and reset together with the plugin's settings. <a class="maplink" data-n="menu-custom-settings"></a></p>
@@ -905,7 +857,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>BP_AlfBerht_Menu_GameModeBase</td><td>A Game Mode that uses this controller.</td></tr>
 </tbody></table></div>
 
-<h2 id="menu-bp">In your Blueprints</h2>
+<h2 id="menu-bp">Nodes for your Blueprints</h2>
+<p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or event</th><th>What it's for</th></tr></thead>
 <tbody>
@@ -920,7 +873,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="core" data-group="Other" data-sys="core" data-title="Core">
 <h1>Core</h1>
-<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#install-more">Adding another system later</a>. You'll find its settings in <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>.</p>
+<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#install-more">Adding another system later</a>. You'll find its settings in <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, and its assets in <a href="#core-tables">Tables and assets</a>.</p>
 <a class="maplink" data-n="core"></a>
 
 <h2 id="core-does">What it does</h2>
@@ -969,32 +922,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Music Fade In Duration</td><td>How long the new music takes to fade in after Music Delay, in seconds.</td><td class="def">1.5</td></tr>
 </tbody></table></div>
 
-<h2 id="core-tables">Tables and assets</h2>
-<p>This table shows which assets to copy into your project and which to leave alone. Don't edit assets inside a plugin folder, because a plugin update will replace them. Press <b>Copy to Project</b> next to the setting and edit the copy instead. See <a href="#update">Updates and your own copies</a>. All folders below are inside <b>AlfBerht's Stuff: Core</b>.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
-<tbody>
-<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Copied to your project automatically</b> before Play. Then add your own maps to the copy.</td></tr>
-<tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Duplicate it only if you want to change icons or add keys.</td></tr>
-<tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Duplicate it only if you want viewport icons for your own actors.</td></tr>
-<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>Moved to /Game/AlfBerhtsStuff/Generated</td><td><b>Don't edit.</b> The editor fills it in.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Duplicate them only if you want to change the menu keys.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td>To change the menu navigation keys, press <b>Copy to Project</b> next to Core ⟶ Input ⟶ Menu Mapping Context.</td></tr>
-<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Create a child only if you want to change how they behave or look.</td></tr>
-<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Audio / Classes</td><td>Use them as they are, and assign these classes to your own sounds.</td></tr>
-</tbody></table></div>
-
-<h3 id="core-levelinfo">Level Info Table</h3>
-<p>Row structure <code>AlfBerhtCoreLevelInfoEntry</code>. Add one row for each gameplay map.</p>
-<div class="tw"><table>
-<thead><tr><th>Column</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td>Level</td><td>The map. Choose it from the list of gameplay maps.</td></tr>
-<tr><td>Display Name</td><td>The name the player sees. It can be localized.</td></tr>
-</tbody></table></div>
-<p>The <b>Get Level Display Name</b> node reads this table, so all systems show the same name. If a map has no row, its file name is shown, and the editor warns you before Play.</p>
-
-<h3 id="core-keybindings">Key Bindings Table</h3>
+<h2 id="core-keybindings">Key Bindings Table <small class="nolite">not in Lite</small></h2>
 <p>Row structure <code>KeyBindingEntry</code>. Add one row for each action in your game. The Key Bindings screen lists your actions first, followed by the systems' own actions (Interact from Travel System, Pause from Menu System). Each system has its own table, so add each action to one table only.</p>
 <div class="tw"><table>
 <thead><tr><th>Column</th><th>Description</th></tr></thead>
@@ -1009,7 +937,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <details><summary>How to show the movement keys as four rows</summary><p>A movement action reads the whole stick or all four keys as a single value, so the Key Bindings screen can't split it into four rows. To show them separately, create four hint actions just for this screen: Forward, Backward, Left and Right. Movement itself still uses your own movement action.</p></details>
 
-<h4 id="core-modes">Press, Hold and Charge</h4>
+<h3 id="core-modes">Press, Hold and Charge</h3>
 <div class="tw"><table>
 <thead><tr><th>Mode</th><th>Single action (On Action Triggered)</th><th>On/off action (On Action State Changed)</th></tr></thead>
 <tbody>
@@ -1019,20 +947,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>Your game can use the events from <code>AlfBerht Core Action State</code> or check <b>Is Action Active</b>. If your game needs to turn an action off, for example when the character can't crouch here, call <b>Set Action Active</b>. <a class="maplink" data-n="core-action-state"></a></p>
 
-<h3 id="core-keyicons">Key Icon Table</h3>
-<p>Row structure <code>RichImageRow</code>. Name each row after its key: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Gamepad buttons need two rows, one starting with <code>PS_</code> and one with <code>XB_</code>, for example <code>PS_Gamepad_FaceButton_Bottom</code>. The rows <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> and <code>XB_Gamepad</code> are used as column headers on the Key Bindings screen. Before Play, the editor lists any keys in your Mapping Contexts that don't have an icon.</p>
-
-<h3 id="core-richtext">Key hint text</h3>
-<p>Key hints, such as “Enter CONFIRM” at the bottom of a menu, and the keys on the Key Bindings screen in Menu System use <code>AlfBerht Core Rich Text Block</code>. It places the key icon directly in the line of text. You can set the font, size and color in the Designer, under <b>Default Text Style Override</b>. The default size is 24.</p>
-<p><i>In the full version</i>, the font and color come from <a href="#menu-style">UI Style</a>, and each hint has its own <b>Hint Size</b>.</p>
-<p>The icon is always as tall as the text, so it scales with the text size.</p>
-<p><i>In Lite</i>, there is no shared font style, so each widget uses the font set in that widget. Hints show key names instead of icons.</p>
-
-<h3 id="core-editoricons">Editor Icon Table</h3>
-<p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and choose a row in <b>Icon</b>. These icons are visible only in the editor.</p>
-
-<h3 id="core-backgrounds">Backgrounds</h3>
-<p>A Background asset (<code>BG_</code>) is a picture or a silent video shown behind a menu panel. Without Menu System, it's always a picture.</p>
+<h2 id="core-backgrounds">Backgrounds</h2>
+<p>A Background asset (<code>BG_</code>) is a picture or a silent video shown behind a menu panel. Without Menu System, it's always a picture. To create your own asset, see <a href="#core-w-background">Background</a>.</p>
 <div class="tw"><table>
 <thead><tr><th>Field</th><th>What it does</th></tr></thead>
 <tbody>
@@ -1073,6 +989,12 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>In the Designer you'll see the text <code>{Key}</code> instead of a key. That's normal. The key appears when you press Play.</p>
 <p>Still no key after pressing Play? Make sure <b>Key Action</b> is set and <b>Mapping Contexts</b> includes the context that assigns a key to this action.</p>
 
+<h3 id="core-richtext">Key hint text</h3>
+<p>Key hints, such as “Enter CONFIRM” at the bottom of a menu, and the keys on the Key Bindings screen in Menu System use <code>AlfBerht Core Rich Text Block</code>. It places the key icon directly in the line of text. You can set the font, size and color in the Designer, under <b>Default Text Style Override</b>. The default size is 24.</p>
+<p><i>In the full version</i>, the font and color come from <a href="#menu-style">UI Style</a>, and each hint has its own <b>Hint Size</b>.</p>
+<p>The icon is always as tall as the text, so it scales with the text size.</p>
+<p><i>In Lite</i>, there is no shared font style, so each widget uses the font set in that widget. Hints show key names instead of icons.</p>
+
 <h3 id="core-w-background">Background</h3>
 <p><code>WB_AlfBerht_Core_Background</code> shows the picture from a Background asset. You can use one asset in several widgets. If you change its picture, it changes everywhere.</p>
 <p>First, create your own asset. Open a folder of your project in the Content Browser, right-click an empty area and choose <b class="path">Miscellaneous ⟶ Data Asset</b>. In the class picker, find <code>AlfBerhtCoreBackground</code>. Give the asset a name starting with <code>BG_</code>, open it, choose your picture in <b>Picture</b> and save. The other fields are described in <a href="#core-backgrounds">Backgrounds</a>.</p>
@@ -1100,7 +1022,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Back</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
 </tbody></table></div>
 
-<h2 id="core-bp">In your Blueprints</h2>
+<h2 id="core-bp">Nodes for your Blueprints</h2>
+<p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or component</th><th>What it's for</th></tr></thead>
 <tbody>
@@ -1122,7 +1045,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
-<p class="lead">A free save system with manual saving and loading. It's a single standalone plugin with Core built in, so you don't need anything else. All settings are described on the <a href="#settings">Project Settings</a> page.</p>
+<p class="lead">A free save system with manual saving and loading. It's a single standalone plugin with Core built in, so you don't need anything else. Settings are described on the <a href="#settings">Project Settings</a> page, and tables on the <a href="#assets">Tables and assets</a> page.</p>
 <div class="box warn"><span class="t">Can't be installed alongside the full plugins</span>If you now have Save System, Travel System or Menu System, remove Lite completely and install the full plugins instead. See <a href="#lite-replace">Moving to the full version</a>.</div>
 
 <h2 id="lite-does">What it does</h2>
@@ -1177,18 +1100,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Can be extended with Travel System and Menu System</td><td class="no">—</td><td class="star">★</td></tr>
 </tbody></table></div>
 <div class="box note"><span class="t">Where to get them</span>Lite is free on Fab and Patreon. The full plugins are available on Patreon, and each one includes Core.</div>
-<h2 id="lite-tables">Tables and assets you can customize</h2>
-<p>These assets are inside the plugin. Don't edit them there, because an update will overwrite your changes. Create a copy in your project and edit that instead. The <b>Copy to Project</b> button is next to the asset field, after the arrow and folder icons. It copies the asset to <code>/Game/AlfBerhtsStuff/Data</code> and selects the copy for you. See <a href="#update-copy">Copy to Project</a>.</p>
-<div class="tw"><table>
-<thead><tr><th>What to change</th><th>Setting</th><th>How</th></tr></thead>
-<tbody>
-<tr><td>Map names</td><td>Core ⟶ Levels ⟶ <a href="#set-core-level-info-table"><b>Level Info Table</b></a></td><td>The copy is created for you. Add a row for each map. See <a href="#core-levelinfo">Level Info Table</a>.</td></tr>
-<tr><td>Pause key</td><td>Core ⟶ Input ⟶ <a href="#set-core-global-mapping-context"><b>Global Mapping Context</b></a> and <a href="#set-core-global-gamepad-mapping-context"><b>Global Gamepad Mapping Context</b></a></td><td>Press <b>Copy to Project</b>, open the copy and choose another key for the action.</td></tr>
-<tr><td>Menu navigation keys</td><td>Core ⟶ Input ⟶ <a href="#core-menuimc"><b>Menu Mapping Context</b></a> and <a href="#set-core-menu-gamepad-mapping-context"><b>Menu Gamepad Mapping Context</b></a></td><td>Do the same here. Menu hints will show the new keys automatically.</td></tr>
-<tr><td>Picture behind a menu or in a slot</td><td>Set in the screen, not in Project Settings</td><td>Create your own Background asset. See <a href="#core-w-background">Background</a>.</td></tr>
-</tbody></table></div>
-<p>Don't change <a href="#set-core-level-registry-table"><b>Level Registry Table</b></a>. The editor fills it in for you.</p>
-
 <h2 id="lite-own">Your own screens and widgets</h2>
 <p>This is all optional, and the plugin's screens work right away. If you'd like to use your own, you can:</p>
 <ul>
@@ -1398,6 +1309,113 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-menu-settings-preview-class"><td>Settings Preview Class</td><td>The actor that captures the preview frame.</td><td class="def">BP_AlfBerht_Menu_SettingsPreview</td></tr>
 <tr id="set-menu-user-settings-service-class"><td>User Settings Service Class</td><td>Manages the player's settings. Use <code>BP_AlfBerht_Menu_UserSettingsService</code> or its child. If empty, there are no player settings.</td><td class="def">BP_AlfBerht_Menu_UserSettingsService</td></tr>
 </tbody></table></div>
+</section>
+
+<section class="page" id="assets" data-title="Tables and assets" data-deep-menu>
+<h1>Tables and assets</h1>
+<p class="lead">Where the plugin assets are, which ones to copy into your project and which to leave alone.</p>
+<div class="box note"><span class="t">Don't edit assets inside a plugin folder</span>A plugin update will replace them. Press <b>Copy to Project</b> next to the setting and edit the copy instead. See <a href="#update">Updates and your own copies</a>.</div>
+<div class="box note"><span class="t">Using Save System Lite?</span>You only need the <a href="#core-tables">Core</a> section. Anything marked "not in Lite" isn't included in your version. The folders in the table are inside Lite, in its <b>Core</b> folder.</div>
+
+<h2 id="core-tables">Core</h2>
+<p>The folders in this table are inside <b>AlfBerht's Stuff: Core</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Copied to your project automatically</b> before Play. Then add your own maps to the copy.</td></tr>
+<tr><td>DT_AlfBerht_Core_InputKeyIcons <small class="nolite">not in Lite</small></td><td>Data / DataTables</td><td>Copy it only if you want to change icons or add keys.</td></tr>
+<tr><td>DT_AlfBerht_Core_EditorIcons <small class="nolite">not in Lite</small></td><td>Data / DataTables</td><td>Copy it only if you want viewport icons for your own actors.</td></tr>
+<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>Moved to /Game/AlfBerhtsStuff/Generated</td><td><b>Don't edit.</b> The editor fills it in.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Copy them only if you want to change the keys for menu commands, such as pause.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td>Copy them only if you want to change the menu navigation keys.</td></tr>
+<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Create a child only if you want to change how they behave or look.</td></tr>
+<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes <small class="nolite">not in Lite</small></td><td>Audio / Classes</td><td>Use them as they are, and assign these classes to your own sounds.</td></tr>
+</tbody></table></div>
+
+<h3 id="core-levelinfo">Level Info Table</h3>
+<p>Row structure <code>AlfBerhtCoreLevelInfoEntry</code>. Add one row for each gameplay map.</p>
+<div class="tw"><table>
+<thead><tr><th>Column</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>Level</td><td>The map. Choose it from the list of gameplay maps.</td></tr>
+<tr><td>Display Name</td><td>The name the player sees. It can be localized.</td></tr>
+</tbody></table></div>
+<p>The <b>Get Level Display Name</b> node reads this table, so all systems show the same name. If a map has no row, its file name is shown, and the editor warns you before Play.</p>
+
+<h3 id="core-keyicons">Key Icon Table <small class="nolite">not in Lite</small></h3>
+<p>Row structure <code>RichImageRow</code>. Name each row after its key: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Gamepad buttons need two rows, one starting with <code>PS_</code> and one with <code>XB_</code>, for example <code>PS_Gamepad_FaceButton_Bottom</code>. The rows <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> and <code>XB_Gamepad</code> are used as column headers on the Key Bindings screen. Before Play, the editor lists any keys in your Mapping Contexts that don't have an icon.</p>
+
+<h3 id="core-editoricons">Editor Icon Table <small class="nolite">not in Lite</small></h3>
+<p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and choose a row in <b>Icon</b>. These icons are visible only in the editor.</p>
+
+<h2 id="travel-assets">Travel System</h2>
+<p>The folders in this table are inside <b>AlfBerht's Stuff: Travel System</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Travel_InteractionPrompts</td><td>Data / DataTables</td><td>Copy it to change or add prompt texts. See <a href="#travel-prompts">Prompts</a>.</td></tr>
+<tr><td>DT_AlfBerht_Travel_KeyBindings</td><td>Data / DataTables</td><td>Use it as it is.</td></tr>
+<tr><td>DT_AlfBerht_Travel_TeleportRegistry, DT_AlfBerht_Travel_TransitionRegistry</td><td>Moved to /Game/AlfBerhtsStuff/Generated</td><td><b>Don't edit.</b> The editor fills them in.</td></tr>
+<tr><td>IMC_AlfBerht_Travel_Interaction, IMC_AlfBerht_Travel_InteractionGamepad</td><td>Input / MappingContexts</td><td>Copy them only if you want to change the interaction key.</td></tr>
+</tbody></table></div>
+
+<h2 id="menu-assets">Menu System</h2>
+<p>The folders in this table are inside <b>AlfBerht's Stuff: Menu System</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Copied to your project automatically</b> before Play. Then add your own maps to the copy.</td></tr>
+<tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Copy it to use your own colors.</td></tr>
+<tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Copy it to use your own images and tips.</td></tr>
+<tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td>Press <b>Copy to Project</b> next to Menu System ⟶ Credits and add your game's credits. The original contains the plugin credits.</td></tr>
+<tr><td>DA_AlfBerht_Menu_PlaylistMainMenu, PlaylistPause, PlaylistLevel01, PlaylistLevel02</td><td>Audio / Playlists</td><td>Create your own playlists. These are examples.</td></tr>
+<tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Copy it to change sounds or add your game's events.</td></tr>
+<tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Use it as it is.</td></tr>
+<tr><td>DA_AlfBerht_Menu_DefaultPreviewFrame</td><td>Data / DataAssets</td><td>Create your own frame with the preview camera.</td></tr>
+<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Backgrounds for the main menu, save slots and teleport entries. Duplicate them to use your own picture or video. To see where to select the copies, go to <a href="#menu-backgrounds">Menu backgrounds</a>. See also <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
+<tr><td>Custom Settings asset</td><td>—</td><td>Create your own. See <a href="#menu-custom">Your own settings</a>.</td></tr>
+</tbody></table></div>
+<h3 id="menu-loading-fields">Loading screen fields</h3>
+<p>To see how it works and how to preview it, go to <a href="#menu-loading">Loading screen</a>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Background and images</td></tr>
+<tr><td>Background Color</td><td>The color behind the images and in any area they don't cover.</td><td class="def">Black</td></tr>
+<tr><td>Images</td><td>Shown one after another and scaled to cover the screen. If empty, only Background Color is shown.</td><td class="def">Empty</td></tr>
+<tr><td>Image Duration</td><td>How long each image is shown, in seconds.</td><td class="def">4</td></tr>
+<tr><td>Image Transition Duration</td><td>How long one image takes to fade into the next, in seconds.</td><td class="def">1</td></tr>
+<tr><td>Image Order</td><td>Random or in order.</td><td class="def">Random</td></tr>
+<tr class="grp"><td colspan="3">Shade</td></tr>
+<tr><td>Use Shade</td><td>Darkens one edge of the screen to keep the text readable on any image.</td><td class="def">On</td></tr>
+<tr><td>Shade Side</td><td>The edge to darken.</td><td class="def">Bottom</td></tr>
+<tr><td>Shade Gradient</td><td>If on, the shade fades out smoothly from the edge. If off, its opacity is the same everywhere.</td><td class="def">On</td></tr>
+<tr><td>Shade Color, Shade Strength, Shade Size</td><td>The shade's color, its opacity at the edge and how much of the screen it covers (0.35 is about a third).</td><td class="def">Black, 0.75, 0.35</td></tr>
+<tr class="grp"><td colspan="3">Tips</td></tr>
+<tr><td>Tips</td><td>Each tip has a Text and an optional Title. Tips are shown in random order, never the same one twice in a row. If there are several images, the tip changes together with the image. If empty, no tips are shown.</td><td class="def">Empty</td></tr>
+<tr><td>Tip Duration</td><td>How long each tip is shown when there is one image or none, in seconds.</td><td class="def">6</td></tr>
+<tr><td>Tip Transition Duration</td><td>Fade-in and fade-out time for tips, in seconds.</td><td class="def">0.5</td></tr>
+<tr><td>Tip Image Gap</td><td>The delay between an image and its tip, in seconds.</td><td class="def">0.5</td></tr>
+<tr><td>Tip Placement</td><td>Anchor (a corner, an edge or the center) and Offset in pixels, based on a 1920×1080 screen.</td><td class="def">Bottom Left, 64×64</td></tr>
+<tr><td>Tip Max Width</td><td>The maximum width before the text wraps. 0 wraps it at the edge of the screen.</td><td class="def">900</td></tr>
+<tr><td>Tip Justification</td><td>Left, center or right.</td><td class="def">Left</td></tr>
+<tr><td>Title Style, Text Style</td><td>The size, color and shadow of the title and text. The font comes from <a href="#menu-style">UI Style</a>. You can choose another one in <b>Style Font Name</b>, or turn on <b>Override Style Font</b> to use your own.</td><td class="def">—</td></tr>
+<tr><td>Title Spacing</td><td>The space between the title and the text.</td><td class="def">8</td></tr>
+<tr class="grp"><td colspan="3">Indicator</td></tr>
+<tr><td>Indicator Type</td><td>None, Throbber (dots) or Image (your own picture).</td><td class="def">Throbber</td></tr>
+<tr><td>Indicator Image, Indicator Animation, Indicator Animation Period</td><td>Your image, its animation (Rotate or Pulse) and the animation speed.</td><td class="def">—, Rotate, 1.5</td></tr>
+<tr><td>Rotate Clockwise, Indicator Pulse Min Opacity</td><td>The rotation direction and the lowest opacity of the pulse.</td><td class="def">On, 0.3</td></tr>
+<tr><td>Throbber Shape</td><td>Circular or Linear (a row of dots).</td><td class="def">Circular</td></tr>
+<tr><td>Throbber Circular Animation, Throbber Clockwise, Throbber Fade Min Opacity, Throbber Period</td><td>How the dots in the circle are animated, their direction and their speed.</td><td class="def">Scale, On, 0.15, 0.75</td></tr>
+<tr><td>Throbber Pieces, Throbber Piece Shape, Throbber Piece Image, Throbber Piece Size</td><td>The number of dots, their shape or your own image, and their size.</td><td class="def">6, Square, —, 8</td></tr>
+<tr><td>Throbber Animate Vertically, Horizontally, Opacity</td><td>How the dots in a row are animated.</td><td class="def">On</td></tr>
+<tr><td>Indicator Size, Indicator Color, Indicator Placement</td><td>The indicator's size, dot color and position.</td><td class="def">48, White, —</td></tr>
+<tr class="grp"><td colspan="3">Label</td></tr>
+<tr><td>Label Text</td><td>Text such as "Loading". If empty, no label is shown.</td><td class="def">Empty</td></tr>
+<tr><td>Label Placement, Label Style</td><td>The label's position and appearance.</td><td class="def">—</td></tr>
+<tr><td>Label Pulse, Label Pulse Period, Label Pulse Min Opacity</td><td>Makes the label fade out and back in repeatedly. If the indicator image also pulses, they pulse together.</td><td class="def">Off, 1.5, 0.3</td></tr>
+</tbody></table></div>
+<p>Fields that have no effect with your current settings are disabled, and their tooltips explain why.</p>
 </section>
 
 <section class="page" id="editor" data-title="Editor tools">

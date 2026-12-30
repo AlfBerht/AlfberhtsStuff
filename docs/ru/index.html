@@ -549,7 +549,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h2 id="save-versions">Когда меняется твоё сохранение</h2>
 <p>Игра меняется от версии к версии, а вместе с ней и то, что она сохраняет. Если изменение такое, что старые сохранения не прочитать как есть, увеличь <a href="#set-save-current-save-version"><b>Current Save Version</b></a> на один и добавь шаг миграции в свой Game Save Class. Сохранения, которые игра не может перенести, помечаются как Incompatible, а не ломают игру.</p>
 
-<h2 id="save-bp">В твоих Blueprint</h2>
+<h2 id="save-bp">Ноды для твоих Blueprint</h2>
+<p>Ноды и события плагина, которыми можно пользоваться в своих Blueprint, например в персонаже или в своём меню.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Нода или событие</th><th>Зачем</th></tr></thead>
 <tbody>
@@ -566,7 +567,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="travel" data-sys="travel" data-title="Travel System">
 <h1>Travel System</h1>
-<p class="lead">Телепорты с меню телепортов и переходы (Transitions): двери, проходы, лестницы на другую карту. С подсказками вроде «Нажми E, чтобы войти», замками и затемнением по пути. Настройки — в <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>. Нужен только <a href="#core">Core</a>.</p>
+<p class="lead">Телепорты с меню телепортов и переходы (Transitions): двери, проходы, лестницы на другую карту. С подсказками вроде «Нажми E, чтобы войти», замками и затемнением по пути. Настройки — в <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>, ассеты — на странице <a href="#travel-assets">Таблицы и ассеты</a>. Нужен только <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="travel"></a>
 <div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#install-more">замени старый Core новым</a>.</div>
 
@@ -638,7 +639,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 
 <h2 id="travel-prompts">Подсказки</h2>
-<p><code>DT_AlfBerht_Travel_InteractionPrompts</code>, структура строк <code>AlfBerhtTravelPromptEntry</code>. Чтобы поменять или добавить тексты, продублируй её в свой проект и укажи копию в Interaction Prompt Table.</p>
+<p><code>DT_AlfBerht_Travel_InteractionPrompts</code>, структура строк <code>AlfBerhtTravelPromptEntry</code>. Чтобы поменять или добавить тексты, нажми <b>Copy to Project</b> рядом с <a href="#set-travel-interaction-prompt-table"><b>Interaction Prompt Table</b></a> и меняй копию.</p>
 <div class="tw"><table>
 <thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
 <tbody>
@@ -681,7 +682,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>В <b>Interact</b> делай своё.</li>
 </ol>
 
-<h2 id="travel-bp">В твоих Blueprint</h2>
+<h2 id="travel-bp">Ноды для твоих Blueprint</h2>
+<p>Ноды и события плагина, которыми можно пользоваться в своих Blueprint, например в персонаже или в своём меню.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Нода или событие</th><th>Зачем</th></tr></thead>
 <tbody>
@@ -695,9 +697,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 </section>
 
-<section class="page" id="menu" data-sys="menu" data-title="Menu System">
+<section class="page" id="menu" data-sys="menu" data-title="Menu System" data-deep-menu>
 <h1>Menu System</h1>
-<p class="lead">Всё, что игрок видит до игры и вокруг неё: главное меню, пауза, меню настроек с пятью вкладками, переназначение клавиш, музыка, экран загрузки и титры. Настройки — в <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>. Нужен только <a href="#core">Core</a>.</p>
+<p class="lead">Всё, что игрок видит до игры и вокруг неё: главное меню, пауза, меню настроек с пятью вкладками, переназначение клавиш, музыка, экран загрузки и титры. Настройки — в <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>, ассеты — на странице <a href="#menu-assets">Таблицы и ассеты</a>. Нужен только <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="menu"></a>
 <div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#install-more">замени старый Core новым</a>.</div>
 
@@ -705,12 +707,12 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <ul>
 <li><b>Экраны.</b> Главное меню, пауза, настройки, титры. Главное меню и пауза сами заменяют простые экраны Core.</li>
 <li><b>Меню настроек.</b> Display, Graphics, Audio, Controls и Game. Изменения можно отменить до сохранения, а вкладку — сбросить к значениям по умолчанию.</li>
-<li><b>Твои собственные настройки.</b> Субтитры, сложность, что угодно: переключатель, список или число, на вкладке плагина или на своей. Без кода.</li>
+<li><a href="#menu-custom"><b>Твои собственные настройки</b></a><b>.</b> Субтитры, сложность, что угодно: переключатель, список или число, на вкладке плагина или на своей. Без кода.</li>
 <li><b>Переназначение клавиш.</b> Все действия твоей игры и систем, отдельно для клавиатуры и геймпада, с Press, Hold и Charge.</li>
 <li><b>Картинка.</b> Яркость, контраст и резкость сразу видны на настоящем кадре твоей игры. HDR с калибровкой.</li>
-<li><b>Музыка и звук.</b> Плейлисты для главного меню, паузы и каждой карты. Шесть громкостей. Звуки меню из одной таблицы.</li>
-<li><b>Экран загрузки.</b> Картинки, советы, индикатор и надпись — всё настраивается в одном Data Asset, с кнопкой Preview.</li>
-<li><b>Внешний вид.</b> Один UI Style с цветами и шрифтом всех меню всех систем.</li>
+<li><a href="#menu-music"><b>Музыка и звук</b></a><b>.</b> Плейлисты для главного меню, паузы и каждой карты. Шесть громкостей. Звуки меню из одной таблицы.</li>
+<li><a href="#menu-loading"><b>Экран загрузки</b></a><b>.</b> Картинки, советы, индикатор и надпись — всё настраивается в одном Data Asset, с кнопкой Preview.</li>
+<li><a href="#menu-style"><b>Внешний вид</b></a><b>.</b> Один UI Style с цветами и шрифтом всех меню всех систем.</li>
 </ul>
 
 <h2 id="menu-solved">Что уже решено</h2>
@@ -748,30 +750,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Настройки хранятся в своём файле (Settings Slot Name), отдельно от сохранений игры.</p>
 
 
-<h2 id="menu-assets">Таблицы и ассеты</h2>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
-<tbody>
-<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом добавь в копию свои карты.</td></tr>
-<tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои цвета.</td></tr>
-<tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Дублировать, чтобы поставить свои картинки и советы.</td></tr>
-<tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td><b>Copy to Project</b> рядом с Menu System ⟶ Credits — и напиши титры своей игры. Это титры плагинов.</td></tr>
-<tr><td>DA_AlfBerht_Menu_PlaylistMainMenu, PlaylistPause, PlaylistLevel01, PlaylistLevel02</td><td>Audio / Playlists</td><td>Сделай свои плейлисты. Наши — примеры.</td></tr>
-<tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Дублировать, чтобы поменять звуки или добавить события своей игры.</td></tr>
-<tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Использовать как есть.</td></tr>
-<tr><td>DA_AlfBerht_Menu_DefaultPreviewFrame</td><td>Data / DataAssets</td><td>Сними свой кадр камерой превью.</td></tr>
-<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Фоны главного меню, слотов сохранений и записей телепортов. Дублировать, чтобы поставить свою картинку или видео. Куда поставить копию — <a href="#menu-backgrounds">Фоны меню</a>. Подробнее — <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
-<tr><td>Ассет Custom Settings</td><td>—</td><td>Создай свой. Подробнее — <a href="#menu-custom">Твои собственные настройки</a>.</td></tr>
-</tbody></table></div>
-<h3 id="menu-backgrounds">Фоны меню</h3>
-<p>Продублируй ассет <code>BG_</code> в свой проект, выбери в копии свою картинку или видео и укажи копию здесь:</p>
-<div class="tw"><table>
-<thead><tr><th>Фон</th><th>Где указать</th></tr></thead>
-<tbody>
-<tr><td>Главное меню</td><td>Сделай наследника <code>WB_AlfBerht_Menu_MainMenu</code>, задай <b>Menu Background</b> в его Class Defaults и укажи наследника в <a href="#core-screens">Core ⟶ Screens ⟶ Main Menu Screen Class</a>.</td></tr>
-<tr><td>Слоты сохранений</td><td><a href="#set-menu-save-slot-background"><b class="path">Menu System ⟶ Style ⟶ Save Slot Background</b></a></td></tr>
-<tr><td>Записи телепортов</td><td><a href="#set-menu-teleport-entry-background"><b class="path">Menu System ⟶ Style ⟶ Teleport Entry Background</b></a></td></tr>
-</tbody></table></div>
+<h2 id="menu-custom-look">Что можно настроить</h2>
+<p>Почти везде уже стоят готовые ассеты, поэтому начинать можно с любого пункта. Где они лежат и какие стоит скопировать — <a href="#menu-assets">Таблицы и ассеты</a>.</p>
 
 <h3 id="menu-style">UI Style</h3>
 <p>Ассет <code>AlfBerht Core UI Style</code>. Поменяй здесь цвет — и меню всех систем последуют за ним, включая слоты сохранений и меню телепортов. Виджеты сохраняют свою прозрачность, поэтому полупрозрачные панели остаются полупрозрачными. Со шрифтом так же: он один на все меню, а размер у каждого текста свой: он задан переменными <b>Text Size</b> в самих виджетах, прозрачность — в цвете. <a class="maplink" data-n="menu-colors"></a></p>
@@ -787,6 +767,16 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>В твоём виджете вызови <b>Apply Style Font</b> первой нодой в <b>Event Pre Construct</b>: все его тексты получат шрифт стиля. В <b>Font Name</b> выбери <code>Main</code> или имя из <b>Custom Fonts</b>. Вложенным виджетам нужна своя нода. Для одного текста возьми <b>Get Style Font</b> и передай результат в <b>Set Font</b>.</p>
 
 <div class="box tip"><span class="t">Сначала таблицы, виджеты — для особых случаев</span>Цвета и шрифт задаются в одном месте сразу для всех меню, в UI Style. Если одному виджету нужно что-то уникальное, задай это в самом виджете (с включённым <b>Override Style Colors</b> или <b>Override Style Font</b>).</div>
+
+<h3 id="menu-backgrounds">Фоны меню</h3>
+<p>Продублируй ассет <code>BG_</code> в свой проект, выбери в копии свою картинку или видео и укажи копию здесь:</p>
+<div class="tw"><table>
+<thead><tr><th>Фон</th><th>Где указать</th></tr></thead>
+<tbody>
+<tr><td>Главное меню</td><td>Сделай наследника <code>WB_AlfBerht_Menu_MainMenu</code>, задай <b>Menu Background</b> в его Class Defaults и укажи наследника в <a href="#core-screens">Core ⟶ Screens ⟶ Main Menu Screen Class</a>.</td></tr>
+<tr><td>Слоты сохранений</td><td><a href="#set-menu-save-slot-background"><b class="path">Menu System ⟶ Style ⟶ Save Slot Background</b></a></td></tr>
+<tr><td>Записи телепортов</td><td><a href="#set-menu-teleport-entry-background"><b class="path">Menu System ⟶ Style ⟶ Teleport Entry Background</b></a></td></tr>
+</tbody></table></div>
 
 <h3 id="menu-music">Музыка</h3>
 <p>Плейлист — ассет <code>AlfBerht Menu Music Playlist</code>. <a class="maplink" data-n="menu-playlist"></a></p>
@@ -809,45 +799,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h3 id="menu-loading">Экран загрузки</h3>
 <p>Ассет <code>AlfBerht Menu Loading Screen Data</code>. Показывается, пока грузится игровая карта: New Game, Continue, Load, перемещение на другую карту. При возврате в главное меню не показывается. Нажми <b>Preview</b> вверху ассета, чтобы увидеть его точно как в игре, с анимацией. <a class="maplink" data-n="menu-loading-look"></a></p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="3">Фон и картинки</td></tr>
-<tr><td>Background Color</td><td>Заливает экран за картинками и там, куда картинка не достаёт.</td><td class="def">Чёрный</td></tr>
-<tr><td>Images</td><td>Показываются по очереди, растянутые на весь экран. Пусто: только Background Color.</td><td class="def">Пусто</td></tr>
-<tr><td>Image Duration</td><td>Сколько секунд держится каждая картинка.</td><td class="def">4</td></tr>
-<tr><td>Image Transition Duration</td><td>Сколько секунд одна картинка перетекает в другую.</td><td class="def">1</td></tr>
-<tr><td>Image Order</td><td>Случайно или по порядку.</td><td class="def">Random</td></tr>
-<tr class="grp"><td colspan="3">Затенение</td></tr>
-<tr><td>Use Shade</td><td>Затемняет один край экрана, чтобы тексты читались на любой картинке.</td><td class="def">Вкл</td></tr>
-<tr><td>Shade Side</td><td>Какой край.</td><td class="def">Bottom</td></tr>
-<tr><td>Shade Gradient</td><td>Включено: тень плавно уходит от края. Выключено: одна прозрачность везде.</td><td class="def">Вкл</td></tr>
-<tr><td>Shade Color, Shade Strength, Shade Size</td><td>Цвет, прозрачность у края и какую часть экрана она закрывает (0.35 — примерно треть).</td><td class="def">Чёрный, 0.75, 0.35</td></tr>
-<tr class="grp"><td colspan="3">Советы</td></tr>
-<tr><td>Tips</td><td>У каждого необязательный Title и Text. Показываются в случайном порядке, один и тот же два раза подряд не бывает. Если картинок несколько, совет меняется вместе с картинкой. Пусто: советов нет.</td><td class="def">Пусто</td></tr>
-<tr><td>Tip Duration</td><td>Сколько секунд держится каждый совет, если картинок не больше одной.</td><td class="def">6</td></tr>
-<tr><td>Tip Transition Duration</td><td>Сколько секунд совет появляется и исчезает.</td><td class="def">0.5</td></tr>
-<tr><td>Tip Image Gap</td><td>Пауза между картинкой и её советом.</td><td class="def">0.5</td></tr>
-<tr><td>Tip Placement</td><td>Anchor (угол, край или центр) и Offset в пикселях экрана 1920×1080.</td><td class="def">Bottom Left, 64×64</td></tr>
-<tr><td>Tip Max Width</td><td>Ширина, после которой текст переносится. 0: на краю экрана.</td><td class="def">900</td></tr>
-<tr><td>Tip Justification</td><td>По левому краю, по центру или по правому.</td><td class="def">Left</td></tr>
-<tr><td>Title Style, Text Style</td><td>Размер, цвет и тень заголовка и текста. Шрифт берётся из <a href="#menu-style">UI Style</a>: другой выбирается в <b>Style Font Name</b>, свой включается в <b>Override Style Font</b>.</td><td class="def">—</td></tr>
-<tr><td>Title Spacing</td><td>Отступ между заголовком и текстом.</td><td class="def">8</td></tr>
-<tr class="grp"><td colspan="3">Индикатор</td></tr>
-<tr><td>Indicator Type</td><td>None, Throbber (точки) или Image (твоя картинка).</td><td class="def">Throbber</td></tr>
-<tr><td>Indicator Image, Indicator Animation, Indicator Animation Period</td><td>Твоя картинка, как она движется (Rotate или Pulse) и как быстро.</td><td class="def">—, Rotate, 1.5</td></tr>
-<tr><td>Rotate Clockwise, Indicator Pulse Min Opacity</td><td>Направление Rotate; насколько бледнеет Pulse.</td><td class="def">Вкл, 0.3</td></tr>
-<tr><td>Throbber Shape</td><td>Circular или Linear (ряд точек).</td><td class="def">Circular</td></tr>
-<tr><td>Throbber Circular Animation, Throbber Clockwise, Throbber Fade Min Opacity, Throbber Period</td><td>Как движутся точки круга, в какую сторону и как быстро.</td><td class="def">Scale, Вкл, 0.15, 0.75</td></tr>
-<tr><td>Throbber Pieces, Throbber Piece Shape, Throbber Piece Image, Throbber Piece Size</td><td>Сколько точек, их форма или своя картинка, их размер.</td><td class="def">6, Square, —, 8</td></tr>
-<tr><td>Throbber Animate Vertically, Horizontally, Opacity</td><td>Как движутся точки ряда.</td><td class="def">Вкл</td></tr>
-<tr><td>Indicator Size, Indicator Color, Indicator Placement</td><td>Размер, цвет точек и где стоит индикатор.</td><td class="def">48, White, —</td></tr>
-<tr class="grp"><td colspan="3">Надпись</td></tr>
-<tr><td>Label Text</td><td>Текст вроде «Загрузка». Пусто: надписи нет.</td><td class="def">Пусто</td></tr>
-<tr><td>Label Placement, Label Style</td><td>Где она стоит и как выглядит.</td><td class="def">—</td></tr>
-<tr><td>Label Pulse, Label Pulse Period, Label Pulse Min Opacity</td><td>Надпись снова и снова бледнеет и возвращается. С пульсирующей картинкой-индикатором пульсирует вместе с ней.</td><td class="def">Выкл, 1.5, 0.3</td></tr>
-</tbody></table></div>
-<p>Поля, которые сейчас ничего не меняют, неактивны, и подсказка объясняет почему.</p>
+<p>Настраиваются фон и картинки, затенение для читаемости текста, советы, индикатор и надпись. Все поля и значения по умолчанию — <a href="#menu-loading-fields">Поля экрана загрузки</a>.</p>
 
 <h3 id="menu-custom">Твои собственные настройки</h3>
 <p>Создай Data Asset <code>AlfBerht Menu Custom Settings</code> и укажи его в <a href="#set-menu-custom-settings"><b class="path">Settings Menu ⟶ Custom Settings</b></a>. Каждая настройка получает строку в меню настроек и сохраняется, отменяется и сбрасывается вместе с настройками плагина. <a class="maplink" data-n="menu-custom-settings"></a></p>
@@ -904,7 +856,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>BP_AlfBerht_Menu_GameModeBase</td><td>Режим игры с этим контроллером.</td></tr>
 </tbody></table></div>
 
-<h2 id="menu-bp">В твоих Blueprint</h2>
+<h2 id="menu-bp">Ноды для твоих Blueprint</h2>
+<p>Ноды и события плагина, которыми можно пользоваться в своих Blueprint, например в персонаже или в своём меню.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Нода или событие</th><th>Зачем</th></tr></thead>
 <tbody>
@@ -919,7 +872,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="core" data-group="Другое" data-sys="core" data-title="Core">
 <h1>Core</h1>
-<p class="lead">Основа, на которой стоят все системы. Это отдельный плагин, он идёт в комплекте с каждой системой. Проекту он нужен только один раз, см. <a href="#install-more">Добавить ещё одну систему</a>. Настройки — в <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>.</p>
+<p class="lead">Основа, на которой стоят все системы. Это отдельный плагин, он идёт в комплекте с каждой системой. Проекту он нужен только один раз, см. <a href="#install-more">Добавить ещё одну систему</a>. Настройки — в <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, ассеты — на странице <a href="#core-tables">Таблицы и ассеты</a>.</p>
 <a class="maplink" data-n="core"></a>
 
 <h2 id="core-does">Что делает</h2>
@@ -968,32 +921,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Music Fade In Duration</td><td>Сколько секунд нарастает новая музыка, после Music Delay.</td><td class="def">1.5</td></tr>
 </tbody></table></div>
 
-<h2 id="core-tables">Таблицы и ассеты</h2>
-<p>Какие ассеты копировать в свой проект, а какие оставить как есть. Правило: не правь ассет внутри папки плагина, обновление плагина его заменит. Вместо этого нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>. Папки в таблице — внутри <b>AlfBerht's Stuff: Core</b>.</p>
-<div class="tw"><table class="filterable">
-<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
-<tbody>
-<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом добавь в копию свои карты.</td></tr>
-<tr><td>DT_AlfBerht_Core_InputKeyIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы поменять иконки или добавить клавиши.</td></tr>
-<tr><td>DT_AlfBerht_Core_EditorIcons</td><td>Data / DataTables</td><td>Дублировать, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
-<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Дублировать, только чтобы поменять клавиши меню.</td></tr>
-<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td><b>Copy to Project</b> рядом с Core ⟶ Input ⟶ Menu Mapping Context, чтобы поменять клавиши движения по меню.</td></tr>
-<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Делать наследника, только чтобы поменять поведение или вид.</td></tr>
-<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes</td><td>Audio / Classes</td><td>Использовать как есть. Давай своим звукам эти классы.</td></tr>
-</tbody></table></div>
-
-<h3 id="core-levelinfo">Level Info Table</h3>
-<p>Структура строк <code>AlfBerhtCoreLevelInfoEntry</code>. Одна строка на игровую карту.</p>
-<div class="tw"><table>
-<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
-<tbody>
-<tr><td>Level</td><td>Карта, выбирается из списка игровых карт.</td></tr>
-<tr><td>Display Name</td><td>Имя, которое видит игрок. Локализуется.</td></tr>
-</tbody></table></div>
-<p>Её читает нода <b>Get Level Display Name</b>, поэтому все системы показывают одно и то же имя. Карта без строки показывается по имени файла, и редактор предупреждает об этом перед Play.</p>
-
-<h3 id="core-keybindings">Key Bindings Table</h3>
+<h2 id="core-keybindings">Key Bindings Table <small class="nolite">нет в Lite</small></h2>
 <p>Структура строк <code>KeyBindingEntry</code>. Одна строка на действие твоей игры. Экран Key Bindings показывает сначала твои действия, потом действия систем (Interact из Travel System, Pause из Menu System). У каждой системы своя таблица, поэтому действие должно быть только в одной.</p>
 <div class="tw"><table>
 <thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
@@ -1008,7 +936,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <details><summary>Как показать клавиши ходьбы четырьмя строками</summary><p>Действие ходьбы читает целый стик или четыре клавиши как одно значение, поэтому экран Key Bindings не может показать его четырьмя строками. Создай четыре действия-подсказки, которые нужны только для этого экрана: Forward, Backward, Left и Right. Сама ходьба по-прежнему работает на твоём действии ходьбы.</p></details>
 
-<h4 id="core-modes">Press, Hold и Charge</h4>
+<h3 id="core-modes">Press, Hold и Charge</h3>
 <div class="tw"><table>
 <thead><tr><th>Режим</th><th>Один раз (On Action Triggered)</th><th>Вкл и выкл (On Action State Changed)</th></tr></thead>
 <tbody>
@@ -1018,20 +946,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>Игра слушает события <code>AlfBerht Core Action State</code> или спрашивает <b>Is Action Active</b>. Чтобы выключить действие из игры (здесь персонаж не может присесть), вызови <b>Set Action Active</b>. <a class="maplink" data-n="core-action-state"></a></p>
 
-<h3 id="core-keyicons">Key Icon Table</h3>
-<p>Структура строк <code>RichImageRow</code>. Строка называется по клавише: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Кнопкам геймпада нужны две строки, с <code>PS_</code> и <code>XB_</code> перед именем клавиши, например <code>PS_Gamepad_FaceButton_Bottom</code>. Строки <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> и <code>XB_Gamepad</code> — заголовки колонок экрана Key Bindings. Перед Play редактор перечисляет клавиши твоих Mapping Contexts, у которых нет иконки.</p>
-
-<h3 id="core-richtext">Текст подсказок клавиш</h3>
-<p>Подсказки клавиш, например «Enter CONFIRM» внизу меню, и клавиши в Key Bindings из Menu System написаны в <code>AlfBerht Core Rich Text Block</code>: он ставит иконку клавиши прямо в строку. Шрифт, размер и цвет заданы в Designer, в <b>Default Text Style Override</b>, размер 24.</p>
-<p><i>В полной версии</i> шрифт и цвет приходят из <a href="#menu-style">UI Style</a>, а размер у каждой подсказки свой, в <b>Hint Size</b>.</p>
-<p>Высота иконки равна высоте текста, поэтому она меняется вместе с размером.</p>
-<p><i>В Lite</i> стиля шрифта нет: каждый виджет показывает шрифт, заданный в нём самом. Вместо иконок в подсказках стоят названия клавиш.</p>
-
-<h3 id="core-editoricons">Editor Icon Table</h3>
-<p>Структура строк <code>EditorIconEntry</code>: Sprite, Scale и Height над актёром. Чтобы показать иконку на своём актёре, добавь компонент <code>AlfBerht Core Editor Icon</code> и выбери строку в его <b>Icon</b>. Иконки есть только в редакторе.</p>
-
-<h3 id="core-backgrounds">Backgrounds</h3>
-<p>Ассет Background (<code>BG_</code>) — картинка или беззвучное видео за блоком меню. Без Menu System это всегда картинка.</p>
+<h2 id="core-backgrounds">Backgrounds</h2>
+<p>Ассет Background (<code>BG_</code>) — картинка или беззвучное видео за блоком меню. Без Menu System это всегда картинка. Как сделать свой ассет — <a href="#core-w-background">Фон</a>.</p>
 <div class="tw"><table>
 <thead><tr><th>Поле</th><th>Что делает</th></tr></thead>
 <tbody>
@@ -1072,6 +988,12 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>В Designer вместо клавиши виден сам текст <code>{Key}</code>, это нормально. Клавиша появится после Play.</p>
 <p>После Play клавиши нет? Проверь, что <b>Key Action</b> выбран, а в <b>Mapping Contexts</b> стоит контекст, где у этого действия есть клавиша.</p>
 
+<h3 id="core-richtext">Текст подсказок клавиш</h3>
+<p>Подсказки клавиш, например «Enter CONFIRM» внизу меню, и клавиши в Key Bindings из Menu System написаны в <code>AlfBerht Core Rich Text Block</code>: он ставит иконку клавиши прямо в строку. Шрифт, размер и цвет заданы в Designer, в <b>Default Text Style Override</b>, размер 24.</p>
+<p><i>В полной версии</i> шрифт и цвет приходят из <a href="#menu-style">UI Style</a>, а размер у каждой подсказки свой, в <b>Hint Size</b>.</p>
+<p>Высота иконки равна высоте текста, поэтому она меняется вместе с размером.</p>
+<p><i>В Lite</i> стиля шрифта нет: каждый виджет показывает шрифт, заданный в нём самом. Вместо иконок в подсказках стоят названия клавиш.</p>
+
 <h3 id="core-w-background">Фон</h3>
 <p><code>WB_AlfBerht_Core_Background</code> показывает картинку из ассета Background. Один ассет можно поставить в несколько виджетов: поменяешь картинку в нём, и она сменится везде.</p>
 <p>Сначала сделай свой ассет. Открой в Content Browser папку своего проекта, щёлкни правой кнопкой по пустому месту и выбери <b class="path">Miscellaneous ⟶ Data Asset</b>. В окне выбора класса найди <code>AlfBerhtCoreBackground</code>. Назови ассет, начиная с <code>BG_</code>, открой его, поставь свою картинку в <b>Picture</b> и сохрани. Остальные поля — <a href="#core-backgrounds">Backgrounds</a>.</p>
@@ -1099,7 +1021,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Назад</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
 </tbody></table></div>
 
-<h2 id="core-bp">В твоих Blueprint</h2>
+<h2 id="core-bp">Ноды для твоих Blueprint</h2>
+<p>Ноды и события плагина, которыми можно пользоваться в своих Blueprint, например в персонаже или в своём меню.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Нода или компонент</th><th>Зачем</th></tr></thead>
 <tbody>
@@ -1121,7 +1044,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
-<p class="lead">Бесплатная система сохранения: игрок сохраняется и загружается вручную. Один самостоятельный плагин, Core уже внутри, больше ничего не нужно. Все настройки описаны на странице <a href="#settings">Настройки проекта</a>.</p>
+<p class="lead">Бесплатная система сохранения: игрок сохраняется и загружается вручную. Один самостоятельный плагин, Core уже внутри, больше ничего не нужно. Настройки описаны на странице <a href="#settings">Настройки проекта</a>, таблицы — на странице <a href="#assets">Таблицы и ассеты</a>.</p>
 <div class="box warn"><span class="t">Не ставится рядом с полными плагинами</span>Теперь у тебя есть Save System, Travel System или Menu System? Lite нужно убрать целиком и поставить полные плагины на её место. Как это сделать — <a href="#lite-replace">Переход на полную версию</a>.</div>
 
 <h2 id="lite-does">Что делает</h2>
@@ -1176,18 +1099,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Можно добавить Travel System и Menu System</td><td class="no">—</td><td class="star">★</td></tr>
 </tbody></table></div>
 <div class="box note"><span class="t">Где взять</span>Lite бесплатно лежит на Fab и Patreon. Полные плагины — на Patreon, каждый вместе с Core.</div>
-<h2 id="lite-tables">Таблицы и ассеты, которые можно сделать своими</h2>
-<p>Сами ассеты лежат внутри плагина. Менять их там нельзя: обновление вернёт всё назад. Сделай копию в своём проекте и меняй её. Кнопка <b>Copy to Project</b> стоит рядом с иконками ассета, после стрелки и папки: она копирует ассет в <code>/Game/AlfBerhtsStuff/Data</code> и сразу ставит копию в настройку. Подробнее — <a href="#update-copy">Copy to Project</a>.</p>
-<div class="tw"><table>
-<thead><tr><th>Что поменять</th><th>Настройка</th><th>Как</th></tr></thead>
-<tbody>
-<tr><td>Имена карт для игрока</td><td>Core ⟶ Levels ⟶ <a href="#set-core-level-info-table"><b>Level Info Table</b></a></td><td>Копия появляется сама. Добавь строку на каждую карту: <a href="#core-levelinfo">Level Info Table</a>.</td></tr>
-<tr><td>Клавиша паузы</td><td>Core ⟶ Input ⟶ <a href="#set-core-global-mapping-context"><b>Global Mapping Context</b></a> и <a href="#set-core-global-gamepad-mapping-context"><b>Global Gamepad Mapping Context</b></a></td><td><b>Copy to Project</b>, открой копию и выбери другую клавишу у действия.</td></tr>
-<tr><td>Клавиши движения по меню</td><td>Core ⟶ Input ⟶ <a href="#core-menuimc"><b>Menu Mapping Context</b></a> и <a href="#set-core-menu-gamepad-mapping-context"><b>Menu Gamepad Mapping Context</b></a></td><td>То же самое. Подсказки в меню сами покажут новые клавиши.</td></tr>
-<tr><td>Картинка за меню или в слоте</td><td>Настраивается в самом экране, не в Project Settings</td><td>Сделай свой ассет Background: <a href="#core-w-background">Фон</a>.</td></tr>
-</tbody></table></div>
-<p><a href="#set-core-level-registry-table"><b>Level Registry Table</b></a> не трогай: её заполняет редактор.</p>
-
 <h2 id="lite-own">Свои экраны и элементы</h2>
 <p>Всё это необязательно: с экранами плагина игра работает сразу. Когда захочешь своё:</p>
 <ul>
@@ -1397,6 +1308,113 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-menu-settings-preview-class"><td>Settings Preview Class</td><td>Актёр, который снимает кадр превью.</td><td class="def">BP_AlfBerht_Menu_SettingsPreview</td></tr>
 <tr id="set-menu-user-settings-service-class"><td>User Settings Service Class</td><td>Хранит настройки игрока: <code>BP_AlfBerht_Menu_UserSettingsService</code> или наследник. Пусто: настроек игрока нет.</td><td class="def">BP_AlfBerht_Menu_UserSettingsService</td></tr>
 </tbody></table></div>
+</section>
+
+<section class="page" id="assets" data-title="Таблицы и ассеты" data-deep-menu>
+<h1>Таблицы и ассеты</h1>
+<p class="lead">Где лежат ассеты плагинов, какие скопировать в свой проект, а какие не трогать.</p>
+<div class="box note"><span class="t">Не меняй ассет в папке плагина</span>Обновление плагина его заменит. Нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и свои копии</a>.</div>
+<div class="box note"><span class="t">У тебя Save System Lite?</span>Тебе нужен только раздел <a href="#core-tables">Core</a>. Того, что отмечено словами «нет в Lite», у тебя не будет. Папки из таблицы лежат внутри Lite, в папке <b>Core</b>.</div>
+
+<h2 id="core-tables">Core</h2>
+<p>Папки в таблице — внутри <b>AlfBerht's Stuff: Core</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Core_LevelInfo</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом добавь в копию свои карты.</td></tr>
+<tr><td>DT_AlfBerht_Core_InputKeyIcons <small class="nolite">нет в Lite</small></td><td>Data / DataTables</td><td>Копируй, только чтобы поменять иконки или добавить клавиши.</td></tr>
+<tr><td>DT_AlfBerht_Core_EditorIcons <small class="nolite">нет в Lite</small></td><td>Data / DataTables</td><td>Копируй, только чтобы дать иконки своим актёрам во вьюпорте.</td></tr>
+<tr><td>DT_AlfBerht_Core_LevelRegistry</td><td>переезжает в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняется редактором.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Global, IMC_AlfBerht_Core_GlobalGamepad</td><td>Input / MappingContexts</td><td>Копируй, только чтобы поменять клавиши команд меню, например паузы.</td></tr>
+<tr><td>IMC_AlfBerht_Core_Menu, IMC_AlfBerht_Core_MenuGamepad</td><td>Input / MappingContexts</td><td>Копируй, только чтобы поменять клавиши движения по меню.</td></tr>
+<tr><td>BP_AlfBerht_Core_Service, WB_AlfBerht_Core_ModalDialog</td><td>Blueprints, UI</td><td>Делать наследника, только чтобы поменять поведение или вид.</td></tr>
+<tr><td>SC_AlfBerht_Core_*, Mix_AlfBerht_Core_UserVolumes <small class="nolite">нет в Lite</small></td><td>Audio / Classes</td><td>Использовать как есть. Давай своим звукам эти классы.</td></tr>
+</tbody></table></div>
+
+<h3 id="core-levelinfo">Level Info Table</h3>
+<p>Структура строк <code>AlfBerhtCoreLevelInfoEntry</code>. Одна строка на игровую карту.</p>
+<div class="tw"><table>
+<thead><tr><th>Колонка</th><th>Что это</th></tr></thead>
+<tbody>
+<tr><td>Level</td><td>Карта, выбирается из списка игровых карт.</td></tr>
+<tr><td>Display Name</td><td>Имя, которое видит игрок. Локализуется.</td></tr>
+</tbody></table></div>
+<p>Её читает нода <b>Get Level Display Name</b>, поэтому все системы показывают одно и то же имя. Карта без строки показывается по имени файла, и редактор предупреждает об этом перед Play.</p>
+
+<h3 id="core-keyicons">Key Icon Table <small class="nolite">нет в Lite</small></h3>
+<p>Структура строк <code>RichImageRow</code>. Строка называется по клавише: <code>E</code>, <code>Enter</code>, <code>Escape</code>. Кнопкам геймпада нужны две строки, с <code>PS_</code> и <code>XB_</code> перед именем клавиши, например <code>PS_Gamepad_FaceButton_Bottom</code>. Строки <code>Keyboard</code>, <code>Mouse</code>, <code>PS_Gamepad</code> и <code>XB_Gamepad</code> — заголовки колонок экрана Key Bindings. Перед Play редактор перечисляет клавиши твоих Mapping Contexts, у которых нет иконки.</p>
+
+<h3 id="core-editoricons">Editor Icon Table <small class="nolite">нет в Lite</small></h3>
+<p>Структура строк <code>EditorIconEntry</code>: Sprite, Scale и Height над актёром. Чтобы показать иконку на своём актёре, добавь компонент <code>AlfBerht Core Editor Icon</code> и выбери строку в его <b>Icon</b>. Иконки есть только в редакторе.</p>
+
+<h2 id="travel-assets">Travel System</h2>
+<p>Папки в таблице — внутри <b>AlfBerht's Stuff: Travel System</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Travel_InteractionPrompts</td><td>Data / DataTables</td><td>Копируй, чтобы поменять или добавить тексты подсказок. Подробнее — <a href="#travel-prompts">Подсказки</a>.</td></tr>
+<tr><td>DT_AlfBerht_Travel_KeyBindings</td><td>Data / DataTables</td><td>Использовать как есть.</td></tr>
+<tr><td>DT_AlfBerht_Travel_TeleportRegistry, DT_AlfBerht_Travel_TransitionRegistry</td><td>переезжают в /Game/AlfBerhtsStuff/Generated</td><td><b>Не трогать.</b> Заполняются редактором.</td></tr>
+<tr><td>IMC_AlfBerht_Travel_Interaction, IMC_AlfBerht_Travel_InteractionGamepad</td><td>Input / MappingContexts</td><td>Копируй, только чтобы поменять клавишу взаимодействия.</td></tr>
+</tbody></table></div>
+
+<h2 id="menu-assets">Menu System</h2>
+<p>Папки в таблице — внутри <b>AlfBerht's Stuff: Menu System</b>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Ассет</th><th>Где</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>DT_AlfBerht_Menu_LevelMusic</td><td>Data / DataTables</td><td><b>Переезжает в проект сама</b> перед Play. Потом добавь в копию свои карты.</td></tr>
+<tr><td>DA_AlfBerht_Menu_UIStyle</td><td>Data / DataAssets</td><td>Копируй, чтобы поставить свои цвета.</td></tr>
+<tr><td>DA_AlfBerht_Menu_LoadingScreen</td><td>Data / DataAssets</td><td>Копируй, чтобы поставить свои картинки и советы.</td></tr>
+<tr><td>DA_AlfBerht_Menu_Credits</td><td>Data / DataAssets</td><td><b>Copy to Project</b> рядом с Menu System ⟶ Credits — и напиши титры своей игры. Это титры плагинов.</td></tr>
+<tr><td>DA_AlfBerht_Menu_PlaylistMainMenu, PlaylistPause, PlaylistLevel01, PlaylistLevel02</td><td>Audio / Playlists</td><td>Сделай свои плейлисты. Наши — примеры.</td></tr>
+<tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Копируй, чтобы поменять звуки или добавить события своей игры.</td></tr>
+<tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Использовать как есть.</td></tr>
+<tr><td>DA_AlfBerht_Menu_DefaultPreviewFrame</td><td>Data / DataAssets</td><td>Сними свой кадр камерой превью.</td></tr>
+<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Фоны главного меню, слотов сохранений и записей телепортов. Дублировать, чтобы поставить свою картинку или видео. Куда поставить копию — <a href="#menu-backgrounds">Фоны меню</a>. Подробнее — <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
+<tr><td>Ассет Custom Settings</td><td>—</td><td>Создай свой. Подробнее — <a href="#menu-custom">Твои собственные настройки</a>.</td></tr>
+</tbody></table></div>
+<h3 id="menu-loading-fields">Поля экрана загрузки</h3>
+<p>Как он работает и как его посмотреть — <a href="#menu-loading">Экран загрузки</a>.</p>
+<div class="tw"><table class="filterable">
+<thead><tr><th>Поле</th><th>Что делает</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Фон и картинки</td></tr>
+<tr><td>Background Color</td><td>Заливает экран за картинками и там, куда картинка не достаёт.</td><td class="def">Чёрный</td></tr>
+<tr><td>Images</td><td>Показываются по очереди, растянутые на весь экран. Пусто: только Background Color.</td><td class="def">Пусто</td></tr>
+<tr><td>Image Duration</td><td>Сколько секунд держится каждая картинка.</td><td class="def">4</td></tr>
+<tr><td>Image Transition Duration</td><td>Сколько секунд одна картинка перетекает в другую.</td><td class="def">1</td></tr>
+<tr><td>Image Order</td><td>Случайно или по порядку.</td><td class="def">Random</td></tr>
+<tr class="grp"><td colspan="3">Затенение</td></tr>
+<tr><td>Use Shade</td><td>Затемняет один край экрана, чтобы тексты читались на любой картинке.</td><td class="def">Вкл</td></tr>
+<tr><td>Shade Side</td><td>Какой край.</td><td class="def">Bottom</td></tr>
+<tr><td>Shade Gradient</td><td>Включено: тень плавно уходит от края. Выключено: одна прозрачность везде.</td><td class="def">Вкл</td></tr>
+<tr><td>Shade Color, Shade Strength, Shade Size</td><td>Цвет, прозрачность у края и какую часть экрана она закрывает (0.35 — примерно треть).</td><td class="def">Чёрный, 0.75, 0.35</td></tr>
+<tr class="grp"><td colspan="3">Советы</td></tr>
+<tr><td>Tips</td><td>У каждого необязательный Title и Text. Показываются в случайном порядке, один и тот же два раза подряд не бывает. Если картинок несколько, совет меняется вместе с картинкой. Пусто: советов нет.</td><td class="def">Пусто</td></tr>
+<tr><td>Tip Duration</td><td>Сколько секунд держится каждый совет, если картинок не больше одной.</td><td class="def">6</td></tr>
+<tr><td>Tip Transition Duration</td><td>Сколько секунд совет появляется и исчезает.</td><td class="def">0.5</td></tr>
+<tr><td>Tip Image Gap</td><td>Пауза между картинкой и её советом.</td><td class="def">0.5</td></tr>
+<tr><td>Tip Placement</td><td>Anchor (угол, край или центр) и Offset в пикселях экрана 1920×1080.</td><td class="def">Bottom Left, 64×64</td></tr>
+<tr><td>Tip Max Width</td><td>Ширина, после которой текст переносится. 0: на краю экрана.</td><td class="def">900</td></tr>
+<tr><td>Tip Justification</td><td>По левому краю, по центру или по правому.</td><td class="def">Left</td></tr>
+<tr><td>Title Style, Text Style</td><td>Размер, цвет и тень заголовка и текста. Шрифт берётся из <a href="#menu-style">UI Style</a>: другой выбирается в <b>Style Font Name</b>, свой включается в <b>Override Style Font</b>.</td><td class="def">—</td></tr>
+<tr><td>Title Spacing</td><td>Отступ между заголовком и текстом.</td><td class="def">8</td></tr>
+<tr class="grp"><td colspan="3">Индикатор</td></tr>
+<tr><td>Indicator Type</td><td>None, Throbber (точки) или Image (твоя картинка).</td><td class="def">Throbber</td></tr>
+<tr><td>Indicator Image, Indicator Animation, Indicator Animation Period</td><td>Твоя картинка, как она движется (Rotate или Pulse) и как быстро.</td><td class="def">—, Rotate, 1.5</td></tr>
+<tr><td>Rotate Clockwise, Indicator Pulse Min Opacity</td><td>Направление Rotate; насколько бледнеет Pulse.</td><td class="def">Вкл, 0.3</td></tr>
+<tr><td>Throbber Shape</td><td>Circular или Linear (ряд точек).</td><td class="def">Circular</td></tr>
+<tr><td>Throbber Circular Animation, Throbber Clockwise, Throbber Fade Min Opacity, Throbber Period</td><td>Как движутся точки круга, в какую сторону и как быстро.</td><td class="def">Scale, Вкл, 0.15, 0.75</td></tr>
+<tr><td>Throbber Pieces, Throbber Piece Shape, Throbber Piece Image, Throbber Piece Size</td><td>Сколько точек, их форма или своя картинка, их размер.</td><td class="def">6, Square, —, 8</td></tr>
+<tr><td>Throbber Animate Vertically, Horizontally, Opacity</td><td>Как движутся точки ряда.</td><td class="def">Вкл</td></tr>
+<tr><td>Indicator Size, Indicator Color, Indicator Placement</td><td>Размер, цвет точек и где стоит индикатор.</td><td class="def">48, White, —</td></tr>
+<tr class="grp"><td colspan="3">Надпись</td></tr>
+<tr><td>Label Text</td><td>Текст вроде «Загрузка». Пусто: надписи нет.</td><td class="def">Пусто</td></tr>
+<tr><td>Label Placement, Label Style</td><td>Где она стоит и как выглядит.</td><td class="def">—</td></tr>
+<tr><td>Label Pulse, Label Pulse Period, Label Pulse Min Opacity</td><td>Надпись снова и снова бледнеет и возвращается. С пульсирующей картинкой-индикатором пульсирует вместе с ней.</td><td class="def">Выкл, 1.5, 0.3</td></tr>
+</tbody></table></div>
+<p>Поля, которые сейчас ничего не меняют, неактивны, и подсказка объясняет почему.</p>
 </section>
 
 <section class="page" id="editor" data-title="Инструменты редактора">
