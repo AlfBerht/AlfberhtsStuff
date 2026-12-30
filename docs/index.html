@@ -19,7 +19,7 @@
 <div id="wrap">
 <nav id="nav"></nav>
 <main>
-<section class="page" id="start" data-group="Getting started" data-title="Overview">
+<section class="page" id="start" data-group="Getting Started" data-title="Overview">
 <h1>AlfBerht's Stuff</h1>
 <p class="lead">A set of plugins for people who love making games.</p>
 <p>The main version is for Unreal Engine 5.5. Builds for 5.6, 5.7 and 5.8 are available too.</p>
@@ -39,7 +39,7 @@
   <a class="card" style="--c:var(--lite)" href="#lite"><b>Save System Lite</b>A free version with manual saves and a simple menu. A standalone plugin with Core built in.</a>
 </div>
 
-<h2 id="start-map">Interactive dependency map</h2>
+<h2 id="start-map">Interactive Dependency Map</h2>
 <p><a href="#" data-map-root>A separate page</a> that shows how the plugins are built and how they work together.</p>
 <p>To jump to the right place on the map, click <a class="maplink" data-n="core"></a>. You'll see this button from time to time throughout the documentation.</p>
 
@@ -67,7 +67,7 @@
 <p>You can check off each step as you go. Your choices and checkmarks are saved in your browser. To clear the checkmarks, click <button class="reset" type="button"></button></p>
 
 
-<h2 id="install-plugins" data-num="I" data-lite="Add the plugin">Add the plugins</h2>
+<h2 id="install-plugins" data-num="I" data-lite="Add the Plugin">Add the Plugins</h2>
 <ol class="steps">
 <li id="st-copy" data-if="edition=full"><b>Copy the folders.</b> Use the archive for Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>, because each engine version has its own. Close the editor, then copy the plugin folders into your project's <code>Plugins</code> folder. If there isn't one, create it next to the <code>.uproject</code> file:
 <ul>
@@ -106,7 +106,7 @@ If it isn't, enable it and restart the editor.</li>
 <span class="result">Project Settings ⟶ Engine ⟶ Enhanced Input: Enable User Settings is on, and User Settings Class is set to AlfBerht Core Input User Settings.</span></li>
 </ol>
 
-<h2 id="install-maps" data-num="III">Set up your maps</h2>
+<h2 id="install-maps" data-num="III">Set Up Your Maps</h2>
 <ol class="steps">
 <li id="st-roots"><b>Add your gameplay maps:</b>
 <p>We'll use the folder <code class="cp" data-if="view=tp,engine=5.5">/Game/ThirdPerson/Maps</code><code class="cp" data-if="view=tp,engine=5.6|5.7|5.8">/Game/ThirdPerson</code><code class="cp" data-if="view=fp,engine=5.5">/Game/FirstPerson/Maps</code><code class="cp" data-if="view=fp,engine=5.6|5.7|5.8">/Game/FirstPerson</code><code class="cp" data-if="view=td,engine=5.5">/Game/TopDown/Maps</code><code class="cp" data-if="view=td,engine=5.6|5.7|5.8">/Game/TopDown</code><code class="cp" data-if="view=car">/Game/VehicleTemplate/Maps</code> as an example. If you already have your own gameplay maps, use their folders instead.</p>
@@ -286,7 +286,7 @@ If it isn't, enable it and restart the editor.</li>
 </ul></li>
 </ol>
 
-<h2 id="install-camera" data-if="menu=yes" data-num="VI">Camera and sound</h2>
+<h2 id="install-camera" data-if="menu=yes" data-num="VI">Camera and Sound</h2>
 <ol class="steps" data-if="menu=yes">
 <li id="st-fov" data-if="menu=yes"><b>Field of view.</b> Set <b class="path">Menu System ⟶ Settings Menu ⟶ Base Field Of View</b> to the same Field of View as your <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>'s camera component<span data-if="view=tp"> (<code>FollowCamera</code> in the template)</span><span data-if="view=fp"> (<code>FirstPersonCamera</code> in the template)</span>. The Field of View option in the settings menu starts from this value.<span data-if="view=td|car"> The setting accepts values from 70 to 110. If your camera uses less than 70, leave it at 90. The plugin changes the camera only by the difference between the player's choice and this number.</span><span data-if="view=car"> If there are several cameras, use the one that is active when the game starts.</span>
 <span class="result">With the default Field of View in the settings menu, the camera looks exactly the same as without the plugin.</span></li>
@@ -299,7 +299,7 @@ If it isn't, enable it and restart the editor.</li>
 <li id="st-music" data-if="menu=yes"><b>Music (optional).</b> Level Music Table is copied to <code>/Game/AlfBerhtsStuff/Data</code> automatically, just like Level Info Table. Add rows for your own maps to the copy. See <a href="#menu-music">Music</a>.</li>
 </ol>
 
-<h2 id="install-saving" data-if="save=yes" data-num="VII">Player data and items</h2>
+<h2 id="install-saving" data-if="save=yes" data-num="VII">Player Data and Items</h2>
 <div data-if="save=yes"><p>The <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span>'s position is already being saved. Here you can add everything else. You don't need either step to get started, and you can come back to them later.</p></div>
 <ol class="steps" data-if="save=yes">
 <li id="st-playerdata" data-if="save=yes"><b>Player data:</b>
@@ -407,7 +407,7 @@ If it isn't, enable it and restart the editor.</li>
 <p>That's it. The lamp turns on when the player enters the Box Collision area, and the next save will remember it.</p></details></li>
 </ol>
 
-<h2 id="install-test">Run the game</h2>
+<h2 id="install-test">Run the Game</h2>
 <ol class="steps">
 <li id="st-test" data-if="save=yes"><b>You're all set!</b>
 <ul>
@@ -416,7 +416,7 @@ If it isn't, enable it and restart the editor.</li>
 <li>Press <b>Esc</b> and choose <b>Save</b>. Then return to the main menu (<b class="path">Quit ⟶ Menu</b>) and choose <b>Continue</b>. The <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span> should be where you saved.</li>
 </ul>
 <details class="simply grey"><summary>Something not working?</summary>
-<p>See <a href="#trouble">Troubleshooting</a>.</p></details></li>
+<p>See <a href="#trouble">Questions and Answers</a>.</p></details></li>
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Press Play and check each point.</b>
 <ol>
 <li>Open the map <code>L_AlfBerht_Core_MainMenu</code> if it isn't already open, and press <b>Play</b>. You should see the main menu.</li>
@@ -458,11 +458,11 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Components with <code>BP_</code> in the name are Blueprint components. Add them in a Blueprint child of your class.</p>
 </details>
 
-<h2 id="install-own">What's next?</h2>
+<h2 id="install-own">What's Next?</h2>
 <p>You've finished installing the <span data-if="edition=lite">plugin</span><span data-if="edition=full">plugins</span>. To learn more about what you can do next, see <span data-if="edition=lite">the <a href="#lite">Save System Lite</a> section</span><span data-if="edition=full">the page for each plugin: <a href="#core">Core</a><span data-if="save=yes">, <a href="#save">Save System</a></span><span data-if="travel=yes">, <a href="#travel">Travel System</a></span><span data-if="menu=yes">, <a href="#menu">Menu System</a></span></span>.</p>
 <div class="box note"><span class="t">Before you release your game</span>If your game is ready and your project uses only Blueprints, be sure to read <a href="#trouble-package">how to package the game</a>.</div>
 
-<h2 id="install-more" data-if="edition=full">Adding another system later</h2>
+<h2 id="install-more" data-if="edition=full">Adding Another System Later</h2>
 <div data-if="edition=full">
 <p>Did you buy another system? It includes Core, but you already have a copy. Close the editor and check the new system's description:</p>
 <ul>
@@ -473,8 +473,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="box warn"><span class="t">One Core per project</span>Never keep two <code>AlfBerhtsStuffCore</code> folders in one project, even under different names, and don't mix different versions of the systems.</div>
 </div>
 
-<h2 id="install-tested" data-if="edition=full">Tested setups</h2>
-<p data-if="edition=full">Each setup is tested in a clean 5.5 project by following the steps on this page. Any problems found are added to <a href="#trouble">Troubleshooting</a> along with their solutions.</p>
+<h2 id="install-tested" data-if="edition=full">Tested Setups</h2>
+<p data-if="edition=full">Each setup is tested in a clean 5.5 project by following the steps on this page. Any problems found are added to <a href="#trouble">Questions and Answers</a> along with their solutions.</p>
 <div class="tw" data-if="edition=full"><table>
 <thead><tr><th>Setup</th><th>Status</th></tr></thead>
 <tbody>
@@ -491,7 +491,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Travel System and Menu System</td><td><span class="pill chk">to do</span></td></tr>
 </tbody></table></div>
 
-<h2 id="install-split" data-if="edition=full">Local multiplayer (split screen)</h2>
+<h2 id="install-split" data-if="edition=full">Local Multiplayer (Split Screen)</h2>
 <div data-if="edition=full">
 <p>This is only for split screen. In <b class="path">Project Settings ⟶ General Settings ⟶ Default Classes</b>, set <b>Game Viewport Client Class</b> to <code>AlfBerhtCoreGameViewportClient</code>. Keyboard and mouse input then goes to the player who is using them, instead of always going to the first player. In single-player games, nothing changes.</p>
 <p>If your game already has its own Game Viewport Client, keep it and call <b>Redirect Keyboard And Mouse Input</b> from it. You'll find this function in AlfBerht Core Input Device Subsystem.</p>
@@ -504,7 +504,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <a class="maplink" data-n="save"></a>
 <div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
 
-<h2 id="save-does">What it does</h2>
+<h2 id="save-does">What It Does</h2>
 <ul>
 <li><b>Runs the game loop.</b> New Game starts a new playthrough on the map you choose. Continue loads the most recent working save. Load opens the list of saves.</li>
 <li><b>Supports manual saves.</b> The player can save from the pause menu and overwrite or delete slots. You set the maximum number of manual saves.</li>
@@ -516,7 +516,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Saves Travel System data.</b> Discovered teleports and Transition locks are added to the save automatically.</li>
 </ul>
 
-<h2 id="save-solved">Already taken care of</h2>
+<h2 id="save-solved">Already Taken Care Of</h2>
 <ul>
 <li>Saving is safe. A crash or a full disk won't ruin the old save, and the previous version of a manual save is kept as a backup.</li>
 <li>A damaged file is restored from its backup. A good backup is never replaced with a damaged file.</li>
@@ -534,7 +534,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h2 id="save-checkpoints">Checkpoints</h2>
 <p>Place <code>BP_AlfBerht_Save_Checkpoint</code> on a map. When the player enters its sphere, the game autosaves if autosaving is allowed at that moment. <a class="maplink" data-n="save-checkpoint"></a></p>
 
-<h2 id="save-screens">Screens and keys</h2>
+<h2 id="save-screens">Screens and Keys</h2>
 <p>Save System has two screens: <code>WB_AlfBerht_Save_SaveMenu</code> and <code>WB_AlfBerht_Save_LoadMenu</code>. They work the same with or without Menu System, which only adds its colors, slot backgrounds and sounds. To use your own screen, create a child of the plugin's screen and select it in <b>Screens</b>. The main menu and pause menu are set in <a href="#core-screens">Core ⟶ Screens</a>.</p>
 <p>The load screen groups saves by playthrough. Slots that can't be loaded are marked as Damaged or Incompatible.</p>
 <div class="tw"><table>
@@ -544,10 +544,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Delete</td><td><kbd>X</kbd></td><td>Face Button Left</td></tr>
 </tbody></table></div>
 
-<h2 id="save-versions">Changing the save format</h2>
+<h2 id="save-versions">Changing the Save Format</h2>
 <p>What your game saves may change from one version to the next. If a change makes old saves unreadable, increase <a href="#set-save-current-save-version"><b>Current Save Version</b></a> by one and add a migration step to your Game Save Class. Saves that can't be migrated are marked as Incompatible and won't break the game.</p>
 
-<h2 id="save-bp">Nodes for your Blueprints</h2>
+<h2 id="save-bp">Nodes for Your Blueprints</h2>
 <p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or event</th><th>What it's for</th></tr></thead>
@@ -562,7 +562,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Get Save Menu Class, Get Load Menu Class</td><td>Get the save and load screens chosen in the settings, so you can open them from your own UI.</td></tr>
 </tbody></table></div>
 
-<h2 id="lite-replace">Moving to the full version</h2>
+<h2 id="lite-replace">Moving to the Full Version</h2>
 <p>All you need to do is replace the old files with the new ones correctly.</p>
 <div class="box warn"><b>Note:</b> Never follow the removal steps for <a href="#remove-lite">Save System Lite</a> when moving to the full version. If you do, you'll lose all your old saves.</div>
 <details class="simply" id="lite-how"><summary>How do I move to the full version?</summary>
@@ -624,7 +624,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Right-click the <b>Content</b> folder and choose <b>Resave All</b>.</li>
 <li>Close the project.</li>
 <li>Go back to <code class="cp">DefaultEngine.ini</code> and delete the lines you added in step 5.</li>
-<li>Open the project and press <b>Play</b>. Check your old saves again. Everything should work as expected.</li>
+<li>Open the project and press <b>Play</b>. Check your old saves and the pause menu again. Everything should work as expected.</li>
 </ul>
 <details class="simply grey"><summary>Message in the Output Log</summary>
 <p>If the pause menu doesn't open and the Output Log says <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>, some assets weren't resaved. Close the editor without saving anything, put the lines back and repeat this step.</p>
@@ -640,11 +640,11 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="travel" data-sys="travel" data-title="Travel System">
 <h1>Travel System</h1>
-<p class="lead">Teleports with their own menu, and Transitions such as doors, passages or stairs to another map. It includes prompts like "Press E to enter", locks and fades. You'll find its settings in <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>, and its assets in <a href="#travel-assets">Tables and assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
+<p class="lead">Teleports with their own menu, and Transitions such as doors, passages or stairs to another map. It includes prompts like "Press E to enter", locks and fades. You'll find its settings in <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>, and its assets in <a href="#travel-assets">Tables and Assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="travel"></a>
 <div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
 
-<h2 id="travel-does">What it does</h2>
+<h2 id="travel-does">What It Does</h2>
 <ul>
 <li><b>Teleports.</b> Once the player discovers a Teleport, they can travel to it from any other Teleport on any map, using the teleport menu.</li>
 <li><b>Transitions.</b> Each Transition has an Entry (the zone the player walks into) and an Exit (where arriving players appear). An Entry leads to another Transition's Exit, on the same map or a different one. Transitions can be One-Way or Two-Way.</li>
@@ -653,7 +653,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Arrival.</b> After a map change, the player appears exactly at the arrival point and faces the right way as soon as the new map is ready.</li>
 </ul>
 
-<h2 id="travel-solved">Already taken care of</h2>
+<h2 id="travel-solved">Already Taken Care Of</h2>
 <ul>
 <li>Each Teleport and Transition uses its actor's unique ID. If you copy the actor, the copy gets a new ID automatically.</li>
 <li>You choose targets from a "Map ⟶ Name" list. Invalid targets are grayed out, with the reason shown next to them.</li>
@@ -688,7 +688,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Fade</td><td>The fade used when traveling from this Teleport. See <a href="#core-fade">Fade</a>.</td><td class="def">See Fade</td></tr>
 </tbody></table></div>
 
-<h3 id="travel-menu">Your own teleport menu</h3>
+<h3 id="travel-menu">Your Own Teleport Menu</h3>
 <p>Duplicate <code>WB_AlfBerht_Travel_TeleportMenu</code> into your project, edit the copy and select it in <a href="#set-travel-teleport-menu-class"><b class="path">Travel System ⟶ Screens ⟶ Teleport Menu Class</b></a>. The Teleport opens the menu with the <b>Create Teleport Menu</b> node and passes itself to the menu, so the current Teleport can be marked in the list. <a class="maplink" data-n="travel-teleport-menu"></a></p>
 <p>If you build a menu from scratch, add the <code>AlfBerht Travel Teleport Menu</code> interface in Class Settings ⟶ Interfaces. Store the Teleport ID in its <b>Set Current Teleport</b> event, which runs before Construct. A copy of the plugin's menu already does this.</p>
 
@@ -731,7 +731,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Interact</td><td><kbd>E</kbd></td><td>Face Button Left</td><td>Press by default, Charge allowed</td></tr>
 </tbody></table></div>
 
-<h2 id="travel-nosave">Using Travel System with or without saves</h2>
+<h2 id="travel-nosave">Using Travel System with or without Saves</h2>
 <p>If your project has <b>Save System</b>, you don't need to set anything up. Discovered Teleports, locks and changes on each map are saved automatically.</p>
 <p><b>Without Save System</b>, everything still works, but nothing is written to disk:</p>
 <ul>
@@ -739,7 +739,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Each map starts from its original state when the player arrives, just like with a regular Open Level.</li>
 <li>Character data such as health and inventory isn't carried over to the next map. Store it somewhere else in your game, for example in the Game Instance.</li>
 </ul>
-<h3 id="travel-ownsave">Using your own save system</h3>
+<h3 id="travel-ownsave">Using Your Own Save System</h3>
 <ol>
 <li>When saving, store the result of <b>Get Discovered Teleports</b>. For each Transition that your game locks or unlocks, also store the result of <b>Is Transition Locked</b>.</li>
 <li>When loading, first call <b>Start New Session</b> from the AlfBerht Core Subsystem. It clears the data stored in memory.</li>
@@ -747,7 +747,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ol>
 <p>Do this before the player's map opens or right after it starts. <span class="pill chk">to do</span></p>
 
-<h2 id="travel-own">Your own interactive objects</h2>
+<h2 id="travel-own">Your Own Interactive Objects</h2>
 <p>Interact works with more than Teleports and Transitions. You can use it for levers, chests, NPCs and anything else. Add the <code>AlfBerht Travel Interactable</code> interface in Class Settings ⟶ Interfaces, then:</p>
 <ol>
 <li>In the zone's On Component Begin Overlap and End Overlap events, call <b>Enter Interaction Zone</b> and <b>Leave Interaction Zone</b> on the player's <code>AlfBerht Travel Interaction</code>.</li>
@@ -755,7 +755,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>In <b>Interact</b>, add what your object should do.</li>
 </ol>
 
-<h2 id="travel-bp">Nodes for your Blueprints</h2>
+<h2 id="travel-bp">Nodes for Your Blueprints</h2>
 <p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or event</th><th>What it's for</th></tr></thead>
@@ -773,11 +773,11 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="menu" data-sys="menu" data-title="Menu System" data-deep-menu>
 <h1>Menu System</h1>
-<p class="lead">Everything the player sees before and around the game: the main menu, pause menu, a settings menu with five tabs, key rebinding, music, a loading screen and credits. You'll find its settings in <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>, and its assets in <a href="#menu-assets">Tables and assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
+<p class="lead">Everything the player sees before and around the game: the main menu, pause menu, a settings menu with five tabs, key rebinding, music, a loading screen and credits. You'll find its settings in <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>, and its assets in <a href="#menu-assets">Tables and Assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="menu"></a>
 <div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
 
-<h2 id="menu-does">What it does</h2>
+<h2 id="menu-does">What It Does</h2>
 <ul>
 <li><b>Screens.</b> Main menu, pause menu, settings and credits. The main menu and pause menu replace Core's simple ones automatically.</li>
 <li><b>Settings menu.</b> Display, Graphics, Audio, Controls and Game. The player can undo changes before saving them, or reset a tab to its defaults.</li>
@@ -789,7 +789,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><a href="#menu-style"><b>Look</b></a><b>.</b> A single UI Style controls the colors and font of all menus in all systems.</li>
 </ul>
 
-<h2 id="menu-solved">Already taken care of</h2>
+<h2 id="menu-solved">Already Taken Care Of</h2>
 <ul>
 <li>Menus have their own frame rate limit. When the last menu closes, the game's limit is restored.</li>
 <li>The world behind menus is blurred. The main menu isn't, because there is no world behind it.</li>
@@ -810,7 +810,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p><b>Without Save System</b>, all of these are hidden. New Game simply restarts the game, and the main menu preview uses Default Preview Frame. The player's settings are saved either way.</p>
 <p>If you have your own save system, create children of the main menu and pause menu, add your buttons, and select the children in <a href="#core-screens">Core ⟶ Screens</a>.</p>
 
-<h2 id="menu-tabs">Settings menu</h2>
+<h2 id="menu-tabs">Settings Menu</h2>
 <div class="tw"><table>
 <thead><tr><th>Tab</th><th>What the player can change</th></tr></thead>
 <tbody>
@@ -824,8 +824,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>These settings have their own file (Settings Slot Name), separate from game saves.</p>
 
 
-<h2 id="menu-custom-look">What you can customize</h2>
-<p>Almost everything here already uses a ready-made asset, so you can start anywhere. To see where they are and which ones to copy, go to <a href="#menu-assets">Tables and assets</a>.</p>
+<h2 id="menu-custom-look">What You Can Customize</h2>
+<p>Almost everything here already uses a ready-made asset, so you can start anywhere. To see where they are and which ones to copy, go to <a href="#menu-assets">Tables and Assets</a>.</p>
 
 <h3 id="menu-style">UI Style</h3>
 <p>This is an <code>AlfBerht Core UI Style</code> asset. When you change a color here, it changes in the menus of all systems, including save slots and the teleport menu. Widgets keep their own opacity, so semi-transparent panels stay semi-transparent. The font works the same way: all menus share one font, but each text keeps its own size. You can change sizes with the widgets' <b>Text Size</b> variables, and opacity in the color itself. <a class="maplink" data-n="menu-colors"></a></p>
@@ -842,7 +842,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <div class="box tip"><span class="t">Start with UI Style</span>Set the colors and font for all menus in UI Style. If one widget needs something different, change it in that widget and turn on <b>Override Style Colors</b> or <b>Override Style Font</b>.</div>
 
-<h3 id="menu-backgrounds">Menu backgrounds</h3>
+<h3 id="menu-backgrounds">Menu Backgrounds</h3>
 <p>Duplicate the <code>BG_</code> asset into your project, choose your picture or video in the copy, and select the copy here:</p>
 <div class="tw"><table>
 <thead><tr><th>Background</th><th>Where to set it</th></tr></thead>
@@ -866,16 +866,16 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p><a href="#set-menu-level-music-table"><b>Level Music Table</b></a> (row structure <code>AlfBerhtMenuLevelMusicEntry</code>) assigns a playlist to each gameplay map with two fields: <b>Level</b> and <b>Music Playlist</b>. If maps share a playlist, the track keeps playing between them. A map without a row has no plugin music and can play its own.</p>
 
-<h3 id="menu-sounds">Menu sounds</h3>
+<h3 id="menu-sounds">Menu Sounds</h3>
 <p><code>DT_AlfBerht_Menu_Sounds</code>, row structure <code>MenuSoundEntry</code>. Each row is named after an event and has one Sound. If a row has no sound, the event is silent.</p>
 <p>Menus use these events: GameStart, Navigate, TabChange, ValueChange, PageOpen, PageClose, TeleportOpen, TeleportClose, PauseOpen, PauseClose, DialogOpen, DialogClose, Accept, Decline and Unavailable. The Audio tab plays PreviewEffects, PreviewVoice and PreviewAmbient while the player moves a slider.</p>
 <p>You can add rows for your own events and play them with <b>Play Menu Sound</b>. The plugin's table includes AutosaveFinished as an example. All rows use UI Sound Class, so the UI volume controls them.</p>
 
-<h3 id="menu-loading">Loading screen</h3>
+<h3 id="menu-loading">Loading Screen</h3>
 <p>This is an <code>AlfBerht Menu Loading Screen Data</code> asset. The loading screen appears while a gameplay map loads: after New Game, Continue or Load, or when traveling to another map. It isn't shown when returning to the main menu. Press <b>Preview</b> at the top of the asset to see it exactly as it looks in the game, including animation. <a class="maplink" data-n="menu-loading-look"></a></p>
-<p>You can set up the background and images, shading that keeps text readable, tips, an indicator and a label. For all fields and their defaults, see <a href="#menu-loading-fields">Loading screen fields</a>.</p>
+<p>You can set up the background and images, shading that keeps text readable, tips, an indicator and a label. For all fields and their defaults, see <a href="#menu-loading-fields">Loading Screen Fields</a>.</p>
 
-<h3 id="menu-custom">Your own settings</h3>
+<h3 id="menu-custom">Your Own Settings</h3>
 <p>Create an <code>AlfBerht Menu Custom Settings</code> Data Asset and select it in <a href="#set-menu-custom-settings"><b class="path">Settings Menu ⟶ Custom Settings</b></a>. Each setting appears in the settings menu and is saved, undone and reset together with the plugin's settings. <a class="maplink" data-n="menu-custom-settings"></a></p>
 <div class="tw"><table>
 <thead><tr><th>Field</th><th>Description</th></tr></thead>
@@ -899,7 +899,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="box warn"><span class="t">Third-party sounds</span>The plugin's menu sounds come from third-party libraries listed in the plugin credits. If you use these sounds in your game, check the license requirements.</div>
 <p>Select the asset in <a href="#set-menu-credits"><b class="path">Menu System ⟶ Credits</b></a>. The credits screen reads it with the <b>Get Credits</b> node. To customize the screen itself, duplicate <code>WB_AlfBerht_Menu_Credits</code> and select the copy in <a href="#set-menu-credits-screen-class"><b class="path">Screens ⟶ Credits Screen Class</b></a>.</p>
 
-<h3 id="menu-preview">Preview frame</h3>
+<h3 id="menu-preview">Preview Frame</h3>
 <p>The settings menu shows a live preview of picture settings. In the pause menu, the preview shows the game itself. In the main menu, no game is running, so it shows a frame from the last manual save, or the default frame if there are no manual saves yet. Without Save System, it always shows the default frame.</p>
 <p>To create your own default frame, place <code>BP_AlfBerht_Menu_DefaultPreviewCamera</code> on a map, aim it, and press <b>Capture Default Preview Frame</b> in Details. The frame is saved to <code>/Game/AlfBerhtsStuff/PreviewFrames</code> (Default Preview Frame Folder) and selected in the settings. Pawns and characters are never captured. To hide other actors, add them to <b>Hidden Actors</b>. <a class="maplink" data-n="menu-preview-camera"></a></p>
 <div class="tw"><table>
@@ -912,7 +912,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>If the saved frame looks mirrored, create a child of <code>BP_AlfBerht_Menu_SettingsPreview</code> in your project and turn on <b>Mirror Saved Frame Horizontally</b> or <b>Vertically</b>. Then select the child in Settings Preview Class.</p>
 
-<h2 id="menu-keys">Menu keys</h2>
+<h2 id="menu-keys">Menu Keys</h2>
 <p>The menu navigation keys (up, down, confirm, back) are set in <a href="#core-menuimc">Core ⟶ Input ⟶ Menu Mapping Context</a>. The keys below are set inside the screens, so to change them, edit your own copy of the screen.</p>
 <div class="tw"><table>
 <thead><tr><th>Action</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
@@ -930,7 +930,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>BP_AlfBerht_Menu_GameModeBase</td><td>A Game Mode that uses this controller.</td></tr>
 </tbody></table></div>
 
-<h2 id="menu-bp">Nodes for your Blueprints</h2>
+<h2 id="menu-bp">Nodes for Your Blueprints</h2>
 <p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or event</th><th>What it's for</th></tr></thead>
@@ -946,10 +946,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="core" data-group="Other" data-sys="core" data-title="Core">
 <h1>Core</h1>
-<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#install-more">Adding another system later</a>. You'll find its settings in <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, and its assets in <a href="#core-tables">Tables and assets</a>.</p>
+<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#install-more">Adding Another System Later</a>. You'll find its settings in <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, and its assets in <a href="#core-tables">Tables and Assets</a>.</p>
 <a class="maplink" data-n="core"></a>
 
-<h2 id="core-does">What it does</h2>
+<h2 id="core-does">What It Does</h2>
 <ul>
 <li><b>Keeps track of your gameplay maps.</b> Every map in Gameplay Maps Root Paths gets a permanent LevelID and a name to show the player. Saves, teleports and music use this ID to find the map.</li>
 <li><b>Opens levels with a fade.</b> The screen and music fade out, the map opens, and the screen fades back in.</li>
@@ -960,7 +960,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Checks your setup.</b> Settings and maps are checked before Play and before packaging.</li>
 </ul>
 
-<h2 id="core-solved">Already taken care of</h2>
+<h2 id="core-solved">Already Taken Care Of</h2>
 <ul>
 <li>You can rename a map or move it to another folder. Its LevelID stays the same.</li>
 <li>The map registry is rebuilt before every Play, so you never have to edit it by hand.</li>
@@ -977,7 +977,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 
-<h2 id="core-menus">Main menu and pause menu</h2>
+<h2 id="core-menus">Main Menu and Pause Menu</h2>
 <p>Core includes a simple main menu and pause menu. They are used when your project has Save System. If you have Menu System, its own menus replace them. With Travel System alone, the plugins don't add a main menu or a pause menu, and your game keeps its own. If you'd like to use the simple ones anyway, choose <code>WB_AlfBerht_Core_MainMenu</code> and <code>WB_AlfBerht_Core_Pause</code> in <a href="#core-screens">Core ⟶ Screens</a>.</p>
 <p>Menus show only what your setup supports. Without Save System, there are no Continue, Load or Save buttons, and New Game simply restarts the game.</p>
 
@@ -1034,7 +1034,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Max Video Size</td><td>A larger video still plays, but you'll get a warning that it uses more memory than it needs to.</td></tr>
 </tbody></table></div>
 
-<h2 id="core-widgets">Elements for your widgets</h2>
+<h2 id="core-widgets">Elements for Your Widgets</h2>
 <p>These are ready-made parts of the plugin menus that you can use in your own Widget Blueprints, for example in a HUD. They are optional, and the plugin menus work without them.</p>
 <ol class="steps">
 <li><b>Make plugin content visible.</b> In the <b>Content Browser</b>, click <b>Settings</b> at the top right and check <b>Show Plugin Content</b>.</li>
@@ -1043,7 +1043,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Set it up.</b> Click the element to see its fields in <b>Details</b> on the right. They are described below.</li>
 </ol>
 
-<h3 id="core-w-keyhint">Key hint</h3>
+<h3 id="core-w-keyhint">Key Hint</h3>
 <p><code>WB_AlfBerht_Core_KeyHint</code> shows the key for an action, for example "E Open". It switches to the gamepad button automatically when the player picks up a gamepad. Lite shows the key's name, and Menu System shows an icon.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
@@ -1062,7 +1062,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>In the Designer you'll see the text <code>{Key}</code> instead of a key. That's normal. The key appears when you press Play.</p>
 <p>Still no key after pressing Play? Make sure <b>Key Action</b> is set and <b>Mapping Contexts</b> includes the context that assigns a key to this action.</p>
 
-<h3 id="core-richtext">Key hint text</h3>
+<h3 id="core-richtext">Key Hint Text</h3>
 <p>Key hints, such as “Enter CONFIRM” at the bottom of a menu, and the keys on the Key Bindings screen in Menu System use <code>AlfBerht Core Rich Text Block</code>. It places the key icon directly in the line of text. You can set the font, size and color in the Designer, under <b>Default Text Style Override</b>. The default size is 24.</p>
 <p><i>In the full version</i>, the font and color come from <a href="#menu-style">UI Style</a>, and each hint has its own <b>Hint Size</b>.</p>
 <p>The icon is always as tall as the text, so it scales with the text size.</p>
@@ -1082,10 +1082,10 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h3 id="core-w-text">Text</h3>
 <p><b>AlfBerht Core Rich Text Block</b> is a text element that matches the plugin's key hints. It isn't an asset, so look for it by name in the <b>Palette</b> on the left side of the Designer. Turn on <b>Override Default Style</b>, then set the font, size and color in <b>Default Text Style Override</b>. <i>In the full version, <b>Apply Style Font</b> applies the UI Style font, and <b>Set Font Size</b> sets a custom size.</i></p>
 
-<h3 id="core-w-button">Menu button</h3>
-<p><code>WB_AlfBerht_Core_MenuAction</code> is the button used in the main menu and pause menu. You don't need to place it yourself, because each screen creates buttons from its own list. To change the text or add a button, see <a href="#update-button">Your own button in a menu</a>.</p>
+<h3 id="core-w-button">Menu Button</h3>
+<p><code>WB_AlfBerht_Core_MenuAction</code> is the button used in the main menu and pause menu. You don't need to place it yourself, because each screen creates buttons from its own list. To change the text or add a button, see <a href="#update-button">Your Own Button in a Menu</a>.</p>
 
-<h2 id="core-keys">Default menu keys</h2>
+<h2 id="core-keys">Default Menu Keys</h2>
 <div class="tw"><table>
 <thead><tr><th>Command</th><th>Keyboard</th><th>Gamepad</th></tr></thead>
 <tbody>
@@ -1095,7 +1095,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Back</td><td><kbd>Esc</kbd></td><td>Face Button Right</td></tr>
 </tbody></table></div>
 
-<h2 id="core-bp">Nodes for your Blueprints</h2>
+<h2 id="core-bp">Nodes for Your Blueprints</h2>
 <p>Plugin nodes and events you can use in your own Blueprints, for example in your character or your own menu.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Node or component</th><th>What it's for</th></tr></thead>
@@ -1119,9 +1119,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
 <p class="lead">A standalone save system with its own Core built in.</p>
-<div class="box note">This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">switch to the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins.</div>
+<div class="box note">This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">replace it with the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins.</div>
 
-<h2 id="lite-does">What it does</h2>
+<h2 id="lite-does">What It Does</h2>
 <ul>
 <li><b>Runs the game loop.</b> New Game, Continue, Load and returning to the main menu.</li>
 <li><b>Supports manual saves.</b> The player can save from the pause menu and overwrite or delete slots. You set the maximum number of saves.</li>
@@ -1131,7 +1131,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Includes simple screens.</b> Main menu, pause menu, save menu and load menu.</li>
 </ul>
 
-<h2 id="lite-solved">Already taken care of</h2>
+<h2 id="lite-solved">Already Taken Care Of</h2>
 <ul>
 <li>A crash or a full disk won't ruin an old save. Damaged files are restored from a backup.</li>
 <li>Damaged saves don't silently disappear. They are marked as Damaged in the list, and Continue skips them.</li>
@@ -1141,7 +1141,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Settings are checked before Play. If something is wrong, the Output Log tells you what to fix.</li>
 </ul>
 
-<h2 id="lite-diff">Lite compared to the full version</h2>
+<h2 id="lite-diff">Lite Compared to the Full Version</h2>
 <div class="tw"><table class="cmp">
 <thead><tr><th></th><th>Lite</th><th>Save System</th></tr></thead>
 <tbody>
@@ -1159,7 +1159,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>On-screen autosave icon</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Split screen: each player saved separately</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>A foundation for network games (multiplayer itself isn't included)</td><td class="no">—</td><td class="star">★</td></tr>
-<tr class="grp"><td colspan="3">Menus and level changes</td></tr>
+<tr class="grp"><td colspan="3">Menus and Level Changes</td></tr>
 <tr><td>Simple main menu and pause menu</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Save and load menus with a list of saves</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Option to use your own screens instead</td><td class="star">★</td><td class="star">★</td></tr>
@@ -1172,7 +1172,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Viewport icons for your own actors</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Can be extended with Travel System and Menu System</td><td class="no">—</td><td class="star">★</td></tr>
 </tbody></table></div>
-<div class="box note">You can download this version for free on Fab or Patreon.</div>
+<div class="box note">You can download this version for free on Fab or Patreon.<br>To learn how to install Lite, see <a href="#install" data-set="edition=lite">Installation</a>.</div>
 </section>
 
 <section class="page" id="settings" data-group="Reference" data-title="Project Settings">
@@ -1182,7 +1182,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="box note"><span class="t">Using Save System Lite?</span>You only need <a href="#core-settings">Core</a> and <a href="#save-settings">Save System</a>. Settings that Lite doesn't have are marked "not in Lite". To get started, you only need the ones covered in <a href="#install" data-set="edition=lite">Installation</a>. Everything else is already set up.</div>
 <div class="box note"><span class="t">Blueprint and class settings</span>Every class setting accepts the plugin's class or its Blueprint child. If you choose anything else, you'll see a message before Play. To change how a screen looks or behaves, create a child of it. You don't need to edit the plugin.</div>
 
-<h2 id="core-settings">Core</h2>
+<h2 id="core-settings" data-sys="core">Core</h2>
 <p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
@@ -1210,7 +1210,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-core-gameplay-mapping-contexts"><td>Gameplay Mapping Contexts</td><td>Your game's keyboard and mouse contexts. The plugin adds them during gameplay and removes them while a menu is open. The Key Bindings screen and key hints also read your keys from here. Add only your own contexts, because each system adds its own. For step-by-step instructions, see <a href="#st-imc">Your game's controls</a>.</td><td class="def">Empty</td></tr>
 <tr id="set-core-gameplay-gamepad-mapping-contexts"><td>Gameplay Gamepad Mapping Contexts</td><td>Your game's gamepad contexts. They are added together with the ones above if the gamepad is enabled.</td><td class="def">Empty</td></tr>
 <tr class="grp"><td colspan="3">Screens</td></tr>
-<tr id="core-screens"><td>Main Menu Screen Class</td><td>The main menu screen. If empty, the plugin uses the one from Menu System if you have it, or the simple <code>WB_AlfBerht_Core_MainMenu</code> if you don't. Your own screen must be a child of <code>WB_AlfBerht_Core_MainMenu</code>. See <a href="#update-widgets">Fonts, colors and screens</a>.</td><td class="def">Empty</td></tr>
+<tr id="core-screens"><td>Main Menu Screen Class</td><td>The main menu screen. If empty, the plugin uses the one from Menu System if you have it, or the simple <code>WB_AlfBerht_Core_MainMenu</code> if you don't. Your own screen must be a child of <code>WB_AlfBerht_Core_MainMenu</code>. See <a href="#update-widgets">Fonts, Colors and Screens</a>.</td><td class="def">Empty</td></tr>
 <tr id="set-core-pause-screen-class"><td>Pause Screen Class</td><td>The same for the pause menu. The parent class is <code>WB_AlfBerht_Core_Pause</code>.</td><td class="def">Empty</td></tr>
 <tr class="grp"><td colspan="3">Level Start Fade</td></tr>
 <tr id="set-core-level-start-fade"><td>Level Start Fade <small class="nolite">not in Lite</small></td><td>The fade used by New Game, Continue and Load. The screen fades to a color, the map opens, and the new map fades in. Music has its own timing. Teleports and Transitions have separate fade settings. For a description of the fields, see <a href="#core-fade">Fade</a>.</td><td class="def">Screen: 0.15 out, 0.2 in. Music: 0.15 out, 1 delay, 2 in.</td></tr>
@@ -1221,7 +1221,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-core-editor-icon-table"><td>Editor Icon Table <small class="nolite">not in Lite</small></td><td>The actor icons shown in the level viewport. They are visible only in the editor and aren't included in the packaged game.</td><td class="def">DT_AlfBerht_Core_EditorIcons</td></tr>
 </tbody></table></div>
 
-<h2 id="save-settings">Save System</h2>
+<h2 id="save-settings" data-sys="save">Save System</h2>
 <p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Save System</b></p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
@@ -1253,7 +1253,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>The New Game map, the main menu and the pause menu are set in <a href="#core-settings">Core</a>, because they also work without Save System.</p>
 
-<h2 id="travel-settings">Travel System</h2>
+<h2 id="travel-settings" data-sys="travel">Travel System</h2>
 <p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
@@ -1265,14 +1265,14 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-travel-interaction-prompt-table"><td>Interaction Prompt Table</td><td>The prompt texts. See <a href="#travel-prompts">Prompts</a>. Required if your maps have Teleports or Transitions.</td><td class="def">DT_AlfBerht_Travel_InteractionPrompts</td></tr>
 <tr id="set-travel-key-bindings-table"><td>Key Bindings Table</td><td>Travel System actions for the Key Bindings screen. They appear after your game's actions. If empty, Interact isn't listed there and always uses the keys from its Mapping Context.</td><td class="def">DT_AlfBerht_Travel_KeyBindings</td></tr>
 <tr class="grp"><td colspan="3">Screens</td></tr>
-<tr id="set-travel-teleport-menu-class"><td>Teleport Menu Class</td><td>The menu that Teleports open. To customize it, duplicate <code>WB_AlfBerht_Travel_TeleportMenu</code> into your project and select the copy here. See <a href="#travel-menu">Your own teleport menu</a>. If empty, Play won't start.</td><td class="def">WB_AlfBerht_Travel_TeleportMenu</td></tr>
+<tr id="set-travel-teleport-menu-class"><td>Teleport Menu Class</td><td>The menu that Teleports open. To customize it, duplicate <code>WB_AlfBerht_Travel_TeleportMenu</code> into your project and select the copy here. See <a href="#travel-menu">Your Own Teleport Menu</a>. If empty, Play won't start.</td><td class="def">WB_AlfBerht_Travel_TeleportMenu</td></tr>
 <tr class="grp"><td colspan="3">Advanced</td></tr>
 <tr id="set-travel-teleport-registry-table"><td>Teleport Registry Table</td><td>All Teleports from all gameplay maps. The editor fills it in and moves it to <code>/Game/AlfBerhtsStuff/Generated</code>, just like the Level Registry.</td><td class="def">Generated</td></tr>
 <tr id="set-travel-transition-registry-table"><td>Transition Registry Table</td><td>The same for Transitions.</td><td class="def">Generated</td></tr>
 <tr id="set-travel-travel-service-class"><td>Travel Service Class</td><td>Controls how the player travels. Use <code>BP_AlfBerht_Travel_Service</code> or its child.</td><td class="def">BP_AlfBerht_Travel_Service</td></tr>
 </tbody></table></div>
 
-<h2 id="menu-settings">Menu System</h2>
+<h2 id="menu-settings" data-sys="menu">Menu System</h2>
 <p><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Setting</th><th>What it does</th><th>Default</th></tr></thead>
@@ -1300,7 +1300,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-menu-level-music-volume-in-menus"><td>Level Music Volume In Menus</td><td>The level music volume while a menu that doesn't pause it is open, such as the teleport menu.</td><td class="def">100</td></tr>
 <tr id="set-menu-level-music-lower-duration"><td>Level Music Lower Duration</td><td>How long the volume takes to change when such a menu opens or closes, in seconds.</td><td class="def">0.15</td></tr>
 <tr class="grp"><td colspan="3">Sounds</td></tr>
-<tr id="set-menu-menu-sound-table"><td>Menu Sound Table</td><td>Menu sounds, with one row for each event. See <a href="#menu-sounds">Menu sounds</a>. If empty, menus are silent.</td><td class="def">DT_AlfBerht_Menu_Sounds</td></tr>
+<tr id="set-menu-menu-sound-table"><td>Menu Sound Table</td><td>Menu sounds, with one row for each event. See <a href="#menu-sounds">Menu Sounds</a>. If empty, menus are silent.</td><td class="def">DT_AlfBerht_Menu_Sounds</td></tr>
 <tr id="set-menu-user-volumes-sound-mix"><td>User Volumes Sound Mix</td><td>The Sound Mix that stores the player's six volume levels.</td><td class="def">Mix_AlfBerht_Core_UserVolumes</td></tr>
 <tr id="set-menu-master-sound-class"><td>Master Sound Class</td><td>The root class. The Master volume affects everything.</td><td class="def">SC_AlfBerht_Core_Master</td></tr>
 <tr id="set-menu-music-sound-class"><td>Music Sound Class</td><td>Music. Use Plugin Sound Classes also assigns it to media, such as menu videos.</td><td class="def">SC_AlfBerht_Core_Music</td></tr>
@@ -1313,7 +1313,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-menu-preview-restore-delay"><td>Preview Restore Delay</td><td>How long the preview keeps playing after the last change, in seconds. Preview sounds should be longer than this.</td><td class="def">2</td></tr>
 <tr id="set-menu-preview-restore-duration"><td>Preview Restore Duration</td><td>How long all other sounds take to return to normal, in seconds.</td><td class="def">1</td></tr>
 <tr class="grp"><td colspan="3">Loading Screen</td></tr>
-<tr id="set-menu-loading-screen"><td>Loading Screen</td><td>The look of the loading screen. See <a href="#menu-loading">Loading screen</a>. If empty, there is no loading screen, and the screen stays filled with the fade color.</td><td class="def">DA_AlfBerht_Menu_LoadingScreen</td></tr>
+<tr id="set-menu-loading-screen"><td>Loading Screen</td><td>The look of the loading screen. See <a href="#menu-loading">Loading Screen</a>. If empty, there is no loading screen, and the screen stays filled with the fade color.</td><td class="def">DA_AlfBerht_Menu_LoadingScreen</td></tr>
 <tr id="set-menu-loading-screen-show-after"><td>Loading Screen Show After</td><td>How long loading must take before the loading screen appears, in seconds. Shorter loads show only the fade color.</td><td class="def">1</td></tr>
 <tr id="set-menu-loading-screen-minimum-display-time"><td>Loading Screen Minimum Display Time</td><td>The minimum time the loading screen stays visible, in seconds.</td><td class="def">1.5</td></tr>
 <tr class="grp"><td colspan="3">Credits</td></tr>
@@ -1322,7 +1322,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="menu-screens"><td>Settings Screen Class</td><td>The settings screen, opened from the main menu and the pause menu. To customize it, duplicate <code>WB_AlfBerht_Menu_Settings</code> into your project and select the copy here.</td><td class="def">WB_AlfBerht_Menu_Settings</td></tr>
 <tr id="set-menu-credits-screen-class"><td>Credits Screen Class</td><td>The credits screen, opened from the main menu. To customize it, duplicate <code>WB_AlfBerht_Menu_Credits</code> and select the copy here. The text itself is set in Credits, not in the screen.</td><td class="def">WB_AlfBerht_Menu_Credits</td></tr>
 <tr class="grp"><td colspan="3">Settings Menu</td></tr>
-<tr id="set-menu-custom-settings"><td>Custom Settings</td><td>Your game's own settings. See <a href="#menu-custom">Your own settings</a>. If empty, only the plugin's settings are shown.</td><td class="def">Empty</td></tr>
+<tr id="set-menu-custom-settings"><td>Custom Settings</td><td>Your game's own settings. See <a href="#menu-custom">Your Own Settings</a>. If empty, only the plugin's settings are shown.</td><td class="def">Empty</td></tr>
 <tr id="set-menu-key-bindings-table"><td>Key Bindings Table</td><td>Menu System's own action (Pause) on the Key Bindings screen. It appears after the actions from your game and Travel System.</td><td class="def">DT_AlfBerht_Menu_KeyBindings</td></tr>
 <tr id="set-menu-key-bindings-column-headers"><td>Key Bindings Column Headers</td><td>Icon shows icons from Key Icon Table as the keyboard and gamepad column headers. Text shows their names.</td><td class="def">Icon</td></tr>
 <tr id="set-menu-base-field-of-view"><td>Base Field Of View</td><td>Your game camera's Field of View. The Field of View option starts from this value. Your game's own zoom, such as aiming, keeps working. The range is 70 to 110.</td><td class="def">90</td></tr>
@@ -1334,7 +1334,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr id="set-menu-allow-hdr"><td>Allow HDR</td><td>If on, the HDR option appears on the Display tab for HDR displays, and the plugin enables HDR output automatically. Turn it off if your game supports only SDR.</td><td class="def">On</td></tr>
 <tr id="set-menu-hdr-calibration-logo"><td>HDR Calibration Logo</td><td>The image on the HDR calibration screen. Use a square white logo with a transparent background, about 1024×1024. Only its alpha channel is used.</td><td class="def">T_AlfBerht_Menu_Logo_1024</td></tr>
 <tr id="set-menu-preview-frame-source"><td>Preview Frame Source</td><td>Used with Save System. Last Manual Save: the main menu preview shows a frame from the last manual save, and the pause menu preview shows the game. Default Frame Only: both always show Default Preview Frame, and saves don't capture a frame.</td><td class="def">Last Manual Save</td></tr>
-<tr id="set-menu-default-preview-frame"><td>Default Preview Frame</td><td>The preview frame shown before the first manual save. Without Save System, it's always used. See <a href="#menu-preview">Preview frame</a>.</td><td class="def">DA_AlfBerht_Menu_DefaultPreviewFrame</td></tr>
+<tr id="set-menu-default-preview-frame"><td>Default Preview Frame</td><td>The preview frame shown before the first manual save. Without Save System, it's always used. See <a href="#menu-preview">Preview Frame</a>.</td><td class="def">DA_AlfBerht_Menu_DefaultPreviewFrame</td></tr>
 <tr id="set-menu-default-preview-frame-folder"><td>Default Preview Frame Folder</td><td>Where the preview camera saves a new default frame. Used only in the editor.</td><td class="def">/Game/AlfBerhtsStuff/PreviewFrames</td></tr>
 <tr class="grp"><td colspan="3">Scene Blur</td></tr>
 <tr id="set-menu-blur-strength"><td>Blur Strength</td><td>How much the world behind a menu is blurred. 0 means no blur.</td><td class="def">5</td></tr>
@@ -1351,13 +1351,13 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 </section>
 
-<section class="page" id="assets" data-title="Tables and assets" data-deep-menu>
-<h1>Tables and assets</h1>
+<section class="page" id="assets" data-title="Tables and Assets" data-deep-menu>
+<h1>Tables and Assets</h1>
 <p class="lead">Where the plugin assets are, which ones to copy into your project and which to leave alone.</p>
-<div class="box note"><span class="t">Don't edit assets inside a plugin folder</span>A plugin update will replace them. Press <b>Copy to Project</b> next to the setting and edit the copy instead. See <a href="#update">Updates and your own copies</a>.</div>
+<div class="box note"><span class="t">Don't edit assets inside a plugin folder</span>A plugin update will replace them. Press <b>Copy to Project</b> next to the setting and edit the copy instead. See <a href="#update">Updates and Your Own Copies</a>.</div>
 <div class="box note"><span class="t">Using Save System Lite?</span>You only need the <a href="#core-tables">Core</a> section. Anything marked "not in Lite" isn't included in your version. The folders in the table are inside Lite, in its <b>Core</b> folder.</div>
 
-<h2 id="core-tables">Core</h2>
+<h2 id="core-tables" data-sys="core">Core</h2>
 <p>The folders in this table are inside <b>AlfBerht's Stuff: Core</b>.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
@@ -1388,7 +1388,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h3 id="core-editoricons">Editor Icon Table <small class="nolite">not in Lite</small></h3>
 <p>Row structure <code>EditorIconEntry</code>: Sprite, Scale and Height above the actor. To show an icon on your own actor, add the <code>AlfBerht Core Editor Icon</code> component and choose a row in <b>Icon</b>. These icons are visible only in the editor.</p>
 
-<h2 id="travel-assets">Travel System</h2>
+<h2 id="travel-assets" data-sys="travel">Travel System</h2>
 <p>The folders in this table are inside <b>AlfBerht's Stuff: Travel System</b>.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
@@ -1399,7 +1399,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>IMC_AlfBerht_Travel_Interaction, IMC_AlfBerht_Travel_InteractionGamepad</td><td>Input / MappingContexts</td><td>Copy them only if you want to change the interaction key.</td></tr>
 </tbody></table></div>
 
-<h2 id="menu-assets">Menu System</h2>
+<h2 id="menu-assets" data-sys="menu">Menu System</h2>
 <p>The folders in this table are inside <b>AlfBerht's Stuff: Menu System</b>.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Asset</th><th>Where</th><th>What to do</th></tr></thead>
@@ -1412,15 +1412,15 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>DT_AlfBerht_Menu_Sounds</td><td>Data / DataTables</td><td>Copy it to change sounds or add your game's events.</td></tr>
 <tr><td>DT_AlfBerht_Menu_KeyBindings</td><td>Data / DataTables</td><td>Use it as it is.</td></tr>
 <tr><td>DA_AlfBerht_Menu_DefaultPreviewFrame</td><td>Data / DataAssets</td><td>Create your own frame with the preview camera.</td></tr>
-<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Backgrounds for the main menu, save slots and teleport entries. Duplicate them to use your own picture or video. To see where to select the copies, go to <a href="#menu-backgrounds">Menu backgrounds</a>. See also <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
-<tr><td>Custom Settings asset</td><td>—</td><td>Create your own. See <a href="#menu-custom">Your own settings</a>.</td></tr>
+<tr><td>BG_AlfBerht_Menu_MainMenu, BG_AlfBerht_Menu_Slot, BG_AlfBerht_Menu_TeleportEntry</td><td>UI / Backgrounds</td><td>Backgrounds for the main menu, save slots and teleport entries. Duplicate them to use your own picture or video. To see where to select the copies, go to <a href="#menu-backgrounds">Menu Backgrounds</a>. See also <a href="#core-backgrounds">Backgrounds</a>.</td></tr>
+<tr><td>Custom Settings asset</td><td>—</td><td>Create your own. See <a href="#menu-custom">Your Own Settings</a>.</td></tr>
 </tbody></table></div>
-<h3 id="menu-loading-fields">Loading screen fields</h3>
-<p>To see how it works and how to preview it, go to <a href="#menu-loading">Loading screen</a>.</p>
+<h3 id="menu-loading-fields">Loading Screen Fields</h3>
+<p>To see how it works and how to preview it, go to <a href="#menu-loading">Loading Screen</a>.</p>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Field</th><th>What it does</th><th>Default</th></tr></thead>
 <tbody>
-<tr class="grp"><td colspan="3">Background and images</td></tr>
+<tr class="grp"><td colspan="3">Background and Images</td></tr>
 <tr><td>Background Color</td><td>The color behind the images and in any area they don't cover.</td><td class="def">Black</td></tr>
 <tr><td>Images</td><td>Shown one after another and scaled to cover the screen. If empty, only Background Color is shown.</td><td class="def">Empty</td></tr>
 <tr><td>Image Duration</td><td>How long each image is shown, in seconds.</td><td class="def">4</td></tr>
@@ -1458,8 +1458,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Fields that have no effect with your current settings are disabled, and their tooltips explain why.</p>
 </section>
 
-<section class="page" id="editor" data-title="Editor tools">
-<h1>Editor tools</h1>
+<section class="page" id="editor" data-title="Editor Tools">
+<h1>Editor Tools</h1>
 <p class="lead">The plugins check your setup as you work, so you can catch mistakes in the editor before your players do.</p>
 
 <h2 id="editor-checks">Checks</h2>
@@ -1473,7 +1473,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>Two Teleports or Transitions with the same name on one map cause an error. If they are on different maps, you only get a warning.</p>
 
-<h2 id="editor-tools">Buttons and tools</h2>
+<h2 id="editor-tools">Buttons and Tools</h2>
 <div class="tw"><table class="filterable">
 <thead><tr><th>Where</th><th>What it does</th></tr></thead>
 <tbody>
@@ -1488,7 +1488,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Editor icons</td><td>Teleports, Transitions and Checkpoints show their own icons in the viewport.</td></tr>
 </tbody></table></div>
 
-<h2 id="editor-quiet">What happens automatically</h2>
+<h2 id="editor-quiet">What Happens Automatically</h2>
 <ul>
 <li>If you move or rename an asset that a setting uses, the setting updates automatically.</li>
 <li>The registries are stored in your project, in <code>/Game/AlfBerhtsStuff/Generated</code>, so plugin updates don't replace them.</li>
@@ -1500,12 +1500,12 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 </section>
 
-<section class="page" id="update" data-title="Updates and your own copies">
-<h1>Updates and your own copies</h1>
+<section class="page" id="update" data-title="Updates and Your Own Copies">
+<h1>Updates and Your Own Copies</h1>
 <p class="lead">A plugin update replaces everything inside the plugin's folder. That's why your own setup is stored in your project.</p>
-<h2 id="update-core">Update Core and the systems together</h2>
-<p>Core and all systems share the same version number. When you update one system, update the others and Core to the same version too. Close the editor, delete the old plugin folders from <code>Plugins</code> and copy in the new ones. If Core needs to be replaced, the update description will say so. For more about Core, see <a href="#install-more">Adding another system later</a>.</p>
-<h2 id="update-rule">The main rule</h2>
+<h2 id="update-core">Update Core and the Systems Together</h2>
+<p>Core and all systems share the same version number. When you update one system, update the others and Core to the same version too. Close the editor, delete the old plugin folders from <code>Plugins</code> and copy in the new ones. If Core needs to be replaced, the update description will say so. For more about Core, see <a href="#install-more">Adding Another System Later</a>.</p>
+<h2 id="update-rule">The Main Rule</h2>
 <p>Don't edit assets inside the plugin folders. Copy them into your project, edit the copies and select them in the settings. That way, you get new features with each update and keep your own setup.</p>
 
 <h2 id="update-copy">Copy to Project</h2>
@@ -1517,7 +1517,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Classes, materials and Sound Classes don't have this button, because copying them has no effect. Create a child class instead.</li>
 </ul>
 
-<h2 id="update-auto">What's copied automatically</h2>
+<h2 id="update-auto">What's Copied Automatically</h2>
 <div class="tw"><table>
 <thead><tr><th>Asset</th><th>Destination</th><th>When</th></tr></thead>
 <tbody>
@@ -1527,11 +1527,11 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </tbody></table></div>
 <p>Each table is copied once, with all its rows. The original in the plugin doesn't change.</p>
 
-<h2 id="update-warn">Warning when saving</h2>
+<h2 id="update-warn">Warning When Saving</h2>
 <p>If you save an asset inside a plugin folder, the editor warns you that an update will overwrite the change. You'll see this once per asset in each session.</p>
 <p>If you do need to work inside the plugins, press <b>Don't Warn in This Project</b> in the warning, or turn off <b class="path">Editor Preferences ⟶ Plugins ⟶ AlfBerht's Stuff ⟶ Warn When Saving Plugin Assets</b>. This choice is stored only on your computer.</p>
 
-<h2 id="update-widgets">Fonts, colors and screens</h2>
+<h2 id="update-widgets">Fonts, Colors and Screens</h2>
 <p><i>In the full version</i>, colors and the font come from <a href="#menu-style">UI Style</a>. Copy it to your project, and the menus of all systems will use your copy. <i>In Lite</i>, they are set in the widgets themselves.</p>
 <p>To change just one screen, create your own version and select it in that screen's setting:</p>
 <div class="tw"><table>
@@ -1546,7 +1546,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Where the table says "a child", a plain copy won't pass the check before Play. A child can change a screen's logic and Class Defaults, but not the layout it inherits from its parent. In a copy, you can change everything.</p>
 <p>To change the menu navigation keys, press <b>Copy to Project</b> next to <a href="#core-menuimc">Core ⟶ Input ⟶ Menu Mapping Context</a>.</p>
 
-<h3 id="update-screen">How to create your own screen</h3>
+<h3 id="update-screen">How to Create Your Own Screen</h3>
 <p>A child is your own widget that inherits everything from the plugin's screen, so you change only what you need. This example uses the main menu, but the other screens work the same way:</p>
 <ol class="steps">
 <li><b>Create the widget.</b> Open a folder of your project in the Content Browser, right-click an empty area and choose <b class="path">User Interface ⟶ Widget Blueprint</b>. In the parent class window, expand <b>All Classes</b>, find <code>WB_AlfBerht_Core_MainMenu</code> and click <b>Select</b>. Give the widget a name, for example <code>WB_MyMainMenu</code>.</li>
@@ -1557,24 +1557,24 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <span class="result">Press Play, and your screen will open. To go back to the plugin's screen, clear the setting.</span></li>
 </ol>
 
-<h3 id="update-fields">What you can change in each screen</h3>
+<h3 id="update-fields">What You Can Change in Each Screen</h3>
 <p>You'll find these fields in the <b>Class Defaults</b> of your child widget. <i>In the full version, colors come from UI Style. To use the colors below instead, turn on <b>Override Style Colors</b>.</i></p>
 <div class="tw"><table>
 <thead><tr><th>Parent</th><th>Field</th><th>What it changes</th></tr></thead>
 <tbody>
-<tr class="grp"><td colspan="3">Main menu</td></tr>
+<tr class="grp"><td colspan="3">Main Menu</td></tr>
 <tr><td><code>WB_AlfBerht_Core_MainMenu</code></td><td>Menu Actions</td><td>The buttons and their order. Delete a row to remove its button.</td></tr>
 <tr><td></td><td>Action Labels</td><td>The text on each button.</td></tr>
 <tr><td></td><td>Menu Background</td><td>The picture behind the menu. Use your own <a href="#core-w-background">Background asset</a>.</td></tr>
-<tr class="grp"><td colspan="3">Pause menu</td></tr>
+<tr class="grp"><td colspan="3">Pause Menu</td></tr>
 <tr><td><code>WB_AlfBerht_Core_Pause</code></td><td>Menu Actions, Action Labels</td><td>The same as in the main menu.</td></tr>
 <tr><td></td><td>Quit Actions</td><td>The buttons shown after choosing Quit: return to the menu or exit to the desktop.</td></tr>
 <tr><td></td><td>Background, Text Background</td><td>The colors of the background and the panel behind the buttons.</td></tr>
-<tr class="grp"><td colspan="3">Save menu and load menu</td></tr>
+<tr class="grp"><td colspan="3">Save Menu and Load Menu</td></tr>
 <tr><td><code>WB_AlfBerht_Save_SaveMenu</code>, <code>WB_AlfBerht_Save_LoadMenu</code></td><td>Slot Class</td><td>The widget used for each slot. Select your own child of <code>WB_AlfBerht_Save_Slot</code> here.</td></tr>
 <tr><td></td><td>Slot Spacing, Group Spacing</td><td>The space below each slot and between playthroughs.</td></tr>
 <tr><td></td><td>Scroll Bar Color, Scroll Bar Hovered Color, Scroll Track Opacity</td><td>The scroll bar's color, its color when hovered and the opacity of its track.</td></tr>
-<tr class="grp"><td colspan="3">Save slot</td></tr>
+<tr class="grp"><td colspan="3">Save Slot</td></tr>
 <tr><td><code>WB_AlfBerht_Save_Slot</code></td><td>Slot Background</td><td>The slot's picture. Use your own Background asset.</td></tr>
 <tr><td></td><td>Fields in Style ⟶ Selected and Not Selected</td><td>The colors of selected and unselected slots.</td></tr>
 <tr class="grp"><td colspan="3">Dialog</td></tr>
@@ -1583,7 +1583,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p><b>Your own save slot</b> is set in <b>Slot Class</b> of your save and load screens, not in Project Settings. This means you need a child of the slot and a child of each of the two screens.</p>
 <p><b>The "saving" message</b> shown after a manual save is a separate widget. Open your Player Controller, select the <code>BP_AlfBerht_Save_FeedbackComponent</code> component and choose your widget in <b>Saving Widget Class</b>. <b>Feedback Duration</b> sets how long it stays on screen, in seconds.</p>
 
-<h3 id="update-button">Your own button in a menu</h3>
+<h3 id="update-button">Your Own Button in a Menu</h3>
 <p>As an example, let's add a Credits button to the main menu. First, <a href="#update-screen">create your own screen</a>. Then, in that screen:</p>
 <ol class="steps">
 <li><b>Add the button.</b> In <b>Class Defaults</b>, click <b>+</b> next to <b>Menu Actions</b> and enter a name, for example <code>Credits</code>. Buttons appear in the same order as the rows.</li>
@@ -1593,16 +1593,15 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <span class="result">The new button now has its own action, and the others work as before. Without the parent call, the other buttons would stop responding.</span></li>
 </ol>
 
-<h2 id="update-ini">Your settings in DefaultGame.ini</h2>
+<h2 id="update-ini">Your Settings in DefaultGame.ini</h2>
 <p>Plugin settings are stored in your project's <code>Config/DefaultGame.ini</code>. Only settings changed by you or the plugin are written there. Everything else uses the plugin's defaults, so new default values arrive with updates.</p>
 </section>
 
-<section class="page" id="remove" data-title="Removing a plugin">
-<h1>Removing a plugin</h1>
+<section class="page" id="remove" data-title="Removing a Plugin">
+<h1>Removing a Plugin</h1>
 <p class="lead">You can remove any system without breaking the others. Read the general steps first, then go to the section for your plugin.</p>
-<div class="box todo"><span class="t">To confirm before publishing</span>The steps for Save System Lite have been tested in 5.5. The steps for the other plugins are still being tested in the editor.</div>
 
-<h2 id="remove-all">General steps</h2>
+<h2 id="remove-all">General Steps</h2>
 <ol>
 <li>Back up your project or commit your changes.</li>
 <li>Remove everything in your project that uses the plugin. You'll find a list in the plugin's section below. If you skip this step, your Blueprints won't compile. If you use C++, first remove the Blueprints based on your classes that use the plugin. Then remove the plugin's classes from your code and its modules from <code>Build.cs</code>.</li>
@@ -1613,7 +1612,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="box tip"><span class="t">Find what uses the plugin</span>Right-click the plugin's folder in the Content Browser and choose <b>Reference Viewer</b>. If any of your assets use the plugin, change them before you remove it.</div>
 <p><code>Config/DefaultGame.ini</code> may still contain settings from the removed plugin, in sections starting with <code>[/Script/AlfBerhtsStuff</code>. They have no effect without the plugin, so you can delete them. If you plan to reinstall the plugin or switch from Lite to the full version, be sure to delete them. Otherwise, the new plugin will use old settings that refer to missing tables and maps.</p>
 
-<h2 id="remove-save">Save System</h2>
+<h2 id="remove-save" data-sys="save">Save System</h2>
 <ol>
 <li>Player Controller: remove <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
 <li>Character: remove <code>AlfBerht Save Player Persistence</code> and the <code>AlfBerht Save Player Data Provider</code> interface.</li>
@@ -1624,7 +1623,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ol>
 <p>The player's save files stay on disk. To see how the other systems work without Save System, go to <a href="#travel-nosave">Travel System</a> or <a href="#menu-nosave">Menu System</a>.</p>
 
-<h2 id="remove-travel">Travel System</h2>
+<h2 id="remove-travel" data-sys="travel">Travel System</h2>
 <ol>
 <li>Maps: remove every <code>BP_AlfBerht_Travel_Teleport</code> and <code>BP_AlfBerht_Travel_Transition</code>, then save the maps.</li>
 <li>Player Controller: remove <code>AlfBerht Travel Interaction</code>.</li>
@@ -1633,7 +1632,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Delete <code>DT_AlfBerht_Travel_TeleportRegistry</code> and <code>DT_AlfBerht_Travel_TransitionRegistry</code> from <code>/Game/AlfBerhtsStuff/Generated</code>. Also delete any copies you've made of Travel System tables.</li>
 </ol>
 
-<h2 id="remove-menu">Menu System</h2>
+<h2 id="remove-menu" data-sys="menu">Menu System</h2>
 <ol>
 <li>Player Controller: remove <code>BP_AlfBerht_Menu_MediaComponent</code>, <code>BP_AlfBerht_Menu_ControlsSettingsComponent</code>, <code>BP_AlfBerht_Menu_KeyBindingsComponent</code> and <code>BP_AlfBerht_Menu_GameSettingsComponent</code>.</li>
 <li>If your controller's parent is <code>BP_AlfBerht_Menu_GameplayPlayerController</code>, change it to <code>PlayerController</code>. Then add the components for Core and any systems you're keeping. They are listed in <a href="#st-pc">Installation</a>.</li>
@@ -1644,7 +1643,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ol>
 <p>If you keep Save System, the main menu and pause menu automatically go back to Core's simple screens. The sound classes stay too, because they are part of Core.</p>
 
-<h2 id="remove-core">Core</h2>
+<h2 id="remove-core" data-sys="core">Core</h2>
 <p>Every system needs Core, so remove it last.</p>
 <ol>
 <li>Player Controller: remove <code>BP_AlfBerht_Core_MenuNavigationComponent</code> and <code>AlfBerht Core Action State</code>.</li>
@@ -1662,8 +1661,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>After restarting, open and save each gameplay map to clear the ID stored by the plugin. The first time you open a map, the Output Log shows the warning <code>Failed to find script package … AlfBerhtsStuffCore</code>. It won't appear again after you save the map.</li>
 </ol>
 
-<h2 id="remove-lite">Save System Lite</h2>
-<p>These steps remove Lite from your project permanently. If you're replacing it with the full Save System, follow <a href="#lite-replace">Moving to the full version</a> instead.</p>
+<h2 id="remove-lite" data-sys="lite">Save System Lite</h2>
+<p>These steps remove Lite from your project permanently. If you're replacing it with the full Save System, follow <a href="#lite-replace">Moving to the Full Version</a> instead.</p>
 <ol>
 <li>Player Controller: remove <code>BP_AlfBerht_Core_MenuNavigationComponent</code> and <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
 <li>Character: remove <code>AlfBerht Save Player Persistence</code> and the <code>AlfBerht Save Player Data Provider</code> interface.</li>
@@ -1676,25 +1675,18 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>After restarting, open and save each gameplay map to clear the ID stored by the plugin. The first time you open a map, the Output Log shows the warning <code>Failed to find script package … AlfBerhtsStuffCore</code>. It won't appear again after you save the map.</li>
 </ol>
 <p>The plugin folder is <code>AlfBerhtsStuffSaveSystem</code>. If you used <b>Install to Engine</b>, it's in the <code>Engine/Plugins</code> folder of your engine version. If your other projects use Lite, don't delete it there. Just disable it in this project.</p>
-<p>The player's save files stay on disk, but they won't open after you've removed Lite completely, even if you reinstall it. The maps lose the IDs that the saves need to find them. To keep your saves when switching to the full version, follow <a href="#lite-replace">Moving to the full version</a> instead of these steps.</p>
+<p>The player's save files stay on disk, but they won't open after you've removed Lite completely, even if you reinstall it. The maps lose the IDs that the saves need to find them. To keep your saves when switching to the full version, follow <a href="#lite-replace">Moving to the Full Version</a> instead of these steps.</p>
 </section>
 
-<section class="page" id="trouble" data-title="Troubleshooting">
-<h1>Troubleshooting</h1>
+<section class="page" id="trouble" data-title="Questions and Answers">
+<h1>Questions and Answers</h1>
 <p class="lead">If something isn't working, check the <b>Output Log</b> first. The plugins explain there in plain language what went wrong and where. If that doesn't help, look for your problem below.</p>
 
 <h2 id="trouble-all">General</h2>
 <details class="issue"><summary>The editor says a plugin was built for a different engine version</summary>
 <p>You're probably using the wrong archive. Delete the plugin folders from <code>Plugins</code> and copy them from the archive for your version of Unreal Engine. Your settings and copied assets are stored in your project, so you won't lose them.</p></details>
-<details class="issue"><summary>The project won't build or open after adding a system</summary>
-<p>First, make sure there is only one <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. Then check that <code>VersionName</code> is the same in the <code>.uplugin</code> files of Core and all systems. If it isn't, update everything to the same version.</p></details>
-<details class="issue"><summary>Play won't start: "The configuration of AlfBerht's Stuff is invalid"</summary>
-<p>This message comes from the check before Play. Open the Output Log. Each error tells you which setting, asset or map to fix. If the log mentions New Game Start Level, you haven't chosen your own first map yet. Choose your map in <a href="#core-startlevel"><b class="path">Core ⟶ Levels ⟶ New Game Start Level ID</b></a>.</p></details>
 <details class="issue"><summary>My changes to a plugin table disappeared after an update</summary>
-<p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and edit the copy. See <a href="#update">Updates and your own copies</a>.</p></details>
-<details class="issue" id="trouble-saved-inside"><summary>The log says "was saved inside the plugin AlfBerht's Stuff"</summary>
-<p>The Output Log shows the warning <code>… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> This means you saved the plugin's own asset instead of your copy. The game will work, but the next plugin update will overwrite the change.</p>
-<p>To restore the original, close the project and replace the file in <code>Plugins</code> with the same file from the archive you downloaded. Then make the change in your own project. For an item, create <a href="#st-items">your own child</a>. For tables, screens and other assets, use <a href="#update-copy">Copy to Project</a>.</p></details>
+<p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and edit the copy. See <a href="#update">Updates and Your Own Copies</a>.</p></details>
 <details class="issue" id="trouble-package"><summary>How to package a Blueprint-only project</summary>
 <p>In the editor, the plugins work in both Blueprint-only and C++ projects. The difference appears only when you package the game. The plugins are written in C++, and the engine compiles them together with your game. This requires Visual Studio and some code in the project. In a Blueprint-only project, you just need to create one empty class. You don't have to write any code. If your project already uses C++, you don't need the empty class.</p>
 <ol>
@@ -1717,7 +1709,7 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <li id="pk-rebuild"><b>Open the copy again.</b> Close the editor and open the copy's <code>.uproject</code> file. If Unreal asks to rebuild the project's modules, click Yes.
 <span class="result">The project should open as before.</span></li>
 <li id="pk-package"><b>Package the game.</b> In the toolbar, choose <b class="path">Platforms ⟶ Windows ⟶ Package Project</b> and select a folder for the finished game.
-<span class="result">You'll find your game's <code>.exe</code> file in that folder. Run it and go through <a href="#install-test">Run the game</a> again.</span></li>
+<span class="result">You'll find your game's <code>.exe</code> file in that folder. Run it and go through <a href="#install-test">Run the Game</a> again.</span></li>
 </ol>
 <p>When you're finished, you can delete the copy and create a new one for the next build. If you don't want to copy the project every time, create the empty class in your main project. Your Blueprints will keep working as before.</p></details>
 <details class="issue" id="trouble-forcedelete"><summary>Unreal offers only Force Delete when deleting a folder</summary>
@@ -1730,9 +1722,13 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <p>Visual Studio builds some of the engine's own tools along with your project, and that's where these errors come from. They aren't related to your game or the plugins.</p>
 <p>In the Output window, find the lines about your project. If there are no <code>error</code> lines and the word <code>FAILED</code> doesn't appear, your project was built successfully. Open the <code>.uproject</code> file and continue. The last line may still say something like <code>1 succeeded, 3 failed</code>, but the failures refer to the engine's tools.</p></details>
 
-<h2 id="trouble-core">Core</h2>
+<h2 id="trouble-core" data-sys="core">Core</h2>
 <details class="issue"><summary>The project won't open: plugin AlfBerhtsStuffCore not found</summary>
 <p>The <code>AlfBerhtsStuffCore</code> folder is missing from <code>Plugins</code>. You'll find it in the same archive as the system. Copy it and open the project again.</p></details>
+<details class="issue"><summary>The project won't build or open after adding a system</summary>
+<p>First, make sure there is only one <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. Then check that <code>VersionName</code> is the same in the <code>.uplugin</code> files of Core and all systems. If it isn't, update everything to the same version.</p></details>
+<details class="issue"><summary>Play won't start: "The configuration of AlfBerht's Stuff is invalid"</summary>
+<p>This message comes from the check before Play. Open the Output Log. Each error tells you which setting, asset or map to fix. If the log mentions New Game Start Level, you haven't chosen your own first map yet. Choose your map in <a href="#core-startlevel"><b class="path">Core ⟶ Levels ⟶ New Game Start Level ID</b></a>.</p></details>
 <details class="issue"><summary>The pause menu doesn't open, menus don't respond to keys, or the camera turns only while a mouse button is held</summary>
 <p>The map uses a controller without <code>BP_AlfBerht_Core_MenuNavigationComponent</code>. Check that:</p>
 <ul>
@@ -1741,8 +1737,8 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 </ul></details>
 <details class="issue"><summary>The character moves or the camera turns while a menu is open</summary>
 <p>The plugin can turn off only the contexts it knows about. Add all your contexts to <a href="#set-core-gameplay-mapping-contexts"><b>Gameplay Mapping Contexts</b></a>, and gamepad contexts to <a href="#set-core-gameplay-gamepad-mapping-contexts"><b>Gameplay Gamepad Mapping Contexts</b></a>. Also check the Add Mapping Context nodes in your character and controller. Every context they add must be in these lists.</p></details>
-<details class="issue"><summary>A gamepad is connected, but menus show keyboard keys</summary>
-<p>Menus show the keys for the device that was used last. Click the game window, then press any gamepad button or move a stick. The Output Log should show <code>LogAlfBerhtCore: Input device: Gamepad.</code> and the hints should change. If you use the mouse or keyboard, they will change back.</p>
+<details class="issue" id="trouble-gamepad"><summary>A gamepad is connected, but menus show keyboard keys</summary>
+<p>Menus show the keys for the device that was used last. Click the game window, then press any gamepad button or move a stick. The Output Log should show <code>LogAlfBerhtCore: Input device of player 1: Gamepad.</code> and the hints should change. If you use the mouse or keyboard, they will change back.</p>
 <p>If the log doesn't show this line, make sure the gamepad is enabled in <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>. If it is, the engine isn't receiving any input from the gamepad. Check whether the gamepad works in the game when no menu is open.</p></details>
 <details class="issue"><summary>Play won't start: "Gameplay Maps Root Paths are empty"</summary>
 <p>The plugin doesn't know where your gameplay maps are. Add their folder in <a href="#set-core-gameplay-maps-root-paths"><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths</b></a>.</p></details>
@@ -1751,36 +1747,49 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <details class="issue" id="trouble-font"><summary>Menus show boxes instead of letters</summary>
 <p>The Output Log shows <code>LogSlate: Last resort fallback font was requested.</code> along with the font name, <code>Font_AryaBold</code>, and the missing character. The plugin's font includes Latin letters but not other alphabets such as Cyrillic. You'll usually notice this in save slots when a map name uses other letters.</p>
 <p>Open <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>, enter the <b>Display Name</b> in Latin letters and save the table.</p></details>
+<details class="issue" id="trouble-saved-inside"><summary>The log says "was saved inside a plugin of AlfBerht's Stuff"</summary>
+<p>The Output Log shows the warning <code>… was saved inside a plugin of AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> This means you saved the plugin's own asset instead of your copy. The game will work, but the next plugin update will overwrite the change.</p>
+<p>To restore the original, close the project and replace the file in <code>Plugins</code> with the same file from the archive you downloaded. Then make the change in your own project. For an item, create <a href="#st-items">your own child</a>. For tables, screens and other assets, use <a href="#update-copy">Copy to Project</a>.</p></details>
 
-<h2 id="trouble-save">Save System</h2>
+<h2 id="trouble-save" data-sys="save">Save System</h2>
 <details class="issue"><summary>After loading, the character isn't where the save was made</summary>
-<p>The character is probably missing <code>AlfBerht Save Player Persistence</code>. Without this component, the player's position isn't saved, and the Output Log tells you so. Add the component and save the game again.</p></details>
+<p>The character is probably missing <code>AlfBerht Save Player Persistence</code>. Without this component, neither the player's position nor their data is saved, and the Output Log tells you so. Add the component and save the game again.</p></details>
 <details class="issue"><summary>Save notifications don't appear</summary>
 <p>Add <code>BP_AlfBerht_Save_FeedbackComponent</code> to your Player Controller.</p></details>
 <details class="issue" id="trouble-restored"><summary>Message: "The save was damaged and has been restored from its previous version"</summary>
-<p>The save file was damaged, so the plugin restored the previous version of this slot. You don't need to do anything, but the progress from the last save in this slot is lost. The Output Log shows <code>… could not be read and was restored from its copy …</code>. The damaged file is kept in <code>Saved/SaveGames</code> with <code>_Corrupt</code> at the end of its name.</p></details>
+<p>The save file was damaged, so the plugin restored it from a backup. You don't need to do anything, but the progress from the last save in this slot may be lost. The Output Log shows <code>… could not be read and was restored from its copy …</code>. The damaged file is kept in <code>Saved/SaveGames</code> with <code>_Corrupt</code> at the end of its name.</p></details>
 <details class="issue" id="trouble-damaged"><summary>A save slot is marked as Damaged</summary>
 <p>The save file is damaged, and there is no working backup, so it can't be loaded. The Output Log shows <code>… cannot be read and is marked as damaged.</code> If the player selects this slot in the <b>Load</b> menu, the game offers to delete it.</p>
 <p>A backup is created the first time a slot is overwritten. If the slot was saved only once, there is no backup yet.</p></details>
 
-<h2 id="trouble-travel">Travel System</h2>
+<h2 id="trouble-travel" data-sys="travel">Travel System</h2>
 <details class="issue"><summary>Interact doesn't work at a Teleport or Transition</summary>
 <p>Your Player Controller is probably missing <code>AlfBerht Travel Interaction</code>. Add this component.</p></details>
 <details class="issue"><summary>Teleports of gameplay map … could not be read: the map was saved by an older version of the plugin</summary>
 <p>You may see the same warning for Transitions. The map was last saved without Travel System, for example in Lite, so the plugin doesn't know about its Teleports and Transitions yet. This won't stop you from pressing Play. To clear the warning, open the map and save it once.</p></details>
 
-<h2 id="trouble-menu">Menu System</h2>
+<h2 id="trouble-menu" data-sys="menu">Menu System</h2>
 <details class="issue"><summary>Custom key bindings aren't saved</summary>
 <p>Make sure <b class="path">Project Settings ⟶ Engine ⟶ Enhanced Input ⟶ Enable User Settings</b> is on. To turn it on, press <b>Enable Key Bindings</b> in <a href="#core-settings"><b class="path">Core ⟶ Input ⟶ Key Bindings</b></a>.</p></details>
 <details class="issue"><summary>Xbox icons appear for a PlayStation controller, or the other way around</summary>
 <p>On PC, the engine reports every gamepad as an Xbox one. Choose the icons you want in <a href="#set-core-fallback-gamepad-icon-style"><b>Fallback Gamepad Icon Style</b></a>. The player can also change them on the Controls tab.</p></details>
 <details class="issue"><summary>A volume slider doesn't affect a sound</summary>
-<p>The sound doesn't use any of the plugin's sound classes. Press <b>Use Plugin Sound Classes</b> in <a href="#menu-settings"><b class="path">Menu System ⟶ Sounds</b></a>, or assign one of the <code>SC_AlfBerht_Core_*</code> classes to the sound.</p></details>
+<p>The sound doesn't use any of the plugin's sound classes. Open the sound and check its <b>Sound Class</b>:</p>
+<ul>
+<li><b>No class is set.</b> Press <b>Use Plugin Sound Classes</b> in <a href="#menu-settings"><b class="path">Menu System ⟶ Sounds</b></a>.</li>
+<li><b>Another class is set.</b> Change it to one of the <code>SC_AlfBerht_Core_*</code> classes.</li>
+</ul></details>
 
-<h2 id="trouble-lite">Save System Lite</h2>
-<p>Input, the pause menu and saves work the same way in Lite, so check <a href="#trouble-core">Core</a> and <a href="#trouble-save">Save System</a> too.</p>
-<details class="issue"><summary>The full plugins don't work together with Lite</summary>
-<p>They can't be used together. Lite has its own Core built in, so your project ends up with two copies. Remove Lite completely. See <a href="#lite-replace">Moving to the full version</a>.</p></details>
+<h2 id="trouble-lite" data-sys="lite">Save System Lite</h2>
+<p>Lite is based on the full version, so you'll find all possible problems and their solutions under <a href="#trouble-core">Core</a> and <a href="#trouble-save">Save System</a>.</p>
+<details class="issue"><summary>The plugins don't work alongside Lite</summary>
+<p>That's how it should be. Lite has its own Core inside, while the other plugins use a different, shared Core. For the other plugins to work correctly, you need to <a href="#lite-replace">move to the full version properly</a>.</p></details>
+<details class="issue"><summary>A gamepad is connected, but menus show keyboard keys</summary>
+<p>Menus show the keys for the device that was used last. Click the game window, then press any gamepad button or move a stick. The Output Log should show <code>LogAlfBerhtCore: Input device: Gamepad.</code> and the hints should change. If you use the mouse or keyboard, they will change back.</p>
+<p>If the log doesn't show this line, make sure the gamepad is enabled in <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>. If it is, the engine isn't receiving any input from the gamepad. Check whether the gamepad works in the game when no menu is open.</p></details>
+<details class="issue"><summary>The log says "was saved inside the plugin AlfBerht's Stuff"</summary>
+<p>The Output Log shows the warning <code>… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> This means you saved the plugin's own asset instead of your copy. The game will work, but the change will be lost together with Lite when you move to the full version.</p>
+<p>To restore the original, close the project and replace the file in the plugin folder with the same file from the archive you downloaded. Then make the change in your own project. For an item, create <a href="#st-items">your own child</a>. For tables, screens and other assets, use <a href="#update-copy">Copy to Project</a>.</p></details>
 </section>
 
 <section class="page" id="limits" data-title="Limitations">
@@ -1790,34 +1799,34 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <h2 id="limits-all">General</h2>
 <ul>
 <li><b>Multiplayer isn't supported.</b> The plugins only provide a foundation to build on. The network part of your game is up to you.</li>
-<li><b>Split screen is supported</b>, but you need to set it up. See <a href="#install-split">Local multiplayer (split screen)</a>.</li>
+<li><b>Split screen is supported</b>, but you need to set it up. See <a href="#install-split">Local Multiplayer (Split Screen)</a>.</li>
 <li><b>VR isn't supported.</b> The plugins' menus and prompts are designed for a regular screen.</li>
 <li><b>Engine versions:</b> the main version is 5.5. Builds for 5.6, 5.7 and 5.8 are also available.</li>
 </ul>
 
-<h2 id="limits-core">Core</h2>
+<h2 id="limits-core" data-sys="core">Core</h2>
 <ul>
 <li><b>Gamepad type on PC</b> can't be detected, because the engine reports every gamepad as an Xbox one.</li>
 <li><b>Text sizes</b> aren't part of UI Style, so each text has its own. Lite doesn't have a shared font either, and the font is set in the plugin's widgets.</li>
 </ul>
 
-<h2 id="limits-save">Save System</h2>
+<h2 id="limits-save" data-sys="save">Save System</h2>
 <ul>
 <li><b>Network games:</b> only the server writes save files, and manual saves aren't available.</li>
 </ul>
 
-<h2 id="limits-travel">Travel System</h2>
+<h2 id="limits-travel" data-sys="travel">Travel System</h2>
 <ul>
 <li><b>Network games:</b> a client can only ask the server to move it and can't open another map. Near a Teleport, it sees a message about leaving the session.</li>
 </ul>
 
-<h2 id="limits-menu">Menu System</h2>
+<h2 id="limits-menu" data-sys="menu">Menu System</h2>
 <ul>
 <li><b>Background videos:</b> use MP4 (H.264) on Windows. Other platforms support different formats.</li>
 <li><b>Output device selection</b> works on Windows.</li>
 </ul>
 
-<h2 id="lite-limits">Save System Lite</h2>
+<h2 id="lite-limits" data-sys="lite">Save System Lite</h2>
 <ul>
 <li><b>No support or updates.</b></li>
 <li><b>Manual saves only.</b> There are no timed autosaves or checkpoints.</li>
