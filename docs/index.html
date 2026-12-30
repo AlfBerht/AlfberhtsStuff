@@ -89,9 +89,12 @@
 <span class="result">Each folder should be directly inside <code>Plugins</code> and contain its own <code>.uplugin</code> file.</span></li>
 <li id="st-enable" data-if="edition=full"><b>Open the project.</b> Unreal enables plugins in the <code>Plugins</code> folder automatically. <span data-if="engine=5.5">You may see a notification that the project file is out of date. This is normal when a new plugin is added. Press <b>Update</b> or close it.</span><span data-if="engine=5.6|5.7|5.8">There won't be a notification about the new plugins, and that's normal. They are already enabled.</span> To make sure, open <b class="path">Edit ⟶ Plugins</b> and check that these are enabled: <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>.
 <span class="result">Project Settings ⟶ Plugins now has these sections: AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
-<li id="lt-copy" data-if="edition=lite"><b>Add the plugin:</b>
+<li id="lt-copy" data-if="edition=lite"><b>Installation method:</b>
 <details class="fold"><summary>Install from Fab <span class="pill chk">to do</span></summary>
-<p>In the Epic Games Launcher, press <b>Install to Engine</b> and choose Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>.</p></details>
+<ul>
+<li>Back up your project or commit your changes.</li>
+<li>In the Epic Games Launcher, press <b>Install to Engine</b> and choose Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>.</li>
+</ul></details>
 <details class="fold"><summary>Install from an archive</summary>
 <ul>
 <li>Close the editor.</li>
@@ -171,7 +174,7 @@ If it isn't, enable it and restart the editor.</li>
 </ul>
 <p>L_AlfBerht_Core_MainMenu looks empty in the editor, and that's normal. The menu appears when you run the game.</p></li>
 <li id="st-levelinfo"><b>Map names:</b>
-<p>If you skip this step, the player will see the original map names<span data-if="save=yes"> in the save slots</span><span data-if="save=yes,travel=yes"> and</span><span data-if="travel=yes"> in the teleport menu</span><span data-if="view=tp">, for example <span data-if="engine=5.5">ThirdPersonMap</span><span data-if="engine=5.6|5.7|5.8">Lvl_ThirdPerson</span></span><span data-if="view=fp,engine=5.6|5.7|5.8">, for example Lvl_FirstPerson</span><span data-if="view=td,engine=5.5">, for example TopDownMap</span><span data-if="view=td,engine=5.6|5.7|5.8">, for example Lvl_TopDown</span><span data-if="view=car,engine=5.5">, for example VehicleExampleMap</span><span data-if="view=car,engine=5.6|5.7|5.8">, for example Lvl_VehicleBasic</span>. To give your maps better names:</p>
+<p>If you skip this step, the player will see the original map names<span data-if="save=yes"> in the save slots</span><span data-if="save=yes,travel=yes"> and</span><span data-if="travel=yes"> in the teleport menu</span><span data-if="view=tp">, for example <span data-if="engine=5.5">ThirdPersonMap</span><span data-if="engine=5.6|5.7|5.8">Lvl_ThirdPerson</span></span><span data-if="view=fp,engine=5.5">, for example FirstPersonMap</span><span data-if="view=fp,engine=5.6|5.7|5.8">, for example Lvl_FirstPerson</span><span data-if="view=td,engine=5.5">, for example TopDownMap</span><span data-if="view=td,engine=5.6|5.7|5.8">, for example Lvl_TopDown</span><span data-if="view=car,engine=5.5">, for example VehicleExampleMap</span><span data-if="view=car,engine=5.6|5.7|5.8">, for example Lvl_VehicleBasic</span>. To give your maps better names:</p>
 <ul>
 <li>Open the table <code class="cp">DT_AlfBerht_Core_LevelInfo</code>.
 <p>The plugin has already created a copy for you in <code class="cp">/Game/AlfBerhtsStuff/Data/</code>.<span data-if="edition=lite"> It's empty, so you'll need to add your maps.</span></p></li>

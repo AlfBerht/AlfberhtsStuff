@@ -89,9 +89,12 @@
 <span class="result">Каждая из этих папок лежит прямо в <code>Plugins</code>, внутри неё есть файл <code>.uplugin</code>.</span></li>
 <li id="st-enable" data-if="edition=full"><b>Открой проект.</b> Плагины из папки <code>Plugins</code> движок включает сам. <span data-if="engine=5.5">Движок может показать уведомление, что файл проекта устарел. Это его обычное сообщение о новом плагине: можешь нажать <b>Update</b> или закрыть его.</span><span data-if="engine=5.6|5.7|5.8">Уведомления о новом плагине не будет, это нормально: он уже включён.</span> Хочешь убедиться, что всё на месте? Загляни в <b class="path">Edit ⟶ Plugins</b>: там включены <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span><span data-if="demo=yes">, <b>AlfBerht's Stuff: Demo Content</b></span>.
 <span class="result">В Project Settings ⟶ Plugins появились разделы AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
-<li id="lt-copy" data-if="edition=lite"><b>Добавь плагин:</b>
+<li id="lt-copy" data-if="edition=lite"><b>Способ установки:</b>
 <details class="fold"><summary>Установка из Fab <span class="pill chk">проверить</span></summary>
-<p>В Epic Games Launcher нажми <b>Install to Engine</b> и выбери Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>.</p></details>
+<ul>
+<li>Сохрани копию проекта или сделай commit.</li>
+<li>В Epic Games Launcher нажми <b>Install to Engine</b> и выбери Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>.</li>
+</ul></details>
 <details class="fold"><summary>Установка из архива</summary>
 <ul>
 <li>Закрой редактор.</li>
@@ -171,7 +174,7 @@
 </ul>
 <p>L_AlfBerht_Core_MainMenu пустая? Так и должно быть: меню появится во время игры.</p></li>
 <li id="st-levelinfo"><b>Имена карт:</b>
-<p>Без этого шага<span data-if="save=yes"> в слотах сохранений</span><span data-if="save=yes,travel=yes"> и</span><span data-if="travel=yes"> в меню телепортов</span> будут оригинальные названия карт<span data-if="view=tp">, например <span data-if="engine=5.5">ThirdPersonMap</span><span data-if="engine=5.6|5.7|5.8">Lvl_ThirdPerson</span></span><span data-if="view=fp,engine=5.6|5.7|5.8">, например Lvl_FirstPerson</span><span data-if="view=td,engine=5.5">, например TopDownMap</span><span data-if="view=td,engine=5.6|5.7|5.8">, например Lvl_TopDown</span><span data-if="view=car,engine=5.5">, например VehicleExampleMap</span><span data-if="view=car,engine=5.6|5.7|5.8">, например Lvl_VehicleBasic</span>. Если хочешь дать картам понятные имена:</p>
+<p>Без этого шага<span data-if="save=yes"> в слотах сохранений</span><span data-if="save=yes,travel=yes"> и</span><span data-if="travel=yes"> в меню телепортов</span> будут оригинальные названия карт<span data-if="view=tp">, например <span data-if="engine=5.5">ThirdPersonMap</span><span data-if="engine=5.6|5.7|5.8">Lvl_ThirdPerson</span></span><span data-if="view=fp,engine=5.5">, например FirstPersonMap</span><span data-if="view=fp,engine=5.6|5.7|5.8">, например Lvl_FirstPerson</span><span data-if="view=td,engine=5.5">, например TopDownMap</span><span data-if="view=td,engine=5.6|5.7|5.8">, например Lvl_TopDown</span><span data-if="view=car,engine=5.5">, например VehicleExampleMap</span><span data-if="view=car,engine=5.6|5.7|5.8">, например Lvl_VehicleBasic</span>. Если хочешь дать картам понятные имена:</p>
 <ul>
 <li>Открой таблицу <code class="cp">DT_AlfBerht_Core_LevelInfo</code>.
 <p>Её копия была создана автоматически по этому пути: <code class="cp">/Game/AlfBerhtsStuff/Data/</code>.<span data-if="edition=lite"> Таблица пустая, поэтому её нужно заполнить.</span></p></li>
