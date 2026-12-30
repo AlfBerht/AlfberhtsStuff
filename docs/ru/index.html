@@ -52,8 +52,6 @@
 <section class="page" id="install" data-title="Установка">
 <h1>Установка</h1>
 <p class="lead">Пошаговая инструкция о том, как добавить <span data-if="edition=full">плагины в проект, настроить их</span><span data-if="edition=lite">плагин в проект, настроить его</span> и убедиться, что всё работает.</p>
-<div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
-<div class="box note" data-if="edition=lite"><span class="t">Lite — независимый плагин системы сохранения</span>Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">переходе на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная.</div>
 <p>Ниже выбери то, что соответствует твоему проекту. Лишние шаги скроются сами.</p>
 
 <div class="wizard">
@@ -72,6 +70,8 @@
   <div class="q" data-k="demo" data-def="no" data-lite="no" data-if="edition=full"><span>Demo Content</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
 </div>
+<div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
+<div class="box note" data-if="edition=lite"><span class="t">Lite — независимый плагин системы сохранения</span>Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">переходе на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная.</div>
 <p>Выполненные шаги ниже можно отмечать как готовые. Это сделано для удобства. Выбор и отметки сохраняются в браузере. Если тебе нужно сбросить выполненное, просто нажми эту кнопку: <button class="reset" type="button"></button></p>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">Demo нужны все три системы</span>Без Save System, Travel System или Menu System плагин Demo Content не заработает. Выбери «Да» у всех трёх или убери Demo.</div>
 

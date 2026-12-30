@@ -52,8 +52,6 @@
 <section class="page" id="install" data-title="Installation">
 <h1>Installation</h1>
 <p class="lead">A step-by-step guide to adding the <span data-if="edition=full">plugins to your project, setting them up</span><span data-if="edition=lite">plugin to your project, setting it up</span> and making sure everything works.</p>
-<div class="box note" data-if="edition=full"><span class="t">Already have Lite in your project?</span><a href="#lite-replace">Remove it completely</a> first. It can't be used together with the full plugins.</div>
-<div class="box note" data-if="edition=lite"><span class="t">Lite is a standalone save plugin</span>This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">switch to the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins.</div>
 <p>Choose the options below that match your project. Steps you don't need will be hidden automatically.</p>
 
 <div class="wizard">
@@ -72,6 +70,8 @@
   <div class="q" data-k="demo" data-def="no" data-lite="no" data-if="edition=full"><span>Demo Content</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
 </div>
+<div class="box note" data-if="edition=full"><span class="t">Already have Lite in your project?</span><a href="#lite-replace">Remove it completely</a> first. It can't be used together with the full plugins.</div>
+<div class="box note" data-if="edition=lite"><span class="t">Lite is a standalone save plugin</span>This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">switch to the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins.</div>
 <p>You can check off each step as you go. Your choices and checkmarks are saved in your browser. To clear the checkmarks, click <button class="reset" type="button"></button></p>
 <div class="box warn" data-if="demo=yes,save=no+travel=no+menu=no"><span class="t">The demo needs all three systems</span>Demo Content won't work without Save System, Travel System and Menu System. Choose Yes for all three, or No for Demo Content.</div>
 
