@@ -292,14 +292,16 @@ section.page p.ask + ul > li:first-child{margin-top:0}
 /* The window with an enlarged screenshot: always the same size, whatever the screenshot is. */
 .shot .pic[role=button]{cursor:zoom-in}
 .shot .pic[role=button]:focus-visible{outline:2px solid var(--sys);outline-offset:3px;border-radius:var(--corner)}
-#viewer{width:min(1400px,94vw);height:min(760px,88vh);max-width:none;max-height:none;margin:auto;padding:56px 32px 32px;background:rgb(0 0 0 / .4);color:var(--ink);border:1px solid var(--line);border-radius:var(--corner);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+#viewer{width:min(1400px,94vw);height:min(760px,88vh);max-width:none;max-height:none;margin:auto;padding:56px 80px 32px;background:rgb(0 0 0 / .3);color:var(--ink);border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--corner);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
 #viewer::backdrop{background:rgb(0 0 0 / .2)}
 #viewer .stage{width:100%;height:100%;display:grid;place-items:center}
 #viewer .pic{position:relative;display:block}
 #viewer .pic img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--corner)}
 #viewer .mark{position:absolute;border:1px solid var(--travel);border-radius:var(--round);pointer-events:none}
 #viewer [hidden]{display:none}
-#viewer .close{position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--panel);color:var(--sys);border:1px solid var(--line);border-radius:var(--round)}
+#viewer .close{position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;padding:0;background:var(--panel);color:var(--sys);border:1px solid var(--line);border-radius:var(--round)}
+/* The cross is drawn: a text cross sits off the center, because fonts place it on the text line. */
+#viewer .close svg{display:block;width:12px;height:12px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #viewer .close:is(:hover,:focus-visible){background:var(--chip);border-color:var(--sys);outline:none}
 body:has(#viewer[open]){overflow:hidden}
 @media (max-width:640px){#viewer{padding:56px 10px 10px}}

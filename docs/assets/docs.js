@@ -267,7 +267,7 @@
   const MAX_ZOOM = 1.5; // Small screenshots get blurry when they are enlarged more.
   const viewer = document.createElement('dialog'); viewer.id = 'viewer';
   const closeButton = document.createElement('button');
-  closeButton.type = 'button'; closeButton.className = 'close'; closeButton.textContent = '\u00d7'; closeButton.setAttribute('aria-label', T.close);
+  closeButton.type = 'button'; closeButton.className = 'close'; closeButton.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>'; closeButton.setAttribute('aria-label', T.close);
   const stage = document.createElement('div'); stage.className = 'stage';
   viewer.append(closeButton, stage); document.body.append(viewer);
   closeButton.onclick = () => viewer.close();
