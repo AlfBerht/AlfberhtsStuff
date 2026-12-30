@@ -26,9 +26,9 @@
     a.setAttribute('aria-hidden', 'true'); h.append(a);
   }));
 
-  // In the reference pages the stars of the lists take the color of the plugin heading above them.
+  // In the reference pages the stars of the lists and the menu paths take the color of the plugin heading above them.
   $$('h2[data-sys]').forEach(h => {
-    for (let el = h.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) el.style.setProperty('--star', `var(--${h.dataset.sys})`);
+    for (let el = h.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) el.style.setProperty('--part', `var(--${h.dataset.sys})`);
   });
 
   // Links to the dependency map.

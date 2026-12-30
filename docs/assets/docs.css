@@ -205,13 +205,13 @@ section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > 
 section.page ul{padding-left:26px}
 details.fold > p{padding-left:calc(2 * 9.63px)}
 section.page details.fold > ul{padding-left:calc(2 * 9.63px)}
-section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--star,var(--sys));font-size:.75em}
+section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--part,var(--sys));font-size:.75em}
 .check{float:right;margin:0 0 6px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;cursor:pointer}
-/* The expected result of a step: a soft pastel color, calmer than the accent. */
-.result{display:block;margin-top:6px;color:var(--travel);font-size:14.5px}
+/* The expected result of a step: the same color as the paths. */
+.result{display:block;margin-top:6px;color:var(--part,var(--sys));font-size:14.5px}
 .result::before{content:"\27F6  "}
-/* A menu path is always the same yellow, wherever it stands. */
-b.path{color:var(--travel)}
+/* A menu path takes the full color of the part it stands in: the plugin, or the accent in the general ones. */
+b.path{color:var(--part,var(--sys))}
 ol.steps .result{font-size:inherit}
 section.page ol.steps > li > ul > li > p{margin:6px 0}
 /* The C++ block: the text lines up with the title of the frame, the code stays close to its line. */
@@ -279,7 +279,7 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 
 
 @media (min-width:900px){:is(#install,.foldable) code.cp{white-space:nowrap}:is(#install,.foldable) code.cp wbr{display:none}}
-/* Marks on a screenshot: drawn by the page, so they stay sharp. The colour of the paths in the text. */
+/* Marks on a screenshot: drawn by the page, so they stay sharp. */
 .shot .pic{position:relative;display:block;width:fit-content;max-width:100%}
 .shot .mark{position:absolute;border:1px solid var(--travel);border-radius:var(--round);pointer-events:none}
 @media (max-width:640px){.shot .mark{border-radius:3px}}
