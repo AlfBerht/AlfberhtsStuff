@@ -276,7 +276,7 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 @media print{#top,#nav,.pager,.filter{display:none} #wrap{display:block} section.page{display:block}}
 
 
-@media (min-width:900px){#install code.cp{white-space:nowrap}#install code.cp wbr{display:none}}
+@media (min-width:900px){:is(#install,.foldable) code.cp{white-space:nowrap}:is(#install,.foldable) code.cp wbr{display:none}}
 /* Marks on a screenshot: drawn by the page, so they stay sharp. The colour of the paths in the text. */
 .shot .pic{position:relative;display:block;width:fit-content;max-width:100%}
 .shot .mark{position:absolute;border:1px solid var(--travel);border-radius:var(--round);pointer-events:none}

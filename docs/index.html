@@ -48,7 +48,7 @@
 <section class="page" id="install" data-title="Installation">
 <h1>Installation</h1>
 <p class="lead">A step-by-step guide to adding the <span data-if="edition=full">plugins to your project, setting them up</span><span data-if="edition=lite">plugin to your project, setting it up</span> and making sure everything works.</p>
-<p>Choose the options below that match your project. Steps you don't need will be hidden automatically.</p>
+<p>Choose the options below that match your project. Steps you don't need will be hidden.</p>
 
 <div class="wizard">
   <div class="q" data-k="edition" data-def="full"><span>Plugin version</span>
@@ -64,8 +64,6 @@
   <div class="q" data-k="menu" data-def="yes" data-lite="no" data-if="edition=full"><span>Menu System</span>
     <button class="opt" data-v="yes">Yes</button><button class="opt" data-v="no">No</button></div>
 </div>
-<div class="box note" data-if="edition=full"><span class="t">Already have Lite in your project?</span><a href="#lite-replace">Remove it completely</a> first. It can't be used together with the full plugins.</div>
-<div class="box note" data-if="edition=lite"><span class="t">Lite is a standalone save plugin</span>This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">switch to the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins.</div>
 <p>You can check off each step as you go. Your choices and checkmarks are saved in your browser. To clear the checkmarks, click <button class="reset" type="button"></button></p>
 
 
@@ -563,6 +561,81 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Open Save Menu, Open Load Menu</td><td>Open these screens from your own menu.</td></tr>
 <tr><td>Get Save Menu Class, Get Load Menu Class</td><td>Get the save and load screens chosen in the settings, so you can open them from your own UI.</td></tr>
 </tbody></table></div>
+
+<h2 id="lite-replace">Moving to the full version</h2>
+<p>All you need to do is replace the old files with the new ones correctly.</p>
+<div class="box warn"><b>Note:</b> Never follow the removal steps for <a href="#remove-lite">Save System Lite</a> when moving to the full version. If you do, you'll lose all your old saves.</div>
+<details class="simply" id="lite-how"><summary>How do I move to the full version?</summary>
+<ol class="steps foldable">
+<li id="lr-backup"><b>Back up your project:</b>
+<ul>
+<li>Close the editor.</li>
+<li>Make a copy of your project folder or commit your changes.</li>
+</ul>
+<p><b>Note:</b> Don't open the project until step 6. Otherwise, a map may lose its ID and your saves won't be able to find it.</p></li>
+<li id="lr-delete"><b>Delete Lite:</b>
+<details class="fold"><summary>Installed from Fab</summary>
+<ul>
+<li>Open the folder where your Unreal Engine is installed.</li>
+<li>Go to <code class="cp">Engine/Plugins</code> and find the <code class="cp">AlfBerhtsStuffSaveSystem</code> folder.</li>
+<li>Delete it. This also removes Lite from your other projects that use this engine version.</li>
+</ul></details>
+<details class="fold"><summary>Installed from an archive</summary>
+<ul>
+<li>Open your project's <code class="cp">Plugins</code> folder.</li>
+<li>Delete the <code class="cp">AlfBerhtsStuffSaveSystem</code> folder.</li>
+</ul></details></li>
+<li id="lr-copy"><b>Add the plugin to your project:</b>
+<ul>
+<li>Extract the archive for your version of Unreal Engine.</li>
+<li>Open your project's <code class="cp">Plugins</code> folder. If there isn't one, create it.</li>
+<li>Copy the new <code class="cp">AlfBerhtsStuffSaveSystem</code> plugin and <code class="cp">AlfBerhtsStuffCore</code> into this folder.</li>
+</ul></li>
+<li id="lr-paths"><b>Update the paths in the settings:</b>
+<ul>
+<li><b class="path">Project folder ⟶ Config</b>: open <code class="cp">DefaultEngine.ini</code> and <code class="cp">DefaultGame.ini</code> in Notepad.</li>
+<li>In both files, replace every <code class="cp">/AlfBerhtsStuffSaveSystem/Core/</code> with <code class="cp">/AlfBerhtsStuffCore/</code>.</li>
+<li>Save the changed files.</li>
+</ul>
+<p>Core now has a different path, so the old one needs to be replaced.</p></li>
+<li id="lr-redirect"><b>Add a temporary Core Redirect:</b>
+<ul>
+<li>Open <code class="cp">DefaultEngine.ini</code> and add these lines to the very end:</li>
+</ul>
+<pre><code>[CoreRedirects]
++PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre>
+<p>If the file already has a <b>[CoreRedirects]</b> section, add only the second line to it.</p>
+<ul>
+<li>Save the file.</li>
+</ul>
+<p>This lets all your assets find Core in its new location.</p>
+<details class="simply grey"><summary>Message in the Output Log</summary>
+<p>In version 5.6 and later, the Output Log shows <code>'MatchSubstring=' is deprecated</code>. This isn't an error.</p>
+</details></li>
+<li id="lr-open"><b>Check your saves:</b>
+<ul>
+<li>Open the project.</li>
+<li>Open the main menu map and press <b>Play</b>.</li>
+<li>Choose <b>Continue</b>. Your latest save should load.</li>
+</ul>
+<p>If it doesn't, close the project without saving and check steps 4 and 5.</p></li>
+<li id="lr-resave"><b>Resave your assets:</b>
+<ul>
+<li>Right-click the <b>Content</b> folder and choose <b>Resave All</b>.</li>
+<li>Close the project.</li>
+<li>Go back to <code class="cp">DefaultEngine.ini</code> and delete the lines you added in step 5.</li>
+<li>Open the project and press <b>Play</b>. Check your old saves again. Everything should work as expected.</li>
+</ul>
+<details class="simply grey"><summary>Message in the Output Log</summary>
+<p>If the pause menu doesn't open and the Output Log says <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>, some assets weren't resaved. Close the editor without saving anything, put the lines back and repeat this step.</p>
+</details></li>
+<li id="lr-test"><b>Add what Lite didn't have:</b>
+<ul>
+<li>Open the <a href="#install" data-set="edition=full">installation guide</a> and choose the options you need.</li>
+<li>You only need to set up what wasn't there before.</li>
+<li>If you have Travel System, you also need to resave all your gameplay maps. This tells the plugin which Transitions and Teleports are available.</li>
+</ul></li>
+</ol></details>
 </section>
 
 <section class="page" id="travel" data-sys="travel" data-title="Travel System">
@@ -1045,8 +1118,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
-<p class="lead">A free save system with manual saving and loading. It's a single standalone plugin with Core built in, so you don't need anything else. Settings are described on the <a href="#settings">Project Settings</a> page, and tables on the <a href="#assets">Tables and assets</a> page.</p>
-<div class="box warn"><span class="t">Can't be installed alongside the full plugins</span>If you now have Save System, Travel System or Menu System, remove Lite completely and install the full plugins instead. See <a href="#lite-replace">Moving to the full version</a>.</div>
+<p class="lead">A standalone save system with its own Core built in.</p>
+<div class="box note">This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">switch to the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins.</div>
 
 <h2 id="lite-does">What it does</h2>
 <ul>
@@ -1063,7 +1136,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>A crash or a full disk won't ruin an old save. Damaged files are restored from a backup.</li>
 <li>Damaged saves don't silently disappear. They are marked as Damaged in the list, and Continue skips them.</li>
 <li>The list of saves can be rebuilt from the save files if needed.</li>
-<li>You can rename a map or move it to another folder, and its saves will still work.</li>
+<li>Saves aren't lost if you rename a map or move it to another folder.</li>
 <li>Play time is counted only on gameplay maps, not during pauses or menus.</li>
 <li>Settings are checked before Play. If something is wrong, the Output Log tells you what to fix.</li>
 </ul>
@@ -1099,40 +1172,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Viewport icons for your own actors</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Can be extended with Travel System and Menu System</td><td class="no">—</td><td class="star">★</td></tr>
 </tbody></table></div>
-<div class="box note"><span class="t">Where to get them</span>Lite is free on Fab and Patreon. The full plugins are available on Patreon, and each one includes Core.</div>
-<h2 id="lite-own">Your own screens and widgets</h2>
-<p>This is all optional, and the plugin's screens work right away. If you'd like to use your own, you can:</p>
-<ul>
-<li><b>Change a screen's buttons, text, colors or background.</b> Create your own screen based on the plugin's: <a href="#update-screen">How to create your own screen</a>. To see what can be changed, go to <a href="#update-fields">What you can change in each screen</a>.</li>
-<li><b>Add your own button</b> to the main menu or pause menu: <a href="#update-button">Your own button in a menu</a>.</li>
-<li><b>Use the plugin's key hints or backgrounds in your own widget</b>, such as a HUD: <a href="#core-widgets">Elements for your widgets</a>.</li>
-</ul>
-
-<h2 id="lite-replace">Moving to the full version</h2>
-<p>You'll keep your settings, tables, Blueprints and your players' saves. They are stored in your project, and only the plugin folders are replaced.</p>
-<div class="box warn"><span class="t">Don't follow the removal steps</span><a href="#remove-lite">Removing Save System Lite</a> is only for removing Lite permanently. After that, old saves won't open. To upgrade, don't remove anything from the Player Controller, the character or the maps, and leave the <code>/Game/AlfBerhtsStuff</code> folder as it is.</div>
-<ol class="steps">
-<li id="lr-backup"><b>Back up your project</b> or commit your changes. Close the editor and don't open the project again until step 6.
-<span class="result">This protects your saves. If you open the project without the plugin and save a map, the map loses its ID and old saves can no longer find it.</span></li>
-<li id="lr-delete"><b>Delete Lite completely.</b> This step is required, because Lite and the full version can't work together. The folder is called <code>AlfBerhtsStuffSaveSystem</code>. Its location depends on how you installed the plugin:
-<ul>
-<li><b>From the archive:</b> in your project's <code>Plugins</code> folder.</li>
-<li><b>From Fab using Install to Engine:</b> in the <code>Engine/Plugins</code> folder of your engine version.</li>
-</ul></li>
-<li id="lr-copy"><b>Install the full plugins.</b> Copy <code>AlfBerhtsStuffCore</code> and the folders of the systems you bought into <code>Plugins</code>. Use the archive for your version of Unreal Engine.
-<span class="result">The full Save System has the same folder name, <code>AlfBerhtsStuffSaveSystem</code>. To check that it's the full version, open its <code>Content</code> folder. There should be no <code>Core</code> folder inside.</span></li>
-<li id="lr-paths"><b>Update the paths in Config.</b> Core is now a separate plugin. Open your project's <code>Config</code> folder, then open <code>DefaultEngine.ini</code> and <code>DefaultGame.ini</code> in Notepad. In each file, press <kbd>Ctrl</kbd> + <kbd>H</kbd>, replace every <code>/AlfBerhtsStuffSaveSystem/Core/</code> with <code>/AlfBerhtsStuffCore/</code> and save the file. If a file doesn't contain this text, move on.</li>
-<li id="lr-redirect"><b>Redirect asset references.</b> Do this only after replacing the paths in the previous step. Add these two lines to the end of <code>DefaultEngine.ini</code>. If the file already has a <code>[CoreRedirects]</code> section, add only the second line to it:
-<pre><code>[CoreRedirects]
-+PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre>
-<span class="result">In Unreal Engine 5.6 and later, the Output Log shows <code>'MatchSubstring=' is deprecated</code> for this line. This isn't an error. The line still works, and the warning will disappear when you remove it.</span></li>
-<li id="lr-open"><b>Open the project and check it.</b> Unreal enables the new plugins automatically. Open the main menu map, press <b>Play</b> and choose <b>Continue</b>. Then press <kbd>Esc</kbd> and save the game to a new slot.
-<span class="result">Your Lite save should load, with the character in the same place, and the pause menu should open. If not, close the editor without saving and check steps 4 and 5.</span></li>
-<li id="lr-resave"><b>Resave your assets.</b> In the Content Browser, right-click the <b>Content</b> folder and choose <b>Resave All</b> (not Save All, which saves only what has changed). This updates the paths stored in your assets. When it's finished, close the editor, delete the <code>+PackageRedirects</code> line you added in step 5 from <code>DefaultEngine.ini</code>, and open the project again.
-<span class="result">Continue and the pause menu should work as before. If the pause menu doesn't open and the Output Log says <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>, some assets weren't resaved. Close the editor without saving, put the line back and run Resave All again.</span></li>
-<li id="lr-test"><b>Go through <a href="#install" data-set="edition=full">Installation</a></b> and add only the new components and settings that are missing. Leave everything you've already set up as it is. If you added Travel System, open and save each gameplay map once so the plugin can find its Teleports and Transitions.</li>
-</ol>
-<p>If you have only Travel System or Menu System, without the full Save System, don't follow these steps, because your project will no longer have saves. First remove Lite: <a href="#remove-lite">Removing Save System Lite</a>. Then add the new plugins by following <a href="#install" data-set="edition=full">Installation</a>.</p>
+<div class="box note">You can download this version for free on Fab or Patreon.</div>
 </section>
 
 <section class="page" id="settings" data-group="Reference" data-title="Project Settings">

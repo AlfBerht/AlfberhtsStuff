@@ -76,7 +76,7 @@
     document.title = `${page.dataset.title || $('h1', page).textContent} · AlfBerht's Stuff`;
     document.body.classList.remove('navOpen');
     if (el && el !== page) { const d = el.closest('details'); if (d) d.open = true;
-      const step = el.closest('#install ol.steps > li[id]'); if (step) setStep(step, true);
+      const step = el.closest(':is(#install ol.steps, ol.foldable) > li[id]'); if (step) setStep(step, true);
       el.scrollIntoView(); }
     else window.scrollTo(0, 0);
     const other = $('#lang'); if (other) other.href = other.dataset.base + location.hash;
@@ -208,7 +208,7 @@
     li.classList.toggle('closed', !open);
     $(':scope > b', li).setAttribute('aria-expanded', String(open));
   }
-  $$('#install ol.steps > li[id]').forEach(li => {
+  $$(':is(#install ol.steps, ol.foldable) > li[id]').forEach(li => {
     const title = $(':scope > b', li);
     // Loose text gets its own element, so that it can be hidden together with the rest of the step.
     [...li.childNodes].filter(n => n.nodeType === Node.TEXT_NODE && n.data.trim()).forEach(n => {

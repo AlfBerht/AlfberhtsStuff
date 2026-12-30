@@ -48,7 +48,7 @@
 <section class="page" id="install" data-title="Установка">
 <h1>Установка</h1>
 <p class="lead">Пошаговая инструкция о том, как добавить <span data-if="edition=full">плагины в проект, настроить их</span><span data-if="edition=lite">плагин в проект, настроить его</span> и убедиться, что всё работает.</p>
-<p>Ниже выбери то, что соответствует твоему проекту. Лишние шаги скроются сами.</p>
+<p>Ниже выбери то, что соответствует твоему проекту. Лишние шаги будут скрыты.</p>
 
 <div class="wizard">
   <div class="q" data-k="edition" data-def="full"><span>Версия плагинов</span>
@@ -64,8 +64,6 @@
   <div class="q" data-k="menu" data-def="yes" data-lite="no" data-if="edition=full"><span>Menu System</span>
     <button class="opt" data-v="yes">Да</button><button class="opt" data-v="no">Нет</button></div>
 </div>
-<div class="box note" data-if="edition=full"><span class="t">В проекте уже стоит Lite?</span>Сначала <a href="#lite-replace">убери её целиком</a>: рядом с полными плагинами она не работает.</div>
-<div class="box note" data-if="edition=lite"><span class="t">Lite — независимый плагин системы сохранения</span>Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">переходе на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная.</div>
 <p>Выполненные шаги ниже можно отмечать как готовые. Это сделано для удобства. Выбор и отметки сохраняются в браузере. Если тебе нужно сбросить выполненное, просто нажми эту кнопку: <button class="reset" type="button"></button></p>
 
 
@@ -563,6 +561,81 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Open Save Menu, Open Load Menu</td><td>Открыть эти экраны из своего меню.</td></tr>
 <tr><td>Get Save Menu Class, Get Load Menu Class</td><td>Экраны сохранения и загрузки из настроек, чтобы открыть их из своего интерфейса.</td></tr>
 </tbody></table></div>
+
+<h2 id="lite-replace">Переход на полную версию</h2>
+<p>Всё, что требуется сделать для этой задачи, — правильно заменить старые файлы на новые.</p>
+<div class="box warn"><b>Примечание:</b> Ни в коем случае не начинай удаление <a href="#remove-lite">Save System Lite</a> по инструкции удаления. Сделав это, ты утратишь все старые сохранения.</div>
+<details class="simply" id="lite-how"><summary>Как перейти на полную версию?</summary>
+<ol class="steps foldable">
+<li id="lr-backup"><b>Сделай копию проекта:</b>
+<ul>
+<li>Закрой редактор.</li>
+<li>Сохрани копию папки проекта или сделай commit.</li>
+</ul>
+<p><b>Примечание:</b> Не открывай проект до шага 6. В противном случае карта может утратить свой ID, и сохранения её не найдут.</p></li>
+<li id="lr-delete"><b>Удали Lite:</b>
+<details class="fold"><summary>Установка из Fab</summary>
+<ul>
+<li>Открой папку, в которую установлен твой Unreal Engine.</li>
+<li>Зайди в <code class="cp">Engine/Plugins</code> и найди папку <code class="cp">AlfBerhtsStuffSaveSystem</code>.</li>
+<li>Удали её. Lite пропадёт и из других проектов на этой версии движка.</li>
+</ul></details>
+<details class="fold"><summary>Установка из архива</summary>
+<ul>
+<li>Открой папку <code class="cp">Plugins</code> своего проекта.</li>
+<li>Удали папку <code class="cp">AlfBerhtsStuffSaveSystem</code>.</li>
+</ul></details></li>
+<li id="lr-copy"><b>Добавление плагина в проект:</b>
+<ul>
+<li>Распакуй архив для своей версии Unreal Engine.</li>
+<li>Открой папку <code class="cp">Plugins</code> своего проекта. Если её нет, создай.</li>
+<li>Скопируй в открытую папку новый плагин <code class="cp">AlfBerhtsStuffSaveSystem</code> и <code class="cp">AlfBerhtsStuffCore</code>.</li>
+</ul></li>
+<li id="lr-paths"><b>Исправь пути в настройках:</b>
+<ul>
+<li><b class="path">Папка проекта ⟶ Config</b>: открой <code class="cp">DefaultEngine.ini</code> и <code class="cp">DefaultGame.ini</code> в Блокноте.</li>
+<li>Сделай замену всех повторений <code class="cp">/AlfBerhtsStuffSaveSystem/Core/</code> на <code class="cp">/AlfBerhtsStuffCore/</code> в обоих файлах.</li>
+<li>Сохрани изменённые файлы.</li>
+</ul>
+<p>У Core теперь другой путь, поэтому его необходимо заменить.</p></li>
+<li id="lr-redirect"><b>Добавь временное перенаправление (Core Redirect):</b>
+<ul>
+<li>Открой <code class="cp">DefaultEngine.ini</code> и добавь в самый конец эти строки:</li>
+</ul>
+<pre><code>[CoreRedirects]
++PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre>
+<p>Если раздел <b>[CoreRedirects]</b> уже имеется, добавь в него только вторую строку.</p>
+<ul>
+<li>Сохрани файл.</li>
+</ul>
+<p>Благодаря этому все твои ассеты смогут найти Core на его новом месте.</p>
+<details class="simply grey"><summary>Сообщение в Output Log</summary>
+<p>Начиная с версии 5.6 в Output Log пишется <code>'MatchSubstring=' is deprecated</code>. Это не ошибка.</p>
+</details></li>
+<li id="lr-open"><b>Проверь сохранения:</b>
+<ul>
+<li>Открой проект.</li>
+<li>Открой карту главного меню и нажми <b>Play</b>.</li>
+<li>Выбери <b>Continue</b>. Открылось твоё последнее сохранение.</li>
+</ul>
+<p>Если этого не произошло, закрой проект без сохранения и проверь шаги 4 и 5.</p></li>
+<li id="lr-resave"><b>Пересохрани ассеты:</b>
+<ul>
+<li>Кликни ПКМ по папке <b>Content</b> и нажми <b>Resave All</b>.</li>
+<li>Закрой проект.</li>
+<li>Вернись к файлу <code class="cp">DefaultEngine.ini</code> и удали строки, добавленные в шаге 5.</li>
+<li>Открой проект и нажми <b>Play</b>. Ещё раз проверь свои старые сохранения. Всё должно работать так, как нужно.</li>
+</ul>
+<details class="simply grey"><summary>Сообщение в Output Log</summary>
+<p>Если пауза не открывается, а Output Log пишет <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>, пересохранились не все ассеты. Закрой редактор, ничего не сохраняя, верни строки и повтори этот шаг.</p>
+</details></li>
+<li id="lr-test"><b>Добавь то, чего не было в Lite:</b>
+<ul>
+<li>Открой <a href="#install" data-set="edition=full">инструкцию по установке</a> и выбери нужные параметры.</li>
+<li>Сделать нужно только те настройки, которых ранее не было.</li>
+<li>Если у тебя есть Travel System, тебе также нужно пересохранить все твои игровые карты. Так плагин получит информацию о доступных переходах и телепортах.</li>
+</ul></li>
+</ol></details>
 </section>
 
 <section class="page" id="travel" data-sys="travel" data-title="Travel System">
@@ -1044,8 +1117,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
-<p class="lead">Бесплатная система сохранения: игрок сохраняется и загружается вручную. Один самостоятельный плагин, Core уже внутри, больше ничего не нужно. Настройки описаны на странице <a href="#settings">Настройки проекта</a>, таблицы — на странице <a href="#assets">Таблицы и ассеты</a>.</p>
-<div class="box warn"><span class="t">Не ставится рядом с полными плагинами</span>Теперь у тебя есть Save System, Travel System или Menu System? Lite нужно убрать целиком и поставить полные плагины на её место. Как это сделать — <a href="#lite-replace">Переход на полную версию</a>.</div>
+<p class="lead">Отдельная система сохранения, внутри которой уже есть собственный Core.</p>
+<div class="box note">Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">переходе на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная.</div>
 
 <h2 id="lite-does">Что делает</h2>
 <ul>
@@ -1062,7 +1135,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Сбой или переполненный диск не испортят старое сохранение. Повреждённый файл восстанавливается из копии.</li>
 <li>Повреждённое сохранение не исчезает молча: в списке оно помечено как Damaged. Continue такие пропускает.</li>
 <li>Список сохранений при необходимости собирается заново из файлов.</li>
-<li>Переименуй карту или перенеси её в другую папку — её сохранения всё равно её найдут.</li>
+<li>При переименовании карты или переносе её в другую папку сохранения не теряются.</li>
 <li>Время игры считается только на игровых картах, без пауз и меню.</li>
 <li>Настройки проверяются перед Play. Если что-то не так, Output Log скажет, что исправить.</li>
 </ul>
@@ -1098,40 +1171,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Иконки твоих актёров во вьюпорте редактора</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Можно добавить Travel System и Menu System</td><td class="no">—</td><td class="star">★</td></tr>
 </tbody></table></div>
-<div class="box note"><span class="t">Где взять</span>Lite бесплатно лежит на Fab и Patreon. Полные плагины — на Patreon, каждый вместе с Core.</div>
-<h2 id="lite-own">Свои экраны и элементы</h2>
-<p>Всё это необязательно: с экранами плагина игра работает сразу. Когда захочешь своё:</p>
-<ul>
-<li><b>Поменять кнопки, надписи, цвета или фон экрана.</b> Сделай свой экран на основе экрана плагина: <a href="#update-screen">Как сделать свой экран</a>. Что в каждом экране меняется — <a href="#update-fields">Что можно поменять в экранах</a>.</li>
-<li><b>Добавить свою кнопку</b> в главное меню или паузу: <a href="#update-button">Своя кнопка в меню</a>.</li>
-<li><b>Поставить подсказку клавиши или фон плагина в свой виджет</b>, например в HUD: <a href="#core-widgets">Элементы для твоих виджетов</a>.</li>
-</ul>
-
-<h2 id="lite-replace">Переход на полную версию</h2>
-<p>Настройки, таблицы, Blueprint и сохранения игроков остаются: они лежат в проекте, а меняются только папки плагинов.</p>
-<div class="box warn"><span class="t">Не удаляй Lite по шагам удаления</span><a href="#remove-lite">Удаление: Save System Lite</a> нужно, когда Lite уходит совсем. После него старые сохранения не откроются. Здесь ничего не убирай ни из Player Controller, ни из персонажа, ни с карт и не трогай папку <code>/Game/AlfBerhtsStuff</code>.</div>
-<ol class="steps">
-<li id="lr-backup"><b>Сделай копию проекта</b> или commit. Закрой редактор и не открывай проект до шага 6.
-<span class="result">Это важно для сохранений: если открыть проект без плагина и сохранить карту, она потеряет свой ID, и старые сохранения её не найдут.</span></li>
-<li id="lr-delete"><b>Удали Lite целиком.</b> Это нужно сделать всегда: Lite и полная версия вместе не работают. Папка называется <code>AlfBerhtsStuffSaveSystem</code>. Где она лежит, зависит от того, откуда плагин:
-<ul>
-<li><b>Из архива:</b> в папке <code>Plugins</code> твоего проекта.</li>
-<li><b>С Fab, через Install to Engine:</b> в папке <code>Engine/Plugins</code> твоей версии движка.</li>
-</ul></li>
-<li id="lr-copy"><b>Поставь полные плагины.</b> Скопируй в <code>Plugins</code> папку <code>AlfBerhtsStuffCore</code> и папки купленных систем. Возьми их из архива для своей версии Unreal Engine.
-<span class="result">Полная Save System лежит в папке с тем же именем, <code>AlfBerhtsStuffSaveSystem</code>. Это уже другой плагин: внутри неё нет папки <code>Core</code> в <code>Content</code>.</span></li>
-<li id="lr-paths"><b>Исправь пути в Config.</b> Core переехал в отдельный плагин. Открой в Блокноте <code>DefaultEngine.ini</code> и <code>DefaultGame.ini</code> из папки <code>Config</code> своего проекта. В каждом нажми <kbd>Ctrl</kbd> + <kbd>H</kbd>, замени всё <code>/AlfBerhtsStuffSaveSystem/Core/</code> на <code>/AlfBerhtsStuffCore/</code> и сохрани файл. Если в файле такого текста нет, иди дальше.</li>
-<li id="lr-redirect"><b>Перенаправь ссылки ассетов.</b> Только после замены из прошлого шага добавь в конец <code>DefaultEngine.ini</code> две строки. Если раздел <code>[CoreRedirects]</code> там уже есть, добавь в него только вторую:
-<pre><code>[CoreRedirects]
-+PackageRedirects=(OldName="/AlfBerhtsStuffSaveSystem/Core/",NewName="/AlfBerhtsStuffCore/",MatchSubstring=true)</code></pre>
-<span class="result">Начиная с Unreal Engine 5.6 Output Log пишет про эту строку <code>'MatchSubstring=' is deprecated</code>. Это не ошибка: строка работает, а предупреждение исчезнет вместе с ней.</span></li>
-<li id="lr-open"><b>Открой проект и проверь его.</b> Движок сам включит новые плагины. Открой карту главного меню, нажми <b>Play</b> и выбери <b>Continue</b>. Потом нажми <kbd>Esc</kbd> и сохранись в новый слот.
-<span class="result">Загрузилось сохранение, сделанное в Lite, персонаж стоит там, где был, и пауза открывается. Если нет, закрой редактор, ничего не сохраняя, и проверь шаги 4 и 5.</span></li>
-<li id="lr-resave"><b>Пересохрани ассеты.</b> В Content Browser щёлкни правой кнопкой по папке <b>Content</b> и выбери <b>Resave All</b> (не Save All: он сохраняет только изменённое). Так ассеты запомнят новые пути. Только после этого закрой редактор, удали из <code>DefaultEngine.ini</code> строку <code>+PackageRedirects</code> из шага 5 и открой проект ещё раз.
-<span class="result">Continue и пауза работают, как раньше. Пауза не открывается, а Output Log пишет <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>? Значит, пересохранились не все ассеты. Закрой редактор, ничего не сохраняя, верни строку и повтори Resave All.</span></li>
-<li id="lr-test"><b>Пройди <a href="#install" data-set="edition=full">Установку</a></b> и добавь только то, чего ещё нет: новые компоненты и настройки. Своё не меняй. Добавляешь Travel System? Открой каждую игровую карту и сохрани её один раз: так плагин узнает её телепорты и переходы.</li>
-</ol>
-<p>Есть только Travel System или Menu System, без полной Save System? Тогда сохранений в проекте больше не будет, и эти шаги не подходят. Сначала убери Lite совсем: <a href="#remove-lite">Удаление: Save System Lite</a>. Потом поставь новые плагины по <a href="#install" data-set="edition=full">Установке</a>.</p>
+<div class="box note">Данную версию можно скачать бесплатно на Fab или на Patreon.</div>
 </section>
 
 <section class="page" id="settings" data-group="Справочник" data-title="Настройки проекта">
