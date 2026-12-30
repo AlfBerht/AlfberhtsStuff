@@ -71,7 +71,7 @@
     if (p.dataset.sys) a.style.setProperty('--c', `var(--${p.dataset.sys})`);
     a.append(title);
     nav.append(a);
-    const subs = p.id === 'start' ? [] : $$(':scope > h2' + ('deepMenu' in p.dataset ? ', :scope > h3' : ''), p); // The overview is short enough without a submenu.
+    const subs = ['start', 'limits'].includes(p.id) ? [] : $$(':scope > h2' + ('deepMenu' in p.dataset ? ', :scope > h3' : ''), p); // These pages are short enough without a submenu.
     if (subs.length) {
       const d = document.createElement('div'); d.className = 'sub';
       subs.forEach(h => { const s = document.createElement('a'); s.href = '#' + h.id; s.textContent = headingText(h).trim(); if (h.tagName === 'H3') s.className = 'deep'; d.append(s); });

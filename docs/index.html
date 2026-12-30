@@ -1794,45 +1794,28 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 
 <section class="page" id="limits" data-title="Limitations">
 <h1>Limitations</h1>
-<p class="lead">What the plugins don't support, so you can plan ahead.</p>
-
-<h2 id="limits-all">General</h2>
-<ul>
-<li><b>VR isn't supported.</b> The plugins' menus and prompts are designed for a regular screen.</li>
-<li><b>Engine versions:</b> the main version is 5.5. Builds for 5.6, 5.7 and 5.8 are also available.</li>
-</ul>
+<p class="lead">This is an honest list of what my plugins don't have. It's important to me that you have a clear idea of what you'll get.</p>
 
 <h2 id="limits-core" data-sys="core">Core</h2>
 <ul>
-<li><b>Multiplayer isn't supported.</b> The plugins only provide a foundation to build on. The network part of your game is up to you.</li>
-<li><b>Split screen is supported</b>, but you need to set it up. See <a href="#install-split">Local Multiplayer (Split Screen)</a>.</li>
-<li><b>Gamepad type on PC</b> can't be detected, because the engine reports every gamepad as an Xbox one.</li>
-<li><b>Text sizes</b> aren't part of UI Style, so each text has its own. Lite doesn't have a shared font either, and the font is set in the plugin's widgets.</li>
-</ul>
-
-<h2 id="limits-save" data-sys="save">Save System</h2>
-<ul>
-<li><b>Network games:</b> only the server writes save files, and manual saves aren't available.</li>
-</ul>
-
-<h2 id="limits-travel" data-sys="travel">Travel System</h2>
-<ul>
-<li><b>Network games:</b> a client can only ask the server to move it and can't open another map. Near a Teleport, it sees a message about leaving the session.</li>
+<li><b>VR isn't supported.</b> The plugins' menus and prompts are designed for a regular screen.</li>
+<li><b>Multiplayer isn't supported.</b> The plugins only provide a foundation to build on.</li>
+<li><b>Gamepad type on PC</b> can't be detected, because the engine reports every gamepad as an Xbox one. PlayStation icons are shown by default, and you can choose Xbox icons in the settings.</li>
 </ul>
 
 <h2 id="limits-menu" data-sys="menu">Menu System</h2>
 <ul>
-<li><b>Background videos:</b> use MP4 (H.264) on Windows. Other platforms support different formats.</li>
-<li><b>Output device selection</b> works on Windows.</li>
+<li><b>Choosing an audio output device</b> is only possible on Windows. On other platforms, this setting isn't shown.</li>
 </ul>
 
 <h2 id="lite-limits" data-sys="lite">Save System Lite</h2>
 <ul>
 <li><b>No support or updates.</b></li>
-<li><b>Manual saves only.</b> There are no timed autosaves or checkpoints.</li>
-<li><b>Can't be extended with other systems.</b> Travel System and Menu System don't work with Lite, because they need the separate Core.</li>
-<li><b>Simple screens.</b> There is no settings menu, key rebinding, music, loading screen, fades or credits. Key hints show key names instead of icons.</li>
-<li><b>Single-player only.</b> Lite has no foundation for multiplayer or split screen.</li>
+<li><b>No timed autosaves or checkpoints.</b></li>
+<li><b>Doesn't work with my other plugins.</b></li>
+<li><b>No settings menu, key rebinding, music, loading screen, fades or credits.</b> There are no key icons either. The names of the assigned keys are shown instead.</li>
+<li><b>No shared font.</b> The font is set in the plugin's widgets.</li>
+<li><b>No foundation for multiplayer or split screen.</b></li>
 </ul>
 <footer>© 2026 AlfBerht. All rights reserved.</footer>
 </section>
