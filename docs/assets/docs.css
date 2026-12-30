@@ -19,8 +19,8 @@ h1,h2,h3,h4{font-family:"Space Grotesk","Inter Arrow",Inter,sans-serif;color:var
 h1{text-shadow:0 0 14px color-mix(in srgb,var(--sys) 45%,transparent)}
 /* Main numbered parts of a section. The Roman number lives in data-num, so the text of the heading stays clean for the menu and the search. */
 h2[data-num]::before{content:attr(data-num) ". "}
-/* Links use a pastel version of the section color: half of it mixed with white. */
-a{color:color-mix(in srgb,var(--sys) 50%,#ffffff);text-underline-offset:2px}
+/* Links use a pastel version of the section color: half of it mixed with white. No underline: the color alone marks a link. */
+a{color:color-mix(in srgb,var(--sys) 50%,#ffffff);text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -205,7 +205,7 @@ section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > 
 section.page ul{padding-left:26px}
 details.fold > p{padding-left:calc(2 * 9.63px)}
 section.page details.fold > ul{padding-left:calc(2 * 9.63px)}
-section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--sys);font-size:.75em}
+section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--star,var(--sys));font-size:.75em}
 .check{float:right;margin:0 0 6px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;cursor:pointer}
 /* The expected result of a step: a soft pastel color, calmer than the accent. */
 .result{display:block;margin-top:6px;color:var(--travel);font-size:14.5px}

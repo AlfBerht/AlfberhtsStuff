@@ -26,6 +26,11 @@
     a.setAttribute('aria-hidden', 'true'); h.append(a);
   }));
 
+  // In the reference pages the stars of the lists take the color of the plugin heading above them.
+  $$('h2[data-sys]').forEach(h => {
+    for (let el = h.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) el.style.setProperty('--star', `var(--${h.dataset.sys})`);
+  });
+
   // Links to the dependency map.
   const MAP = document.body.dataset.map;
   $$('a[data-map-root]').forEach(a => { a.href = MAP; a.target = '_blank'; a.rel = 'noopener'; });
