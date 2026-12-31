@@ -120,7 +120,7 @@
 <span class="result"><b class="path">Tools ⟶ Rebuild AlfBerht's Stuff Registries</b></span>
 <figure class="shot"><span class="pic"><img src="../assets/img/install-rebuild-menu.png" width="258" height="229" loading="lazy" alt="Меню Tools, пункт Rebuild AlfBerht's Stuff Registries"><span class="mark" style="left:1.16%;top:70.31%;width:97.67%;height:10.04%"></span></span></figure></div>
 <div data-if="save=no,menu=no"><span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b></span></div>
-<details class="simply grey" data-if="save=yes+menu=yes"><summary>Ошибки</summary>
+<details class="simply" data-if="save=yes+menu=yes"><summary>Ошибки</summary>
 <p><code class="log error">The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</code><code class="log error">New Game Start Level is not a gameplay map of this project.</code></p>
 <p>Так и должно быть. Карты найдены, но стартовая карта ещё не выбрана. Переходи к следующему шагу.</p>
 <p><code class="log error">The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</code><code class="log error">No gameplay maps were found under the configured Gameplay Maps Root Paths.</code></p>
@@ -173,7 +173,7 @@
 <li>Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b>
 <span class="result">Настройки карт в порядке.</span></li>
 </ul>
-<details class="simply grey"><summary>Предупреждения</summary>
+<details class="simply"><summary>Предупреждения</summary>
 <p><code class="log warning">DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code></p>
 <p>Данное предупреждение появляется, если предыдущий шаг был пропущен или в таблице нет строки для этой карты. Игре это не мешает.</p></details></li>
 </ol>
@@ -196,8 +196,8 @@
 <figure class="shot" data-if="view=tp|fp,engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-input-group-mouselook.png" width="917" height="354" loading="lazy" alt="Группа Input: в Gameplay Mapping Contexts добавлены IMC_Default и IMC_MouseLook"><span class="mark" style="left:0.33%;top:68.36%;width:99.35%;height:24.01%"></span></span></figure>
 <figure class="shot" data-if="view=car,engine=5.6|5.7|5.8"><span class="pic"><img src="../assets/img/install-input-group-vehicle.png" width="917" height="354" loading="lazy" alt="Группа Input: в Gameplay Mapping Contexts добавлены IMC_Vehicle_Default и IMC_Vehicle_MouseLook"><span class="mark" style="left:0.33%;top:68.36%;width:99.35%;height:24.01%"></span></span></figure>
 <p>Добавлять управление нужно только в <b>Gameplay Mapping Contexts</b> и <b>Gameplay Gamepad Mapping Contexts</b>. Установленные изначально <b>IMC_</b> предназначены для меню, и их трогать не нужно.</p>
-<details class="simply"><summary>У меня свои клавиши, а не из шаблона</summary>
-<p>В таком случае тебе, скорее всего, не нужно ставить <span data-if="view=tp|fp|td"><b>IMC_Default</b></span><span data-if="view=car,engine=5.5"><b>IMC_Default</b></span><span data-if="view=car,engine=5.6|5.7|5.8"><b>IMC_Vehicle_Default</b></span>. Тебе следует добавить свои.</p>
+<details class="simply"><summary>Есть собственные клавиши, не как в шаблоне?</summary>
+<p>В таком случае вместо <span data-if="view=tp|fp|td"><b>IMC_Default</b></span><span data-if="view=car,engine=5.5"><b>IMC_Default</b></span><span data-if="view=car,engine=5.6|5.7|5.8"><b>IMC_Vehicle_Default</b></span> добавь свои <b>IMC_</b>.</p>
 <p class="ask"><b>О чём важно знать?</b></p>
 <ul>
 <li>Добавлять нужно только те <b>IMC_</b>, которые активны всё время в игре. Плагин включает весь добавленный список сразу, поэтому, если <span data-if="view=tp|fp|td">у тебя есть отдельное управление для машины</span><span data-if="view=car">какое-то управление нужно только иногда</span>, не включай его здесь. Настраивай активацию таких <b>IMC_</b> отдельно в своём Blueprint.</li>
@@ -244,7 +244,7 @@
 </ul>
 <p data-if="menu=yes,view=tp|fp"><span data-if="menu=yes,view=tp|fp">Или короткий путь: поставь родительским классом контроллера <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. В нём уже есть компоненты Core и Menu System<span data-if="save=yes">. Руками добавь <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> и</span><span data-if="save=no">. Руками добавь</span> <code>AlfBerht Travel Interaction</code></span>.</span></p>
 <p data-if="edition=full">Перед Play эти компоненты не проверяются. Если какого-то не хватает, его часть не работает, и о большинстве из них Output Log напишет во время игры.</p>
-<details class="simply grey" data-if="edition=lite"><summary>Пауза не открывается или нет уведомлений о сохранении?</summary>
+<details class="simply" data-if="edition=lite"><summary>Пауза не открывается или нет уведомлений о сохранении?</summary>
 <ul>
 <li>Проверь, что оба компонента добавлены в твой контроллер.</li>
 <li>Проверь, что этот контроллер выбран в <a href="#st-gamemode">Game Mode</a>.</li>
@@ -332,7 +332,7 @@
 <li>В Player Controller: <code class="cp">Get Controlled Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> или <code class="cp">Set Health</code>.</li>
 <li>В любом другом Blueprint: <code class="cp">Get Player Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> или <code class="cp">Set Health</code>.</li>
 </ul></details>
-<details class="simply grey"><summary>Предупреждения</summary>
+<details class="simply"><summary>Предупреждения</summary>
 <p><code class="log warning">… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code></p>
 <p>Данное предупреждение появляется в логе при сохранениях, если пропустить этот шаг. То есть <span data-if="view=tp|fp|td">о персонаже сохраняются только его направление взгляда и позиция</span><span data-if="view=car">о машине сохраняются только её поворот и позиция</span>.</p></details></li>
 <li id="st-items" data-if="save=yes"><b>Предметы на карте:</b>
@@ -409,7 +409,7 @@
 <li>Выбери <b>New Game</b>. Откроется твоя карта.</li>
 <li>Нажми <b>Esc</b> и сохранись через <b>Save</b>. Потом выйди в главное меню: <b class="path">Quit ⟶ Menu</b>, и выбери <b>Continue</b>. <span data-if="view=tp|fp|td">Персонаж</span><span data-if="view=car">Машина</span> появится там, где было сохранение.</li>
 </ul>
-<details class="simply grey"><summary>Что-то не работает?</summary>
+<details class="simply"><summary>Что-то не работает?</summary>
 <p>Посмотри раздел <a href="#trouble">Вопросы и Ответы</a>.</p></details></li>
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Нажми Play и проверь всё по порядку.</b>
 <ol>
@@ -586,7 +586,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Сохрани файл.</li>
 </ul>
 <p>Благодаря этому все твои ассеты смогут найти Core на его новом месте.</p>
-<details class="simply grey"><summary>Сообщение в Output Log</summary>
+<details class="simply"><summary>Сообщение в Output Log</summary>
 <p>Начиная с версии 5.6 в Output Log пишется: <code class="log warning">'MatchSubstring=' is deprecated</code> Это не ошибка.</p>
 </details></li>
 <li id="lr-open"><b>Проверь сохранения:</b>
@@ -603,7 +603,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Вернись к файлу <code class="cp">DefaultEngine.ini</code> и удали строки, добавленные в шаге 5.</li>
 <li>Открой проект и нажми <b>Play</b>. Ещё раз проверь свои старые сохранения и паузу. Всё должно работать так, как нужно.</li>
 </ul>
-<details class="simply grey"><summary>Сообщение в Output Log</summary>
+<details class="simply"><summary>Сообщение в Output Log</summary>
 <p>Если пауза не открывается, а Output Log пишет: <code class="log warning">Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code> пересохранились не все ассеты. Закрой редактор, ничего не сохраняя, верни строки и повтори этот шаг.</p>
 </details></li>
 <li id="lr-test"><b>Добавь то, чего не было в Lite:</b>

@@ -120,7 +120,7 @@ If it isn't, enable it and restart the editor.</li>
 <span class="result"><b class="path">Tools ⟶ Rebuild AlfBerht's Stuff Registries</b></span>
 <figure class="shot"><span class="pic"><img src="assets/img/install-rebuild-menu.png" width="258" height="229" loading="lazy" alt="The Tools menu with Rebuild AlfBerht's Stuff Registries"><span class="mark" style="left:1.16%;top:70.31%;width:97.67%;height:10.04%"></span></span></figure></div>
 <div data-if="save=no,menu=no"><span class="result">You'll see the notification <b>The registries of AlfBerht's Stuff are up to date.</b></span></div>
-<details class="simply grey" data-if="save=yes+menu=yes"><summary>Errors</summary>
+<details class="simply" data-if="save=yes+menu=yes"><summary>Errors</summary>
 <p><code class="log error">The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</code><code class="log error">New Game Start Level is not a gameplay map of this project.</code></p>
 <p>These messages are expected here. The plugin found your maps, but you haven't chosen the first one yet. Continue to the next step.</p>
 <p><code class="log error">The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</code><code class="log error">No gameplay maps were found under the configured Gameplay Maps Root Paths.</code></p>
@@ -173,7 +173,7 @@ If it isn't, enable it and restart the editor.</li>
 <li>You should see the notification <b>The registries of AlfBerht's Stuff are up to date.</b>
 <span class="result">Your maps are set up correctly.</span></li>
 </ul>
-<details class="simply grey"><summary>Warnings</summary>
+<details class="simply"><summary>Warnings</summary>
 <p><code class="log warning">DT_AlfBerht_Core_LevelInfo has no row for gameplay map …, so the game shows its map name.</code></p>
 <p>This warning means the table has no row for that map, for example because you skipped the previous step. It won't affect the game.</p></details></li>
 </ol>
@@ -196,8 +196,8 @@ If it isn't, enable it and restart the editor.</li>
 <figure class="shot" data-if="view=tp|fp,engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-input-group-mouselook.png" width="917" height="354" loading="lazy" alt="The Input group with IMC_Default and IMC_MouseLook added to Gameplay Mapping Contexts"><span class="mark" style="left:0.33%;top:68.36%;width:99.35%;height:24.01%"></span></span></figure>
 <figure class="shot" data-if="view=car,engine=5.6|5.7|5.8"><span class="pic"><img src="assets/img/install-input-group-vehicle.png" width="917" height="354" loading="lazy" alt="The Input group with IMC_Vehicle_Default and IMC_Vehicle_MouseLook added to Gameplay Mapping Contexts"><span class="mark" style="left:0.33%;top:68.36%;width:99.35%;height:24.01%"></span></span></figure>
 <p>Add your controls only to <b>Gameplay Mapping Contexts</b> and <b>Gameplay Gamepad Mapping Contexts</b>. The <b>IMC_</b> assets that are already selected in the other fields control the menus, so leave them as they are.</p>
-<details class="simply"><summary>I use my own controls instead of the template's</summary>
-<p>Then you probably don't need <span data-if="view=tp|fp|td"><b>IMC_Default</b></span><span data-if="view=car,engine=5.5"><b>IMC_Default</b></span><span data-if="view=car,engine=5.6|5.7|5.8"><b>IMC_Vehicle_Default</b></span>. Add your own context instead.</p>
+<details class="simply"><summary>Have your own controls, not the template's?</summary>
+<p>In that case, add your own <b>IMC_</b> assets instead of <span data-if="view=tp|fp|td"><b>IMC_Default</b></span><span data-if="view=car,engine=5.5"><b>IMC_Default</b></span><span data-if="view=car,engine=5.6|5.7|5.8"><b>IMC_Vehicle_Default</b></span>.</p>
 <p class="ask"><b>Good to know</b></p>
 <ul>
 <li>Add only <b>IMC_</b> assets that should be active throughout the game. The plugin turns on the whole list at once. If you have <span data-if="view=tp|fp|td">separate controls for a vehicle</span><span data-if="view=car">controls that are needed only at certain times</span>, don't add them here. Turn those <b>IMC_</b> assets on and off in your own Blueprint.</li>
@@ -244,7 +244,7 @@ If it isn't, enable it and restart the editor.</li>
 </ul>
 <p data-if="menu=yes,view=tp|fp"><span data-if="menu=yes,view=tp|fp">There's also a shortcut: change your controller's parent class to <code>BP_AlfBerht_Menu_GameplayPlayerController</code>. It already includes the Core and Menu System components<span data-if="save=yes">, so you only need to add <code>BP_AlfBerht_Save_FeedbackComponent</code></span><span data-if="travel=yes"><span data-if="save=yes"> and</span><span data-if="save=no">, so you only need to add</span> <code>AlfBerht Travel Interaction</code></span>.</span></p>
 <p data-if="edition=full">These components aren't checked before Play. If one is missing, its features won't work. In most cases, you'll see a message in the Output Log while playing.</p>
-<details class="simply grey" data-if="edition=lite"><summary>Pause menu doesn't open or save notifications don't appear?</summary>
+<details class="simply" data-if="edition=lite"><summary>Pause menu doesn't open or save notifications don't appear?</summary>
 <ul>
 <li>Make sure your controller has both components.</li>
 <li>Make sure this controller is selected in your <a href="#st-gamemode">Game Mode</a>.</li>
@@ -332,7 +332,7 @@ If it isn't, enable it and restart the editor.</li>
 <li>In the Player Controller: <code class="cp">Get Controlled Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> or <code class="cp">Set Health</code>.</li>
 <li>In any other Blueprint: <code class="cp">Get Player Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> or <code class="cp">Set Health</code>.</li>
 </ul></details>
-<details class="simply grey"><summary>Warnings</summary>
+<details class="simply"><summary>Warnings</summary>
 <p><code class="log warning">… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code></p>
 <p>If you skip this step, this warning appears in the log on every save. It means that <span data-if="view=tp|fp|td">only the character's position and view direction are saved</span><span data-if="view=car">only the vehicle's position and rotation are saved</span>.</p></details></li>
 <li id="st-items" data-if="save=yes"><b>Items on the map:</b>
@@ -409,7 +409,7 @@ If it isn't, enable it and restart the editor.</li>
 <li>Choose <b>New Game</b>. Your map should open.</li>
 <li>Press <b>Esc</b> and choose <b>Save</b>. Then return to the main menu (<b class="path">Quit ⟶ Menu</b>) and choose <b>Continue</b>. The <span data-if="view=tp|fp|td">character</span><span data-if="view=car">vehicle</span> should be where you saved.</li>
 </ul>
-<details class="simply grey"><summary>Something not working?</summary>
+<details class="simply"><summary>Something not working?</summary>
 <p>See <a href="#trouble">Questions and Answers</a>.</p></details></li>
 <li id="st-test-menu" data-if="save=no,menu=yes"><b>Press Play and check each point.</b>
 <ol>
@@ -586,7 +586,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Save the file.</li>
 </ul>
 <p>This lets all your assets find Core in its new location.</p>
-<details class="simply grey"><summary>Message in the Output Log</summary>
+<details class="simply"><summary>Message in the Output Log</summary>
 <p>In version 5.6 and later, the Output Log shows: <code class="log warning">'MatchSubstring=' is deprecated</code> This isn't an error.</p>
 </details></li>
 <li id="lr-open"><b>Check your saves:</b>
@@ -603,7 +603,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Go back to <code class="cp">DefaultEngine.ini</code> and delete the lines you added in step 5.</li>
 <li>Open the project and press <b>Play</b>. Check your old saves and the pause menu again. Everything should work as expected.</li>
 </ul>
-<details class="simply grey"><summary>Message in the Output Log</summary>
+<details class="simply"><summary>Message in the Output Log</summary>
 <p>If the pause menu doesn't open and the Output Log says: <code class="log warning">Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code> some assets weren't resaved. Close the editor without saving anything, put the lines back and repeat this step.</p>
 </details></li>
 <li id="lr-test"><b>Add what Lite didn't have:</b>

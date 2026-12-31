@@ -85,7 +85,7 @@ section.page > h1{font-size:clamp(30px,4vw,42px);margin:4px 0 12px}
 section.page h2{font-size:26px;margin:52px 0 12px}
 section.page h3{font-size:19px;margin:30px 0 8px}
 section.page h4{font-size:16px;margin:22px 0 6px}
-section.page > h1{color:var(--sys)}
+section.page:is(#start,[data-sys]) > h1{color:var(--sys)}
 /* In the reference pages the heading of a plugin looks like the title of its own page, so it is easy to spot while scrolling. */
 section.page h2[data-sys]{color:var(--sys);text-shadow:0 0 14px color-mix(in srgb,var(--sys) 45%,transparent)}
 :is(section,h2)[data-sys=core]{--sys:var(--core)} :is(section,h2)[data-sys=save]{--sys:var(--save)}
@@ -101,12 +101,12 @@ li{margin:4px 0}
 .box .t{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
 /* Hints take the color of their section: the system color in a plugin section, the accent in the general ones. */
 .note,.warn,.tip{--c:var(--part,var(--sys))} .todo{--c:var(--todo)}
-details.simply{background:var(--panel);border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--corner);margin:14px 0;padding:0 16px}
+details.simply{background:var(--panel);border:1px solid var(--line);border-radius:var(--corner);margin:14px 0;padding:0 16px}
 /* The focus ring goes around the whole block, not as a square around the summary line. */
 details.simply > summary:focus-visible{outline:none}
 details.simply:has(> summary:focus-visible){outline:2px solid var(--sys);outline-offset:2px}
-details.simply > summary{cursor:pointer;padding:10px 0;color:var(--sys);font-weight:600;list-style:none}
-details.simply > summary::before{content:"+";display:inline-block;width:1ch;margin-right:1ch;font-family:var(--mono)}
+details.simply > summary{cursor:pointer;padding:10px 0;color:var(--ink);font-weight:500;list-style:none}
+details.simply > summary::before{content:"+";display:inline-block;width:1ch;margin-right:1ch;font-family:var(--mono);color:var(--soft)}
 details.simply[open] > summary::before{content:"\2212"}
 details.simply[open]{padding-bottom:12px}
 details.simply > summary::-webkit-details-marker{display:none}
@@ -181,10 +181,6 @@ ol.steps > li:has(> details.fold) > .check{margin-right:15px}
 ol.steps > li > .check{height:27px;margin-bottom:0}
 /* The same empty space on both sides of the boxes. On a phone the right side stays narrow, there is no room for it. */
 @media (min-width:901px){ol.steps > li:has(> details.fold){padding-right:58px}}
-/* A grey frame inside a step, the same look as the folds of the first step. */
-details.simply.grey{border-color:var(--line)}
-details.simply.grey > summary{color:var(--ink);font-weight:500}
-details.simply.grey > summary::before{color:var(--soft)}
 /* Steps without folds keep the same text edges as steps with folds. */
 @media (min-width:901px){
   ol.steps > li:not(:has(> details.fold)){padding-left:calc(73px + 2 * 9.63px);padding-right:73px}
@@ -264,8 +260,8 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
   .pager a:hover{border-color:var(--sys)}
   .opt:hover,.reset:hover,#menuBtn:hover{border-color:var(--ink);color:var(--ink)}
   .opt[aria-pressed=true]:hover{border-color:var(--sys);color:var(--sys)}
-  details.issue:hover,details.simply:hover{border-color:var(--part,var(--sys))}
-  details.fold:hover,details.simply.grey:hover{border-color:var(--soft)}
+  details.issue:hover{border-color:var(--part,var(--sys))}
+  details.fold:hover,details.simply:hover{border-color:var(--soft)}
   .check:hover{color:var(--ink)}
   ol.steps > li.closed:hover{border-color:var(--soft)}
   code.cp:hover{border-color:var(--c)}
