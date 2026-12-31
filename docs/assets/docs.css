@@ -82,10 +82,13 @@ section.page{display:none}
 section.page.on{display:block}
 section.page > h1{font-size:clamp(30px,4vw,42px);margin:4px 0 12px}
 .lead{font-size:18px;color:var(--ink);margin:6px 0 22px}
+/* The version line belongs to the introduction above it. */
+#start > .lead{margin-bottom:0}
+#start > .lead + p{margin-top:8px}
 section.page h2{font-size:26px;margin:52px 0 12px}
 section.page h3{font-size:19px;margin:30px 0 8px}
 section.page h4{font-size:16px;margin:22px 0 6px}
-section.page:is(#start,[data-sys]) > h1{color:var(--sys)}
+section.page[data-sys] > h1{color:var(--sys)}
 /* In the reference pages the heading of a plugin looks like the title of its own page, so it is easy to spot while scrolling. */
 section.page h2[data-sys]{color:var(--sys);text-shadow:0 0 14px color-mix(in srgb,var(--sys) 45%,transparent)}
 :is(section,h2)[data-sys=core]{--sys:var(--core)} :is(section,h2)[data-sys=save]{--sys:var(--save)}

@@ -1638,20 +1638,104 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ol>
 
 <h2 id="remove-lite" data-sys="lite">Save System Lite</h2>
-<p>Меняешь Lite на полную Save System? Тогда тебе нужен <a href="#lite-replace">Переход на полную версию</a>. Здесь Lite уходит из проекта совсем.</p>
-<ol>
-<li>Player Controller: убери <code>BP_AlfBerht_Core_MenuNavigationComponent</code> и <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
-<li>Персонаж: убери <code>AlfBerht Save Player Persistence</code> и интерфейс <code>AlfBerht Save Player Data Provider</code>.</li>
-<li>Актёры-наследники <code>AlfBerhtSavePersistentActor</code> и <code>BP_AlfBerht_Save_PlaceableItem</code>: смени родителя на <code>Actor</code>.</li>
-<li>Карты: убери все <code>BP_AlfBerht_Save_PlaceableItem</code>, сохрани карты.</li>
-<li>Твои Blueprint: убери ноды и события плагина. Свои наследники его экранов и классов удали.</li>
-<li>Твой ввод: плагин больше не добавляет твои Mapping Contexts. Проверь, что их добавляет твоя нода Add Mapping Context.</li>
-<li><b class="path">Project Settings ⟶ Maps &amp; Modes:</b> верни свои карты в Game Default Map и Editor Startup Map.</li>
-<li>Удали папку <code>/Game/AlfBerhtsStuff</code>. Есть в ней что-то твоё, например Player Controller? Сначала перетащи это в другую папку проекта. Unreal предлагает только <b>Force Delete</b>? <a href="#trouble-forcedelete">Что делать</a>.</li>
-<li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. При первом открытии в Output Log будет предупреждение: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> После сохранения оно больше не появится.</li>
+<p>Инструкция по полному удалению Lite из проекта.</p>
+<div class="box warn"><b>Примечание:</b> Если твоя цель — заменить Lite на полную версию, тогда тебе нужна <a href="#lite-replace">другая инструкция</a>. Если следовать этой, сохранения, сделанные в этой системе, будут утрачены.</div>
+<ol class="steps foldable">
+<li id="rl-backup"><b>Сделай копию проекта:</b>
+<ul>
+<li>Сохрани копию папки проекта или сделай commit.</li>
+</ul>
+<details class="simply"><summary>Есть свой код на C++?</summary>
+<ul>
+<li>Удали Blueprint, созданные от твоих классов, которые используют плагин.</li>
+<li>Убери классы плагина из кода, а его модули — из <code class="cp">Build.cs</code>.</li>
+<li>Собери проект заново.</li>
+</ul></details></li>
+<li id="rl-items"><b>Предметы на карте:</b> <span class="pill chk">проверить</span>
+<p>Этот шаг нужен, если у тебя есть предметы, которые запоминало сохранение: например, ящик или лампа.</p>
+<details class="simply"><summary>Предметы больше не нужны</summary>
+<ul>
+<li>Удали их со всех карт и сохрани карты.</li>
+<li>Удали их Blueprint из Content Browser.</li>
+</ul></details>
+<details class="simply"><summary>Хочешь оставить предметы?</summary>
+<ul>
+<li>Открой Blueprint предмета.</li>
+<li>Если предмет был создан от <code class="cp">BP_AlfBerht_Save_PlaceableItem</code>, его Mesh уйдёт вместе с плагином. Поэтому прежде всего тебе нужно добавить в <b>Components</b> новый Static Mesh. В <b>Details</b> выбери свою модель и включи Simulate Physics, если нужно.</li>
+<li>Удали <code class="cp">CapturePersistentState</code> и <code class="cp">RestorePersistentState</code> вместе с их нодами.</li>
+<li>Удали все ноды <b>Mark Modified by Player</b>.</li>
+<li>Измени <b class="path">Class Settings ⟶ Parent Class</b> на <b>Actor</b>.</li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ul></details></li>
+<li id="rl-character"><b>Персонаж:</b>
+<ul>
+<li>Открой Blueprint своего персонажа.</li>
+<li>Убери из <b>Components</b> <code class="cp">AlfBerht Save Player Persistence</code>.</li>
+<li><b class="path">Class Settings ⟶ Details ⟶ Interfaces ⟶ Implemented Interfaces</b>: убери <code class="cp">AlfBerht Save Player Data Provider</code>, если он там есть.</li>
+<li>Удали то, что осталось от <code class="cp">CapturePlayerSaveData</code> и <code class="cp">ApplyPlayerSaveData</code>.</li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ul></li>
+<li id="rl-controller"><b>Player Controller:</b>
+<ul>
+<li>Открой свой контроллер.</li>
+<li>Убери из <b>Components</b> <code class="cp">BP_AlfBerht_Core_MenuNavigationComponent</code> и <code class="cp">BP_AlfBerht_Save_FeedbackComponent</code>.</li>
+<li>Нажми <b>Compile</b> и <b>Save</b>.</li>
+</ul></li>
+<li id="rl-rest"><b>Остальные Blueprint:</b>
+<ul>
+<li>Убери ноды и события плагина из других своих Blueprint.</li>
+<li>Удали свои экраны и классы, созданные от классов плагина.</li>
+</ul></li>
+<li id="rl-maps"><b>Стартовая карта:</b>
+<ul>
+<li><b class="path">Project Settings ⟶ Maps &amp; Modes</b>: выбери свои карты в <b>Game Default Map</b> и <b>Editor Startup Map</b>.</li>
+</ul></li>
+<li id="rl-folder"><b>Папка плагина в Content Browser:</b>
+<ul>
+<li>Открой папку <code class="cp">/Game/AlfBerhtsStuff</code> и убедись, что в ней нет ничего твоего, например Player Controller. Если есть, перетащи это в другую папку.</li>
+<li>Удали папку <code class="cp">/Game/AlfBerhtsStuff</code>.</li>
+</ul>
+<p>Если Unreal предлагает только <b>Force Delete</b>, нажми <b>Cancel</b>. Перезапусти редактор и повтори попытку. Так удаление будет чистым. Если перезапуск не решил проблему, прочитай <a href="#trouble-forcedelete">это решение</a>.</p></li>
+<li id="rl-disable"><b>Выключи плагин:</b>
+<ul>
+<li><b class="path">Edit ⟶ Plugins</b>: выключи <b>AlfBerht's Stuff: Save System</b>.</li>
+<li>Перезапусти редактор.</li>
+</ul></li>
+<li id="rl-resave"><b>Сохрани игровые карты:</b>
+<p>Пересохрани все игровые карты. Это нужно для того, чтобы удалить из карт их ID, который был нужен плагину.</p>
+<details class="simply"><summary>Предупреждения</summary>
+<p>При первом открытии в Output Log будет предупреждение: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> Это нормально. Поэтому и нужно пересохранить карты: это уберёт предупреждение.</p></details></li>
+<li id="rl-delete"><b>Удали файлы плагина:</b>
+<details class="fold"><summary>Установка из Fab <span class="pill chk">проверить</span></summary>
+<ul>
+<li>Если Lite нужна другим проектам, удаление, описанное в этом пункте, не делай. Плагин уже выключен в текущем проекте.</li>
+<li>Если Lite не нужна вообще, тебе нужно закрыть редактор и открыть папку <code class="cp">Engine/Plugins</code> в Unreal Engine.</li>
+<li>Удали из папки плагин <code class="cp">AlfBerhtsStuffSaveSystem</code>.</li>
+</ul></details>
+<details class="fold"><summary>Установка из архива</summary>
+<ul>
+<li>Закрой редактор и открой папку <code class="cp">Plugins</code> своего проекта.</li>
+<li>Удали папку <code class="cp">AlfBerhtsStuffSaveSystem</code>.</li>
+</ul></details>
+<details class="fold"><summary>DefaultGame.ini</summary>
+<ul>
+<li>Открой <code class="cp">Config/DefaultGame.ini</code> в Блокноте.</li>
+<li>Удали разделы, которые начинаются с <code class="cp">[/Script/AlfBerhtsStuff</code>, вместе со строками под ними.</li>
+</ul>
+<p>Данное действие поможет сделать удаление плагина чистым. Пропуск этого шага никак не скажется на твоём проекте, но, если ты захочешь в будущем установить мой плагин, могут возникнуть проблемы с таблицами. Таблиц в проекте уже нет, а плагин захочет к ним подключиться.</p></details>
+<details class="fold"><summary>Сохранения игрока</summary>
+<ul>
+<li>Открой папку <code class="cp">Saved/SaveGames</code> в своём проекте.</li>
+<li>Удали все сохранения плагина. Это файлы, начинающиеся с <code class="cp">GameSave_</code> и <code class="cp">SaveCatalog</code>.</li>
+</ul>
+<p>Это стоит сделать для чистоты твоего проекта. Если снова установить плагин, он найдёт эти файлы и покажет их в меню, но загрузить их не сможет, потому что у карт будут уже другие ID.</p></details></li>
+<li id="rl-check"><b>Проверь игру:</b>
+<ul>
+<li>Открой проект и нажми Play. Игра начнётся сразу, и не будет даже намёка на установленный плагин.</li>
+</ul>
+<details class="simply"><summary>Не двигается персонаж в игре после удаления плагина</summary>
+<p>Скорее всего, управление в игре включал только плагин. Тебе нужно добавить свой <b>IMC_</b> при помощи ноды <b>Add Mapping Context</b> в персонаже или контроллере. В шаблонах Unreal она уже есть.</p></details></li>
 </ol>
-<p>Папка плагина — <code>AlfBerhtsStuffSaveSystem</code>. Если Lite установлена через <b>Install to Engine</b>, она лежит в <code>Engine/Plugins</code> твоей версии движка. Нужна другим проектам? Не удаляй её оттуда, просто выключи в этом. <span class="pill chk">проверить</span></p>
-<p>Файлы сохранений игрока остаются на диске, но после полного удаления они уже не откроются, даже если снова поставить плагин: вместе с ним из карт уходят ID, по которым сохранения их находят. Хочешь сохранить их при переходе на полную версию? Не удаляй Lite по этому списку, а пройди <a href="#lite-replace">Переход на полную версию</a>.</p>
 </section>
 
 <section class="page" id="trouble" data-title="Вопросы и Ответы">

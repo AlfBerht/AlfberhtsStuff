@@ -1639,20 +1639,104 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ol>
 
 <h2 id="remove-lite" data-sys="lite">Save System Lite</h2>
-<p>These steps remove Lite from your project permanently. If you're replacing it with the full Save System, follow <a href="#lite-replace">Moving to the Full Version</a> instead.</p>
-<ol>
-<li>Player Controller: remove <code>BP_AlfBerht_Core_MenuNavigationComponent</code> and <code>BP_AlfBerht_Save_FeedbackComponent</code>.</li>
-<li>Character: remove <code>AlfBerht Save Player Persistence</code> and the <code>AlfBerht Save Player Data Provider</code> interface.</li>
-<li>Actors that are children of <code>AlfBerhtSavePersistentActor</code> or <code>BP_AlfBerht_Save_PlaceableItem</code>: change their parent to <code>Actor</code>.</li>
-<li>Maps: remove every <code>BP_AlfBerht_Save_PlaceableItem</code>, then save the maps.</li>
-<li>Your Blueprints: remove the plugin's nodes and events. Delete any children you've created from its screens and classes.</li>
-<li>Your input: the plugin will no longer add your Mapping Contexts, so make sure you add them yourself with the Add Mapping Context node.</li>
-<li><b class="path">Project Settings ⟶ Maps &amp; Modes:</b> set Game Default Map and Editor Startup Map back to your own maps.</li>
-<li>Delete the <code>/Game/AlfBerhtsStuff</code> folder. If it contains anything of your own, such as a Player Controller, move it to another folder first. If Unreal offers only <b>Force Delete</b>, see <a href="#trouble-forcedelete">what to do</a>.</li>
-<li>After restarting, open and save each gameplay map to clear the ID stored by the plugin. The first time you open a map, the Output Log shows the warning: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> It won't appear again after you save the map.</li>
+<p>How to remove Lite from your project completely.</p>
+<div class="box warn"><b>Note:</b> If you want to replace Lite with the full version, follow <a href="#lite-replace">these steps</a> instead. If you remove Lite as described here, you'll lose the saves made with it.</div>
+<ol class="steps foldable">
+<li id="rl-backup"><b>Back up your project:</b>
+<ul>
+<li>Make a copy of your project folder or commit your changes.</li>
+</ul>
+<details class="simply"><summary>Do you have your own C++ code?</summary>
+<ul>
+<li>Delete the Blueprints based on your classes that use the plugin.</li>
+<li>Remove the plugin's classes from your code and its modules from <code class="cp">Build.cs</code>.</li>
+<li>Rebuild the project.</li>
+</ul></details></li>
+<li id="rl-items"><b>Items on the map:</b> <span class="pill chk">to do</span>
+<p>You need this step if you have items that were remembered by saves, such as a crate or a lamp.</p>
+<details class="simply"><summary>Don't need the items anymore?</summary>
+<ul>
+<li>Delete them from all maps and save the maps.</li>
+<li>Delete their Blueprints from the Content Browser.</li>
+</ul></details>
+<details class="simply"><summary>Want to keep the items?</summary>
+<ul>
+<li>Open the item's Blueprint.</li>
+<li>If the item is based on <code class="cp">BP_AlfBerht_Save_PlaceableItem</code>, its Mesh will be gone together with the plugin. So first, add a new Static Mesh in <b>Components</b>. In <b>Details</b>, choose your model and turn on Simulate Physics if you need it.</li>
+<li>Delete <code class="cp">CapturePersistentState</code> and <code class="cp">RestorePersistentState</code> together with their nodes.</li>
+<li>Delete all <b>Mark Modified by Player</b> nodes.</li>
+<li>Change <b class="path">Class Settings ⟶ Parent Class</b> to <b>Actor</b>.</li>
+<li>Click <b>Compile</b> and <b>Save</b>.</li>
+</ul></details></li>
+<li id="rl-character"><b>Character:</b>
+<ul>
+<li>Open your character's Blueprint.</li>
+<li>Remove <code class="cp">AlfBerht Save Player Persistence</code> from <b>Components</b>.</li>
+<li><b class="path">Class Settings ⟶ Details ⟶ Interfaces ⟶ Implemented Interfaces</b>: remove <code class="cp">AlfBerht Save Player Data Provider</code> if it's there.</li>
+<li>Delete anything left of <code class="cp">CapturePlayerSaveData</code> and <code class="cp">ApplyPlayerSaveData</code>.</li>
+<li>Click <b>Compile</b> and <b>Save</b>.</li>
+</ul></li>
+<li id="rl-controller"><b>Player Controller:</b>
+<ul>
+<li>Open your controller.</li>
+<li>Remove <code class="cp">BP_AlfBerht_Core_MenuNavigationComponent</code> and <code class="cp">BP_AlfBerht_Save_FeedbackComponent</code> from <b>Components</b>.</li>
+<li>Click <b>Compile</b> and <b>Save</b>.</li>
+</ul></li>
+<li id="rl-rest"><b>Other Blueprints:</b>
+<ul>
+<li>Remove the plugin's nodes and events from your other Blueprints.</li>
+<li>Delete your own screens and classes based on the plugin's classes.</li>
+</ul></li>
+<li id="rl-maps"><b>Startup map:</b>
+<ul>
+<li><b class="path">Project Settings ⟶ Maps &amp; Modes</b>: choose your own maps in <b>Game Default Map</b> and <b>Editor Startup Map</b>.</li>
+</ul></li>
+<li id="rl-folder"><b>The plugin's folder in the Content Browser:</b>
+<ul>
+<li>Open the <code class="cp">/Game/AlfBerhtsStuff</code> folder and make sure it contains nothing of your own, such as a Player Controller. If it does, move it to another folder.</li>
+<li>Delete the <code class="cp">/Game/AlfBerhtsStuff</code> folder.</li>
+</ul>
+<p>If Unreal offers only <b>Force Delete</b>, click <b>Cancel</b>. Restart the editor and try again. This keeps the removal clean. If restarting didn't solve the problem, read <a href="#trouble-forcedelete">this solution</a>.</p></li>
+<li id="rl-disable"><b>Disable the plugin:</b>
+<ul>
+<li><b class="path">Edit ⟶ Plugins</b>: disable <b>AlfBerht's Stuff: Save System</b>.</li>
+<li>Restart the editor.</li>
+</ul></li>
+<li id="rl-resave"><b>Save your gameplay maps:</b>
+<p>Open and save every gameplay map again. This removes the ID that the plugin needed from each map.</p>
+<details class="simply"><summary>Warnings</summary>
+<p>The first time you open a map, the Output Log shows this warning: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> This is normal. It's the reason to save the maps again: the warning goes away.</p></details></li>
+<li id="rl-delete"><b>Delete the plugin's files:</b>
+<details class="fold"><summary>Installed from Fab <span class="pill chk">to do</span></summary>
+<ul>
+<li>If your other projects need Lite, skip the deletion described here. The plugin is already disabled in this project.</li>
+<li>If you don't need Lite at all, close the editor and open the <code class="cp">Engine/Plugins</code> folder of your Unreal Engine.</li>
+<li>Delete the <code class="cp">AlfBerhtsStuffSaveSystem</code> plugin from that folder.</li>
+</ul></details>
+<details class="fold"><summary>Installed from an archive</summary>
+<ul>
+<li>Close the editor and open your project's <code class="cp">Plugins</code> folder.</li>
+<li>Delete the <code class="cp">AlfBerhtsStuffSaveSystem</code> folder.</li>
+</ul></details>
+<details class="fold"><summary>DefaultGame.ini</summary>
+<ul>
+<li>Open <code class="cp">Config/DefaultGame.ini</code> in Notepad.</li>
+<li>Delete the sections that start with <code class="cp">[/Script/AlfBerhtsStuff</code>, together with the lines below them.</li>
+</ul>
+<p>This makes the removal clean. Skipping it won't affect your project, but if you decide to install my plugin again, you may have problems with tables. The tables are no longer in the project, but the plugin will try to use them.</p></details>
+<details class="fold"><summary>Player saves</summary>
+<ul>
+<li>Open the <code class="cp">Saved/SaveGames</code> folder in your project.</li>
+<li>Delete all of the plugin's saves. These are the files that start with <code class="cp">GameSave_</code> and <code class="cp">SaveCatalog</code>.</li>
+</ul>
+<p>This keeps your project clean. If you install the plugin again, it will find these files and show them in the menu, but it won't be able to load them because the maps will have different IDs.</p></details></li>
+<li id="rl-check"><b>Check your game:</b>
+<ul>
+<li>Open the project and click Play. The game starts right away, with no trace of the plugin.</li>
+</ul>
+<details class="simply"><summary>The character doesn't move in the game after removing the plugin</summary>
+<p>Most likely, only the plugin was turning on the controls in your game. You need to add your own <b>IMC_</b> with the <b>Add Mapping Context</b> node in your character or controller. Unreal's templates already have it.</p></details></li>
 </ol>
-<p>The plugin folder is <code>AlfBerhtsStuffSaveSystem</code>. If you used <b>Install to Engine</b>, it's in the <code>Engine/Plugins</code> folder of your engine version. If your other projects use Lite, don't delete it there. Just disable it in this project. <span class="pill chk">to do</span></p>
-<p>The player's save files stay on disk, but they won't open after you've removed Lite completely, even if you reinstall it. The maps lose the IDs that the saves need to find them. To keep your saves when switching to the full version, follow <a href="#lite-replace">Moving to the Full Version</a> instead of these steps.</p>
 </section>
 
 <section class="page" id="trouble" data-title="Questions and Answers">
