@@ -121,9 +121,9 @@
 <figure class="shot"><span class="pic"><img src="../assets/img/install-rebuild-menu.png" width="258" height="229" loading="lazy" alt="Меню Tools, пункт Rebuild AlfBerht's Stuff Registries"><span class="mark" style="left:1.16%;top:70.31%;width:97.67%;height:10.04%"></span></span></figure></div>
 <div data-if="save=no,menu=no"><span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b></span></div>
 <details class="simply" data-if="save=yes+menu=yes"><summary>Ошибки</summary>
-<p><code class="log error">The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</code><code class="log error">New Game Start Level is not a gameplay map of this project.</code></p>
+<p>Уведомление: <code class="log error">The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</code>Output Log: <code class="log error">LogAlfBerhtCore: Error: AlfBerht's Stuff configuration validation failed in registry rebuild.<br>LogAlfBerhtCore: Error:   - New Game Start Level is not a gameplay map of this project. Choose the map New Game starts on in Project Settings &gt; Plugins &gt; AlfBerht's Stuff: Core &gt; Levels. LevelID: …</code></p>
 <p>Так и должно быть. Карты найдены, но стартовая карта ещё не выбрана. Переходи к следующему шагу.</p>
-<p><code class="log error">The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</code><code class="log error">No gameplay maps were found under the configured Gameplay Maps Root Paths.</code></p>
+<p>Уведомление: <code class="log error">The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</code>Output Log: <code class="log error">LogAlfBerhtEditor: Error: No gameplay maps were found under the configured Gameplay Maps Root Paths.<br>LogAlfBerhtEditor: Error: The registries of AlfBerht's Stuff were not rebuilt. The existing registries were NOT modified.</code></p>
 <p>Карты не найдены, или указанная папка пуста. Необходимо проверить первый шаг: <a href="#st-roots">Добавь игровые карты</a>.</p></details></li>
 <li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта игры:</b>
 <ul>
@@ -1880,7 +1880,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 <h2 id="limits-menu" data-sys="menu">Menu System</h2>
-<p><b>Выбор устройства вывода звука</b> есть только на Windows. На других платформах этой строки в настройках нет.</p>
+<ul>
+<li><b>Выбор устройства вывода звука</b> есть только на Windows. На других платформах этой строки в настройках нет.</li>
+</ul>
 
 <h2 id="lite-limits" data-sys="lite">Save System Lite</h2>
 <p>С ограничениями бесплатной версии можно ознакомиться в <a href="#lite-diff">таблице</a>.</p>
