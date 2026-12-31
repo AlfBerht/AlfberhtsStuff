@@ -29,10 +29,10 @@ code,kbd{font-family:var(--mono);font-size:.86em}
 /* Long names and paths break only where docs.js put a break point (after "/" and "_"); mid-word only as a last resort. */
 code{background:var(--chip);padding:.1em .4em;border-radius:var(--round);color:var(--ink);overflow-wrap:break-word}
 /* A name to copy into the editor: a click copies it. */
-code.cp{cursor:pointer;background:color-mix(in srgb,var(--sys) 7%,transparent);border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--round);color:var(--sys);padding:.15em .55em}
+code.cp{--c:var(--part,var(--sys));cursor:pointer;background:var(--inset);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:var(--round);color:var(--c);padding:.15em .55em}
 kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--round);padding:.05em .45em;color:var(--ink)}
 /* A message of the engine or a plugin stands on its own line, in the color of its kind: a plain message, a warning or an error. */
-code.log{--c:var(--ink);display:block;width:fit-content;max-width:100%;margin:10px 0;padding:7px 12px;line-height:1.55;background:color-mix(in srgb,var(--c) 7%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:var(--round);color:var(--c)}
+code.log{--c:var(--ink);display:block;margin:10px 0;padding:12px 16px;line-height:1.55;background:var(--inset);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:var(--corner);color:var(--c)}
 code.log.warning{--c:#f2cc4d} code.log.error{--c:#ff6b6b}
 pre{position:relative;background:var(--inset);border:1px solid var(--line);border-radius:var(--corner);padding:14px 16px;overflow:auto;font:13.5px/1.5 var(--mono)}
 pre code{background:none;padding:0}
@@ -149,8 +149,8 @@ tr.grp td{background:var(--panel)!important;color:var(--sys);font-weight:600;fon
 .wizard .q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
 .wizard .q[hidden]{display:none}
 .wizard .q > span{min-width:150px;color:var(--soft);font-size:14px}
-.opt{border:1px solid var(--line);background:var(--bg);border-radius:var(--round);padding:4px 14px;font-size:14px}
-.opt[aria-pressed=true]{background:color-mix(in srgb,var(--sys) 7%,transparent);border-color:color-mix(in srgb,var(--sys) 50%,transparent);color:var(--sys);font-weight:600}
+.opt{border:1px solid var(--line);background:var(--inset);border-radius:var(--round);padding:4px 14px;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--sys);color:var(--sys);font-weight:600}
 ol.steps{list-style:none;padding:0;counter-reset:s}
 ol.steps > li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--corner);padding:12px 16px 12px 58px;margin:10px 0}
 ol.steps > li::before{content:counter(s);position:absolute;left:0;top:12px;width:58px;height:26px;color:var(--ink);display:grid;place-items:center;font:600 18px "Space Grotesk","Inter Arrow",Inter,sans-serif}
@@ -203,7 +203,7 @@ details.simply.grey > summary::before{color:var(--soft)}
 section.page :is(ol.steps > li:not(.closed),details[open]:is(.fold,.simply,.issue)){--end:22px;padding-bottom:calc(var(--end) - 3.4px)}
 section.page :is(ol.steps > li:not(.closed),details[open]:is(.fold,.simply,.issue)):is(:has(> :is(details,.tw,pre,.shot,ol.steps):last-child),:has(> :is(ul,ol):last-child > li:last-child > :is(.shot,pre):last-child)){padding-bottom:var(--end)}
 section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child,
-section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child > :last-child,
+section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child > :last-child:not(.log),
 section.page :is(ol.steps > li:not(.closed),details:is(.fold,.simply,.issue)) > :last-child > li:last-child > :last-child{margin-bottom:0}
 /* Lists use the same star as the comparison tables. It has its own font: a system star stands lower than the text on Windows. */
 section.page ul{padding-left:26px}
@@ -214,8 +214,8 @@ section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";
 /* The expected result of a step: the same color as the paths. */
 .result{display:block;margin-top:6px;color:var(--part,var(--sys));font-size:14.5px}
 .result::before{content:"\27F6  "}
-/* A menu path takes the full color of the part it stands in: the plugin, or the accent in the general ones. */
-b.path{color:var(--part,var(--sys))}
+/* Color marks what can be copied or opened, so a path is white, except in a link and in a result line. */
+b.path{color:var(--ink)} :is(a,.result) b.path{color:inherit}
 ol.steps .result{font-size:inherit}
 section.page ol.steps > li > ul > li > p{margin:6px 0}
 /* The C++ block: the text lines up with the title of the frame, the code stays close to its line. */
@@ -229,7 +229,8 @@ section.page #install-code > ul > li{margin:20px 0}
 .shot img,img.shot{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--corner)}
 .shot figcaption{margin:6px 0 -3px;font-size:14px;color:var(--soft)}
 /* Looks like a chosen option above. */
-.reset{border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);background:color-mix(in srgb,var(--sys) 7%,transparent);border-radius:var(--round);padding:4px 14px;font-size:14px;font-weight:600;color:var(--sys)}
+/* An action, not a choice: it does not look like a chosen answer. */
+.reset{border:1px solid var(--line);background:var(--inset);border-radius:var(--round);padding:4px 14px;font-size:14px;font-weight:500;color:var(--ink)}
 
 /* Copy button */
 .copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:var(--panel);border-radius:var(--round);font-size:12px;padding:2px 8px;color:var(--soft);min-width:100px;text-align:center}
@@ -261,13 +262,13 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
   .card:hover{border-color:var(--c,var(--accent));color:var(--body);box-shadow:0 0 18px -4px var(--c,var(--accent))}
   .copy:hover{border-color:var(--sys);color:var(--sys)}
   .pager a:hover{border-color:var(--sys)}
-  .opt:hover,#menuBtn:hover{border-color:var(--ink);color:var(--ink)}
-  .opt[aria-pressed=true]:hover,.reset:hover{border-color:var(--sys);color:var(--sys)}
+  .opt:hover,.reset:hover,#menuBtn:hover{border-color:var(--ink);color:var(--ink)}
+  .opt[aria-pressed=true]:hover{border-color:var(--sys);color:var(--sys)}
   details.issue:hover,details.simply:hover{border-color:var(--part,var(--sys))}
   details.fold:hover,details.simply.grey:hover{border-color:var(--soft)}
   .check:hover{color:var(--ink)}
   ol.steps > li.closed:hover{border-color:var(--soft)}
-  code.cp:hover{border-color:var(--sys);background:color-mix(in srgb,var(--sys) 14%,transparent)}
+  code.cp:hover{border-color:var(--c)}
 }
 
 @media (max-width:900px){
