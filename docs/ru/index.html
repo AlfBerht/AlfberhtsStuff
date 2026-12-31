@@ -71,7 +71,7 @@
 <ol class="steps">
 <li id="st-copy" data-if="edition=full"><b>Скопируй папки.</b> Возьми архив для Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>: для каждой версии движка он свой. Закрой редактор. Скопируй папки плагинов в папку <code>Plugins</code> своего проекта (если её нет, создай рядом с файлом <code>.uproject</code>):
 <ul>
-<li><code>AlfBerhtsStuffCore</code>: всегда, но только один раз. Если он уже есть в проекте, второй не копируй (<a href="#install-more">исключение — замена</a>);</li>
+<li><code>AlfBerhtsStuffCore</code>: всегда, но только один раз. Если он уже есть в проекте, второй не копируй (<a href="#trouble-more">исключение — замена</a>);</li>
 <li data-if="save=yes"><code>AlfBerhtsStuffSaveSystem</code>;</li>
 <li data-if="travel=yes"><code>AlfBerhtsStuffTravelSystem</code>;</li>
 <li data-if="menu=yes"><code>AlfBerhtsStuffMenuSystem</code>;</li>
@@ -80,7 +80,7 @@
 <li id="st-enable" data-if="edition=full"><b>Открой проект.</b> Плагины из папки <code>Plugins</code> движок включает сам. <span data-if="engine=5.5">Движок может показать уведомление, что файл проекта устарел. Это его обычное сообщение о новом плагине: можешь нажать <b>Update</b> или закрыть его.</span><span data-if="engine=5.6|5.7|5.8">Уведомления о новом плагине не будет, это нормально: он уже включён.</span> Хочешь убедиться, что всё на месте? Загляни в <b class="path">Edit ⟶ Plugins</b>: там включены <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span>.
 <span class="result">В Project Settings ⟶ Plugins появились разделы AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
 <li id="lt-copy" data-if="edition=lite"><b>Способ установки:</b>
-<details class="fold"><summary>Установка из Fab</summary>
+<details class="fold"><summary>Установка из Fab <span class="pill chk">проверить</span></summary>
 <ul>
 <li>Сохрани копию проекта или сделай commit.</li>
 <li>В Epic Games Launcher нажми <b>Install to Engine</b> и выбери Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>.</li>
@@ -121,15 +121,9 @@
 <figure class="shot"><span class="pic"><img src="../assets/img/install-rebuild-menu.png" width="258" height="229" loading="lazy" alt="Меню Tools, пункт Rebuild AlfBerht's Stuff Registries"><span class="mark" style="left:1.16%;top:70.31%;width:97.67%;height:10.04%"></span></span></figure></div>
 <div data-if="save=no,menu=no"><span class="result">Уведомление <b>The registries of AlfBerht's Stuff are up to date.</b></span></div>
 <details class="simply grey" data-if="save=yes+menu=yes"><summary>Ошибки</summary>
-<ul>
-<li><b>The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</b></li>
-<li><b>New Game Start Level is not a gameplay map of this project.</b></li>
-</ul>
+<p><code class="log error">The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</code><code class="log error">New Game Start Level is not a gameplay map of this project.</code></p>
 <p>Так и должно быть. Карты найдены, но стартовая карта ещё не выбрана. Переходи к следующему шагу.</p>
-<ul>
-<li><b>The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</b></li>
-<li><b>No gameplay maps were found under the configured Gameplay Maps Root Paths.</b></li>
-</ul>
+<p><code class="log error">The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</code><code class="log error">No gameplay maps were found under the configured Gameplay Maps Root Paths.</code></p>
 <p>Карты не найдены, или указанная папка пуста. Необходимо проверить первый шаг: <a href="#st-roots">Добавь игровые карты</a>.</p></details></li>
 <li id="st-start" data-if="save=yes+menu=yes"><b>Первая карта игры:</b>
 <ul>
@@ -339,7 +333,7 @@
 <li>В любом другом Blueprint: <code class="cp">Get Player Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> или <code class="cp">Set Health</code>.</li>
 </ul></details>
 <details class="simply grey"><summary>Предупреждения</summary>
-<p><b>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</b></p>
+<p><code class="log warning">… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code></p>
 <p>Данное предупреждение появляется в логе при сохранениях, если пропустить этот шаг. То есть <span data-if="view=tp|fp|td">о персонаже сохраняются только его направление взгляда и позиция</span><span data-if="view=car">о машине сохраняются только её поворот и позиция</span>.</p></details></li>
 <li id="st-items" data-if="save=yes"><b>Предметы на карте:</b>
 <p>Данный шаг необходимо сделать в том случае, если ты хочешь, чтобы сохранение запоминало предметы: сдвинутый ящик, включённую лампу и прочее. Обычный предмет после загрузки вернётся туда, где он стоит на карте.</p>
@@ -459,19 +453,8 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </details>
 
 <h2 id="install-own">Что дальше?</h2>
-<p>Данный раздел направлен на то, чтобы помочь тебе правильно установить <span data-if="edition=lite">плагин</span><span data-if="edition=full">плагины</span>. Если тебе хочется узнать больше о доступных тебе возможностях или лучше разобраться в том, что есть что, рекомендую ознакомиться <span data-if="edition=lite">с разделом <a href="#lite">Save System Lite</a></span><span data-if="edition=full">с каждым плагином по отдельности: <a href="#core">Core</a><span data-if="save=yes">, <a href="#save">Save System</a></span><span data-if="travel=yes">, <a href="#travel">Travel System</a></span><span data-if="menu=yes">, <a href="#menu">Menu System</a></span></span>.</p>
+<p>Данный раздел направлен на то, чтобы помочь тебе правильно установить <span data-if="edition=lite">плагин</span><span data-if="edition=full">плагины</span>. Если тебе хочется узнать больше о доступных тебе возможностях или лучше разобраться в том, что есть что, рекомендую ознакомиться <span data-if="edition=lite">с разделом <a href="#lite">Save System Lite</a></span><span data-if="edition=full">с каждым разделом по отдельности: <a href="#core">Core</a><span data-if="save=yes">, <a href="#save">Save System</a></span><span data-if="travel=yes">, <a href="#travel">Travel System</a></span><span data-if="menu=yes">, <a href="#menu">Menu System</a></span></span>.</p>
 <div class="box note"><span class="t">Может быть важно</span>Если твоя игра закончена и проект построен только на Blueprint, обязательно прочитай информацию о том, <a href="#trouble-package">как собрать игру</a>.</div>
-
-<h2 id="install-more" data-if="edition=full">Добавить ещё одну систему</h2>
-<div data-if="edition=full">
-<p>Появилась ещё одна система? Core пришёл вместе с ней, но у тебя он уже есть. Закрой редактор и посмотри в описание новой системы:</p>
-<ul>
-<li><b>О замене Core ничего не сказано.</b> Скопируй только папку новой системы. Новый Core пропусти.</li>
-<li><b>Написано, что Core нужно заменить.</b> Удали из <code>Plugins</code> старую папку <code>AlfBerhtsStuffCore</code> и положи на её место новую. Остальные свои системы тоже обнови до этой версии. Твои настройки и копии лежат в проекте и не пропадут.</li>
-</ul>
-<p>Потом пройди шаги выше ещё раз, выбрав для новой системы «Да»: на уже сделанных шагах останутся отметки.</p>
-<div class="box warn"><span class="t">Один Core на проект</span>Никогда не держи две папки <code>AlfBerhtsStuffCore</code>, даже под разными именами, и не смешивай системы разных версий.</div>
-</div>
 
 <h2 id="install-tested" data-if="edition=full">Проверенные варианты</h2>
 <p data-if="edition=full">Каждый вариант ставится в чистый проект на 5.5 по шагам этой страницы. Всё, что при этом нашлось, вместе с решением попадает в <a href="#trouble">Вопросы и Ответы</a>.</p>
@@ -490,19 +473,13 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Save System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
 <tr><td>Travel System и Menu System</td><td><span class="pill chk">проверить</span></td></tr>
 </tbody></table></div>
-
-<h2 id="install-split" data-if="edition=full">Несколько игроков на одной машине</h2>
-<div data-if="edition=full">
-<p>Только для split screen. В <b class="path">Project Settings ⟶ General Settings ⟶ Default Classes</b> поставь <b>Game Viewport Client Class</b> = <code>AlfBerhtCoreGameViewportClient</code>. Тогда клавиатура и мышь принадлежат тому игроку, который ими пользуется, а не всегда первому. С одним игроком это ничего не меняет.</p>
-<p>Если у твоей игры уже есть свой Game Viewport Client, оставь его и так же вызывай из него <b>Redirect Keyboard And Mouse Input</b> у AlfBerht Core Input Device Subsystem.</p>
-</div>
 </section>
 
 <section class="page" id="save" data-group="Плагины" data-sys="save" data-title="Save System">
 <h1>Save System</h1>
 <p class="lead">New Game, Continue, Load, ручные сохранения и автосохранения. Помнит, где игрок, что у него с собой и что он поменял в мире. Настройки — в <a href="#save-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Save System</b></a>. Нужен только <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="save"></a>
-<div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#install-more">замени старый Core новым</a>.</div>
+<div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#trouble-more">замени старый Core новым</a>.</div>
 
 <h2 id="save-does">Что делает</h2>
 <ul>
@@ -574,7 +551,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 <p><b>Примечание:</b> Не открывай проект до шага 6. В противном случае карта может утратить свой ID, и сохранения её не найдут.</p></li>
 <li id="lr-delete"><b>Удали Lite:</b>
-<details class="fold"><summary>Установка из Fab</summary>
+<details class="fold"><summary>Установка из Fab <span class="pill chk">проверить</span></summary>
 <ul>
 <li>Открой папку, в которую установлен твой Unreal Engine.</li>
 <li>Зайди в <code class="cp">Engine/Plugins</code> и найди папку <code class="cp">AlfBerhtsStuffSaveSystem</code>.</li>
@@ -610,7 +587,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 <p>Благодаря этому все твои ассеты смогут найти Core на его новом месте.</p>
 <details class="simply grey"><summary>Сообщение в Output Log</summary>
-<p>Начиная с версии 5.6 в Output Log пишется <code>'MatchSubstring=' is deprecated</code>. Это не ошибка.</p>
+<p>Начиная с версии 5.6 в Output Log пишется: <code class="log warning">'MatchSubstring=' is deprecated</code> Это не ошибка.</p>
 </details></li>
 <li id="lr-open"><b>Проверь сохранения:</b>
 <ul>
@@ -627,7 +604,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Открой проект и нажми <b>Play</b>. Ещё раз проверь свои старые сохранения и паузу. Всё должно работать так, как нужно.</li>
 </ul>
 <details class="simply grey"><summary>Сообщение в Output Log</summary>
-<p>Если пауза не открывается, а Output Log пишет <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>, пересохранились не все ассеты. Закрой редактор, ничего не сохраняя, верни строки и повтори этот шаг.</p>
+<p>Если пауза не открывается, а Output Log пишет: <code class="log warning">Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code> пересохранились не все ассеты. Закрой редактор, ничего не сохраняя, верни строки и повтори этот шаг.</p>
 </details></li>
 <li id="lr-test"><b>Добавь то, чего не было в Lite:</b>
 <ul>
@@ -642,7 +619,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h1>Travel System</h1>
 <p class="lead">Телепорты с меню телепортов и переходы (Transitions): двери, проходы, лестницы на другую карту. С подсказками вроде «Нажми E, чтобы войти», замками и затемнением по пути. Настройки — в <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>, ассеты — на странице <a href="#travel-assets">Таблицы и Ассеты</a>. Нужен только <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="travel"></a>
-<div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#install-more">замени старый Core новым</a>.</div>
+<div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#trouble-more">замени старый Core новым</a>.</div>
 
 <h2 id="travel-does">Что делает</h2>
 <ul>
@@ -774,7 +751,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h1>Menu System</h1>
 <p class="lead">Всё, что игрок видит до игры и вокруг неё: главное меню, пауза, меню настроек с пятью вкладками, переназначение клавиш, музыка, экран загрузки и титры. Настройки — в <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>, ассеты — на странице <a href="#menu-assets">Таблицы и Ассеты</a>. Нужен только <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="menu"></a>
-<div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#install-more">замени старый Core новым</a>.</div>
+<div class="box note"><span class="t">Core нужен только один раз</span>Я добавляю Core к каждой системе, которую можно купить отдельно. Я не могу знать заранее, что выберешь ты, но хочу быть уверена, что у тебя будет всё необходимое. Поэтому при покупке ещё одной системы смело пропускай Core и не устанавливай его повторно. Исключение одно: в описании прямо написано, что Core нужно заменить. Тогда <a href="#trouble-more">замени старый Core новым</a>.</div>
 
 <h2 id="menu-does">Что делает</h2>
 <ul>
@@ -945,7 +922,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="core" data-group="Другое" data-sys="core" data-title="Core">
 <h1>Core</h1>
-<p class="lead">Основа, на которой стоят все системы. Это отдельный плагин, он идёт в комплекте с каждой системой. Проекту он нужен только один раз, см. <a href="#install-more">Добавить ещё одну систему</a>. Настройки — в <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, ассеты — на странице <a href="#core-tables">Таблицы и Ассеты</a>.</p>
+<p class="lead">Основа, на которой стоят все системы. Это отдельный плагин, он идёт в комплекте с каждой системой. Проекту он нужен только один раз, см. <a href="#trouble-more">Как добавить ещё одну систему</a>. Настройки — в <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, ассеты — на странице <a href="#core-tables">Таблицы и Ассеты</a>.</p>
 <a class="maplink" data-n="core"></a>
 
 <h2 id="core-does">Что делает</h2>
@@ -1156,7 +1133,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Чекпоинты</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Отдельный лимит автосохранений</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Значок на экране во время автосохранения</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Split screen: каждый игрок сохраняется отдельно</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Split screen: каждый игрок сохраняется отдельно <span class="pill chk">проверить</span></td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>База для сетевой игры (сам мультиплеер не входит)</td><td class="no">—</td><td class="star">★</td></tr>
 <tr class="grp"><td colspan="3">Меню и Смена уровня</td></tr>
 <tr><td>Простые главное меню и пауза</td><td class="star">★</td><td class="star">★</td></tr>
@@ -1503,7 +1480,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h1>Обновления и Свои копии</h1>
 <p class="lead">Обновление плагина заменяет всё внутри его папки. Поэтому всё, что настроено под твою игру, живёт в твоём проекте, а плагины только на это указывают.</p>
 <h2 id="update-core">Core и системы обновляются вместе</h2>
-<p>У Core и всех систем один номер версии. Обновляешь одну систему — возьми и остальные вместе с Core той же версии: удали старые папки плагинов из <code>Plugins</code> и положи на их место новые. Сначала закрой редактор. Если Core нужно заменить, это прямо написано в описании обновления. Подробнее о Core — <a href="#install-more">Добавить ещё одну систему</a>.</p>
+<p>У Core и всех систем один номер версии. Обновляешь одну систему — возьми и остальные вместе с Core той же версии: удали старые папки плагинов из <code>Plugins</code> и положи на их место новые. Сначала закрой редактор. Если Core нужно заменить, это прямо написано в описании обновления. Подробнее о Core — <a href="#trouble-more">Как добавить ещё одну систему</a>.</p>
 <h2 id="update-rule">Правило</h2>
 <p>Не меняй ассеты внутри папок плагинов. Копируй их в свой проект, меняй копии и указывай копии в настройках. Тогда обновление принесёт новое и не тронет твою настройку.</p>
 
@@ -1657,7 +1634,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>General Settings ⟶ Game Viewport Client Class — значение по умолчанию, если там класс плагина.</li>
 </ul></li>
 <li>Удали папку <code>/Game/AlfBerhtsStuff</code>. Есть в ней что-то твоё, например Player Controller? Сначала перетащи это в другую папку проекта. Unreal предлагает только <b>Force Delete</b>? <a href="#trouble-forcedelete">Что делать</a>.</li>
-<li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. При первом открытии в Output Log будет предупреждение <code>Failed to find script package … AlfBerhtsStuffCore</code>, после сохранения оно больше не появится.</li>
+<li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. При первом открытии в Output Log будет предупреждение: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> После сохранения оно больше не появится.</li>
 </ol>
 
 <h2 id="remove-lite" data-sys="lite">Save System Lite</h2>
@@ -1671,9 +1648,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Твой ввод: плагин больше не добавляет твои Mapping Contexts. Проверь, что их добавляет твоя нода Add Mapping Context.</li>
 <li><b class="path">Project Settings ⟶ Maps &amp; Modes:</b> верни свои карты в Game Default Map и Editor Startup Map.</li>
 <li>Удали папку <code>/Game/AlfBerhtsStuff</code>. Есть в ней что-то твоё, например Player Controller? Сначала перетащи это в другую папку проекта. Unreal предлагает только <b>Force Delete</b>? <a href="#trouble-forcedelete">Что делать</a>.</li>
-<li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. При первом открытии в Output Log будет предупреждение <code>Failed to find script package … AlfBerhtsStuffCore</code>, после сохранения оно больше не появится.</li>
+<li>После перезапуска открой каждую игровую карту и сохрани её: так из неё уйдёт ID, который хранил плагин. При первом открытии в Output Log будет предупреждение: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> После сохранения оно больше не появится.</li>
 </ol>
-<p>Папка плагина — <code>AlfBerhtsStuffSaveSystem</code>. Если Lite установлена через <b>Install to Engine</b>, она лежит в <code>Engine/Plugins</code> твоей версии движка. Нужна другим проектам? Не удаляй её оттуда, просто выключи в этом.</p>
+<p>Папка плагина — <code>AlfBerhtsStuffSaveSystem</code>. Если Lite установлена через <b>Install to Engine</b>, она лежит в <code>Engine/Plugins</code> твоей версии движка. Нужна другим проектам? Не удаляй её оттуда, просто выключи в этом. <span class="pill chk">проверить</span></p>
 <p>Файлы сохранений игрока остаются на диске, но после полного удаления они уже не откроются, даже если снова поставить плагин: вместе с ним из карт уходят ID, по которым сохранения их находят. Хочешь сохранить их при переходе на полную версию? Не удаляй Lite по этому списку, а пройди <a href="#lite-replace">Переход на полную версию</a>.</p>
 </section>
 
@@ -1683,7 +1660,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h2 id="trouble-all">Общие вопросы</h2>
 <details class="issue"><summary>Редактор пишет, что плагин собран для другой версии движка</summary>
-<p>Скорее всего, взят архив для другой версии. Удали папки плагинов из <code>Plugins</code> и скопируй их из архива для своей версии Unreal Engine. Твои настройки и копии лежат в проекте и не пропадут.</p></details>
+<p>Скорее всего, взят архив для другой версии. Удали папки плагинов из <code>Plugins</code> и скопируй их из архива для своей версии Unreal Engine. Твои настройки и копии лежат в проекте и не пропадут. <span class="pill chk">проверить</span></p></details>
 <details class="issue"><summary>Мои правки в таблице плагина пропали после обновления</summary>
 <p>Обновление заменяет всё внутри папок плагина. В следующий раз нажми <b>Copy to Project</b> рядом с настройкой и меняй копию. Подробнее — <a href="#update">Обновления и Свои копии</a>.</p></details>
 <details class="issue" id="trouble-package"><summary>Как собрать игру, если в проекте только Blueprint</summary>
@@ -1722,10 +1699,18 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>Найди в окне Output строки со своим проектом. Если у него нет строк <code>error</code> и слова <code>FAILED</code>, он собран: открывай <code>.uproject</code> и продолжай. В последней строке при этом может стоять, например, <code>1 succeeded, 3 failed</code>: это те же программы движка.</p></details>
 
 <h2 id="trouble-core" data-sys="core">Core</h2>
+<details class="issue" id="trouble-more"><summary>Как добавить ещё одну систему</summary>
+<p>Появилась ещё одна система? Core пришёл вместе с ней, но у тебя он уже есть. Закрой редактор и посмотри в описание новой системы:</p>
+<ul>
+<li><b>О замене Core ничего не сказано.</b> Скопируй только папку новой системы. Новый Core пропусти.</li>
+<li><b>Написано, что Core нужно заменить.</b> Удали из <code>Plugins</code> старую папку <code>AlfBerhtsStuffCore</code> и положи на её место новую. Остальные свои системы тоже обнови до этой версии. Твои настройки и копии лежат в проекте и не пропадут.</li>
+</ul>
+<p>Потом пройди шаги <a href="#install">Установки</a> ещё раз, выбрав для новой системы «Да»: на уже сделанных шагах останутся отметки.</p>
+<div class="box warn"><span class="t">Один Core на проект</span>Никогда не держи две папки <code>AlfBerhtsStuffCore</code>, даже под разными именами, и не смешивай системы разных версий.</div></details>
 <details class="issue"><summary>Проект не открывается: не найден плагин AlfBerhtsStuffCore</summary>
-<p>Папки <code>AlfBerhtsStuffCore</code> нет в <code>Plugins</code>. Она лежит в том же архиве, что и система. Скопируй её и открой проект снова.</p></details>
+<p>Папки <code>AlfBerhtsStuffCore</code> нет в <code>Plugins</code>. Она лежит в том же архиве, что и система. Скопируй её и открой проект снова. <span class="pill chk">проверить</span></p></details>
 <details class="issue"><summary>После новой системы проект не собирается или не открывается</summary>
-<p>Проверь две вещи. В <code>Plugins</code> только одна папка <code>AlfBerhtsStuffCore</code>. И номер <code>VersionName</code> в файлах <code>.uplugin</code> у Core и у всех систем одинаковый. Если нет, обнови всё до одной версии.</p></details>
+<p>Проверь две вещи. В <code>Plugins</code> только одна папка <code>AlfBerhtsStuffCore</code>. И номер <code>VersionName</code> в файлах <code>.uplugin</code> у Core и у всех систем одинаковый. Если нет, обнови всё до одной версии. <span class="pill chk">проверить</span></p></details>
 <details class="issue"><summary>Play не запускается: «The configuration of AlfBerht's Stuff is invalid»</summary>
 <p>Это проверка перед Play. Открой Output Log: каждая строка с ошибкой называет настройку, ассет или карту, которые нужно исправить. Исправь — и Play запустится. Пока твоя первая карта не выбрана, в логе будет New Game Start Level. Выбери карту в <a href="#core-startlevel"><b class="path">Core ⟶ Levels ⟶ New Game Start Level ID</b></a>.</p></details>
 <details class="issue"><summary>Не открывается пауза, меню не реагирует на клавиши или камера вращается только с зажатой мышью</summary>
@@ -1737,17 +1722,20 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <details class="issue"><summary>Персонаж ходит или камера крутится, пока открыто меню</summary>
 <p>Плагин выключает только те контексты, которые знает. Добавь все свои контексты в <a href="#set-core-gameplay-mapping-contexts"><b>Gameplay Mapping Contexts</b></a> (а геймпадные — в <a href="#set-core-gameplay-gamepad-mapping-contexts"><b>Gameplay Gamepad Mapping Contexts</b></a>). Проверь ноду Add Mapping Context у персонажа и контроллера: каждый контекст, который она добавляет, должен быть в этих списках.</p></details>
 <details class="issue" id="trouble-gamepad"><summary>Геймпад подключён, а меню показывает клавиши клавиатуры</summary>
-<p>Меню показывает то устройство, которым пользовались последним. Щёлкни по окну игры и нажми любую кнопку геймпада или отклони стик: в Output Log появится <code>LogAlfBerhtCore: Input device of player 1: Gamepad.</code>, и подсказки сменятся. Если тронуть мышь или клавиатуру, они сменятся обратно.</p>
-<p>Если этой строки нет, проверь, что <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a> разрешает геймпад. Если разрешает, движок не получает нажатий от геймпада: проверь, работает ли он в игре без меню.</p></details>
+<p>Геймпад работает по простому принципу. Если ты отклонил стик или нажал кнопку, происходит переключение на него. В логе пишется сообщение: <code class="log">LogAlfBerhtCore: Input device of player 1: Gamepad.</code></p>
+<p>Тронул мышь или нажал кнопку на клавиатуре, и управление вернётся к ним, написав в логе об этом.</p>
+<p>Для корректной работы убедись, что окно игры активно.</p>
+<p>Если упомянутой строки в логе нет, проверь, что в настройках проекта разрешён геймпад: <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>.</p>
+<p>Если геймпад разрешён, но движок не получает его нажатий, убедись, что Unreal его распознаёт.</p></details>
 <details class="issue"><summary>Play не запускается: «Gameplay Maps Root Paths are empty»</summary>
 <p>Плагин ещё не знает, где лежат твои игровые карты. Добавь путь к их папке в <a href="#set-core-gameplay-maps-root-paths"><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths</b></a>.</p></details>
 <details class="issue"><summary>Список карт пустой: «No gameplay maps were found»</summary>
-<p>При Rebuild или Play в Output Log будет <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> В папке из <a href="#set-core-gameplay-maps-root-paths"><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths</b></a> нет ни одной карты. Чаще всего в пути опечатка, например <code>/Game/ThirdPerson/Map</code> вместо <code>/Game/ThirdPerson/Maps</code>. В шаблоне Third Person 5.6 папки <code>Maps</code> нет: карта лежит прямо в <code>/Game/ThirdPerson</code>. Выбери папку кнопкой <b>…</b> и нажми <b class="path">Tools ⟶ Rebuild AlfBerht's Stuff Registries</b>.</p></details>
+<p>При Rebuild или Play в Output Log будет: <code class="log error">No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> В папке из <a href="#set-core-gameplay-maps-root-paths"><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths</b></a> нет ни одной карты. Чаще всего в пути опечатка, например <code>/Game/ThirdPerson/Map</code> вместо <code>/Game/ThirdPerson/Maps</code>. В шаблоне Third Person 5.6 папки <code>Maps</code> нет: карта лежит прямо в <code>/Game/ThirdPerson</code>. Выбери папку кнопкой <b>…</b> и нажми <b class="path">Tools ⟶ Rebuild AlfBerht's Stuff Registries</b>.</p></details>
 <details class="issue" id="trouble-font"><summary>Вместо русских букв в меню квадраты</summary>
-<p>В Output Log будет строка <code>LogSlate: Last resort fallback font was requested.</code>, в ней назван шрифт <code>Font_AryaBold</code> и буква, которой в нём нет. В шрифте плагина нет кириллицы. Чаще всего это видно в слоте сохранения, если имя карты написано по-русски.</p>
+<p>В Output Log будет строка: <code class="log">LogSlate: Last resort fallback font was requested.</code> В ней назван шрифт <code>Font_AryaBold</code> и буква, которой в нём нет. В шрифте плагина нет кириллицы. Чаще всего это видно в слоте сохранения, если имя карты написано по-русски.</p>
 <p>Открой <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>, напиши <b>Display Name</b> латиницей и сохрани таблицу.</p></details>
 <details class="issue" id="trouble-saved-inside"><summary>В логе «was saved inside a plugin of AlfBerht's Stuff»</summary>
-<p>В Output Log будет предупреждение <code>… was saved inside a plugin of AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> Ты сохраняешь ассет самого плагина, а не свой. В игре всё работает, но при обновлении плагина это изменение пропадёт.</p>
+<p>В Output Log будет предупреждение: <code class="log warning">… was saved inside a plugin of AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> Ты сохраняешь ассет самого плагина, а не свой. В игре всё работает, но при обновлении плагина это изменение пропадёт.</p>
 <p>Верни ассет как был: закрой проект и замени этот файл в <code>Plugins</code> таким же файлом из скачанного архива. Затем сделай изменение у себя: для предмета создай <a href="#st-items">своего наследника</a>, а для таблиц, экранов и остального подойдёт <a href="#update-copy">Copy to Project</a>.</p></details>
 
 <h2 id="trouble-save" data-sys="save">Save System</h2>
@@ -1756,9 +1744,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <details class="issue"><summary>Нет уведомления о сохранении</summary>
 <p>Добавь <code>BP_AlfBerht_Save_FeedbackComponent</code> на свой Player Controller.</p></details>
 <details class="issue" id="trouble-restored"><summary>Сообщение «The save was damaged and has been restored from its previous version»</summary>
-<p>Файл сохранения оказался повреждён, и плагин восстановил его из копии. Делать ничего не нужно, но то, что было в последнем сохранении этого слота, может быть потеряно. В Output Log будет строка <code>… could not be read and was restored from its copy …</code>. Повреждённый файл остаётся в <code>Saved/SaveGames</code> с <code>_Corrupt</code> в конце имени.</p></details>
+<p>Файл сохранения оказался повреждён, и плагин восстановил его из копии. Делать ничего не нужно, но то, что было в последнем сохранении этого слота, может быть потеряно. В Output Log будет строка: <code class="log warning">… could not be read and was restored from its copy …</code> Повреждённый файл остаётся в <code>Saved/SaveGames</code> с <code>_Corrupt</code> в конце имени.</p></details>
 <details class="issue" id="trouble-damaged"><summary>Слот сохранения показывает Damaged</summary>
-<p>Файл этого слота повреждён, и целой копии у него нет. Такое сохранение загрузить нельзя. В Output Log будет строка <code>… cannot be read and is marked as damaged.</code> В меню <b>Load</b> выбери этот слот, и игра предложит его удалить.</p>
+<p>Файл этого слота повреждён, и целой копии у него нет. Такое сохранение загрузить нельзя. В Output Log будет строка: <code class="log warning">… cannot be read and is marked as damaged.</code> В меню <b>Load</b> выбери этот слот, и игра предложит его удалить.</p>
 <p>Копия появляется, когда слот перезаписали хотя бы раз. У слота, в который сохраняли один раз, её ещё нет.</p></details>
 
 <h2 id="trouble-travel" data-sys="travel">Travel System</h2>
@@ -1782,13 +1770,16 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h2 id="trouble-lite" data-sys="lite">Save System Lite</h2>
 <p>Версия Lite базируется на полной версии. Потому все возможные ошибки и их решения ищи в разделах <a href="#trouble-core">Core</a> и <a href="#trouble-save">Save System</a>.</p>
 <details class="issue"><summary>Плагины не работают рядом с Lite</summary>
-<p>Всё верно. Так и должно быть. Внутри Lite лежит свой Core, а в других плагинах есть другой, общий Core. Для корректной работы других плагинов необходимо совершить <a href="#lite-replace">правильный переход</a>.</p></details>
+<p>Всё верно. Так и должно быть. Внутри Lite лежит свой Core, а в других плагинах есть другой, общий Core. Для корректной работы остальных плагинов необходимо совершить <a href="#lite-replace">правильный переход</a>.</p></details>
 <details class="issue"><summary>Геймпад подключён, а меню показывает клавиши клавиатуры</summary>
-<p>Меню показывает то устройство, которым пользовались последним. Щёлкни по окну игры и нажми любую кнопку геймпада или отклони стик: в Output Log появится <code>LogAlfBerhtCore: Input device: Gamepad.</code>, и подсказки сменятся. Если тронуть мышь или клавиатуру, они сменятся обратно.</p>
-<p>Если этой строки нет, проверь, что <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a> разрешает геймпад. Если разрешает, движок не получает нажатий от геймпада: проверь, работает ли он в игре без меню.</p></details>
+<p>Геймпад работает по простому принципу. Если ты отклонил стик или нажал кнопку, происходит переключение на него. В логе пишется сообщение: <code class="log">LogAlfBerhtCore: Input device: Gamepad.</code></p>
+<p>Тронул мышь или нажал кнопку на клавиатуре, и управление вернётся к ним, написав в логе об этом.</p>
+<p>Для корректной работы убедись, что окно игры активно.</p>
+<p>Если упомянутой строки в логе нет, проверь, что в настройках проекта разрешён геймпад: <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>.</p>
+<p>Если геймпад разрешён, но движок не получает его нажатий, убедись, что Unreal его распознаёт.</p></details>
 <details class="issue"><summary>В логе «was saved inside the plugin AlfBerht's Stuff»</summary>
-<p>В Output Log будет предупреждение <code>… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> Ты сохраняешь ассет самого плагина, а не свой. В игре всё работает, но при переходе на полную версию это изменение пропадёт вместе с Lite.</p>
-<p>Верни ассет как был: закрой проект и замени этот файл в папке плагина таким же файлом из скачанного архива. Затем сделай изменение у себя: для предмета создай <a href="#st-items">своего наследника</a>, а для таблиц, экранов и остального подойдёт <a href="#update-copy">Copy to Project</a>.</p></details>
+<p>Предупреждение в логе <code class="log warning">… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> означает, что был изменён ассет самого плагина и ты его сохраняешь. Это не сломает ничего, и игра продолжит работать. Однако при переходе на полную версию это изменение будет удалено вместе с Lite.</p>
+<p><b>Решение:</b> верни ассет в его первоначальное состояние. Если необходимо, закрой проект и замени файл таким же из оригинального архива. Дальше старайся делать собственные файлы. Для предметов создавай <a href="#st-items">наследника</a>, а для таблиц делай <a href="#update-copy">копии в своём проекте</a>.</p></details>
 </section>
 
 <section class="page" id="limits" data-title="Ограничения">

@@ -71,7 +71,7 @@
 <ol class="steps">
 <li id="st-copy" data-if="edition=full"><b>Copy the folders.</b> Use the archive for Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>, because each engine version has its own. Close the editor, then copy the plugin folders into your project's <code>Plugins</code> folder. If there isn't one, create it next to the <code>.uproject</code> file:
 <ul>
-<li><code>AlfBerhtsStuffCore</code> is always required, but only one copy. If your project already has it, skip this folder (<a href="#install-more">unless it needs to be replaced</a>)</li>
+<li><code>AlfBerhtsStuffCore</code> is always required, but only one copy. If your project already has it, skip this folder (<a href="#trouble-more">unless it needs to be replaced</a>)</li>
 <li data-if="save=yes"><code>AlfBerhtsStuffSaveSystem</code></li>
 <li data-if="travel=yes"><code>AlfBerhtsStuffTravelSystem</code></li>
 <li data-if="menu=yes"><code>AlfBerhtsStuffMenuSystem</code></li>
@@ -80,7 +80,7 @@
 <li id="st-enable" data-if="edition=full"><b>Open the project.</b> Unreal enables plugins in the <code>Plugins</code> folder automatically. <span data-if="engine=5.5">You may see a notification that the project file is out of date. This is normal when a new plugin is added. Press <b>Update</b> or close it.</span><span data-if="engine=5.6|5.7|5.8">There won't be a notification about the new plugins, and that's normal. They are already enabled.</span> To make sure, open <b class="path">Edit ⟶ Plugins</b> and check that these are enabled: <b>AlfBerht's Stuff: Core</b><span data-if="save=yes">, <b>AlfBerht's Stuff: Save System</b></span><span data-if="travel=yes">, <b>AlfBerht's Stuff: Travel System</b></span><span data-if="menu=yes">, <b>AlfBerht's Stuff: Menu System</b></span>.
 <span class="result">Project Settings ⟶ Plugins now has these sections: AlfBerht's Stuff: Core<span data-if="save=yes">, Save System</span><span data-if="travel=yes">, Travel System</span><span data-if="menu=yes">, Menu System</span>.</span></li>
 <li id="lt-copy" data-if="edition=lite"><b>Installation method:</b>
-<details class="fold"><summary>Install from Fab</summary>
+<details class="fold"><summary>Install from Fab <span class="pill chk">to do</span></summary>
 <ul>
 <li>Back up your project or commit your changes.</li>
 <li>In the Epic Games Launcher, press <b>Install to Engine</b> and choose Unreal Engine <span data-if="engine=5.5">5.5</span><span data-if="engine=5.6">5.6</span><span data-if="engine=5.7">5.7</span><span data-if="engine=5.8">5.8</span>.</li>
@@ -121,15 +121,9 @@ If it isn't, enable it and restart the editor.</li>
 <figure class="shot"><span class="pic"><img src="assets/img/install-rebuild-menu.png" width="258" height="229" loading="lazy" alt="The Tools menu with Rebuild AlfBerht's Stuff Registries"><span class="mark" style="left:1.16%;top:70.31%;width:97.67%;height:10.04%"></span></span></figure></div>
 <div data-if="save=no,menu=no"><span class="result">You'll see the notification <b>The registries of AlfBerht's Stuff are up to date.</b></span></div>
 <details class="simply grey" data-if="save=yes+menu=yes"><summary>Errors</summary>
-<ul>
-<li><b>The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</b></li>
-<li><b>New Game Start Level is not a gameplay map of this project.</b></li>
-</ul>
+<p><code class="log error">The configuration of AlfBerht's Stuff is invalid. Check the Output Log for details.</code><code class="log error">New Game Start Level is not a gameplay map of this project.</code></p>
 <p>These messages are expected here. The plugin found your maps, but you haven't chosen the first one yet. Continue to the next step.</p>
-<ul>
-<li><b>The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</b></li>
-<li><b>No gameplay maps were found under the configured Gameplay Maps Root Paths.</b></li>
-</ul>
+<p><code class="log error">The registries of AlfBerht's Stuff could not be rebuilt. Check the Output Log for details.</code><code class="log error">No gameplay maps were found under the configured Gameplay Maps Root Paths.</code></p>
 <p>The path is wrong or the folder contains no maps. Go back and check the first step: <a href="#st-roots">Add your gameplay maps</a>.</p></details></li>
 <li id="st-start" data-if="save=yes+menu=yes"><b>First map:</b>
 <ul>
@@ -339,7 +333,7 @@ If it isn't, enable it and restart the editor.</li>
 <li>In any other Blueprint: <code class="cp">Get Player Pawn</code> ⟶ <code class="cp" data-if="view=tp">Cast To BP_ThirdPersonCharacter</code><code class="cp" data-if="view=fp">Cast To BP_FirstPersonCharacter</code><code class="cp" data-if="view=td">Cast To BP_TopDownCharacter</code><code class="cp" data-if="view=car,engine=5.5">Cast To VehicleAdvPawn</code><code class="cp" data-if="view=car,engine=5.6|5.7|5.8">Cast To BP_VehicleAdvPawnBase</code> ⟶ <code class="cp">Get Health</code> or <code class="cp">Set Health</code>.</li>
 </ul></details>
 <details class="simply grey"><summary>Warnings</summary>
-<p><b>… does not implement AlfBerht Save Player Data Provider, so only its position is saved</b></p>
+<p><code class="log warning">… does not implement AlfBerht Save Player Data Provider, so only its position is saved</code></p>
 <p>If you skip this step, this warning appears in the log on every save. It means that <span data-if="view=tp|fp|td">only the character's position and view direction are saved</span><span data-if="view=car">only the vehicle's position and rotation are saved</span>.</p></details></li>
 <li id="st-items" data-if="save=yes"><b>Items on the map:</b>
 <p>Follow this step if you want your saves to remember changes to items, such as a crate that was pushed or a lamp that was turned on. Without it, items return to their original state when a save is loaded.</p>
@@ -462,17 +456,6 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <p>You've finished installing the <span data-if="edition=lite">plugin</span><span data-if="edition=full">plugins</span>. To learn more about what you can do next, see <span data-if="edition=lite">the <a href="#lite">Save System Lite</a> section</span><span data-if="edition=full">the page for each plugin: <a href="#core">Core</a><span data-if="save=yes">, <a href="#save">Save System</a></span><span data-if="travel=yes">, <a href="#travel">Travel System</a></span><span data-if="menu=yes">, <a href="#menu">Menu System</a></span></span>.</p>
 <div class="box note"><span class="t">Before you release your game</span>If your game is ready and your project uses only Blueprints, be sure to read <a href="#trouble-package">how to package the game</a>.</div>
 
-<h2 id="install-more" data-if="edition=full">Adding Another System Later</h2>
-<div data-if="edition=full">
-<p>Did you buy another system? It includes Core, but you already have a copy. Close the editor and check the new system's description:</p>
-<ul>
-<li><b>If it doesn't mention replacing Core</b>, copy only the new system's folder and skip its Core.</li>
-<li><b>If it says Core must be replaced</b>, delete the old <code>AlfBerhtsStuffCore</code> folder from <code>Plugins</code> and add the new one. Update your other systems to the same version as well. Your settings and copied assets are stored in your project, so you won't lose them.</li>
-</ul>
-<p>Then go through the steps above again with the new system set to Yes. The steps you've already completed will still be checked.</p>
-<div class="box warn"><span class="t">One Core per project</span>Never keep two <code>AlfBerhtsStuffCore</code> folders in one project, even under different names, and don't mix different versions of the systems.</div>
-</div>
-
 <h2 id="install-tested" data-if="edition=full">Tested Setups</h2>
 <p data-if="edition=full">Each setup is tested in a clean 5.5 project by following the steps on this page. Any problems found are added to <a href="#trouble">Questions and Answers</a> along with their solutions.</p>
 <div class="tw" data-if="edition=full"><table>
@@ -490,19 +473,13 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Save System and Menu System</td><td><span class="pill chk">to do</span></td></tr>
 <tr><td>Travel System and Menu System</td><td><span class="pill chk">to do</span></td></tr>
 </tbody></table></div>
-
-<h2 id="install-split" data-if="edition=full">Local Multiplayer (Split Screen)</h2>
-<div data-if="edition=full">
-<p>This is only for split screen. In <b class="path">Project Settings ⟶ General Settings ⟶ Default Classes</b>, set <b>Game Viewport Client Class</b> to <code>AlfBerhtCoreGameViewportClient</code>. Keyboard and mouse input then goes to the player who is using them, instead of always going to the first player. In single-player games, nothing changes.</p>
-<p>If your game already has its own Game Viewport Client, keep it and call <b>Redirect Keyboard And Mouse Input</b> from it. You'll find this function in AlfBerht Core Input Device Subsystem.</p>
-</div>
 </section>
 
 <section class="page" id="save" data-group="Plugins" data-sys="save" data-title="Save System">
 <h1>Save System</h1>
 <p class="lead">New Game, Continue, Load, manual saves and autosaves. Save System remembers where the player is, what they're carrying and what they've changed in the world. You'll find its settings in <a href="#save-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Save System</b></a>. The only plugin it needs is <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="save"></a>
-<div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
+<div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#trouble-more">replace the old Core with the new one</a>.</div>
 
 <h2 id="save-does">What It Does</h2>
 <ul>
@@ -574,7 +551,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 <p><b>Note:</b> Don't open the project until step 6. Otherwise, a map may lose its ID and your saves won't be able to find it.</p></li>
 <li id="lr-delete"><b>Delete Lite:</b>
-<details class="fold"><summary>Installed from Fab</summary>
+<details class="fold"><summary>Installed from Fab <span class="pill chk">to do</span></summary>
 <ul>
 <li>Open the folder where your Unreal Engine is installed.</li>
 <li>Go to <code class="cp">Engine/Plugins</code> and find the <code class="cp">AlfBerhtsStuffSaveSystem</code> folder.</li>
@@ -610,7 +587,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 <p>This lets all your assets find Core in its new location.</p>
 <details class="simply grey"><summary>Message in the Output Log</summary>
-<p>In version 5.6 and later, the Output Log shows <code>'MatchSubstring=' is deprecated</code>. This isn't an error.</p>
+<p>In version 5.6 and later, the Output Log shows: <code class="log warning">'MatchSubstring=' is deprecated</code> This isn't an error.</p>
 </details></li>
 <li id="lr-open"><b>Check your saves:</b>
 <ul>
@@ -627,7 +604,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Open the project and press <b>Play</b>. Check your old saves and the pause menu again. Everything should work as expected.</li>
 </ul>
 <details class="simply grey"><summary>Message in the Output Log</summary>
-<p>If the pause menu doesn't open and the Output Log says <code>Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code>, some assets weren't resaved. Close the editor without saving anything, put the lines back and repeat this step.</p>
+<p>If the pause menu doesn't open and the Output Log says: <code class="log warning">Unable to load BP_AlfBerht_Core_MenuNavigationComponent</code> some assets weren't resaved. Close the editor without saving anything, put the lines back and repeat this step.</p>
 </details></li>
 <li id="lr-test"><b>Add what Lite didn't have:</b>
 <ul>
@@ -642,7 +619,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h1>Travel System</h1>
 <p class="lead">Teleports with their own menu, and Transitions such as doors, passages or stairs to another map. It includes prompts like "Press E to enter", locks and fades. You'll find its settings in <a href="#travel-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Travel System</b></a>, and its assets in <a href="#travel-assets">Tables and Assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="travel"></a>
-<div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
+<div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#trouble-more">replace the old Core with the new one</a>.</div>
 
 <h2 id="travel-does">What It Does</h2>
 <ul>
@@ -775,7 +752,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h1>Menu System</h1>
 <p class="lead">Everything the player sees before and around the game: the main menu, pause menu, a settings menu with five tabs, key rebinding, music, a loading screen and credits. You'll find its settings in <a href="#menu-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Menu System</b></a>, and its assets in <a href="#menu-assets">Tables and Assets</a>. The only plugin it needs is <a href="#core">Core</a>.</p>
 <a class="maplink" data-n="menu"></a>
-<div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#install-more">replace the old Core with the new one</a>.</div>
+<div class="box note"><span class="t">You only need one copy of Core</span>Core is included with every system, so you'll have everything you need whichever one you choose. If you buy another system later, you can skip its copy of Core. The only exception is when the system's description says that Core must be replaced. In that case, <a href="#trouble-more">replace the old Core with the new one</a>.</div>
 
 <h2 id="menu-does">What It Does</h2>
 <ul>
@@ -946,7 +923,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="core" data-group="Other" data-sys="core" data-title="Core">
 <h1>Core</h1>
-<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#install-more">Adding Another System Later</a>. You'll find its settings in <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, and its assets in <a href="#core-tables">Tables and Assets</a>.</p>
+<p class="lead">The foundation of every system. Core is a separate plugin that is included with each system, and your project needs only one copy of it. See <a href="#trouble-more">How to add another system later</a>. You'll find its settings in <a href="#core-settings"><b class="path">Project Settings ⟶ Plugins ⟶ AlfBerht's Stuff: Core</b></a>, and its assets in <a href="#core-tables">Tables and Assets</a>.</p>
 <a class="maplink" data-n="core"></a>
 
 <h2 id="core-does">What It Does</h2>
@@ -1157,7 +1134,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Checkpoints</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Separate limit for autosaves</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>On-screen autosave icon</td><td class="no">—</td><td class="star">★</td></tr>
-<tr><td>Split screen: each player saved separately</td><td class="no">—</td><td class="star">★</td></tr>
+<tr><td>Split screen: each player saved separately <span class="pill chk">to do</span></td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>A foundation for network games (multiplayer itself isn't included)</td><td class="no">—</td><td class="star">★</td></tr>
 <tr class="grp"><td colspan="3">Menus and Level Changes</td></tr>
 <tr><td>Simple main menu and pause menu</td><td class="star">★</td><td class="star">★</td></tr>
@@ -1504,7 +1481,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <h1>Updates and Your Own Copies</h1>
 <p class="lead">A plugin update replaces everything inside the plugin's folder. That's why your own setup is stored in your project.</p>
 <h2 id="update-core">Update Core and the Systems Together</h2>
-<p>Core and all systems share the same version number. When you update one system, update the others and Core to the same version too. Close the editor, delete the old plugin folders from <code>Plugins</code> and copy in the new ones. If Core needs to be replaced, the update description will say so. For more about Core, see <a href="#install-more">Adding Another System Later</a>.</p>
+<p>Core and all systems share the same version number. When you update one system, update the others and Core to the same version too. Close the editor, delete the old plugin folders from <code>Plugins</code> and copy in the new ones. If Core needs to be replaced, the update description will say so. For more about Core, see <a href="#trouble-more">How to add another system later</a>.</p>
 <h2 id="update-rule">The Main Rule</h2>
 <p>Don't edit assets inside the plugin folders. Copy them into your project, edit the copies and select them in the settings. That way, you get new features with each update and keep your own setup.</p>
 
@@ -1658,7 +1635,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>General Settings ⟶ Game Viewport Client Class: the default, if it's set to the plugin's class</li>
 </ul></li>
 <li>Delete the <code>/Game/AlfBerhtsStuff</code> folder. If it contains anything of your own, such as a Player Controller, move it to another folder first. If Unreal offers only <b>Force Delete</b>, see <a href="#trouble-forcedelete">what to do</a>.</li>
-<li>After restarting, open and save each gameplay map to clear the ID stored by the plugin. The first time you open a map, the Output Log shows the warning <code>Failed to find script package … AlfBerhtsStuffCore</code>. It won't appear again after you save the map.</li>
+<li>After restarting, open and save each gameplay map to clear the ID stored by the plugin. The first time you open a map, the Output Log shows the warning: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> It won't appear again after you save the map.</li>
 </ol>
 
 <h2 id="remove-lite" data-sys="lite">Save System Lite</h2>
@@ -1672,9 +1649,9 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Your input: the plugin will no longer add your Mapping Contexts, so make sure you add them yourself with the Add Mapping Context node.</li>
 <li><b class="path">Project Settings ⟶ Maps &amp; Modes:</b> set Game Default Map and Editor Startup Map back to your own maps.</li>
 <li>Delete the <code>/Game/AlfBerhtsStuff</code> folder. If it contains anything of your own, such as a Player Controller, move it to another folder first. If Unreal offers only <b>Force Delete</b>, see <a href="#trouble-forcedelete">what to do</a>.</li>
-<li>After restarting, open and save each gameplay map to clear the ID stored by the plugin. The first time you open a map, the Output Log shows the warning <code>Failed to find script package … AlfBerhtsStuffCore</code>. It won't appear again after you save the map.</li>
+<li>After restarting, open and save each gameplay map to clear the ID stored by the plugin. The first time you open a map, the Output Log shows the warning: <code class="log warning">Failed to find script package … AlfBerhtsStuffCore</code> It won't appear again after you save the map.</li>
 </ol>
-<p>The plugin folder is <code>AlfBerhtsStuffSaveSystem</code>. If you used <b>Install to Engine</b>, it's in the <code>Engine/Plugins</code> folder of your engine version. If your other projects use Lite, don't delete it there. Just disable it in this project.</p>
+<p>The plugin folder is <code>AlfBerhtsStuffSaveSystem</code>. If you used <b>Install to Engine</b>, it's in the <code>Engine/Plugins</code> folder of your engine version. If your other projects use Lite, don't delete it there. Just disable it in this project. <span class="pill chk">to do</span></p>
 <p>The player's save files stay on disk, but they won't open after you've removed Lite completely, even if you reinstall it. The maps lose the IDs that the saves need to find them. To keep your saves when switching to the full version, follow <a href="#lite-replace">Moving to the Full Version</a> instead of these steps.</p>
 </section>
 
@@ -1684,7 +1661,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h2 id="trouble-all">General</h2>
 <details class="issue"><summary>The editor says a plugin was built for a different engine version</summary>
-<p>You're probably using the wrong archive. Delete the plugin folders from <code>Plugins</code> and copy them from the archive for your version of Unreal Engine. Your settings and copied assets are stored in your project, so you won't lose them.</p></details>
+<p>You're probably using the wrong archive. Delete the plugin folders from <code>Plugins</code> and copy them from the archive for your version of Unreal Engine. Your settings and copied assets are stored in your project, so you won't lose them. <span class="pill chk">to do</span></p></details>
 <details class="issue"><summary>My changes to a plugin table disappeared after an update</summary>
 <p>An update replaces everything inside the plugin folders. Next time, press <b>Copy to Project</b> next to the setting and edit the copy. See <a href="#update">Updates and Your Own Copies</a>.</p></details>
 <details class="issue" id="trouble-package"><summary>How to package a Blueprint-only project</summary>
@@ -1723,10 +1700,18 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <p>In the Output window, find the lines about your project. If there are no <code>error</code> lines and the word <code>FAILED</code> doesn't appear, your project was built successfully. Open the <code>.uproject</code> file and continue. The last line may still say something like <code>1 succeeded, 3 failed</code>, but the failures refer to the engine's tools.</p></details>
 
 <h2 id="trouble-core" data-sys="core">Core</h2>
+<details class="issue" id="trouble-more"><summary>How to add another system later</summary>
+<p>Did you buy another system? It includes Core, but you already have a copy. Close the editor and check the new system's description:</p>
+<ul>
+<li><b>If it doesn't mention replacing Core</b>, copy only the new system's folder and skip its Core.</li>
+<li><b>If it says Core must be replaced</b>, delete the old <code>AlfBerhtsStuffCore</code> folder from <code>Plugins</code> and add the new one. Update your other systems to the same version as well. Your settings and copied assets are stored in your project, so you won't lose them.</li>
+</ul>
+<p>Then go through the <a href="#install">Installation</a> steps again with the new system set to Yes. The steps you've already completed will still be checked.</p>
+<div class="box warn"><span class="t">One Core per project</span>Never keep two <code>AlfBerhtsStuffCore</code> folders in one project, even under different names, and don't mix different versions of the systems.</div></details>
 <details class="issue"><summary>The project won't open: plugin AlfBerhtsStuffCore not found</summary>
-<p>The <code>AlfBerhtsStuffCore</code> folder is missing from <code>Plugins</code>. You'll find it in the same archive as the system. Copy it and open the project again.</p></details>
+<p>The <code>AlfBerhtsStuffCore</code> folder is missing from <code>Plugins</code>. You'll find it in the same archive as the system. Copy it and open the project again. <span class="pill chk">to do</span></p></details>
 <details class="issue"><summary>The project won't build or open after adding a system</summary>
-<p>First, make sure there is only one <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. Then check that <code>VersionName</code> is the same in the <code>.uplugin</code> files of Core and all systems. If it isn't, update everything to the same version.</p></details>
+<p>First, make sure there is only one <code>AlfBerhtsStuffCore</code> folder in <code>Plugins</code>. Then check that <code>VersionName</code> is the same in the <code>.uplugin</code> files of Core and all systems. If it isn't, update everything to the same version. <span class="pill chk">to do</span></p></details>
 <details class="issue"><summary>Play won't start: "The configuration of AlfBerht's Stuff is invalid"</summary>
 <p>This message comes from the check before Play. Open the Output Log. Each error tells you which setting, asset or map to fix. If the log mentions New Game Start Level, you haven't chosen your own first map yet. Choose your map in <a href="#core-startlevel"><b class="path">Core ⟶ Levels ⟶ New Game Start Level ID</b></a>.</p></details>
 <details class="issue"><summary>The pause menu doesn't open, menus don't respond to keys, or the camera turns only while a mouse button is held</summary>
@@ -1738,17 +1723,20 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <details class="issue"><summary>The character moves or the camera turns while a menu is open</summary>
 <p>The plugin can turn off only the contexts it knows about. Add all your contexts to <a href="#set-core-gameplay-mapping-contexts"><b>Gameplay Mapping Contexts</b></a>, and gamepad contexts to <a href="#set-core-gameplay-gamepad-mapping-contexts"><b>Gameplay Gamepad Mapping Contexts</b></a>. Also check the Add Mapping Context nodes in your character and controller. Every context they add must be in these lists.</p></details>
 <details class="issue" id="trouble-gamepad"><summary>A gamepad is connected, but menus show keyboard keys</summary>
-<p>Menus show the keys for the device that was used last. Click the game window, then press any gamepad button or move a stick. The Output Log should show <code>LogAlfBerhtCore: Input device of player 1: Gamepad.</code> and the hints should change. If you use the mouse or keyboard, they will change back.</p>
-<p>If the log doesn't show this line, make sure the gamepad is enabled in <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>. If it is, the engine isn't receiving any input from the gamepad. Check whether the gamepad works in the game when no menu is open.</p></details>
+<p>The gamepad works in a simple way. When you move a stick or press a button, the plugin switches to the gamepad. The log shows this message: <code class="log">LogAlfBerhtCore: Input device of player 1: Gamepad.</code></p>
+<p>When you touch the mouse or press a key on the keyboard, control goes back to them, and the log says so.</p>
+<p>For this to work correctly, make sure the game window is active.</p>
+<p>If the log doesn't show the line above, make sure the gamepad is enabled in the project settings: <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>.</p>
+<p>If the gamepad is enabled but the engine doesn't receive its input, make sure Unreal recognizes the gamepad.</p></details>
 <details class="issue"><summary>Play won't start: "Gameplay Maps Root Paths are empty"</summary>
 <p>The plugin doesn't know where your gameplay maps are. Add their folder in <a href="#set-core-gameplay-maps-root-paths"><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths</b></a>.</p></details>
 <details class="issue"><summary>The list of maps is empty: "No gameplay maps were found"</summary>
-<p>When you rebuild the registries or press Play, the Output Log shows <code>No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> This means the folder in <a href="#set-core-gameplay-maps-root-paths"><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths</b></a> contains no maps. The most common cause is a typo in the path, for example <code>/Game/ThirdPerson/Map</code> instead of <code>/Game/ThirdPerson/Maps</code>. In 5.6, the Third Person template has no <code>Maps</code> folder, and the map is directly in <code>/Game/ThirdPerson</code>. Select the folder with the <b>…</b> button, then choose <b class="path">Tools ⟶ Rebuild AlfBerht's Stuff Registries</b>.</p></details>
+<p>When you rebuild the registries or press Play, the Output Log shows: <code class="log error">No gameplay maps were found under the configured Gameplay Maps Root Paths.</code> This means the folder in <a href="#set-core-gameplay-maps-root-paths"><b class="path">Core ⟶ Levels ⟶ Gameplay Maps Root Paths</b></a> contains no maps. The most common cause is a typo in the path, for example <code>/Game/ThirdPerson/Map</code> instead of <code>/Game/ThirdPerson/Maps</code>. In 5.6, the Third Person template has no <code>Maps</code> folder, and the map is directly in <code>/Game/ThirdPerson</code>. Select the folder with the <b>…</b> button, then choose <b class="path">Tools ⟶ Rebuild AlfBerht's Stuff Registries</b>.</p></details>
 <details class="issue" id="trouble-font"><summary>Menus show boxes instead of letters</summary>
-<p>The Output Log shows <code>LogSlate: Last resort fallback font was requested.</code> along with the font name, <code>Font_AryaBold</code>, and the missing character. The plugin's font includes Latin letters but not other alphabets such as Cyrillic. You'll usually notice this in save slots when a map name uses other letters.</p>
+<p>The Output Log shows: <code class="log">LogSlate: Last resort fallback font was requested.</code> The line also names the font, <code>Font_AryaBold</code>, and the missing character. The plugin's font includes Latin letters but not other alphabets such as Cyrillic. You'll usually notice this in save slots when a map name uses other letters.</p>
 <p>Open <code>/Game/AlfBerhtsStuff/Data/DT_AlfBerht_Core_LevelInfo</code>, enter the <b>Display Name</b> in Latin letters and save the table.</p></details>
 <details class="issue" id="trouble-saved-inside"><summary>The log says "was saved inside a plugin of AlfBerht's Stuff"</summary>
-<p>The Output Log shows the warning <code>… was saved inside a plugin of AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> This means you saved the plugin's own asset instead of your copy. The game will work, but the next plugin update will overwrite the change.</p>
+<p>The Output Log shows the warning: <code class="log warning">… was saved inside a plugin of AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> This means you saved the plugin's own asset instead of your copy. The game will work, but the next plugin update will overwrite the change.</p>
 <p>To restore the original, close the project and replace the file in <code>Plugins</code> with the same file from the archive you downloaded. Then make the change in your own project. For an item, create <a href="#st-items">your own child</a>. For tables, screens and other assets, use <a href="#update-copy">Copy to Project</a>.</p></details>
 
 <h2 id="trouble-save" data-sys="save">Save System</h2>
@@ -1757,9 +1745,9 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <details class="issue"><summary>Save notifications don't appear</summary>
 <p>Add <code>BP_AlfBerht_Save_FeedbackComponent</code> to your Player Controller.</p></details>
 <details class="issue" id="trouble-restored"><summary>Message: "The save was damaged and has been restored from its previous version"</summary>
-<p>The save file was damaged, so the plugin restored it from a backup. You don't need to do anything, but the progress from the last save in this slot may be lost. The Output Log shows <code>… could not be read and was restored from its copy …</code>. The damaged file is kept in <code>Saved/SaveGames</code> with <code>_Corrupt</code> at the end of its name.</p></details>
+<p>The save file was damaged, so the plugin restored it from a backup. You don't need to do anything, but the progress from the last save in this slot may be lost. The Output Log shows: <code class="log warning">… could not be read and was restored from its copy …</code> The damaged file is kept in <code>Saved/SaveGames</code> with <code>_Corrupt</code> at the end of its name.</p></details>
 <details class="issue" id="trouble-damaged"><summary>A save slot is marked as Damaged</summary>
-<p>The save file is damaged, and there is no working backup, so it can't be loaded. The Output Log shows <code>… cannot be read and is marked as damaged.</code> If the player selects this slot in the <b>Load</b> menu, the game offers to delete it.</p>
+<p>The save file is damaged, and there is no working backup, so it can't be loaded. The Output Log shows: <code class="log warning">… cannot be read and is marked as damaged.</code> If the player selects this slot in the <b>Load</b> menu, the game offers to delete it.</p>
 <p>A backup is created the first time a slot is overwritten. If the slot was saved only once, there is no backup yet.</p></details>
 
 <h2 id="trouble-travel" data-sys="travel">Travel System</h2>
@@ -1783,13 +1771,16 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 <h2 id="trouble-lite" data-sys="lite">Save System Lite</h2>
 <p>Lite is based on the full version, so you'll find all possible problems and their solutions under <a href="#trouble-core">Core</a> and <a href="#trouble-save">Save System</a>.</p>
 <details class="issue"><summary>The plugins don't work alongside Lite</summary>
-<p>That's how it should be. Lite has its own Core inside, while the other plugins use a different, shared Core. For the other plugins to work correctly, you need to <a href="#lite-replace">move to the full version properly</a>.</p></details>
+<p>That's how it should be. Lite has its own Core inside, while the other plugins use a different, shared Core. For the rest of the plugins to work correctly, you need to <a href="#lite-replace">move to the full version properly</a>.</p></details>
 <details class="issue"><summary>A gamepad is connected, but menus show keyboard keys</summary>
-<p>Menus show the keys for the device that was used last. Click the game window, then press any gamepad button or move a stick. The Output Log should show <code>LogAlfBerhtCore: Input device: Gamepad.</code> and the hints should change. If you use the mouse or keyboard, they will change back.</p>
-<p>If the log doesn't show this line, make sure the gamepad is enabled in <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>. If it is, the engine isn't receiving any input from the gamepad. Check whether the gamepad works in the game when no menu is open.</p></details>
+<p>The gamepad works in a simple way. When you move a stick or press a button, the plugin switches to the gamepad. The log shows this message: <code class="log">LogAlfBerhtCore: Input device: Gamepad.</code></p>
+<p>When you touch the mouse or press a key on the keyboard, control goes back to them, and the log says so.</p>
+<p>For this to work correctly, make sure the game window is active.</p>
+<p>If the log doesn't show the line above, make sure the gamepad is enabled in the project settings: <a href="#set-core-input-devices"><b class="path">Core ⟶ Input ⟶ Input Devices</b></a>.</p>
+<p>If the gamepad is enabled but the engine doesn't receive its input, make sure Unreal recognizes the gamepad.</p></details>
 <details class="issue"><summary>The log says "was saved inside the plugin AlfBerht's Stuff"</summary>
-<p>The Output Log shows the warning <code>… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> This means you saved the plugin's own asset instead of your copy. The game will work, but the change will be lost together with Lite when you move to the full version.</p>
-<p>To restore the original, close the project and replace the file in the plugin folder with the same file from the archive you downloaded. Then make the change in your own project. For an item, create <a href="#st-items">your own child</a>. For tables, screens and other assets, use <a href="#update-copy">Copy to Project</a>.</p></details>
+<p>The warning in the log <code class="log warning">… was saved inside the plugin AlfBerht's Stuff: an update of the plugin replaces it. Keep a copy in the project.</code> means that the plugin's own asset was changed and you're saving it. This doesn't break anything, and the game will keep working. However, when you move to the full version, this change will be deleted together with Lite.</p>
+<p><b>Solution:</b> restore the asset to its original state. If necessary, close the project and replace the file with the same one from the original archive. From then on, try to make your own files. For items, create <a href="#st-items">a child</a>. For tables, make <a href="#update-copy">copies in your project</a>.</p></details>
 </section>
 
 <section class="page" id="limits" data-title="Limitations">
