@@ -541,7 +541,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h2 id="lite-replace">Переход на полную версию</h2>
 <p>Всё, что требуется сделать для этой задачи, — правильно заменить старые файлы на новые.</p>
-<div class="box warn"><b>Примечание:</b> Ни в коем случае не начинай удаление <a href="#remove-lite">Save System Lite</a> по инструкции удаления. Сделав это, ты утратишь все старые сохранения.</div>
+<div class="box warn">Ни в коем случае не начинай удаление <a href="#remove-lite">Save System Lite</a> по инструкции удаления. Сделав это, ты утратишь все старые сохранения.</div>
 <details class="simply" id="lite-how"><summary>Как перейти на полную версию?</summary>
 <ol class="steps foldable">
 <li id="lr-backup"><b>Сделай копию проекта:</b>
@@ -1094,7 +1094,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
-<p class="lead">Отдельная система сохранения, внутри которой уже есть собственный Core.</p>
+<p class="lead">Стартовая база с простым меню и ручными сохранениями.</p>
 <div class="box note">Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">замене на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная, поэтому поддержки и обновлений у неё нет.</div>
 
 <h2 id="lite-does">Что делает</h2>
@@ -1140,6 +1140,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Меню со списком сохранений (Save и Load)</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Свои экраны вместо этих меню</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Меню работают с клавиатуры, мыши и геймпада</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Иконки клавиш вместо их имён</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Затемнение при New Game, Continue и Load: цвет и время настраиваются</td><td class="no">—</td><td class="star">★</td></tr>
 <tr class="grp"><td colspan="3">Core</td></tr>
 <tr><td>Где находится</td><td>Внутри плагина</td><td>Отдельный плагин</td></tr>
@@ -1639,7 +1640,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h2 id="remove-lite" data-sys="lite">Save System Lite</h2>
 <p>Инструкция по полному удалению Lite из проекта.</p>
-<div class="box warn"><b>Примечание:</b> Если твоя цель — заменить Lite на полную версию, тогда тебе нужна <a href="#lite-replace">другая инструкция</a>. Если следовать этой, сохранения, сделанные в этой системе, будут утрачены.</div>
+<div class="box warn">Если твоя цель — заменить Lite на полную версию, тогда тебе нужна <a href="#lite-replace">другая инструкция</a>. Если следовать этой, сохранения, сделанные в этой системе, будут утрачены.</div>
 <ol class="steps foldable">
 <li id="rl-backup"><b>Сделай копию проекта:</b>
 <ul>
@@ -1858,7 +1859,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul></details>
 
 <h2 id="trouble-lite" data-sys="lite">Save System Lite</h2>
-<p>Версия Lite базируется на полной версии. Потому все возможные ошибки и их решения ищи в разделах <a href="#trouble-core">Core</a> и <a href="#trouble-save">Save System</a>.</p>
+<p>Все возможные ошибки и решения, которых нет здесь, ищи в разделах <a href="#trouble-core">Core</a> и <a href="#trouble-save">Save System</a>.</p>
 <details class="issue"><summary>Плагины не работают рядом с Lite</summary>
 <p>Всё верно. Так и должно быть. Внутри Lite лежит свой Core, а в других плагинах есть другой, общий Core. Для корректной работы остальных плагинов необходимо совершить <a href="#lite-replace">правильный переход</a>.</p></details>
 <details class="issue"><summary>Геймпад подключён, а меню показывает клавиши клавиатуры</summary>
@@ -1890,14 +1891,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 <h2 id="lite-limits" data-sys="lite">Save System Lite</h2>
-<ul>
-<li><b>Поддержки и обновлений нет.</b></li>
-<li><b>Автосохранений по таймеру и чекпоинтов нет.</b></li>
-<li><b>Другие мои плагины не подключаются.</b></li>
-<li><b>Меню настроек, переназначения клавиш, музыки, экрана загрузки, затемнений и титров нет.</b> Иконок клавиш тоже. Вместо них показываются имена установленных клавиш.</li>
-<li><b>Шрифт плагина не поддерживает кириллицу.</b> Поменять его можно только в виджетах.</li>
-<li><b>Нет базы для мультиплеера или split screen.</b></li>
-</ul>
+<p>С ограничениями бесплатной версии можно ознакомиться в <a href="#lite-diff">таблице</a>.</p>
 <footer>© 2026 AlfBerht. Все права защищены.</footer>
 </section>
 

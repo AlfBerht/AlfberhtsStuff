@@ -541,7 +541,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h2 id="lite-replace">Moving to the Full Version</h2>
 <p>All you need to do is replace the old files with the new ones correctly.</p>
-<div class="box warn"><b>Note:</b> Never follow the removal steps for <a href="#remove-lite">Save System Lite</a> when moving to the full version. If you do, you'll lose all your old saves.</div>
+<div class="box warn">Never follow the removal steps for <a href="#remove-lite">Save System Lite</a> when moving to the full version. If you do, you'll lose all your old saves.</div>
 <details class="simply" id="lite-how"><summary>How do I move to the full version?</summary>
 <ol class="steps foldable">
 <li id="lr-backup"><b>Back up your project:</b>
@@ -1095,7 +1095,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
-<p class="lead">A standalone save system with its own Core built in.</p>
+<p class="lead">A starting point with simple menus and manual saves.</p>
 <div class="box note">This version can't be upgraded to the full <a href="#save">Save System</a>, but saves made with it stay intact when you <a href="#lite-replace">replace it with the full version</a>. Lite also isn't compatible with <a href="#travel">Travel System</a> or <a href="#menu">Menu System</a>. It's mainly intended as an introduction to my plugins, so it doesn't get support or updates.</div>
 
 <h2 id="lite-does">What It Does</h2>
@@ -1141,6 +1141,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <tr><td>Save and load menus with a list of saves</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Option to use your own screens instead</td><td class="star">★</td><td class="star">★</td></tr>
 <tr><td>Keyboard, mouse and gamepad support in menus</td><td class="star">★</td><td class="star">★</td></tr>
+<tr><td>Key icons instead of key names</td><td class="no">—</td><td class="star">★</td></tr>
 <tr><td>Screen fade for New Game, Continue and Load, with adjustable color and timing</td><td class="no">—</td><td class="star">★</td></tr>
 <tr class="grp"><td colspan="3">Core</td></tr>
 <tr><td>How it's included</td><td>Built into the plugin</td><td>Separate plugin</td></tr>
@@ -1640,7 +1641,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <h2 id="remove-lite" data-sys="lite">Save System Lite</h2>
 <p>How to remove Lite from your project completely.</p>
-<div class="box warn"><b>Note:</b> If you want to replace Lite with the full version, follow <a href="#lite-replace">these steps</a> instead. If you remove Lite as described here, you'll lose the saves made with it.</div>
+<div class="box warn">If you want to replace Lite with the full version, follow <a href="#lite-replace">these steps</a> instead. If you remove Lite as described here, you'll lose the saves made with it.</div>
 <ol class="steps foldable">
 <li id="rl-backup"><b>Back up your project:</b>
 <ul>
@@ -1859,7 +1860,7 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 </ul></details>
 
 <h2 id="trouble-lite" data-sys="lite">Save System Lite</h2>
-<p>Lite is based on the full version, so you'll find all possible problems and their solutions under <a href="#trouble-core">Core</a> and <a href="#trouble-save">Save System</a>.</p>
+<p>If you can't find a problem or its solution here, look under <a href="#trouble-core">Core</a> and <a href="#trouble-save">Save System</a>.</p>
 <details class="issue"><summary>The plugins don't work alongside Lite</summary>
 <p>That's how it should be. Lite has its own Core inside, while the other plugins use a different, shared Core. For the rest of the plugins to work correctly, you need to <a href="#lite-replace">move to the full version properly</a>.</p></details>
 <details class="issue"><summary>A gamepad is connected, but menus show keyboard keys</summary>
@@ -1891,14 +1892,7 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 </ul>
 
 <h2 id="lite-limits" data-sys="lite">Save System Lite</h2>
-<ul>
-<li><b>No support or updates.</b></li>
-<li><b>No timed autosaves or checkpoints.</b></li>
-<li><b>Doesn't work with my other plugins.</b></li>
-<li><b>No settings menu, key rebinding, music, loading screen, fades or credits.</b> There are no key icons either. The names of the assigned keys are shown instead.</li>
-<li><b>The plugin's font doesn't support Cyrillic.</b> You can only change it in the widgets.</li>
-<li><b>No foundation for multiplayer or split screen.</b></li>
-</ul>
+<p>You can see the limitations of the free version in the <a href="#lite-diff">table</a>.</p>
 <footer>© 2026 AlfBerht. All rights reserved.</footer>
 </section>
 
