@@ -1643,9 +1643,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="box warn">Если твоя цель — заменить Lite на полную версию, тогда тебе нужна <a href="#lite-replace">другая инструкция</a>. Если следовать этой, сохранения, сделанные в этой системе, будут утрачены.</div>
 <ol class="steps foldable">
 <li id="rl-backup"><b>Сделай копию проекта:</b>
-<ul>
-<li>Сохрани копию папки проекта или сделай commit.</li>
-</ul>
+<p>Сохрани копию папки проекта или сделай commit.</p>
 <details class="simply"><summary>Есть свой код на C++?</summary>
 <ul>
 <li>Удали Blueprint, созданные от твоих классов, которые используют плагин.</li>
@@ -1694,9 +1692,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>Исключение — ноды плагина: они здесь могут быть не видны. Если такая нода где-то осталась, после шага 8 этот Blueprint не скомпилируется, и ошибка покажет, где она.</li>
 </ul></details></li>
 <li id="rl-maps"><b>Стартовая карта:</b>
-<ul>
-<li><b class="path">Project Settings ⟶ Maps &amp; Modes</b>: выбери свои карты в <b>Game Default Map</b> и <b>Editor Startup Map</b>.</li>
-</ul></li>
+<p><b class="path">Project Settings ⟶ Maps &amp; Modes</b>: выбери свои карты в <b>Game Default Map</b> и <b>Editor Startup Map</b>.</p></li>
 <li id="rl-folder"><b>Папка плагина в Content Browser:</b>
 <ul>
 <li>Открой папку <code class="cp">/Game/AlfBerhtsStuff</code> и убедись, что в ней нет ничего твоего, например Player Controller. Если есть, перетащи это в другую папку.</li>
@@ -1737,9 +1733,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 <p>Это стоит сделать для чистоты твоего проекта. Если снова установить плагин, он найдёт эти файлы и покажет их в меню, но загрузить их не сможет, потому что у карт будут уже другие ID.</p></details></li>
 <li id="rl-check"><b>Проверь игру:</b>
-<ul>
-<li>Открой проект и нажми Play. Игра начнётся сразу, и не будет даже намёка на установленный плагин.</li>
-</ul>
+<p>Открой проект и нажми Play. Игра начнётся сразу, и не будет даже намёка на установленный плагин.</p>
 <details class="simply"><summary>Не двигается персонаж в игре после удаления плагина</summary>
 <p>Скорее всего, управление в игре включал только плагин. Тебе нужно добавить свой <b>IMC_</b> при помощи ноды <b>Add Mapping Context</b> в персонаже или контроллере. В шаблонах Unreal она уже есть.</p></details></li>
 </ol>
@@ -1875,7 +1869,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 
 <section class="page" id="limits" data-title="Ограничения">
 <h1>Ограничения</h1>
-<p class="lead">Здесь честно написано, чего нет в моих плагинах. Мне важно, чтобы у тебя было чёткое представление о том, что ты получишь.</p>
+<p class="lead">Здесь перечислено то, чего нет в моих плагинах. Мне важно, чтобы у тебя было чёткое представление о том, что ты получишь.</p>
 
 <h2 id="limits-core" data-sys="core">Core</h2>
 <ul>
@@ -1886,9 +1880,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 
 <h2 id="limits-menu" data-sys="menu">Menu System</h2>
-<ul>
-<li><b>Выбор устройства вывода звука</b> есть только на Windows. На других платформах этой строки в настройках нет.</li>
-</ul>
+<p><b>Выбор устройства вывода звука</b> есть только на Windows. На других платформах этой строки в настройках нет.</p>
 
 <h2 id="lite-limits" data-sys="lite">Save System Lite</h2>
 <p>С ограничениями бесплатной версии можно ознакомиться в <a href="#lite-diff">таблице</a>.</p>

@@ -106,8 +106,8 @@ li{margin:4px 0}
 .note,.warn,.tip{--c:var(--part,var(--sys))} .todo{--c:var(--todo)}
 details.simply{background:var(--panel);border:1px solid var(--line);border-radius:var(--corner);margin:14px 0;padding:0 16px}
 /* The focus ring goes around the whole block, not as a square around the summary line. */
-details.simply > summary:focus-visible{outline:none}
-details.simply:has(> summary:focus-visible){outline:2px solid var(--sys);outline-offset:2px}
+details:is(.simply,.fold,.issue) > summary:focus-visible{outline:none}
+details:is(.simply,.fold,.issue):has(> summary:focus-visible){outline:2px solid var(--part,var(--sys));outline-offset:2px}
 details.simply > summary{cursor:pointer;padding:10px 0;color:var(--ink);font-weight:500;list-style:none}
 details.simply > summary::before{content:"+";display:inline-block;width:1ch;margin-right:1ch;font-family:var(--mono);color:var(--soft)}
 details.simply[open] > summary::before{content:"\2212"}
@@ -165,7 +165,7 @@ b.toggle::before{content:"\2212";display:inline-block;width:1ch;margin:0 1ch 0 -
 ol.steps > li.closed > b.toggle::before{content:"+"}
 /* The focus ring goes around the whole step, not around the title. */
 b.toggle:focus-visible{outline:none}
-ol.steps > li:has(> b.toggle:focus-visible){outline:2px solid var(--sys);outline-offset:2px}
+ol.steps > li:has(> b.toggle:focus-visible){outline:2px solid var(--part,var(--sys));outline-offset:2px}
 ol.steps > li.done{opacity:.6}
 ol.steps > li.done::before{content:"\2713";color:var(--sys)}
 ol.steps li.hide{display:none}
@@ -209,6 +209,8 @@ section.page ul{padding-left:26px}
 details.fold > p{padding-left:calc(2 * 9.63px)}
 section.page details.fold > ul{padding-left:calc(2 * 9.63px)}
 section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--part,var(--sys));font-size:.75em;font-family:"List Star","Inter Arrow",Inter,sans-serif}
+/* When the chosen options leave one item of a list, it is plain text without a star. */
+section.page ul:has(> li.hide):not(:has(> li:not(.hide) ~ li:not(.hide))) > li::marker{content:""}
 .check{float:right;margin:0 0 6px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;cursor:pointer}
 /* The expected result of a step, or the menu path to open. */
 .result{display:block;margin-top:6px;font-size:14.5px}
@@ -299,7 +301,7 @@ section.page p.ask + ul > li:first-child{margin-top:0}
 
 /* The window with an enlarged screenshot: always the same size, whatever the screenshot is. */
 .shot .pic[role=button]{cursor:zoom-in}
-.shot .pic[role=button]:focus-visible{outline:2px solid var(--sys);outline-offset:3px;border-radius:var(--corner)}
+.shot .pic[role=button]:focus-visible{outline:2px solid var(--part,var(--sys));outline-offset:3px;border-radius:var(--corner)}
 #viewer{width:min(1400px,94vw);height:min(760px,88vh);max-width:none;max-height:none;margin:auto;padding:56px 80px 32px;background:rgb(0 0 0 / .3);color:var(--ink);border:1px solid color-mix(in srgb,var(--sys) 50%,transparent);border-radius:var(--corner);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
 #viewer::backdrop{background:rgb(0 0 0 / .2)}
 #viewer .stage{width:100%;height:100%;display:grid;place-items:center}

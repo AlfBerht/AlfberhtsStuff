@@ -1644,9 +1644,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <div class="box warn">If you want to replace Lite with the full version, follow <a href="#lite-replace">these steps</a> instead. If you remove Lite as described here, you'll lose the saves made with it.</div>
 <ol class="steps foldable">
 <li id="rl-backup"><b>Back up your project:</b>
-<ul>
-<li>Make a copy of your project folder or commit your changes.</li>
-</ul>
+<p>Make a copy of your project folder or commit your changes.</p>
 <details class="simply"><summary>Do you have your own C++ code?</summary>
 <ul>
 <li>Delete the Blueprints based on your classes that use the plugin.</li>
@@ -1695,9 +1693,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li>The exception is the plugin's nodes, which may not appear here. If one is left somewhere, that Blueprint won't compile after step 8, and the error will show you where it is.</li>
 </ul></details></li>
 <li id="rl-maps"><b>Startup map:</b>
-<ul>
-<li><b class="path">Project Settings ⟶ Maps &amp; Modes</b>: choose your own maps in <b>Game Default Map</b> and <b>Editor Startup Map</b>.</li>
-</ul></li>
+<p><b class="path">Project Settings ⟶ Maps &amp; Modes</b>: choose your own maps in <b>Game Default Map</b> and <b>Editor Startup Map</b>.</p></li>
 <li id="rl-folder"><b>The plugin's folder in the Content Browser:</b>
 <ul>
 <li>Open the <code class="cp">/Game/AlfBerhtsStuff</code> folder and make sure it contains nothing of your own, such as a Player Controller. If it does, move it to another folder.</li>
@@ -1738,9 +1734,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 </ul>
 <p>This keeps your project clean. If you install the plugin again, it will find these files and show them in the menu, but it won't be able to load them because the maps will have different IDs.</p></details></li>
 <li id="rl-check"><b>Check your game:</b>
-<ul>
-<li>Open the project and click Play. The game starts right away, with no trace of the plugin.</li>
-</ul>
+<p>Open the project and click Play. The game starts right away, with no trace of the plugin.</p>
 <details class="simply"><summary>The character doesn't move in the game after removing the plugin</summary>
 <p>Most likely, only the plugin was turning on the controls in your game. You need to add your own <b>IMC_</b> with the <b>Add Mapping Context</b> node in your character or controller. Unreal's templates already have it.</p></details></li>
 </ol>
@@ -1876,7 +1870,7 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 
 <section class="page" id="limits" data-title="Limitations">
 <h1>Limitations</h1>
-<p class="lead">This is an honest list of what my plugins don't have. It's important to me that you have a clear idea of what you'll get.</p>
+<p class="lead">This is a list of what my plugins don't have. It's important to me that you have a clear idea of what you'll get.</p>
 
 <h2 id="limits-core" data-sys="core">Core</h2>
 <ul>
@@ -1887,9 +1881,7 @@ You'll find the full list of components <a href="https://dev.epicgames.com/docum
 </ul>
 
 <h2 id="limits-menu" data-sys="menu">Menu System</h2>
-<ul>
-<li><b>Choosing an audio output device</b> is only possible on Windows. On other platforms, this setting isn't shown.</li>
-</ul>
+<p><b>Choosing an audio output device</b> is only possible on Windows. On other platforms, this setting isn't shown.</p>
 
 <h2 id="lite-limits" data-sys="lite">Save System Lite</h2>
 <p>You can see the limitations of the free version in the <a href="#lite-diff">table</a>.</p>
