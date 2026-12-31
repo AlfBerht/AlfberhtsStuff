@@ -1095,7 +1095,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <section class="page" id="lite" data-sys="lite" data-title="Save System Lite">
 <h1>Save System Lite</h1>
 <p class="lead">Отдельная система сохранения, внутри которой уже есть собственный Core.</p>
-<div class="box note">Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">замене на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная.</div>
+<div class="box note">Данная версия не может быть обновлена до полной версии <a href="#save">Save System</a>. Но сохранения, сделанные в ней, при <a href="#lite-replace">замене на полную версию</a> не повреждаются. Эта версия также несовместима с плагинами <a href="#travel">Travel System</a> и <a href="#menu">Menu System</a>. Задача этой версии по большей части ознакомительная, поэтому поддержки и обновлений у неё нет.</div>
 
 <h2 id="lite-does">Что делает</h2>
 <ul>
@@ -1685,7 +1685,13 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <ul>
 <li>Убери ноды и события плагина из других своих Blueprint.</li>
 <li>Удали свои экраны и классы, созданные от классов плагина.</li>
-</ul></li>
+</ul>
+<details class="simply"><summary>Как найти, что ещё использует плагин?</summary>
+<ul>
+<li>Включи в Content Browser <b>Show Plugin Content</b>.</li>
+<li>Щёлкни ПКМ по папке плагина и выбери <b>Reference Viewer</b>. Все места, где твой проект связан с плагином, будут показаны здесь.</li>
+<li>Исключение — ноды плагина: они здесь могут быть не видны. Если такая нода где-то осталась, после шага 8 этот Blueprint не скомпилируется, и ошибка покажет, где она.</li>
+</ul></details></li>
 <li id="rl-maps"><b>Стартовая карта:</b>
 <ul>
 <li><b class="path">Project Settings ⟶ Maps &amp; Modes</b>: выбери свои карты в <b>Game Default Map</b> и <b>Editor Startup Map</b>.</li>
@@ -1875,6 +1881,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>VR не поддерживается.</b> Меню и подсказки плагинов сделаны для обычного экрана.</li>
 <li><b>Мультиплеер не поддерживается.</b> Есть только база, на которой его можно построить.</li>
 <li><b>Модель геймпада на PC</b> не различить, потому что движок считает любой геймпад геймпадом Xbox. По умолчанию показаны иконки PlayStation, в настройках можно выбрать Xbox.</li>
+<li><b>Шрифт плагина не поддерживает кириллицу.</b></li>
 </ul>
 
 <h2 id="limits-menu" data-sys="menu">Menu System</h2>
@@ -1888,7 +1895,7 @@ virtual void ApplyPlayerSaveData_Implementation(const FInstancedStruct&amp; Data
 <li><b>Автосохранений по таймеру и чекпоинтов нет.</b></li>
 <li><b>Другие мои плагины не подключаются.</b></li>
 <li><b>Меню настроек, переназначения клавиш, музыки, экрана загрузки, затемнений и титров нет.</b> Иконок клавиш тоже. Вместо них показываются имена установленных клавиш.</li>
-<li><b>Общего шрифта нет:</b> он задан в самих виджетах плагина.</li>
+<li><b>Шрифт плагина не поддерживает кириллицу.</b> Поменять его можно только в виджетах.</li>
 <li><b>Нет базы для мультиплеера или split screen.</b></li>
 </ul>
 <footer>© 2026 AlfBerht. Все права защищены.</footer>
