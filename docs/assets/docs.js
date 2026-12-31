@@ -297,8 +297,9 @@
     const copy = pic.cloneNode(true), img = $('img', copy);
     ['role', 'tabindex', 'title'].forEach(name => copy.removeAttribute(name));
     img.loading = 'eager';
-    // The cross takes the colour of the current page in the menu.
-    viewer.style.setProperty('--sys', getComputedStyle(pic).getPropertyValue('--sys'));
+    // The cross and the marks take the colour of the place where the picture stands.
+    const style = getComputedStyle(pic);
+    viewer.style.setProperty('--sys', style.getPropertyValue('--part') || style.getPropertyValue('--sys'));
     viewer.setAttribute('aria-label', img.alt);
     const width = +img.getAttribute('width'), height = +img.getAttribute('height');
     stage.replaceChildren(copy); viewer.showModal();

@@ -85,7 +85,7 @@ section.page > h1{font-size:clamp(30px,4vw,42px);margin:4px 0 12px}
 section.page h2{font-size:26px;margin:52px 0 12px}
 section.page h3{font-size:19px;margin:30px 0 8px}
 section.page h4{font-size:16px;margin:22px 0 6px}
-section.page[data-sys] > h1{color:var(--sys)}
+section.page > h1{color:var(--sys)}
 /* In the reference pages the heading of a plugin looks like the title of its own page, so it is easy to spot while scrolling. */
 section.page h2[data-sys]{color:var(--sys);text-shadow:0 0 14px color-mix(in srgb,var(--sys) 45%,transparent)}
 :is(section,h2)[data-sys=core]{--sys:var(--core)} :is(section,h2)[data-sys=save]{--sys:var(--save)}
@@ -211,11 +211,11 @@ details.fold > p{padding-left:calc(2 * 9.63px)}
 section.page details.fold > ul{padding-left:calc(2 * 9.63px)}
 section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";color:var(--part,var(--sys));font-size:.75em;font-family:"List Star","Inter Arrow",Inter,sans-serif}
 .check{float:right;margin:0 0 6px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;cursor:pointer}
-/* The expected result of a step: the same color as the paths. */
-.result{display:block;margin-top:6px;color:var(--part,var(--sys));font-size:14.5px}
+/* The expected result of a step, or the menu path to open. */
+.result{display:block;margin-top:6px;font-size:14.5px}
 .result::before{content:"\27F6  "}
-/* Color marks what can be copied or opened, so a path is white, except in a link and in a result line. */
-b.path{color:var(--ink)} :is(a,.result) b.path{color:inherit}
+/* Color marks what can be copied or opened, so a path is white, except in a link. */
+b.path{color:var(--ink)} a b.path{color:inherit}
 ol.steps .result{font-size:inherit}
 section.page ol.steps > li > ul > li > p{margin:6px 0}
 /* The C++ block: the text lines up with the title of the frame, the code stays close to its line. */
@@ -286,7 +286,7 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 @media (min-width:900px){:is(#install,.foldable) code.cp{white-space:nowrap}:is(#install,.foldable) code.cp wbr{display:none}}
 /* Marks on a screenshot: drawn by the page, so they stay sharp. */
 .shot .pic{position:relative;display:block;width:fit-content;max-width:100%}
-.shot .mark{position:absolute;border:1px solid var(--travel);border-radius:var(--round);pointer-events:none}
+.shot .mark{position:absolute;border:1px solid var(--part,var(--sys));border-radius:var(--round);pointer-events:none}
 /* The marks wait for their picture: see docs.js. */
 .shot .pic:not(.ready) .mark{visibility:hidden}
 @media (max-width:640px){.shot .mark{border-radius:3px}}
@@ -306,7 +306,7 @@ section.page p.ask + ul > li:first-child{margin-top:0}
 #viewer .stage{width:100%;height:100%;display:grid;place-items:center}
 #viewer .pic{position:relative;display:block}
 #viewer .pic img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--corner)}
-#viewer .mark{position:absolute;border:1px solid var(--travel);border-radius:var(--round);pointer-events:none}
+#viewer .mark{position:absolute;border:1px solid var(--sys);border-radius:var(--round);pointer-events:none}
 #viewer [hidden]{display:none}
 #viewer .close{position:absolute;top:12px;right:12px;width:34px;height:34px;display:grid;place-items:center;padding:0;background:var(--panel);color:var(--sys);border:1px solid var(--line);border-radius:var(--round)}
 /* The cross is drawn: a text cross sits off the center, because fonts place it on the text line. */
