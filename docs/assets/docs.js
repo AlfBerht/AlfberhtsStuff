@@ -85,6 +85,12 @@
     p.insertAdjacentHTML('beforeend', `<nav class="pager">${link(pages[i - 1], 'prev', T.prev)}${link(pages[i + 1], 'next', T.next)}</nav>`);
   });
 
+  // The table row that a link or the search opened is marked until the next click.
+  function markRow(el) {
+    $$('tr.found').forEach(r => r.classList.remove('found'));
+    if (el && el.matches('tbody tr')) el.classList.add('found');
+  }
+
   // One section at a time. The hash names a section or any element inside one.
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
@@ -95,6 +101,7 @@
     $$('#nav > a').forEach(a => a.classList.toggle('on', a.dataset.page === page.id));
     document.title = `${page.dataset.title || $('h1', page).textContent} · AlfBerht's Stuff`;
     document.body.classList.remove('navOpen');
+    markRow(el);
     if (el && el !== page) { const d = el.closest('details'); if (d) d.open = true;
       const step = el.closest(':is(#install ol.steps, ol.foldable) > li[id]'); if (step) setStep(step, true);
       el.scrollIntoView(); }
@@ -102,6 +109,11 @@
     const other = $('#lang'); if (other) other.href = other.dataset.base + location.hash;
   }
   addEventListener('hashchange', route);
+  // A link to the row that is already open does not change the hash, so its row is marked here.
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    markRow(link && link.hash === location.hash ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null);
+  });
   $('#menuBtn').onclick = () => document.body.classList.toggle('navOpen');
   // The top bar wraps into several rows on a narrow screen; the side menu and the scroll offset follow its height.
   const topBar = $('#top');

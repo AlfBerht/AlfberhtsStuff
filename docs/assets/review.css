@@ -1,0 +1,28 @@
+/* Review copy only: marks of the places that are still to be checked. */
+:root{--rv:#ff9a3c}
+mark.rv{background:color-mix(in srgb,var(--rv) 38%,transparent);color:inherit;border-radius:2px}
+[data-review=path] mark.rv{background:#ffffff1f}
+.rvnew,[data-review=pic]{box-shadow:-12px 0 0 -8px var(--bg),-15px 0 0 -8px var(--rv);background:color-mix(in srgb,var(--rv) 10%,transparent)}
+.rvnew,figure[data-review=pic],[data-review=new]{outline:0;box-shadow:inset 3px 0 0 var(--rv)}
+li.rvnew{box-shadow:none;border-radius:4px}
+p.rvnew,summary.rvnew{padding-left:12px}
+figure[data-review=pic]{padding:10px 10px 10px 14px}
+[data-rvdel]::after{content:" [убрано: " attr(data-rvdel) "]";color:var(--rv);font-size:.85em}
+.rvok .rvnew,.rvok [data-review=pic],.rvnew.rvok,[data-review].rvok{background:none;box-shadow:none}
+.rvok mark.rv{background:none}
+.rvbadge{display:inline-block;margin-left:12px;padding:2px 10px;border:1px solid var(--rv);border-radius:20px;background:var(--rv);color:#1a0f00;font:600 13px/1.5 Inter,sans-serif;vertical-align:middle;text-shadow:none;white-space:nowrap}
+.rvbadge.ok{background:none;color:var(--soft);border-color:var(--line)}
+.rvmore{margin:8px 0;padding:8px 12px;border:1px dashed var(--rv);border-radius:6px;font-size:14px}
+.rvmore button{margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--rv);border-radius:20px;background:none}
+li.closed>.rvmore{display:none!important}
+#nav a.rvhas::after{content:attr(data-rv);margin-left:8px;color:var(--rv);font-weight:600}
+#rv{position:fixed;right:22px;bottom:22px;z-index:60;width:370px;max-width:calc(100vw - 44px);background:var(--panel2);border:1px solid var(--rv);border-radius:10px;font-size:14px;line-height:1.45;box-shadow:0 8px 30px #000c}
+#rv .head{display:flex;gap:8px;align-items:center;padding:10px 12px}
+#rv .head b{flex:1;white-space:nowrap}
+#rv button{border:1px solid var(--line);border-radius:6px;background:var(--chip);padding:4px 11px}
+#rv .list{max-height:52vh;overflow:auto;border-top:1px solid var(--line);padding:6px 12px 12px}
+#rv .list h5{margin:12px 0 4px;color:var(--soft);font:600 12px Inter,sans-serif}
+#rv .list a{display:block;padding:3px 0;color:var(--ink);cursor:pointer}
+#rv .list a.ok{color:var(--dot);text-decoration:line-through}
+#rv .list a.cur{color:var(--rv)}
+#rv .list p{margin:10px 0 0;color:var(--soft);font-size:13px}

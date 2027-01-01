@@ -33,7 +33,7 @@ code.cp{--c:var(--part,var(--sys));cursor:pointer;background:var(--inset);border
 kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--round);padding:.05em .45em;color:var(--ink)}
 /* A message of the engine or a plugin stands on its own line, in the color of its kind: a plain message, a warning or an error. */
 code.log{--c:var(--ink);display:block;margin:10px 0;padding:12px 16px;line-height:1.55;background:var(--inset);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:var(--corner);color:var(--c)}
-code.log.warning{--c:#f2cc4d} code.log.error{--c:#ff6b6b}
+code.log.notice{--c:var(--soft)} code.log.warning{--c:#f2cc4d} code.log.error{--c:#ff6b6b}
 pre{position:relative;background:var(--inset);border:1px solid var(--line);border-radius:var(--corner);padding:14px 16px;overflow:auto;font:13.5px/1.5 var(--mono)}
 pre code{background:none;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -212,6 +212,10 @@ section.page ul > li::marker,ol.steps ol > li::marker{content:"\2605\00a0\00a0";
 /* When the chosen options leave one item of a list, it is plain text without a star. */
 section.page ul:has(> li.hide):not(:has(> li:not(.hide) ~ li:not(.hide))) > li::marker{content:""}
 .check{float:right;margin:0 0 6px 12px;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:6px;cursor:pointer}
+/* The box of a finished step: a frame and a tick in the color of the section, like the tick in place of the number. */
+.check input{appearance:none;flex:none;display:grid;place-content:center;width:16px;height:16px;margin:0;background:var(--inset);border:1px solid var(--soft);border-radius:3px;cursor:pointer}
+.check input:checked{border-color:var(--part,var(--sys))}
+.check input:checked::before{content:"";width:10px;height:10px;background:var(--part,var(--sys));clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
 /* The expected result of a step, or the menu path to open. */
 .result{display:block;margin-top:6px;font-size:14.5px}
 .result::before{content:"\27F6  "}
@@ -295,7 +299,10 @@ footer{color:var(--soft);font-size:13px;margin-top:40px}
 @media (min-width:901px){ol.steps .shot{margin-right:calc(2 * 9.63px)}}
 
 /* A question or a subheading inside a step: closer to the text it opens than to the text before it. */
-section.page p.ask{margin:24px 0 8px !important}
+section.page p.ask{margin:40px 0 8px !important}
+/* A line of text has its own empty space below the letters, a picture has none, so the gap after a picture is a little larger. */
+section.page :is(.shot,:has(> li:last-child > .shot:last-child)) + p.ask{margin-top:46px !important}
+section.page summary + p.ask{margin-top:8px !important}
 section.page p.ask + *{margin-top:0 !important}
 section.page p.ask + ul > li:first-child{margin-top:0}
 
@@ -317,6 +324,8 @@ body:has(#viewer[open]){overflow:hidden}
 @media (max-width:640px){#viewer{padding:56px 10px 10px}}
 /* A setting that Save System Lite does not have. */
 .nolite{display:block;color:var(--soft);font-weight:400}
-/* The row that a link from another page points to. */
-section.page .tw tbody tr:target > td{background:color-mix(in srgb,var(--sys) 16%,transparent)}
+/* The row that a link or the search has just opened. docs.js takes the mark off at the next click. */
+section.page .tw tbody tr.found > td{background:color-mix(in srgb,var(--sys) 16%,transparent)}
 h2 .nolite,h3 .nolite{display:inline;font-size:13px;margin-left:6px}
+/* The C++ block is separate from the last step. */
+section.page #install-code{margin-top:46px}
